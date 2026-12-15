@@ -111,6 +111,22 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        <div className="mt-10">
+          <h4 className="text-lg font-semibold text-white mb-4">Sitios relacionados</h4>
+          <ul className="space-y-2">
+            <li>
+              <a
+                href="https://www.motoguia.com.ar/motos-chinas/"
+                target="_blank"
+                rel="noopener"
+                className="text-gray-300 hover:text-white transition-colors underline"
+              >
+                Motos Chinas en Argentina
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
 
       <div className="border-t border-gray-700">

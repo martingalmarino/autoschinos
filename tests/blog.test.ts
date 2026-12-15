@@ -56,6 +56,11 @@ describe('blog', () => {
     assert.doesNotMatch(teaser, /\/guias/);
     assert.match(footer, /href="\/blog"/);
     assert.doesNotMatch(footer, /\/guias/);
+    assert.match(
+      footer,
+      /<a href="https:\/\/www\.motoguia\.com\.ar\/motos-chinas\/" target="_blank" rel="noopener" class="[^"]+">Motos Chinas en Argentina<\/a>/
+    );
+    assert.doesNotMatch(footer, /nofollow/);
     assert.equal(navigation.find((item) => item.name === 'Blog')?.href, '/blog');
     assert.equal(navigation.some((item) => item.href.includes('/guias')), false);
   });

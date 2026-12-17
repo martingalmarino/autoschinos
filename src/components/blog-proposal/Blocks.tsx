@@ -171,7 +171,7 @@ export function BlockView({ block }: { block: BlogBlock }) {
   if (block.type === 'models') {
     const models = block.items.flatMap((item) => {
       const model = getModelBySlugs(item.brand, item.model);
-      return model ? [model] : [];
+      return model && model.noindex !== true ? [model] : [];
     });
     return <ModelCards models={models} title={block.title || 'Modelos mencionados'} />;
   }

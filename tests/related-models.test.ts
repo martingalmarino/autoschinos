@@ -119,6 +119,7 @@ describe('modelos parecidos', () => {
       const sameBrandSame = catalog.filter(
         (item) =>
           item.id !== model.id &&
+          item.noindex !== true &&
           item.brand === model.brand &&
           family !== 'otro' &&
           segmentFamily(item.categoria) === family
@@ -305,13 +306,15 @@ describe('modelos parecidos', () => {
       const related = relatedModels(model, catalog);
       assert.equal(related.length, RELATED_LIMIT, model.id);
       for (const item of related) {
+        assert.notEqual(item.noindex, true, `${model.id} -> ${item.id}`);
         inbound.set(item.id, (inbound.get(item.id) ?? 0) + 1);
       }
     }
 
     for (const model of catalog) {
       const count = inbound.get(model.id) ?? 0;
-      assert.ok(count >= 2, `${model.id} recibe ${count} enlaces`);
+      if (model.noindex === true) assert.equal(count, 0, model.id);
+      else assert.ok(count >= 2, `${model.id} recibe ${count} enlaces`);
     }
 
     for (const id of ['ora-3-2025', 'lifan-mamut-2025']) {

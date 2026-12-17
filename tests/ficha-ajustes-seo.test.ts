@@ -2,18 +2,29 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { CatalogListing } from '../src/components/CatalogResults';
+import FeaturedCatalog from '../src/components/FeaturedCatalog';
+import ModelCard from '../src/components/ModelCard';
 import ModelDetail from '../src/components/ModelDetail';
+import { BlockView, ModelCards } from '../src/components/blog-proposal/Blocks';
 import { modelEditorial } from '../src/data/editorial/models';
 import { modelImageSize } from '../src/data/model-image-sizes';
 import { getSheet } from '../src/data/technical';
 import { getPostBySlug, getPosts, latestMonthlyPricesPost } from '../src/lib/blog';
+import { presentArticle } from '../src/lib/blog-proposal';
+import { catalogPageData, parseCatalogQuery } from '../src/lib/catalog';
 import { compareWith } from '../src/lib/compare-with';
+import { getCombustionModels, getElectrifiedModels } from '../src/lib/efficiency-catalog';
 import { vehicleJsonLd } from '../src/lib/json-ld';
 import { modelFaqs } from '../src/lib/model-faq';
+import { toListingCards, toSearchChoices } from '../src/lib/listing-card';
 import {
   getAllModels,
   getBrands,
   getModelBySlugs,
+  getModelsByBrand,
+  getPublishedBrandNames,
+  indexableModels,
   modelPath,
   type CarModel,
 } from '../src/lib/models';
@@ -231,6 +242,86 @@ describe('fechas de consulta y comparar con', () => {
     assert.doesNotMatch(compareOf('byd-dolphin-mini-2025'), /\/marcas\/mg\/mg-4/);
     assert.doesNotMatch(compareOf('ora-3-2025'), /\/marcas\/mg\/mg-4/);
     assert.doesNotMatch(compareOf('haval-jolion-2025'), /\/marcas\/great-wall\/wingle-7/);
+  });
+});
+
+describe('enlaces a fichas noindex', () => {
+  it('ningún bloque generado enlaza una ficha noindex', () => {
+    const catalog = getAllModels();
+    const hidden = catalog.filter((model) => model.noindex === true);
+    const hiddenPaths = new Set(hidden.map((model) => modelPath(model)));
+    for (const id of ['foton-v9-2025', 'mg-4-2025', 'greatwall-wingle-7-2025', 'dongfeng-captain-d-2025']) {
+      assert.equal(catalog.find((model) => model.id === id)?.noindex, true, id);
+    }
+
+    const assertClean = (html: string, label: string) => {
+      for (const href of [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1])) {
+        const path = href.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
+        assert.equal(hiddenPaths.has(path), false, `${label} ${path}`);
+      }
+    };
+
+    for (const model of catalog) assertClean(htmlOf(model.id), model.id);
+
+    const listed = indexableModels(catalog);
+    assert.equal(listed.length, catalog.length - hidden.length);
+    assertClean(renderToStaticMarkup(createElement(FeaturedCatalog, { models: catalog })), 'home');
+    for (const choice of toSearchChoices(catalog)) {
+      assert.equal(hiddenPaths.has(choice.href), false, choice.href);
+    }
+
+    const query = parseCatalogQuery({});
+    const data = catalogPageData(listed, query);
+    assertClean(
+      renderToStaticMarkup(
+        createElement(CatalogListing, {
+          indexModels: toListingCards(data.indexModels),
+          pageItems: toListingCards(data.pageItems),
+          page: data.page,
+          totalPages: data.totalPages,
+          query: { ...query, page: data.page },
+        })
+      ),
+      'catalogo'
+    );
+    assert.equal(
+      data.indexModels.some((model) => model.noindex === true),
+      false
+    );
+
+    for (const brand of getPublishedBrandNames()) {
+      const cards = toListingCards(getModelsByBrand(brand));
+      assert.equal(cards.some((card) => hiddenPaths.has(card.href)), false, brand);
+      assertClean(
+        renderToStaticMarkup(
+          createElement(
+            'div',
+            null,
+            cards.map((card) => createElement(ModelCard, { key: card.id, model: card }))
+          )
+        ),
+        brand
+      );
+    }
+
+    for (const post of getPosts()) {
+      const view = presentArticle(post);
+      assertClean(
+        renderToStaticMarkup(createElement(ModelCards, { models: view.railModels })),
+        post.slug
+      );
+      assert.equal(view.railModels.some((model) => model.noindex === true), false, post.slug);
+      for (const section of post.sections) {
+        for (const block of section.blocks) {
+          if (block.type !== 'models') continue;
+          assertClean(renderToStaticMarkup(createElement(BlockView, { block })), `${post.slug} modelos`);
+        }
+      }
+    }
+
+    for (const model of [...getElectrifiedModels(), ...getCombustionModels()]) {
+      assert.notEqual(model.noindex, true, model.id);
+    }
   });
 });
 

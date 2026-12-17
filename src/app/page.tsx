@@ -9,7 +9,7 @@ import BlogTeaser from '@/components/BlogTeaser';
 import { getPosts } from '@/lib/blog';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { toSearchChoices } from '@/lib/listing-card';
-import { getAllModels, getTotalBrandCount, getTotalModelCount } from '@/lib/models';
+import { getAllModels, getTotalBrandCount, getTotalModelCount, indexableModels } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, pageTitle } from '@/lib/site';
 
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const models = getAllModels();
+  const models = indexableModels(getAllModels());
 
   return (
     <SiteShell>

@@ -4,6 +4,7 @@ import { getAllModels } from '@/lib/models';
 
 export function getElectrifiedModels(): CarModel[] {
   return getAllModels()
+    .filter((model) => model.noindex !== true)
     .filter(isElectrified)
     .sort(
       (a, b) =>
@@ -14,6 +15,7 @@ export function getElectrifiedModels(): CarModel[] {
 
 export function getCombustionModels(): CarModel[] {
   return getAllModels()
+    .filter((model) => model.noindex !== true)
     .filter(isCombustion)
     .sort(
       (a, b) =>

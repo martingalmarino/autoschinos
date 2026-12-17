@@ -74,7 +74,7 @@ export function getBrands(): BrandInfo[] {
   return getPublishedBrandNames().map((name) => ({
     name,
     slug: brandSlug(name),
-    modelCount: data[name].modelos.length,
+    modelCount: data[name].modelos.filter((model) => model.noindex !== true).length,
   }));
 }
 
@@ -85,6 +85,15 @@ export function getBrandBySlug(slug: string): string | null {
 
 export function getModelsByBrand(brandName: string): CarModel[] {
   return getAllModels().filter((model) => model.brand === brandName);
+}
+
+/** La ficha sigue online. Los bloques generados no la enlazan. */
+export function isIndexableModel(model: Pick<CarModel, 'noindex'>): boolean {
+  return model.noindex !== true;
+}
+
+export function indexableModels<T extends Pick<CarModel, 'noindex'>>(models: T[]): T[] {
+  return models.filter(isIndexableModel);
 }
 
 export function getModelBySlugs(

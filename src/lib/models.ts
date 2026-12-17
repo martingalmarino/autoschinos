@@ -12,6 +12,7 @@ export {
   brandPath,
   brandSlug,
   CARS_PER_PAGE,
+  catalogSort,
   filterModels,
   modelPath,
   modelSlug,

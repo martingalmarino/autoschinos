@@ -1,5 +1,8 @@
+import React from 'react';
 import type { CarModel } from '@/lib/catalog';
 import FilterableCatalog from '@/components/FilterableCatalog';
+import MonthlyPricesLink from '@/components/MonthlyPricesLink';
+import { getPosts, latestMonthlyPricesPost } from '@/lib/blog';
 
 interface FeaturedCatalogProps {
   models: CarModel[];
@@ -7,6 +10,7 @@ interface FeaturedCatalogProps {
 
 export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
   if (!models.length) return null;
+  const prices = latestMonthlyPricesPost(getPosts());
 
   return (
     <section className="py-16 bg-gray-50">
@@ -20,6 +24,7 @@ export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
             marcas disponibles en nuestro catálogo.
           </p>
         </div>
+        {prices ? <MonthlyPricesLink post={prices} /> : null}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
           <FilterableCatalog models={models} />
         </div>

@@ -18,16 +18,14 @@ import { linkifyParagraph } from '../src/lib/blog-links';
 import { brandPath, modelPath } from '../src/lib/catalog';
 import { contentStrings } from '../src/lib/content-blocks';
 import { getBrandDescription } from '../src/lib/brand-info';
-import { getAllModels, getBrandNames, getModelBySlugs } from '../src/lib/models';
+import { getAllModels, getBrandNames, getModelBySlugs, getTotalBrandCount, getTotalModelCount } from '../src/lib/models';
 import { pageTitle } from '../src/lib/site';
 import { getSheet } from '../src/data/technical';
 import { publicProfile } from '../src/lib/technical/editorial';
 
 const BANNED_PATHS = [
   '/marcas/kaiyi',
-  '/marcas/jetour',
-  '/marcas/soueast',
-  '/marcas/omoda',
+  '/marcas/jaecoo',
   '/blog/precios-autos-chinos-argentina-diciembre-2026',
 ];
 
@@ -125,7 +123,12 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(songHtml, />https?:\/\//);
 
     const havalText = contentStrings(brandEditorial.haval.sections ?? []).join('\n');
-    const marcasText = [marcasIntro(16, 66), ...contentStrings(marcasSections())].join('\n');
+    const marcasText = [
+      marcasIntro(getTotalBrandCount(), getTotalModelCount()),
+      ...contentStrings(marcasSections()),
+    ].join('\n');
+    assert.match(marcasText, /19 marcas/);
+    assert.match(marcasText, /78 modelos/);
     assert.doesNotMatch(havalText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.doesNotMatch(marcasText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(havalText, /\/marcas\/haval\/jolion/);
@@ -141,8 +144,11 @@ describe('textos de fichas, marcas y home', () => {
     const html = renderToStaticMarkup(createElement(ContentSections, { sections: marcasSections() }));
     assert.match(html, /Marcas con ficha en Autoschinos/);
     assert.match(html, /href="\/marcas\/great-wall"/);
+    assert.match(html, /href="\/marcas\/jetour"/);
+    assert.match(html, /href="\/marcas\/soueast"/);
+    assert.match(html, /href="\/marcas\/omoda"/);
     assert.match(html, /href="\/catalogo"/);
-    assert.doesNotMatch(html, /href="\/marcas\/(kaiyi|jetour|soueast|omoda)"/);
+    assert.doesNotMatch(html, /href="\/marcas\/(kaiyi|jaecoo)"/);
 
     const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });
     assert.equal(haval.title, 'Haval en Argentina: modelos, precios y fichas');

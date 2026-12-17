@@ -807,6 +807,7 @@
       },
       {
         "id": "foton-v9-2025",
+        "noindex": true,
         "nombre": "V9",
         "año": "2025",
         "categoria": "Van / transporte de pasajeros",
@@ -963,6 +964,7 @@
       },
       {
         "id": "greatwall-wingle-7-2025",
+        "noindex": true,
         "nombre": "Wingle 7",
         "año": "2025",
         "categoria": "Pick-up mediana",
@@ -1124,6 +1126,7 @@
       },
       {
         "id": "mg-4-2025",
+        "noindex": true,
         "nombre": "MG 4",
         "año": "2025",
         "categoria": "Hatchback eléctrico",
@@ -1406,6 +1409,7 @@
       },
       {
         "id": "dongfeng-captain-d-2025",
+        "noindex": true,
         "nombre": "Captain D",
         "año": "2025",
         "categoria": "Camión urbano",

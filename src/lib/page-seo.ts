@@ -33,6 +33,15 @@ export function fichaTitle(brand: string, nombre: string): string {
   return trimmed.length <= budget ? trimmed : trimmed.slice(0, budget).trim();
 }
 
+/** Next escribe este string tal cual en meta robots y no agrega googlebot. */
+export const NOINDEX_FOLLOW = 'noindex,follow';
+
+export function modelRobots(
+  model: Pick<CarModel, 'noindex'>
+): typeof NOINDEX_FOLLOW | undefined {
+  return model.noindex === true ? NOINDEX_FOLLOW : undefined;
+}
+
 export function modelPageSeo(
   model: CarModel,
   profile: PublicProfile

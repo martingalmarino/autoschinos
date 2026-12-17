@@ -12,7 +12,7 @@ import {
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbJsonLd, vehicleJsonLd } from '@/lib/json-ld';
 import { getSheet } from '@/data/technical';
-import { modelCrumbs, modelPageSeo } from '@/lib/page-seo';
+import { modelCrumbs, modelPageSeo, modelRobots } from '@/lib/page-seo';
 import { publicProfile } from '@/lib/technical/editorial';
 
 interface PageProps {
@@ -33,10 +33,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const profile = publicProfile(model, getSheet(model.id));
   const { title, description } = modelPageSeo(model, profile);
+  const robots = modelRobots(model);
 
   return {
     title,
     description,
+    ...(robots ? { robots } : {}),
     alternates: {
       canonical: absoluteUrl(`/marcas/${brand}/${modelParam}`),
     },

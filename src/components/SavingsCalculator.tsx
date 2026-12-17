@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { modelPhotoAlt } from '@/data/model-images';
 import type { CarModel } from '@/lib/catalog';
 import { modelPath } from '@/lib/catalog';
 import { displayName } from '@/lib/display-name';
@@ -473,7 +474,7 @@ function ModelSummary({ model }: { model: CarModel }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={model.imagen}
-        alt={displayName(model.brand, model.nombre)}
+        alt={modelPhotoAlt(model)}
         className="w-24 h-16 object-cover rounded-lg bg-gray-100"
       />
       <div className="text-sm">

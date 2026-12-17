@@ -14,7 +14,7 @@ import {
 import ContentSections from '@/components/ContentSections';
 import { brandEditorial } from '@/data/editorial/brands';
 import { getBrandDescription } from '@/lib/brand-info';
-import { getBrandLogo } from '@/lib/logo-utils';
+import { getBrandLogo, getBrandLogoCredit } from '@/lib/logo-utils';
 import { displayName } from '@/lib/display-name';
 import { brandPageSeo } from '@/lib/page-seo';
 import { absoluteUrl } from '@/lib/site';
@@ -55,6 +55,7 @@ export default async function BrandPage({ params }: PageProps) {
   if (models.length === 0) notFound();
   const description = getBrandDescription(brand, brandName);
   const logo = getBrandLogo(brandName);
+  const logoCredit = getBrandLogoCredit(brandName);
   const seo = brandPageSeo(brand, brandName);
 
   return (
@@ -88,12 +89,17 @@ export default async function BrandPage({ params }: PageProps) {
       <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex justify-center mb-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={logo}
-              alt={`Logo ${brandName}`}
-              className="w-28 h-28 object-contain rounded-full shadow-lg bg-white p-3"
-            />
+            <figure className="text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={logo}
+                alt={`Logo ${brandName}`}
+                className="w-28 h-28 object-contain rounded-full shadow-lg bg-white p-3"
+              />
+              {logoCredit ? (
+                <figcaption className="mt-2 text-xs text-gray-500">{logoCredit}</figcaption>
+              ) : null}
+            </figure>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
             {seo.h1}

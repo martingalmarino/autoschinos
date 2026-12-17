@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { modelPhotoAlt } from '@/data/model-images';
 import type { ListingCard } from '@/lib/listing-card';
 
 interface ModelCardProps {
@@ -25,7 +26,7 @@ export default function ModelCard({ model }: ModelCardProps) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={model.imagen}
-          alt={ficha}
+          alt={modelPhotoAlt(model)}
           className="model-image-card"
         />
       </div>

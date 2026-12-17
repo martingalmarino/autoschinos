@@ -174,7 +174,9 @@ describe('modelos parecidos', () => {
       const visible = displayName(model.brand, model.nombre);
       assert.match(html, new RegExp(`Modelos parecidos al ${escapeRegExp(visible)}`));
       assert.doesNotMatch(html, /ORA ORA|MG MG/);
-      assert.match(html, /De la misma marca o de un segmento parecido\./);
+      assert.doesNotMatch(html, /De la misma marca o de un segmento parecido\./);
+      assert.doesNotMatch(html, /Otros modelos del mismo segmento\./);
+      assert.doesNotMatch(html, /Seguí explorando/);
       const h1 = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? '';
       assert.equal(textContent(h1), visible);
       assert.match(html, new RegExp(`alt="${escapeRegExp(visible)}"`));

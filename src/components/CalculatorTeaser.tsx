@@ -8,8 +8,7 @@ export default function CalculatorTeaser() {
           ¿Cuánto podrías ahorrar con un híbrido o eléctrico?
         </h2>
         <p className="text-lg text-emerald-50 max-w-2xl mx-auto mb-8">
-          Calculá el costo de uso con modelos reales del catálogo: multi-marca,
-          nafta/kWh editables y proyección a 5 años.
+          Compará el costo de uso de un eléctrico o un híbrido frente a un naftero o diésel, con precios de nafta y kWh editables y proyección a 5 años.
         </p>
         <Link
           href="/calculadora-ahorro"

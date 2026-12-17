@@ -5,7 +5,8 @@ import path from 'node:path';
  * Artículos del blog. Cada nota es un JSON en src/data/blog/posts/{slug}.json.
  * Sin archivos, el blog queda vacío. No hay notas de ejemplo.
  *
- * Campos: slug, title, date (YYYY-MM-DD), updated opcional (YYYY-MM-DD), description, category,
+ * Campos: slug, title, date (YYYY-MM-DD), publishAt opcional (YYYY-MM-DDTHH:mm:ss-03:00),
+ * updated opcional (YYYY-MM-DD), description, category,
  * series? (precios-mensuales marca el relevamiento mensual; la home
  * enlaza siempre el de fecha más nueva),
  * image { src, alt, credit, width, height },
@@ -112,6 +113,11 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  /**
+   * Instante en que la nota entra al sitio, hora de Argentina.
+   * Si no está, se publica con el build. El día coincide con `date`.
+   */
+  publishAt?: string;
   /** Fecha editorial de un cambio de contenido. Si no está, no hubo actualización. */
   updated?: string;
   description: string;
@@ -129,8 +135,55 @@ export function editorialDateTime(date: string): string {
   return `${date}T12:00:00-03:00`;
 }
 
+/** Hora de publicación. Con `publishAt`, ese instante; si no, el mediodía del día editorial. */
+export function postPublishedDateTime(post: Pick<BlogPost, 'date' | 'publishAt'>): string {
+  return post.publishAt ?? editorialDateTime(post.date);
+}
+
 export function postModifiedDate(post: Pick<BlogPost, 'date' | 'updated'>): string {
   return post.updated ?? post.date;
+}
+
+/** `dateModified` no puede quedar antes de la publicación. */
+export function postModifiedDateTime(post: Pick<BlogPost, 'date' | 'updated' | 'publishAt'>): string {
+  if (!post.updated) return postPublishedDateTime(post);
+  const updatedAt = editorialDateTime(post.updated);
+  const publishedAt = postPublishedDateTime(post);
+  return updatedAt > publishedAt ? updatedAt : publishedAt;
+}
+
+/**
+ * Reloj de las notas. `BLOG_AS_OF` (ISO 8601) fija el instante en local y en los tests:
+ * el repo no tiene borradores ni un preview público de notas programadas.
+ */
+export function blogNow(): number {
+  const raw = process.env.BLOG_AS_OF;
+  if (!raw) return Date.now();
+  const parsed = Date.parse(raw);
+  if (Number.isNaN(parsed)) throw new Error(`BLOG_AS_OF inválido: ${raw}`);
+  return parsed;
+}
+
+export function isPostLive(post: Pick<BlogPost, 'publishAt'>, now = blogNow()): boolean {
+  if (!post.publishAt) return true;
+  return Date.parse(post.publishAt) <= now;
+}
+
+const PUBLISH_AT = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})-03:00$/;
+
+function parsePublishAt(value: unknown, date: string, file: string): string | undefined {
+  if (value == null) return undefined;
+  const raw = requiredString(value, 'publishAt', file);
+  const match = raw.match(PUBLISH_AT);
+  if (!match) throw new Error(`${file}: publishAt tiene que ser YYYY-MM-DDTHH:mm:ss-03:00`);
+  const [, day, hh, mm, ss] = match;
+  parseIsoDate(day, 'publishAt', file);
+  if (Number(hh) > 23 || Number(mm) > 59 || Number(ss) > 59) {
+    throw new Error(`${file}: publishAt no es una hora válida`);
+  }
+  if (day !== date) throw new Error(`${file}: publishAt tiene que caer en date`);
+  if (Number.isNaN(Date.parse(raw))) throw new Error(`${file}: publishAt inválido`);
+  return raw;
 }
 
 function parseIsoDate(value: unknown, field: string, file: string): string {
@@ -342,6 +395,7 @@ export function parsePost(raw: unknown, file: string): BlogPost {
   }
 
   const date = parseIsoDate(raw.date, 'date', file);
+  const publishAt = parsePublishAt(raw.publishAt, date, file);
   const updated = raw.updated == null ? undefined : parseIsoDate(raw.updated, 'updated', file);
   if (updated && updated < date) {
     throw new Error(`${file}: updated no puede ser anterior a date`);
@@ -372,6 +426,7 @@ export function parsePost(raw: unknown, file: string): BlogPost {
     slug,
     title: requiredString(raw.title, 'title', file),
     date,
+    publishAt,
     updated,
     description: requiredString(raw.description, 'description', file),
     category: requiredString(raw.category, 'category', file),
@@ -384,7 +439,7 @@ export function parsePost(raw: unknown, file: string): BlogPost {
   };
 }
 
-export function getPosts(): BlogPost[] {
+function readPosts(): BlogPost[] {
   if (!fs.existsSync(POSTS_DIR)) return [];
   const files = fs
     .readdirSync(POSTS_DIR)
@@ -410,8 +465,22 @@ export function getPosts(): BlogPost[] {
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, 'es'));
 }
 
-export function getPostBySlug(slug: string): BlogPost | undefined {
-  return getPosts().find((post) => post.slug === slug);
+/** Todas las notas del disco, también las que todavía no llegaron a su hora. */
+export function getAllPosts(): BlogPost[] {
+  return readPosts();
+}
+
+/** Notas visibles en `now`. Sin argumento, usa el reloj real o `BLOG_AS_OF`. */
+export function getPosts(now: number = blogNow()): BlogPost[] {
+  return readPosts().filter((post) => isPostLive(post, now));
+}
+
+export function hasPendingPosts(now: number = blogNow()): boolean {
+  return readPosts().some((post) => post.publishAt != null && Date.parse(post.publishAt) > now);
+}
+
+export function getPostBySlug(slug: string, now: number = blogNow()): BlogPost | undefined {
+  return getPosts(now).find((post) => post.slug === slug);
 }
 
 /** El relevamiento mensual más nuevo. La categoría Precios también cubre notas de un solo modelo. */

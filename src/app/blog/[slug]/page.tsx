@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProposalArticle from '@/components/blog-proposal/ProposalArticle';
-import { getPostBySlug, getPosts } from '@/lib/blog';
+import { getAllPosts, getPostBySlug, postModifiedDateTime, postPublishedDateTime } from '@/lib/blog';
 import { blogPath, presentArticle } from '@/lib/blog-proposal';
-import { schemaDate } from '@/lib/json-ld';
+import { syncPublishClock } from '@/lib/publish-clock';
 import { absoluteUrl, SITE_NAME } from '@/lib/site';
 
 interface PageProps {
@@ -13,7 +13,7 @@ interface PageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getPosts().map((post) => ({ slug: post.slug }));
+  return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${post.title} | ${SITE_NAME}`,
       description: post.description,
       url,
-      publishedTime: schemaDate(post.date),
-      modifiedTime: schemaDate(post.updated ?? post.date),
+      publishedTime: postPublishedDateTime(post),
+      modifiedTime: postModifiedDateTime(post),
       images: [{ url: image, width: post.image.width, height: post.image.height, alt: post.image.alt }],
     },
     twitter: {
@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
+  await syncPublishClock();
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();

@@ -20,6 +20,8 @@ export interface CarModel {
   precioOrden: PriceSort | null;
   fichaCobertura?: ModelSheet['cobertura'];
   preciosPublicos: PublicPrice[];
+  /** Sigue online, pero con noindex,follow y fuera de los feeds de indexación. */
+  noindex?: boolean;
 }
 
 export interface BrandInfo {

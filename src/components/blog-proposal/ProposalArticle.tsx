@@ -14,6 +14,7 @@ import {
   proposalArticleSchema,
   type ArticleView,
 } from '@/lib/blog-proposal';
+import CategoryLink from '@/components/blog-proposal/CategoryLink';
 import PostCard from '@/components/blog-proposal/PostCard';
 import ShareBar from '@/components/blog-proposal/ShareBar';
 import { BlockView, Callout, KeyFacts, ModelCards } from '@/components/blog-proposal/Blocks';
@@ -49,7 +50,6 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
   const { post } = view;
   const crumbs = articleCrumbs(post, path);
   const fit = imageFit(post.image);
-  const categoryHref = blogPath({ category: slugify(post.category) });
 
   return (
     <>
@@ -58,9 +58,12 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
       <article className="pb-16">
         <header className="mx-auto max-w-3xl px-4 pt-8 sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={categoryHref} className="text-sm font-semibold uppercase tracking-wide text-primary-700">
+            <CategoryLink
+              slug={slugify(post.category)}
+              className="text-sm font-semibold uppercase tracking-wide text-primary-700"
+            >
               {post.category}
-            </Link>
+            </CategoryLink>
             {view.series ? (
               <span className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
             ) : null}

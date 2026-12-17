@@ -38,6 +38,8 @@ La plantilla de `/blog`, del índice y de cada `/blog/{slug}` es Revista. La fir
 
 `date` es `YYYY-MM-DD`. `updated` es opcional, también `YYYY-MM-DD`, y solo se completa cuando el contenido de la nota cambia: esa fecha es el `dateModified` del schema y se muestra en la nota. Si no está, la fecha de modificación es `date`. `updated` no puede ser anterior a `date`. `sources` puede ser `[]`. `url`, si está, empieza con `http://` o `https://`. Hace falta al menos una sección, con `paragraphs`, `blocks` o los dos. Si están los dos, primero van los párrafos y después los bloques.
 
+`publishAt` es opcional, con la forma `YYYY-MM-DDTHH:mm:ss-03:00`. El día tiene que ser el de `date`. Si está, la nota no entra al índice, a la home, al sitemap ni a `/blog/{slug}` hasta ese instante. Sin `publishAt`, sigue publicándose con el build. El blog no filtra por hora en el build ni usa ISR ni un cron: mientras quede una nota pendiente, la home y las páginas del blog se renderizan en el request, y el sitemap es dinámico, así que la nota aparece a esa hora sin otro deploy. No hay un parámetro público ni una variable en el preview de Vercel. Para verla antes en local: `BLOG_AS_OF=2026-12-17T14:00:00-03:00 npm run dev`. En un deployment con `VERCEL_ENV=preview`, `/blog/preview/{slug}` muestra la nota. Sin `asOf` se ve como si ya hubiera salido. `?asOf=2026-12-17T14:00:00-03:00` usa ese instante, y uno anterior responde 404. En producción esa ruta responde 404 aunque lleve el parámetro. Con `publishAt`, `datePublished` del schema es ese instante; si no, el mediodía de `date` en `-03:00`.
+
 `image` es obligatorio y el archivo tiene que estar en `public`. Extensiones: `.webp`, `.jpg`, `.jpeg`. `alt` en español. `credit` corto, por ejemplo `Imagen: BAIC Argentina`. `width` y `height` son los píxeles reales. La portada mide al menos 1200 px de ancho: el schema publica esa URL absoluta como `ImageObject`.
 
 ### Enlaces y redacción
@@ -66,7 +68,7 @@ Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión
 - `updated`: `YYYY-MM-DD`, solo si la nota se corrigió después de `date`. Pasa a `dateModified` en ISO 8601 con zona `-03:00`. Si falta, `dateModified` es `date` con la misma zona. La página muestra la fecha de publicación y, si hay `updated`, la de actualización.
 - `relatedModels`: ids del catálogo (`haval-h6-2025`, no el slug de la URL). Alimenta el bloque «Modelos mencionados» al pie. Si un id no tiene ficha, esa tarjeta no se muestra. Si el campo no está, las tarjetas salen de los enlaces `/marcas/{marca}/{modelo}` del texto.
 
-Categorías en uso: `Novedades`, `Lanzamientos`, `Precios`. Una nota puede ser `Precios` y, además, `precios-mensuales`.
+Categorías en uso: `Novedades`, `Lanzamientos`, `Precios`, `Comparativas`. Una nota puede ser `Precios` y, además, `precios-mensuales`.
 
 Formatos:
 
@@ -145,7 +147,7 @@ La home enlaza la nota `precios-mensuales` vigente desde el bloque de destacados
 
 La miga de una nota es `Inicio › Blog › {Categoría} › {Post}`. La categoría es un enlace. El `BreadcrumbList` usa los mismos nombres y las mismas URLs.
 
-`/blog/categoria/{categoria}` se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Hoy Precios llega a 3; Novedades y Lanzamientos, no.
+`/blog/categoria/{categoria}` responde 200 cuando hay al menos una nota ya publicada, sin `publishAt` futuro. El breadcrumb, la etiqueta de categoría y el listado enlazan esa URL solo en ese caso. Si no hay nota publicada, el nombre queda como texto y el BreadcrumbList no incluye la URL. La página se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Hoy Precios llega a 3; Novedades y Lanzamientos, no.
 
 La paginación es `/blog/page/2` (y `/blog/categoria/{categoria}/page/2`) con `<a href>`. La página 1 es la URL limpia. Cada página se canoniciza a sí misma, no a `/blog`, y entra al sitemap. `Pagination.tsx` no se usa para el blog.
 
@@ -168,7 +170,7 @@ La paginación es `/blog/page/2` (y `/blog/categoria/{categoria}/page/2`) con `<
 
 ## Post comparativo
 
-Una nota que compara dos o tres modelos usa este mismo formato. El título nombra los modelos y el eje de la comparación: precio, motor, consumo o equipamiento. Cada modelo enlaza a su ficha con el ancla `{Marca} {Modelo}`, por ejemplo [Haval Jolion](/marcas/haval/jolion) y [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro). Si el nombre del modelo ya empieza con la marca, el ancla no la repite.
+Una nota que compara dos o tres modelos usa este mismo formato y la categoría `Comparativas`. El título nombra los modelos y el eje de la comparación: precio, motor, consumo o equipamiento. Cada modelo enlaza a su ficha con el ancla `{Marca} {Modelo}`, por ejemplo [Haval Jolion](/marcas/haval/jolion) y [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro). Si el nombre del modelo ya empieza con la marca, el ancla no la repite.
 
 La comparación va en una tabla. Con dos modelos, la primera columna es el dato y las otras son un modelo cada una. Con tres, puede ser una fila por modelo. Solo entran cifras que ya publica la ficha o la fuente oficial, y la nota de la tabla dice la fecha.
 

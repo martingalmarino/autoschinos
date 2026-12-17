@@ -1,9 +1,10 @@
+import React from 'react';
 import Link from 'next/link';
 import { ChevronRightIcon, HomeIcon } from '@heroicons/react/24/outline';
 
 export interface BreadcrumbItem {
   name: string;
-  href: string;
+  href?: string;
 }
 
 interface BreadcrumbsProps {
@@ -22,24 +23,32 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
         <ol className="flex flex-wrap items-center gap-1 py-6">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
+            const label = (
+              <>
+                {index === 0 && <HomeIcon className="h-4 w-4 mr-2" />}
+                {item.name}
+              </>
+            );
             return (
-              <li key={item.href} className="flex items-center">
+              <li key={`${item.name}-${index}`} className="flex items-center">
                 {index > 0 && (
                   <ChevronRightIcon className="h-4 w-4 text-gray-400 mx-2" />
                 )}
                 {isLast ? (
                   <span className="flex items-center text-sm font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-md">
-                    {index === 0 && <HomeIcon className="h-4 w-4 mr-2" />}
-                    {item.name}
+                    {label}
                   </span>
-                ) : (
+                ) : item.href ? (
                   <Link
                     href={item.href}
                     className="flex items-center text-sm font-medium text-gray-700 hover:text-primary-500 px-3 py-1 rounded-md"
                   >
-                    {index === 0 && <HomeIcon className="h-4 w-4 mr-2" />}
-                    {item.name}
+                    {label}
                   </Link>
+                ) : (
+                  <span className="flex items-center text-sm font-medium text-gray-700 px-3 py-1 rounded-md">
+                    {label}
+                  </span>
                 )}
               </li>
             );

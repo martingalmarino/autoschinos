@@ -25,7 +25,6 @@ import { getSheet } from '../src/data/technical';
 import { publicProfile } from '../src/lib/technical/editorial';
 
 const BANNED_PATHS = [
-  '/marcas/kaiyi',
   '/marcas/jaecoo',
 ];
 
@@ -128,8 +127,8 @@ describe('textos de fichas, marcas y home', () => {
       marcasIntro(getTotalBrandCount(), getTotalModelCount()),
       ...contentStrings(marcasSections()),
     ].join('\n');
-    assert.match(marcasText, /19 marcas/);
-    assert.match(marcasText, /78 modelos/);
+    assert.match(marcasText, /20 marcas/);
+    assert.match(marcasText, /82 modelos/);
     assert.doesNotMatch(havalText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.doesNotMatch(marcasText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(havalText, /\/marcas\/haval\/jolion/);
@@ -148,8 +147,9 @@ describe('textos de fichas, marcas y home', () => {
     assert.match(html, /href="\/marcas\/jetour"/);
     assert.match(html, /href="\/marcas\/soueast"/);
     assert.match(html, /href="\/marcas\/omoda"/);
+    assert.match(html, /href="\/marcas\/kaiyi"/);
     assert.match(html, /href="\/catalogo"/);
-    assert.doesNotMatch(html, /href="\/marcas\/(kaiyi|jaecoo)"/);
+    assert.doesNotMatch(html, /href="\/marcas\/jaecoo"/);
 
     const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });
     assert.equal(haval.title, 'Haval en Argentina: modelos, precios y fichas');
@@ -183,7 +183,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.match(intro, new RegExp(`hay ${count} marcas`));
     assert.match(String(homeMetadata.description), new RegExp(`: ${count} marcas`));
     assert.equal(homeMetadata.description, homeDescription(count));
-    assert.equal(count, 19);
+    assert.equal(count, 20);
     assert.doesNotMatch(home, /16 marcas/);
     assert.doesNotMatch(intro, /16 marcas/);
   });

@@ -28,10 +28,11 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Jetour', grupo: 'Lifcar S.A.' },
   { brand: 'Omoda', grupo: 'Chery Omoda&Jaecoo Argentina S.A.U.' },
   { brand: 'Soueast', grupo: 'Grupo Antelo' },
+  { brand: 'Kaiyi', grupo: 'Grupo Empresario Prieto' },
 ];
 
 export function marcasIntro(brandCount: number, modelCount: number): string {
-  return `En Argentina hay ${brandCount} marcas de autos chinos con ficha en Autoschinos, que suman ${modelCount} modelos entre SUV, sedanes, pick-ups, utilitarios, camiones, eléctricos e híbridos. Entre esas fichas están Jetour, Omoda y Soueast. Otras marcas chinas, como Kaiyi y Jaecoo, también tienen representación oficial y no tienen página propia en este sitio. Acá vas a encontrar la lista completa, con el logo de cada marca, sus modelos y el grupo al que pertenece.`;
+  return `En Argentina hay ${brandCount} marcas de autos chinos con ficha en Autoschinos, que suman ${modelCount} modelos entre SUV, sedanes, pick-ups, utilitarios, camiones, eléctricos e híbridos. Entre esas fichas están Jetour, Omoda, Soueast y Kaiyi. Jaecoo tiene representación oficial y no tiene página propia en este sitio. Acá vas a encontrar la lista completa, con el logo de cada marca, sus modelos y el grupo al que pertenece.`;
 }
 
 export function marcasSections(): ContentSection[] {
@@ -68,18 +69,7 @@ export function marcasSections(): ContentSection[] {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Además de las marcas del catálogo, en Argentina se venden:',
-        },
-        {
-          type: 'list',
-          items: [
-            '**Kaiyi**, de la mano del Grupo Empresario Prieto, con los SUV X3, X3 Pro, X7 Pro y X7 Hybrid.',
-            '**Jaecoo** comparte empresa y red con Omoda. El sitio oficial no publica un modelo Jaecoo, y este catálogo no le abre una página.',
-          ],
-        },
-        {
-          type: 'paragraph',
-          text: 'Los precios publicados por estas marcas están en [los precios de autos chinos de noviembre de 2026](/blog/precios-autos-chinos-argentina-noviembre-2026). Para comparar todos los modelos, entrá al [catálogo de autos chinos](/catalogo).',
+          text: 'Jaecoo comparte empresa y red con [Omoda](/marcas/omoda). El sitio de la filial no lista un modelo Jaecoo, así que este catálogo no le abre una página. Para comparar los modelos con ficha, entrá al [catálogo de autos chinos](/catalogo).',
         },
       ],
     },

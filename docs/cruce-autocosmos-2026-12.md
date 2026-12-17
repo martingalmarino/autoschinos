@@ -50,6 +50,23 @@ La lista no dice si los USD 66.500 son la versión delantera o la 4WD. La ficha 
 
 Las fichas de modelo y la página de legales no cierran una sola garantía (5 años o 150.000 km en legales; otras cifras de tren motriz, sin años, en los PDF). No se publica una.
 
+## Kaiyi
+
+Importador: Grupo Empresario Prieto. El 17/12/2026 https://www.kaiyiauto.com.ar/ publica cuatro SUV: X3, X3 Pro, X7 Pro y X7 Hybrid. El índice https://www.autocosmos.com.ar/autos/chinos-argentina no nombra a Kaiyi. Se publican las fichas con el sitio oficial.
+
+| Modelo | Precio desde, IVA incluido | Fuente del precio | Qué no se publica |
+| --- | --- | --- | --- |
+| X3 | USD 22.000 | Home y https://www.kaiyiauto.com.ar/x3.html | Tracción: la ficha no la declara. |
+| X3 Pro | USD 26.000 | Home y https://www.kaiyiauto.com.ar/x3pro.html | El recuadro de la página dice 154 HP. La ficha y el párrafo de la misma página dicen 145 HP. Se publican 145 HP. |
+| X7 Pro | USD 38.000 | Home y https://www.kaiyiauto.com.ar/x7.html | La ficha trae una columna 1.6T que el sitio argentino no vende. |
+| X7 Hybrid | USD 34.500 | Home y https://www.kaiyiauto.com.ar/x7hybrid.html | La home dice hasta 100 km eléctricos. La página y la ficha dicen 80 km WLTC. Autocosmos lo llama X7 Pro Hybrid y lo lista a u$s 35.000, con ancho 1.995 mm. El nombre oficial es X7 Hybrid, el precio 34.500 y el ancho 1.955 mm. |
+
+Los PDF de X3, X3 Pro y X7 enlazados desde el sitio argentino imprimen el contacto de kaiyi.cl. No se publica ese teléfono ni ese correo. La garantía de 5 años o 150.000 km sale de https://www.kaiyiauto.com.ar/novedades.html y coincide con el bloque de garantía de esos PDF.
+
+## Jaecoo, otra vez
+
+El 17/12/2026 https://www.omodajaecoo.com.ar/ sigue nombrando solo Omoda O5, E5 y O7. jaecoo.com.ar no resuelve. No hay modelo verificable, así que no hay página, logo ni foto. La mención en `/marcas/omoda` queda sin enlace: un link a `/marcas/jaecoo` devolvería 404.
+
 ## Faltantes
 
 Estado: creado en esta tanda, o qué falta para crearlo. "Página" es https://www.autocosmos.com.ar/autos/chinos-argentina.
@@ -59,6 +76,7 @@ Estado: creado en esta tanda, o qué falta para crearlo. "Página" es https://ww
 | Soueast | S06 | Creado |
 | Soueast | S07 | No creado. En octubre 2026 el importador lo anunció para más adelante. No hay ficha en soueast.com.ar. |
 | Omoda | O5, E5, O7 | Creados con el nombre oficial. Faltan potencia, batería, medidas y precio rotulados por modelo. |
+| Kaiyi | X3, X3 Pro, X7 Pro, X7 Hybrid | Creados con el sitio oficial. El índice de Autocosmos no nombra la marca. |
 | Jaecoo | J7 y el resto | No publicado. El sitio de la filial no lista un modelo. Falta esa ficha, un comunicado de la filial o el configurador. |
 | Jetour | X50, X70 FL, X70 Plus, Dashing, T1, T1 Híbrido, T2, T2 Híbrido | Creados |
 | JAC | JS4 | No creado. La página lo nombra desde u$s 27.500. Falta la ficha y la lista fechada del importador. |

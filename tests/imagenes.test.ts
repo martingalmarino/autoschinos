@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ModelDetail from '../src/components/ModelDetail';
+import { modelPhotoAlt, modelPhotoCredit, modelPhotoMeta } from '../src/data/model-images';
+import { getBrandLogo } from '../src/lib/logo-utils';
+import { getAllModels, getBrands, getModelBySlugs } from '../src/lib/models';
+
+const PUBLIC_DIR = path.join(process.cwd(), 'public');
+
+/** Una URL remota solo pasa si está listada acá. El catálogo publicado usa archivos locales. */
+const ALLOWED_REMOTE_IMAGES = new Set<string>([]);
+
+const NUEVAS = [
+  ['jetour', 'x50', '/images/models/jetour/jetour-x50-2025.jpg'],
+  ['jetour', 'x70-fl', '/images/models/jetour/jetour-x70-fl-2026.jpg'],
+  ['jetour', 'x70-plus', '/images/models/jetour/jetour-x70-plus-2025.jpg'],
+  ['jetour', 'dashing', '/images/models/jetour/jetour-dashing-2026.jpg'],
+  ['jetour', 't1', '/images/models/jetour/jetour-t1-2025.jpg'],
+  ['jetour', 't1-hibrido', '/images/models/jetour/jetour-t1-hibrido-2026.jpg'],
+  ['jetour', 't2', '/images/models/jetour/jetour-t2-2025.jpg'],
+  ['jetour', 't2-hibrido', '/images/models/jetour/jetour-t2-hibrido-2026.jpg'],
+  ['soueast', 's06', '/images/models/soueast/soueast-s06-2026.jpg'],
+  ['omoda', 'o5', '/images/models/omoda/omoda-o5-2026.jpg'],
+  ['omoda', 'e5', '/images/models/omoda/omoda-e5-2026.jpg'],
+  ['omoda', 'o7', '/images/models/omoda/omoda-o7-2026.jpg'],
+] as const;
+
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function localFile(src: string): string {
+  assert.equal(src.startsWith('/'), true, src);
+  assert.equal(src.includes('..'), false, src);
+  const file = path.join(PUBLIC_DIR, src.slice(1));
+  assert.equal(file.startsWith(PUBLIC_DIR + path.sep), true, src);
+  return file;
+}
+
+function assertResolvableImage(src: string, label: string): void {
+  if (/^https:\/\//.test(src)) {
+    assert.equal(ALLOWED_REMOTE_IMAGES.has(src), true, `${label}: URL remota no permitida ${src}`);
+    return;
+  }
+  assert.equal(src.startsWith('data:'), false, `${label}: no es un archivo ${src}`);
+  assert.equal(existsSync(localFile(src)), true, `${label}: falta public${src}`);
+}
+
+describe('imágenes publicadas', () => {
+  it('cada ficha apunta a un archivo del repo o a una URL remota permitida', () => {
+    const models = getAllModels();
+    assert.ok(models.length > 0);
+    for (const model of models) {
+      assertResolvableImage(model.imagen, model.id);
+      assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
+    }
+  });
+
+  it('cada marca publicada tiene logo en un archivo, una URL permitida o el fallback', () => {
+    for (const brand of getBrands()) {
+      const logo = getBrandLogo(brand.name);
+      if (logo.startsWith('data:image/svg+xml')) continue;
+      assertResolvableImage(logo, brand.slug);
+    }
+
+    for (const slug of ['jetour', 'soueast', 'omoda']) {
+      const logo = `/images/brands/logos/${slug}-logo.png`;
+      assert.equal(getBrandLogo(slug), logo);
+      assert.equal(existsSync(localFile(logo)), true, logo);
+    }
+  });
+
+  it('las 12 fichas nuevas muestran la foto oficial, con alt y crédito', () => {
+    assert.equal(NUEVAS.length, 12);
+    for (const [brand, slug, src] of NUEVAS) {
+      const model = getModelBySlugs(brand, slug);
+      assert.ok(model, `${brand}/${slug}`);
+      assert.equal(model.imagen, src);
+      assert.equal(existsSync(localFile(src)), true, src);
+      const meta = modelPhotoMeta[model.id];
+      assert.ok(meta, model.id);
+      assert.equal(modelPhotoAlt(model), meta.alt);
+      assert.match(meta.alt, new RegExp(model.nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      assert.equal(modelPhotoCredit(model.id), meta.credit);
+      assert.match(meta.credit, /^Imagen: /);
+
+      const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
+      assert.match(html, new RegExp(`src="${src}"`));
+      assert.match(html, new RegExp(`alt="${meta.alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+      assert.match(html, new RegExp(`<figcaption[^>]*>${escapeHtml(meta.credit)}</figcaption>`));
+    }
+  });
+});

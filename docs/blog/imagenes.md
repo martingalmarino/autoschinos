@@ -22,3 +22,25 @@ La foto del relevamiento de noviembre es el exterior oficial de la Haval H6 publ
 La foto del acuerdo Renault–Geely es la portada oficial del comunicado de Renault Argentina (1469×545). Se exportó a WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Renault Argentina».
 
 La foto del relevamiento de diciembre es el exterior oficial del Deepal S05 gris publicado en https://deepal.com.ar/s05. El archivo de origen ya medía 1920×1280. Se exportó a WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Deepal Argentina».
+
+## Logos y fichas de Jetour, Soueast y Omoda
+
+Las fotos de ficha se exportaron a JPEG de 800×600, el mismo tamaño que el resto del catálogo. Los logos son PNG de 192×192 con fondo transparente, como `public/images/brands/logos/`.
+
+| archivo | origen | crédito | licencia |
+| --- | --- | --- | --- |
+| `/images/brands/logos/jetour-logo.png` | https://commons.wikimedia.org/wiki/File:Jetour_logo.svg | Imagen: Jetour | Dominio público. El archivo de Commons acredita a Chery Automobile y toma el wordmark de https://www.jetour-south-america.com/static/dingzhi//logo.png. Se encuadró en 192×192, sin cambiar el dibujo. |
+| `/images/brands/logos/soueast-logo.png` | https://soueast.com.ar/Logo%20Soueast/Black.png | Imagen: SOUEAST Argentina | Logotipo oficial publicado por el importador en https://soueast.com.ar/. No hay licencia Creative Commons. Se encuadró en 192×192, sin cambiar el dibujo. |
+| `/images/brands/logos/omoda-logo.png` | https://commons.wikimedia.org/wiki/File:Omoda_wordmark.svg | Imagen: OMODA | Dominio público (el wordmark no alcanza el umbral de originalidad). Fuente declarada en Commons: http://www.omodaglobal.com/, autor Chery. Se rasterizó en negro sobre transparente y se encuadró en 192×192. |
+| `/images/models/jetour/jetour-x50-2025.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/X50-4.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Se aplanó el PNG transparente sobre blanco y se exportó a JPEG de 800×600. |
+| `/images/models/jetour/jetour-x70-fl-2026.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/X70-FL-2.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Mismo proceso que el X50. |
+| `/images/models/jetour/jetour-x70-plus-2025.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/X70-Plus-3.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Mismo proceso que el X50. |
+| `/images/models/jetour/jetour-dashing-2026.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/Dashing-2.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Mismo proceso que el X50. |
+| `/images/models/jetour/jetour-t1-2025.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/T1-3.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Mismo proceso que el X50. |
+| `/images/models/jetour/jetour-t1-hibrido-2026.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/T1-i-DM-2.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Mismo proceso que el X50. |
+| `/images/models/jetour/jetour-t2-2025.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/T2-5.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Mismo proceso que el X50. |
+| `/images/models/jetour/jetour-t2-hibrido-2026.jpg` | https://jetour.com.ar/wp-content/uploads/2025/07/T2-i-DM-2.png | Imagen: Jetour Argentina | Foto oficial del importador en https://jetour.com.ar/. No hay licencia Creative Commons. Mismo proceso que el X50. |
+| `/images/models/soueast/soueast-s06-2026.jpg` | https://soueast.com.ar/s06/s0600008.jpg | Imagen: SOUEAST Argentina | Foto oficial publicada en https://soueast.com.ar/. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/omoda/omoda-o5-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-05-Dg-huWYK.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del importador en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Se recortó al auto y se exportó a JPEG de 800×600. |
+| `/images/models/omoda/omoda-e5-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-05-ev-BOD38_-6.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del E5 (archivo `omoda-05-ev`) en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Mismo recorte que el O5. |
+| `/images/models/omoda/omoda-o7-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-07-IRzTYVd0.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del importador en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Mismo recorte que el O5. |

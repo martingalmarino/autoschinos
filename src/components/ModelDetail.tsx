@@ -9,6 +9,7 @@ import TechnicalSheet from '@/components/TechnicalSheet';
 import { modelEditorial } from '@/data/editorial/models';
 import { getSheet } from '@/data/technical';
 import { latestMonthlyPricesPost, getPosts } from '@/lib/blog';
+import { modelPhotoAlt, modelPhotoCredit } from '@/data/model-images';
 import { displayName, startsWithBrand } from '@/lib/display-name';
 import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
@@ -34,6 +35,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   const faqs = modelFaqs(model, sheet);
   const monthly = latestMonthlyPricesPost(posts);
   const intro = priceIntro(profile.precios);
+  const photoCredit = modelPhotoCredit(model.id);
   const facts = [
     profile.anio ? { label: 'Año', value: profile.anio } : null,
     profile.categoria ? { label: 'Categoría', value: profile.categoria } : null,
@@ -46,14 +48,17 @@ export default function ModelDetail({ model }: ModelDetailProps) {
       <section className="relative bg-gradient-to-br from-gray-50 to-white pt-12 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={model.imagen}
-                alt={displayName(model.brand, model.nombre)}
+                alt={modelPhotoAlt(model)}
                 className="model-image-detail"
               />
-            </div>
+              {photoCredit ? (
+                <figcaption className="mt-2 text-xs text-gray-500">{photoCredit}</figcaption>
+              ) : null}
+            </figure>
             <div>
               <h1 className="mt-2 mb-4">
                 {startsWithBrand(model.brand, model.nombre) ? (

@@ -8,6 +8,7 @@ import ModelDetail from '../src/components/ModelDetail';
 import { getSheet } from '../src/data/technical';
 import { latestMonthlyPricesPost, getPosts } from '../src/lib/blog';
 import { toListingCards, toSearchChoices } from '../src/lib/listing-card';
+import { displayName } from '../src/lib/display-name';
 import { brandSlug, getAllModels, getPublishedBrandNames, indexableModels, modelPath, modelSlug } from '../src/lib/models';
 import { brandPageSeo, modelPageSeo } from '../src/lib/page-seo';
 import { priceIntro, publicPrices, publicProfile, publicSections } from '../src/lib/technical/editorial';
@@ -82,6 +83,20 @@ describe('P1 de fichas: descriptions, leyendas, H2 y nombres', () => {
     assert.doesNotMatch(catalog, FIGURE);
     assert.match(catalog, new RegExp(DECEMBER));
     assert.doesNotMatch(catalog, new RegExp(NOVEMBER));
+  });
+
+  it('rechaza descriptions cortadas, autorreferenciales o con el nombre repetido', () => {
+    const midSentenceCapital = /: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]/;
+    for (const model of indexableModels(getAllModels())) {
+      const description = modelPageSeo(model, publicProfile(model, getSheet(model.id))).description;
+      assert.doesNotMatch(description, /con fuentes/i, model.id);
+      assert.doesNotMatch(description, /sitio oficial/i, model.id);
+      assert.doesNotMatch(description, /Versión de entrada/, model.id);
+      assert.doesNotMatch(description, midSentenceCapital, `${model.id}: ${description}`);
+      const name = displayName(model.brand, model.nombre);
+      const times = description.split(name).length - 1;
+      assert.ok(times < 2, `${model.id} repite «${name}»: ${description}`);
+    }
   });
 
   it('pasa la leyenda de precio a diciembre cuando la fuente de diciembre está verificada', () => {

@@ -88,7 +88,9 @@ describe('textos de fichas, marcas y home', () => {
       params: Promise.resolve({ brand: 'chery', model: 'tiggo-2-pro' }),
     });
     assert.equal(tiggoMeta.title, 'Chery Tiggo 2 Pro: desde US$ 23.000 y ficha técnica');
-    assert.equal(modelEditorial[tiggo.id], undefined);
+    const plantilla = getModelBySlugs('chery', 'tiggo-4-pro');
+    assert.ok(plantilla);
+    assert.equal(modelEditorial[plantilla.id], undefined);
 
     assert.equal(
       publicProfile(jolion, getSheet(jolion.id)).descripcion,

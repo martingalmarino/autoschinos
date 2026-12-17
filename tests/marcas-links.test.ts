@@ -56,7 +56,7 @@ describe('/marcas', () => {
     assert.ok(hrefs.length > 0);
     assert.ok(hrefs.includes('/marcas/haval'));
     assert.ok(hrefs.includes('/marcas/omoda'));
-    assert.equal(hrefs.includes('/marcas/kaiyi'), false);
+    assert.ok(hrefs.includes('/marcas/kaiyi'));
     assert.equal(hrefs.includes('/marcas/jaecoo'), false);
 
     for (const href of hrefs) {

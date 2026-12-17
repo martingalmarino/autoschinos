@@ -307,7 +307,8 @@ describe('blog', () => {
     assert.match(html, /sitio oficial del Kaiyi X3 Pro/);
     assert.match(html, /href="https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html"/);
     assert.match(html, /href="\/blog\/precios-autos-chinos-argentina-diciembre-2026"/);
-    assert.doesNotMatch(html, /href="\/marcas\/kaiyi"/);
+    assert.match(html, /href="\/marcas\/kaiyi"/);
+    assert.match(html, /href="\/marcas\/kaiyi\/x3-pro"/);
     assert.doesNotMatch(html, />https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html</);
     assert.doesNotMatch(html, /x3_7\.jpg/);
     assert.doesNotMatch(

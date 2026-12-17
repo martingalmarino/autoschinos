@@ -25,7 +25,6 @@ import { getSheet } from '../src/data/technical';
 import { publicProfile } from '../src/lib/technical/editorial';
 
 const BANNED_PATHS = [
-  '/marcas/kaiyi',
   '/marcas/jaecoo',
   '/blog/precios-autos-chinos-argentina-diciembre-2026',
 ];
@@ -127,7 +126,8 @@ describe('textos de fichas, marcas y home', () => {
     const introText = marcasIntroParagraphs().join('\n');
     const marcasSectionsText = contentStrings(marcasSections()).join('\n');
     assert.match(introText, /45\.360/);
-    assert.doesNotMatch(introText, /19 marcas|78 modelos|\/blog\/precios-autos-chinos/);
+    assert.match(introText, /\/marcas\/kaiyi/);
+    assert.doesNotMatch(introText, /19 marcas|20 marcas|78 modelos|82 modelos|\/blog\/precios-autos-chinos|\/marcas\/jaecoo/);
     assert.doesNotMatch(havalText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.doesNotMatch(introText, /US\$|\bUSD\b/);
     assert.doesNotMatch(marcasSectionsText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
@@ -148,8 +148,9 @@ describe('textos de fichas, marcas y home', () => {
     assert.match(html, /href="\/marcas\/jetour"/);
     assert.match(html, /href="\/marcas\/soueast"/);
     assert.match(html, /href="\/marcas\/omoda"/);
+    assert.match(html, /href="\/marcas\/kaiyi"/);
     assert.match(html, /href="\/catalogo"/);
-    assert.doesNotMatch(html, /href="\/marcas\/(kaiyi|jaecoo)"/);
+    assert.doesNotMatch(html, /href="\/marcas\/jaecoo"/);
 
     const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });
     assert.equal(haval.title, 'Haval en Argentina: modelos, precios y fichas');
@@ -186,7 +187,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(intro, /19 marcas|78 modelos/);
     assert.match(String(homeMetadata.description), new RegExp(`: ${count} marcas`));
     assert.equal(homeMetadata.description, homeDescription(count));
-    assert.equal(count, 19);
+    assert.equal(count, 20);
     assert.doesNotMatch(home, /16 marcas/);
     assert.doesNotMatch(intro, /16 marcas/);
   });

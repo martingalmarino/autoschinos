@@ -23,7 +23,7 @@ export function faqItems(modelCount: number) {
     id: 1,
     question: '¿Qué marcas chinas de autos hay en Argentina?',
     answer:
-      'En Argentina se venden, entre otras, Chery, Geely, BYD, Haval, ORA, JAC, DFSK, Great Wall, Changan, MG, BAIC, Foton, FAW, Dongfeng, Lifan, KYC, Jetour, Soueast y Omoda, además de Kaiyi, Jaecoo y Deepal.',
+      'En Argentina se venden, entre otras, Chery, Geely, BYD, Haval, ORA, JAC, DFSK, Great Wall, Changan, MG, BAIC, Foton, FAW, Dongfeng, Lifan, KYC, Jetour, Soueast, Omoda y Kaiyi, además de Jaecoo y Deepal.',
   },
   {
     id: 2,

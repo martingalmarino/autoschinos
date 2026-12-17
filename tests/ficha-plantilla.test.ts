@@ -193,7 +193,7 @@ describe('marcas nuevas', () => {
     assert.equal(getBrandLogo('Jetour'), '/images/brands/logos/jetour-logo.png');
     assert.equal(getBrandLogo('Soueast'), '/images/brands/logos/soueast-logo.png');
     assert.equal(getBrandLogo('Omoda'), '/images/brands/logos/omoda-logo.png');
-    assert.match(getBrandLogo('Kaiyi'), /^data:image\/svg\+xml/);
+    assert.equal(getBrandLogo('Kaiyi'), '/images/brands/logos/kaiyi-logo.png');
     assert.match(getBrandLogo('Maxus'), /^data:image\/svg\+xml/);
     assert.match(getBrandLogo('GAC'), /^data:image\/svg\+xml/);
   });

@@ -39,9 +39,10 @@ export default function ModelDetail({ model }: ModelDetailProps) {
               />
             </div>
             <div>
-              <span className="text-lg font-medium text-primary-500">{model.brand}</span>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mt-2 mb-4">
-                {model.nombre}
+              <h1 className="mt-2 mb-4">
+                <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
+                {' '}
+                <span className="block text-4xl md:text-5xl font-bold text-gray-900">{model.nombre}</span>
               </h1>
               {profile.descripcion && (
                 <p className="text-xl text-gray-600 leading-relaxed mb-6">{profile.descripcion}</p>
@@ -89,7 +90,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
 
       <ContentSections sections={modelEditorial[model.id]?.sections ?? []} />
 
-      <RelatedModels models={related} />
+      <RelatedModels current={model} models={related} />
 
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

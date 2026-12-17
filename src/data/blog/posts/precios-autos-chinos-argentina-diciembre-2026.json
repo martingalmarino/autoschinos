@@ -2,6 +2,7 @@
   "slug": "precios-autos-chinos-argentina-diciembre-2026",
   "title": "Precios de autos chinos en Argentina: diciembre 2026",
   "date": "2026-12-16",
+  "updated": "2026-12-17",
   "description": "Cuánto sale cada auto chino en Argentina en diciembre de 2026: precios por marca y versión, cambios frente a noviembre, qué incluye cada precio y los modelos más baratos.",
   "category": "Precios",
   "series": "precios-mensuales",
@@ -20,6 +21,10 @@
     {
       "title": "GWM Argentina — Modelos",
       "url": "https://gwm.com.ar/modelos"
+    },
+    {
+      "title": "GWM Argentina — Jolion HEV",
+      "url": "https://gwm.com.ar/modelos/jolion-hev"
     },
     {
       "title": "GWM Argentina — Ora",
@@ -157,7 +162,6 @@
             "Chery subió US$ 500 el Tiggo 4 Pro y el Tiggo 4 Hybrid, y US$ 600 el Tiggo 7 Pro Hybrid PHEV. El resto de su lista no cambió.",
             "El Ora bajó US$ 900 su precio con bonificación especial, de US$ 29.900 a US$ 29.000.",
             "La Poer Elite 2WD bajó US$ 30, tanto en el precio sugerido como en el bonificado. La 4WD subió US$ 3.",
-            "El Haval Jolion HEV, que en noviembre figuraba a US$ 28.990, ya no aparece entre los modelos del sitio oficial de GWM.",
             "El Deepal S05 publica un precio de lanzamiento de US$ 33.990.",
             "Jetour y Dongfeng extendieron la vigencia de sus listas hasta el 31/12/2026, con los mismos precios.",
             "BYD, Changan, JAC, Kaiyi, MG y Soueast mantienen los precios de noviembre."
@@ -331,6 +335,7 @@
             ["Haval H6 Pro", "HEV", "35.500", "—", "Sugerido"],
             ["Haval H7", "—", "37.900", "—", "Sugerido (desde)"],
             ["Haval H7", "HEV", "37.900", "—", "Sugerido (desde)"],
+            ["Haval Jolion HEV", "Supreme", "28.990", "—", "Sugerido"],
             ["Haval Jolion Pro", "HEV Supreme", "32.990", "30.990", "Sugerido"],
             ["Ora", "Deluxe", "31.000", "29.000", "Sugerido"],
             ["Ora 5", "HEV", "30.990", "—", "Sugerido"],

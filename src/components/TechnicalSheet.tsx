@@ -8,6 +8,7 @@ import {
   sourceLabel,
 } from '@/lib/technical/editorial';
 import type { ModelSheet, Source } from '@/lib/technical/types';
+import SourceList from '@/components/SourceList';
 
 interface TechnicalSheetProps {
   model: CarModel;
@@ -82,8 +83,7 @@ export default function TechnicalSheet({ model, sheet }: TechnicalSheetProps) {
         )}
 
         {fuentes.length > 0 && (
-          <div className="mt-10">
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Fuentes</h3>
+          <SourceList count={fuentes.length} className="mt-10">
             <ul className="space-y-3">
               {fuentes.map((source) => {
                 const edition = quietEdition(source);
@@ -102,7 +102,7 @@ export default function TechnicalSheet({ model, sheet }: TechnicalSheetProps) {
                 );
               })}
             </ul>
-          </div>
+          </SourceList>
         )}
       </div>
     </section>

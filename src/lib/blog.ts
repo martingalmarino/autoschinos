@@ -169,30 +169,6 @@ export function isPostLive(post: Pick<BlogPost, 'publishAt'>, now = blogNow()): 
   return Date.parse(post.publishAt) <= now;
 }
 
-const BLOG_POST_HREF = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
-
-/** Slug de `/blog/{slug}`. Otra ruta interna no es una nota. */
-export function blogPostSlugFromHref(href: string): string | null {
-  const pathOnly = href.split(/[?#]/)[0] ?? href;
-  return pathOnly.match(BLOG_POST_HREF)?.[1] ?? null;
-}
-
-let liveSlugCache: { key: number; slugs: Set<string> } | null = null;
-
-/**
- * Un enlace a `/blog/{slug}` solo se publica si esa nota ya está visible.
- * Cualquier otra ruta interna sigue siendo enlace.
- */
-export function blogPostHrefIsLive(href: string, now = blogNow()): boolean {
-  const slug = blogPostSlugFromHref(href);
-  if (!slug) return true;
-  const key = Math.floor(now / 1000);
-  if (!liveSlugCache || liveSlugCache.key !== key) {
-    liveSlugCache = { key, slugs: new Set(getPosts(now).map((post) => post.slug)) };
-  }
-  return liveSlugCache.slugs.has(slug);
-}
-
 const PUBLISH_AT = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})-03:00$/;
 
 function parsePublishAt(value: unknown, date: string, file: string): string | undefined {

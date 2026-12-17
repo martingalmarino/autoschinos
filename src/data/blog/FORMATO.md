@@ -47,7 +47,6 @@ La plantilla de `/blog`, del índice y de cada `/blog/{slug}` es Revista. La fir
 Se escribe `[texto visible](url)`. El texto es un ancla. La URL no se muestra.
 
 - `https://www.autoschinos.ar/ruta`, `https://autoschinos.ar/ruta` y una ruta `/ruta` enlazan adentro.
-- Un enlace a `/blog/{slug}` se muestra como enlace solo si esa nota ya está publicada. Si no existe o todavía no llegó su hora, queda el texto del ancla, sin enlace.
 - Cualquier otra URL `http://` o `https://` enlaza afuera, en una pestaña nueva.
 - El punto o la coma queda fuera del enlace.
 - La ficha se enlaza con el ancla `{Marca} {Modelo}`, por ejemplo `[BAIC X55 II](/marcas/baic/x55-ii)`. Si el nombre del modelo ya empieza con la marca, el ancla es ese nombre, sin repetirla: `[ORA 3 (Good Cat)](/marcas/ora/ora-3-good-cat)`. La página de marca, con el nombre de la marca: `[BAIC](/marcas/baic)`. La URL no es el ancla.

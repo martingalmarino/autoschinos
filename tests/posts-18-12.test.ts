@@ -11,11 +11,8 @@ import { generateMetadata as categoryMetadata } from '../src/app/blog/categoria/
 import BlogTeaser from '../src/components/BlogTeaser';
 import FeaturedCatalog from '../src/components/FeaturedCatalog';
 import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
-import RichText from '../src/components/blog-proposal/RichText';
 import { SOURCE_LIST_OPEN_MAX } from '../src/components/SourceList';
 import {
-  blogPostHrefIsLive,
-  blogPostSlugFromHref,
   DEFAULT_AUTHOR,
   getAllPosts,
   getPostBySlug,
@@ -268,7 +265,6 @@ describe('Posts del 18/12', () => {
 
     const formato = fs.readFileSync(path.join(process.cwd(), 'src/data/blog/FORMATO.md'), 'utf8');
     assert.match(formato, /`Consumo`/);
-    assert.match(formato, /se muestra como enlace solo si esa nota ya está publicada/);
   });
 
   it('publica portadas de 1920×1080, las correcciones y las fuentes plegadas', async () => {
@@ -331,38 +327,18 @@ describe('Posts del 18/12', () => {
     assert.match(geely, /Precio \(US\$\)/);
   });
 
-  it('enlaza solo páginas indexables y deja la garantía como texto hasta que sale', async () => {
-    const missing = renderToStaticMarkup(
-      createElement(RichText, { text: 'Ver la [nota que no existe](/blog/esta-nota-no-existe).' })
-    );
-    assert.equal(missing.includes('href='), false);
-    assert.match(missing, /nota que no existe\./);
-    assert.equal(blogPostSlugFromHref('/blog/esta-nota-no-existe'), 'esta-nota-no-existe');
-    assert.equal(blogPostHrefIsLive('/blog/esta-nota-no-existe'), false);
-    assert.equal(blogPostSlugFromHref('/blog/categoria/precios'), null);
-    assert.equal(blogPostHrefIsLive('/marcas/chery'), true);
-
-    const categoryLink = renderToStaticMarkup(
-      createElement(RichText, { text: 'Ver [Precios](/blog/categoria/precios).' })
-    );
-    assert.match(categoryLink, /href="\/blog\/categoria\/precios"/);
-
-    const liveBlog = renderToStaticMarkup(
-      createElement(RichText, {
-        text: 'Ver los [precios de diciembre](/blog/precios-autos-chinos-argentina-diciembre-2026).',
-      })
-    );
-    assert.match(liveBlog, /href="\/blog\/precios-autos-chinos-argentina-diciembre-2026"/);
+  it('enlaza solo páginas indexables y la garantía real, ya publicada cuando sale el service', () => {
+    const garantia = bySlug(GARANTIA);
+    const serviceAt = Date.parse(POSTS[1].publishAt);
+    assert.equal(garantia.publishAt, '2026-12-17T18:00:00-03:00');
+    assert.equal(Date.parse(garantia.publishAt) < serviceAt, true);
+    assert.equal(isPostLive(garantia, serviceAt), true);
+    assert.equal(getPostBySlug(GARANTIA, serviceAt)?.slug, GARANTIA);
 
     const service = bySlug(POSTS[1].slug);
-    const hidden = articleHtml(service);
-    assert.match(hidden, /garantía de los autos chinos en Argentina/);
-    assert.doesNotMatch(hidden, new RegExp(`href="/blog/${GARANTIA}"`));
-    assert.equal(blogPostHrefIsLive(`/blog/${GARANTIA}`), false);
-
-    const shown = await withClock('2026-12-18T14:00:00-03:00', () => articleHtml(service));
-    assert.match(shown, new RegExp(`href="/blog/${GARANTIA}"`));
-    const garantiaLink = anchors(shown).find((link) => link.href === `/blog/${GARANTIA}`);
+    const serviceHtml = articleHtml(service);
+    assert.match(serviceHtml, new RegExp(`href="/blog/${GARANTIA}"`));
+    const garantiaLink = anchors(serviceHtml).find((link) => link.href === `/blog/${GARANTIA}`);
     assert.ok(garantiaLink);
     assert.equal(garantiaLink.text, 'garantía de los autos chinos en Argentina');
     assert.equal(garantiaLink.rel.includes('nofollow'), false);
@@ -384,7 +360,7 @@ describe('Posts del 18/12', () => {
         assert.equal(links.some((link) => link.href === href || link.href.startsWith(`${href}/`)), false, href);
       }
 
-      const html = spec.slug === service.slug ? shown : articleHtml(item);
+      const html = spec.slug === service.slug ? serviceHtml : articleHtml(item);
       const rendered = anchors(html);
       for (const link of rendered) {
         if (/^https?:\/\//.test(link.href)) {
@@ -403,7 +379,6 @@ describe('Posts del 18/12', () => {
       for (const part of links.filter((link) => link.kind === 'internal')) {
         if (part.href.startsWith('/blog/')) {
           const target = part.href.slice('/blog/'.length);
-          if (target === GARANTIA && spec.slug === service.slug) continue;
           assert.equal(getPostBySlug(target, Date.parse('2026-12-18T18:00:00-03:00'))?.slug, target, part.href);
           const live = rendered.find((entry) => entry.href === part.href);
           assert.ok(live, `${spec.slug} ${part.href}`);

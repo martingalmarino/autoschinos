@@ -157,7 +157,7 @@ describe('lista de fuentes plegable', () => {
       assert.match(
         longHtml,
         new RegExp(
-          `<a href="${escapeRegExp(source.url)}" class="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2" target="_blank" rel="noopener noreferrer">${escapeRegExp(source.title)}</a>`
+          `<a href="${escapeRegExp(source.url)}" class="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2" target="_blank" rel="noopener noreferrer nofollow">${escapeRegExp(source.title)}</a>`
         )
       );
     }
@@ -201,7 +201,7 @@ describe('lista de fuentes plegable', () => {
       assert.match(
         html,
         new RegExp(
-          `<a href="${escapeRegExp(source.url)}" class="font-medium text-primary-600 underline break-all" target="_blank" rel="noopener noreferrer">${escapeRegExp(sourceLabel(source))}</a>`
+          `<a href="${escapeRegExp(source.url)}" class="font-medium text-primary-600 underline break-all" target="_blank" rel="noopener noreferrer nofollow">${escapeRegExp(sourceLabel(source))}</a>`
         )
       );
     }

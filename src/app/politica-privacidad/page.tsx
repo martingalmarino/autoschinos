@@ -1,3 +1,4 @@
+import ExternalLink from '@/components/ExternalLink';
 import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 import { CONTACT_EMAIL } from '@/lib/site';
 
@@ -57,7 +58,7 @@ export default function PrivacidadPage() {
         </p>
         <ul className="list-disc list-inside space-y-2">
           <li>
-            <a
+            <ExternalLink
               href="https://policies.google.com/technologies/partner-sites"
               target="_blank"
               rel="noopener noreferrer"
@@ -65,17 +66,17 @@ export default function PrivacidadPage() {
             >
               Cómo usa Google la información de sitios o apps que utilizan
               nuestros servicios
-            </a>
+            </ExternalLink>
           </li>
           <li>
-            <a
+            <ExternalLink
               href="https://adssettings.google.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary-600 underline"
             >
               Configuración de anuncios de Google
-            </a>
+            </ExternalLink>
           </li>
         </ul>
       </section>

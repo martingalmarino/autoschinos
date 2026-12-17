@@ -1,0 +1,174 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ContentSections from '../src/components/ContentSections';
+import Footer from '../src/components/Footer';
+import TechnicalSheet from '../src/components/TechnicalSheet';
+import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
+import { brandEditorial } from '../src/data/editorial/brands';
+import { marcasSections } from '../src/data/editorial/marcas';
+import { modelEditorial } from '../src/data/editorial/models';
+import { getSheet } from '../src/data/technical';
+import { getPosts, type BlogPost } from '../src/lib/blog';
+import { presentArticle } from '../src/lib/blog-proposal';
+import { getAllModels } from '../src/lib/models';
+
+const DECEMBER = 'precios-autos-chinos-argentina-diciembre-2026';
+const SHEET_WITH_SOURCES = 'chery-tiggo-8-pro-2023';
+
+function isExternalHref(href: string): boolean {
+  const value = href.trim();
+  if (!value || value.startsWith('#') || value.startsWith('?')) return false;
+  if (value.startsWith('/') && !value.startsWith('//')) return false;
+  if (/^(mailto:|tel:)/i.test(value)) return false;
+  let url: URL;
+  try {
+    url = new URL(value, 'https://autoschinos.ar');
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+  return url.hostname.replace(/^www\./, '') !== 'autoschinos.ar';
+}
+
+function decodeAttr(value: string): string {
+  return value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+}
+
+type Anchor = { href: string; rel: string; where: string };
+
+function anchors(html: string, where: string): Anchor[] {
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const found: Anchor[] = [];
+  for (const match of visible.matchAll(/<a\b([^>]*)>/gi)) {
+    const attrs = match[1] ?? '';
+    const href = attrs.match(/(?:^|\s)href="([^"]*)"/i)?.[1];
+    if (!href) continue;
+    const rel = attrs.match(/(?:^|\s)rel="([^"]*)"/i)?.[1] ?? '';
+    found.push({ href: decodeAttr(href), rel: decodeAttr(rel), where });
+  }
+  return found;
+}
+
+function articleHtml(post: BlogPost): string {
+  return renderToStaticMarkup(
+    createElement(ProposalArticleBody, {
+      view: presentArticle(post),
+      path: `/blog/${post.slug}`,
+    })
+  );
+}
+
+describe('nofollow en enlaces externos', () => {
+  it('pone nofollow en cada <a> externo de posts y fichas, y no en los internos', () => {
+    const posts = getPosts();
+    const december = posts.find((post) => post.slug === DECEMBER);
+    assert.ok(december, DECEMBER);
+
+    const found: Anchor[] = [];
+    for (const post of posts) {
+      found.push(...anchors(articleHtml(post), `/blog/${post.slug}`));
+    }
+
+    const models = getAllModels();
+    const sheetModel = models.find((model) => model.id === SHEET_WITH_SOURCES);
+    assert.ok(sheetModel, SHEET_WITH_SOURCES);
+    assert.ok(getSheet(sheetModel.id)?.fuentes.length, SHEET_WITH_SOURCES);
+
+    for (const model of models) {
+      const sheet = getSheet(model.id);
+      if (!sheet) continue;
+      const html = renderToStaticMarkup(createElement(TechnicalSheet, { model, sheet }));
+      found.push(...anchors(html, `ficha ${model.id}`));
+    }
+
+    for (const [id, entry] of Object.entries(modelEditorial)) {
+      if (!entry.sections?.length) continue;
+      found.push(
+        ...anchors(
+          renderToStaticMarkup(createElement(ContentSections, { sections: entry.sections })),
+          `editorial ${id}`
+        )
+      );
+    }
+    for (const [id, entry] of Object.entries(brandEditorial)) {
+      if (!entry.sections?.length) continue;
+      found.push(
+        ...anchors(
+          renderToStaticMarkup(createElement(ContentSections, { sections: entry.sections })),
+          `marca ${id}`
+        )
+      );
+    }
+    found.push(
+      ...anchors(
+        renderToStaticMarkup(createElement(ContentSections, { sections: marcasSections() })),
+        'marcas'
+      )
+    );
+    found.push(...anchors(renderToStaticMarkup(createElement(Footer)), 'footer'));
+
+    const failures: string[] = [];
+    let external = 0;
+    let internal = 0;
+    for (const link of found) {
+      const tokens = link.rel.split(/\s+/).filter(Boolean);
+      if (isExternalHref(link.href)) {
+        external += 1;
+        if (!tokens.includes('nofollow')) {
+          failures.push(`externo sin nofollow en ${link.where}: ${link.href} rel="${link.rel}"`);
+        }
+      } else if (tokens.includes('nofollow')) {
+        internal += 1;
+        failures.push(`interno con nofollow en ${link.where}: ${link.href} rel="${link.rel}"`);
+      } else {
+        internal += 1;
+      }
+    }
+
+    assert.deepEqual(failures, []);
+    assert.ok(external > 0, 'no hubo enlaces externos para revisar');
+    assert.ok(internal > 0, 'no hubo enlaces internos para revisar');
+
+    const decemberLinks = found.filter((link) => link.where === `/blog/${DECEMBER}`);
+    const decemberExternal = decemberLinks.filter((link) => isExternalHref(link.href));
+    const decemberInternal = decemberLinks.filter((link) => !isExternalHref(link.href));
+    assert.ok(decemberExternal.length > 1, 'el post de diciembre no muestra enlaces externos');
+    assert.ok(
+      decemberInternal.some((link) => link.href.startsWith('/')),
+      'el post de diciembre no muestra enlaces internos'
+    );
+
+    const inText = decemberExternal.find(
+      (link) => link.href === 'https://www.autocosmos.com.ar/catalogo/vigente/baic'
+    );
+    assert.ok(inText, 'falta el enlace de Autocosmos en el texto de diciembre');
+    assert.equal(inText.rel, 'noopener noreferrer nofollow');
+
+    const sourceUrl = december.sources.find((source) => source.url)?.url;
+    assert.ok(sourceUrl);
+    const sourceLink = decemberExternal.find((link) => link.href === sourceUrl);
+    assert.ok(sourceLink, sourceUrl);
+    assert.equal(sourceLink.rel, 'noopener noreferrer nofollow');
+
+    const sheetLinks = found.filter(
+      (link) => link.where === `ficha ${SHEET_WITH_SOURCES}` && isExternalHref(link.href)
+    );
+    assert.ok(sheetLinks.length > 0, 'la ficha del Tiggo 8 Pro no muestra fuentes');
+    for (const link of sheetLinks) {
+      assert.equal(link.rel, 'noopener noreferrer nofollow', link.href);
+    }
+
+    const jolion = found.filter(
+      (link) => link.where === 'editorial haval-jolion-2025' && isExternalHref(link.href)
+    );
+    assert.ok(jolion.length > 0, 'la ficha editorial del Jolion no muestra fuentes');
+    for (const link of jolion) assert.equal(link.rel, 'noopener noreferrer nofollow', link.href);
+
+    const motos = found.find((link) => link.href === 'https://www.motoguia.com.ar/motos-chinas/');
+    assert.ok(motos);
+    assert.equal(motos.rel, 'noopener nofollow');
+    assert.equal(motos.where, 'footer');
+  });
+});

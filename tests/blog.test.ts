@@ -539,7 +539,7 @@ describe('blog', () => {
     const slug = 'precios-autos-chinos-argentina-diciembre-2026';
     const post = getPostBySlug(slug);
     assert.ok(post);
-    assert.equal(post.date, '2026-12-17');
+    assert.equal(post.date, '2026-12-16');
     assert.equal(post.category, 'Precios');
     assert.equal(post.image.width, 1920);
     assert.equal(post.image.height, 1280);

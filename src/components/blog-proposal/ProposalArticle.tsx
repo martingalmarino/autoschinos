@@ -4,7 +4,7 @@ import Image from 'next/image';
 import SiteShell from '@/components/SiteShell';
 import JsonLd from '@/components/JsonLd';
 import { formatPostDate } from '@/lib/blog';
-import { priceAnchor } from '@/lib/blog-seo';
+import { previousPricesLinkText } from '@/lib/blog-seo';
 import { slugify } from '@/lib/catalog';
 import {
   articleCrumbs,
@@ -168,27 +168,15 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
         </div>
 
         <div className="mx-auto mt-4 max-w-3xl px-4 sm:px-6">
-          {view.months ? (
-            <nav aria-label="Listas mensuales de precios" className="rounded-2xl border border-gray-200 bg-white px-5 py-4">
-              <p className="font-semibold text-gray-900">Una nota por mes</p>
-              <p className="mt-1 text-sm leading-6 text-gray-600">
-                La lista de cada mes queda en su URL. No se reescribe la del mes anterior.
-              </p>
-              {view.months.previous || view.months.next ? (
-                <div className="mt-3 flex flex-col gap-2 text-sm font-semibold">
-                  {view.months.previous ? (
-                    <Link href={blogPath({ slug: view.months.previous.slug })} className="text-primary-700 hover:underline">
-                      Mes anterior: {priceAnchor(view.months.previous)}
-                    </Link>
-                  ) : null}
-                  {view.months.next ? (
-                    <Link href={blogPath({ slug: view.months.next.slug })} className="text-primary-700 hover:underline">
-                      Mes siguiente: {priceAnchor(view.months.next)}
-                    </Link>
-                  ) : null}
-                </div>
-              ) : null}
-            </nav>
+          {view.months?.previous ? (
+            <p className="mb-6">
+              <Link
+                href={blogPath({ slug: view.months.previous.slug })}
+                className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2"
+              >
+                {previousPricesLinkText(view.months.previous)}
+              </Link>
+            </p>
           ) : null}
           <ModelCards models={view.railModels} />
         </div>

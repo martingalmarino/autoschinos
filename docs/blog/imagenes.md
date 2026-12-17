@@ -15,6 +15,9 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | consumo-autos-chinos-hibridos-argentina | `/blog/consumo-autos-chinos-hibridos-argentina/portada.webp` | https://chery.com.ar/storage/uploads/version/1446b0dbc0ace3746.24611984.webp |
 | cuanto-cuesta-service-auto-chino | `/blog/cuanto-cuesta-service-auto-chino/portada.webp` | https://deepal.com.ar/s05/mantenimiento-s05.webp |
 | geely-icon-ex5-argentina | `/blog/geely-icon-ex5-argentina/portada.webp` | https://api.wbsuite.app/public/9b638ae47780949-compressed.webp |
+| autos-chinos-electricos-argentina | `/blog/autos-chinos-electricos-argentina/portada.webp` | https://www.byd.com/material/byd-site/ar/dolphin-mini-argentina/pdp/pc/banner01.jpg |
+| jac-s2-vs-chery-tiggo-2-pro | `/blog/jac-s2-vs-chery-tiggo-2-pro/portada.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/5746b0d7e3edcf2a4.60427050.webp |
+| furgones-utilitarios-chinos-argentina | `/blog/furgones-utilitarios-chinos-argentina/portada.webp` | https://foton.com.ar/wp-content/uploads/2026/10/2-Exterior-scaled.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -37,6 +40,12 @@ La foto del consumo de híbridos es el hero oficial del Chery Tiggo 4 Pro public
 La foto del service es la imagen de mantenimiento del Deepal S05 publicada en https://deepal.com.ar/s05/mantenimiento-s05.webp. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Deepal Argentina».
 
 La foto de Geely ICON y EX5 es la imagen oficial del ICON publicada en https://geelyargentina.com.ar/modelos/icon/. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Geely Argentina».
+
+La foto de los eléctricos es el exterior oficial del BYD Dolphin Mini publicado en https://www.byd.com/material/byd-site/ar/dolphin-mini-argentina/pdp/pc/banner01.jpg. El original medía 2880×1620. Se publicó en WebP de 1920×1080, sin recorte de texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de JAC S2 vs Chery Tiggo 2 Pro es el exterior oficial del Tiggo 2 Pro Max publicado en https://chery.com.ar/tiggo2promax (archivo https://chery.com.ar/storage/uploads/version_feature_slider/5746b0d7e3edcf2a4.60427050.webp). El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Chery Argentina».
+
+La foto de furgones y utilitarios es el exterior oficial del Foton Toano publicado en https://foton.com.ar/toano/ (archivo https://foton.com.ar/wp-content/uploads/2026/10/2-Exterior-scaled.jpg). El archivo de origen medía 2560×1448. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Foton Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

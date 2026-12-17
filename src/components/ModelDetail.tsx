@@ -39,6 +39,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
             <div>
               <h1 className="mt-2 mb-4">
                 <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
+                {' '}
                 <span className="block text-4xl md:text-5xl font-bold text-gray-900">{model.nombre}</span>
               </h1>
               {profile.descripcion && (

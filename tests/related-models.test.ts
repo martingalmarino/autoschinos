@@ -26,6 +26,10 @@ function hrefs(html: string): string[] {
   return [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 }
 
+function textContent(html: string): string {
+  return html.replace(/<[^>]+>/g, '');
+}
+
 function fake(partial: {
   id: string;
   brand: string;
@@ -161,10 +165,8 @@ describe('modelos parecidos', () => {
       assert.doesNotMatch(html, /¿Te interesa este vehículo/);
       assert.match(html, new RegExp(`Modelos parecidos al ${model.brand} ${model.nombre}`));
       assert.match(html, /De la misma marca o de un segmento parecido\./);
-      assert.match(
-        html,
-        new RegExp(`<h1[\\s\\S]*${model.brand}[\\s\\S]*${model.nombre}[\\s\\S]*</h1>`)
-      );
+      const h1 = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? '';
+      assert.equal(textContent(h1), `${model.brand} ${model.nombre}`);
       assert.match(html, new RegExp(`alt="${model.brand} ${model.nombre}"`));
 
       for (const item of related) {
@@ -194,6 +196,37 @@ describe('modelos parecidos', () => {
       ...new Set(hrefs(block).filter((href) => /^\/marcas\/[^/]+\/[^/]+$/.test(href))),
     ];
     assert.deepEqual(modelLinks, relatedModels(tiggo8, getAllModels()).map(modelPath));
+  });
+
+  it('el texto del H1 y de las anclas separa marca y modelo', () => {
+    const model = byId('chery-tiggo-2-pro-2025');
+    const detail = renderToStaticMarkup(createElement(ModelDetail, { model }));
+    const h1 = detail.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? '';
+    assert.equal(textContent(h1), 'Chery Tiggo 2 Pro');
+    assert.match(h1, /Chery<\/span> <span/);
+
+    const card = renderToStaticMarkup(createElement(ModelCard, { model }));
+    const anchors = [...card.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((match) =>
+      textContent(match[1])
+    );
+    assert.ok(anchors.includes('Chery Tiggo 2 Pro'));
+    assert.match(card, /aria-label="Ver ficha del Chery Tiggo 2 Pro"/);
+
+    const block = renderToStaticMarkup(
+      createElement(RelatedModels, {
+        current: model,
+        models: relatedModels(model, getAllModels()),
+      })
+    );
+    const relatedAnchors = [...block.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)]
+      .map((match) => textContent(match[1]))
+      .filter((label) => label !== 'Ver ficha');
+    assert.ok(relatedAnchors.length >= 4);
+    for (const label of relatedAnchors) {
+      assert.match(label, / /);
+      assert.equal(label.includes('  '), false);
+    }
+    assert.equal(textContent(block.match(/<h2[^>]*>[\s\S]*?<\/h2>/)?.[0] ?? ''), 'Modelos parecidos al Chery Tiggo 2 Pro');
   });
 
   it('prioriza la misma energía y un precio cercano sin salirse del segmento', () => {

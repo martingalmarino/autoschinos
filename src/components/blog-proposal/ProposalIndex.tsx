@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react';
 import Link from 'next/link';
 import SiteShell from '@/components/SiteShell';
 import JsonLd from '@/components/JsonLd';
+import CategoryLink from '@/components/blog-proposal/CategoryLink';
 import PostCard from '@/components/blog-proposal/PostCard';
 import type { BlogPost } from '@/lib/blog';
 import { BLOG_INDEX_H1, BLOG_INDEX_INTRO, categoryIntro, currentPricePost, priceAnchor } from '@/lib/blog-seo';
@@ -37,14 +38,20 @@ function Filters({ view, stacked = false }: { view: IndexView; stacked?: boolean
         <span className={view.category ? 'text-gray-500' : 'text-gray-300'}>{view.posts.length}</span>
       </Chip>
       {view.facets.map((facet) => (
-        <Chip
+        <CategoryLink
           key={facet.slug}
-          href={blogPath({ category: facet.slug })}
+          slug={facet.slug}
+          posts={view.posts}
           current={view.category?.slug === facet.slug}
+          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium ${
+            view.category?.slug === facet.slug
+              ? 'bg-gray-900 text-white'
+              : 'border border-gray-300 bg-white text-gray-800 hover:border-gray-900'
+          }`}
         >
           {facet.name}
           <span className={view.category?.slug === facet.slug ? 'text-gray-300' : 'text-gray-500'}>{facet.count}</span>
-        </Chip>
+        </CategoryLink>
       ))}
     </nav>
   );

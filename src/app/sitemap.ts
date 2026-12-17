@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import contentLastmod from '@/data/content-lastmod.json';
-import { editorialDateTime, getPosts, postModifiedDate } from '@/lib/blog';
+import { getPosts, postModifiedDateTime } from '@/lib/blog';
 import {
   brandSlug,
   getAllModels,
@@ -21,6 +21,9 @@ function contentDate(pathname: string): Date {
   return new Date(value);
 }
 
+/** Se arma en cada request: una nota programada entra al mapa a su hora, sin otro deploy. */
+export const dynamic = 'force-dynamic';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: contentDate('/'), changeFrequency: 'weekly', priority: 1 },
@@ -38,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const postRoutes: MetadataRoute.Sitemap = getPosts().map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(editorialDateTime(postModifiedDate(post))),
+    lastModified: new Date(postModifiedDateTime(post)),
     changeFrequency: 'monthly',
     priority: 0.75,
   }));

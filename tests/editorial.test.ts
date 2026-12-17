@@ -167,7 +167,9 @@ describe('textos de fichas, marcas y home', () => {
     assert.match(html, /href="\/marcas\/soueast"/);
     assert.match(html, /href="\/marcas\/omoda"/);
     assert.match(html, /href="\/marcas\/kaiyi"/);
-    assert.match(html, /href="\/catalogo"/);
+    assert.doesNotMatch(html, /Otras marcas chinas con representación oficial/);
+    assert.doesNotMatch(html, /Jaecoo comparte empresa/);
+    assert.doesNotMatch(html, /href="\/catalogo"/);
     assert.doesNotMatch(html, /href="\/marcas\/jaecoo"/);
 
     const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });

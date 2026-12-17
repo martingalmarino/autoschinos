@@ -57,14 +57,5 @@ export function marcasSections(): ContentSection[] {
         },
       ],
     },
-    {
-      heading: 'Otras marcas chinas con representación oficial',
-      blocks: [
-        {
-          type: 'paragraph',
-          text: 'Jaecoo comparte empresa y red con [Omoda](/marcas/omoda). El sitio de la filial no publica un modelo Jaecoo, así que este catálogo no le abre una página. Para comparar los modelos con ficha, entrá al [catálogo de autos chinos](/catalogo).',
-        },
-      ],
-    },
   ];
 }

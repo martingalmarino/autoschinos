@@ -84,6 +84,10 @@ describe('/marcas', () => {
     assert.match(pageSource, /<h1[^>]*>\s*\{MARCAS_H1\}/);
     assert.match(pageSource, /name: 'Marcas', href: '\/marcas'/);
     assert.doesNotMatch(pageSource, /\blogos\b|\blista\b/i);
+    assert.doesNotMatch(pageSource, /Información clara, sin promesas inventadas/);
+    assert.doesNotMatch(pageSource, /Nuestro objetivo es ayudarte/);
+    assert.doesNotMatch(pageSource, /Otras marcas chinas con representación oficial/);
+    assert.doesNotMatch(pageSource, /Jaecoo comparte empresa/);
 
     const html = renderToStaticMarkup(
       createElement(
@@ -106,6 +110,11 @@ describe('/marcas', () => {
     assert.match(visible, new RegExp(MARCAS_H1));
     assert.doesNotMatch(visible, /\blogos\b/i);
     assert.doesNotMatch(visible, /\blista\b/i);
+    assert.doesNotMatch(visible, /Otras marcas chinas con representación oficial/);
+    assert.doesNotMatch(visible, /Jaecoo comparte empresa/);
+    assert.doesNotMatch(visible, /Información clara, sin promesas inventadas/);
+    assert.doesNotMatch(visible, /Nuestro objetivo es ayudarte/);
+    assert.equal(marcasSections().length, 1);
 
     assert.doesNotMatch(html, /US\$|\bUSD\b|U\$S|preciosPublicos|precioOrden|\$\d/);
     assert.doesNotMatch(html, /45\.360|1\.245/);

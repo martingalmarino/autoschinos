@@ -12,15 +12,19 @@ const LOGO_FILES = new Set([
   'haval',
   'jac',
   'jetour',
+  'kyc',
   'lifan',
   'mg',
   'omoda',
+  'ora',
   'soueast',
 ]);
 
 const BRAND_LOGO_CREDIT: Record<string, string> = {
   jetour: 'Imagen: Jetour',
+  kyc: 'Imagen: KYC',
   omoda: 'Imagen: OMODA',
+  ora: 'Imagen: ORA',
   soueast: 'Imagen: SOUEAST Argentina',
 };
 

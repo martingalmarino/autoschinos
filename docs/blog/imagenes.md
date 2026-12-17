@@ -44,3 +44,12 @@ Las fotos de ficha se exportaron a JPEG de 800×600, el mismo tamaño que el res
 | `/images/models/omoda/omoda-o5-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-05-Dg-huWYK.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del importador en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Se recortó al auto y se exportó a JPEG de 800×600. |
 | `/images/models/omoda/omoda-e5-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-05-ev-BOD38_-6.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del E5 (archivo `omoda-05-ev`) en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Mismo recorte que el O5. |
 | `/images/models/omoda/omoda-o7-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-07-IRzTYVd0.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del importador en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Mismo recorte que el O5. |
+
+## Logos de ORA y KYC
+
+Consulta del 2026-12-17. Los dos archivos son PNG de 192×192 con fondo transparente. El dibujo queda centrado, con 18 px de margen a izquierda y derecha, igual que `jetour-logo.png`, `omoda-logo.png` y `soueast-logo.png`. No se redibujó el logo.
+
+| archivo | origen | licencia | fecha |
+| --- | --- | --- | --- |
+| `/images/brands/logos/ora-logo.png` | https://commons.wikimedia.org/wiki/File:Ora_logo.svg | Dominio público. El archivo de Commons acredita a Great Wall Motor y toma el logo de https://www.gwm.com.cn/. Es el logo de marca (emblema y wordmark, con los caracteres 欧拉), no el lockup blanco «ORA 03» de https://gwm.com.ar/logo-ora.svg. Se rasterizó en negro sobre transparente y se encuadró en 192×192, sin cambiar el dibujo. El crédito público es «Imagen: ORA». | 2026-12-17 |
+| `/images/brands/logos/kyc-logo.png` | https://kyc.com.ar/wp-content/uploads/2025/05/Capa_1.svg | Logotipo oficial publicado en https://kyc.com.ar/ (imagen con alt «Logo KYC»). No hay licencia Creative Commons. Se encuadró en 192×192, sin cambiar el dibujo. El crédito público es «Imagen: KYC». | 2026-12-17 |

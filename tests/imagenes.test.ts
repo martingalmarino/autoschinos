@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
@@ -41,6 +41,13 @@ function localFile(src: string): string {
   return file;
 }
 
+function assertPng192(file: string): void {
+  const buf = readFileSync(file);
+  assert.equal(buf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
+  assert.equal(buf.readUInt32BE(16), 192, file);
+  assert.equal(buf.readUInt32BE(20), 192, file);
+}
+
 function assertResolvableImage(src: string, label: string): void {
   if (/^https:\/\//.test(src)) {
     assert.equal(ALLOWED_REMOTE_IMAGES.has(src), true, `${label}: URL remota no permitida ${src}`);
@@ -71,6 +78,18 @@ describe('imágenes publicadas', () => {
       const logo = `/images/brands/logos/${slug}-logo.png`;
       assert.equal(getBrandLogo(slug), logo);
       assert.equal(existsSync(localFile(logo)), true, logo);
+    }
+  });
+
+  it('cada marca con página publicada tiene su PNG de logo en public/', () => {
+    const brands = getBrands();
+    assert.ok(brands.length > 0);
+    for (const brand of brands) {
+      const logo = `/images/brands/logos/${brand.slug}-logo.png`;
+      assert.equal(getBrandLogo(brand.name), logo, brand.name);
+      const file = localFile(logo);
+      assert.equal(existsSync(file), true, `${brand.slug}: falta public${logo}`);
+      assertPng192(file);
     }
   });
 

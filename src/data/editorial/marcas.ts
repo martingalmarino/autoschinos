@@ -59,7 +59,7 @@ export function marcasSections(): ContentSection[] {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Cada marca tiene su propio logo, que aparece junto a su nombre en la grilla de arriba y en su página. Desde cada logo se llega a los modelos de esa marca. KYC y ORA se identifican con la inicial de la marca.',
+          text: 'Cada marca tiene su propio logo, que aparece junto a su nombre en la grilla de arriba y en su página. Desde cada logo se llega a los modelos de esa marca.',
         },
       ],
     },

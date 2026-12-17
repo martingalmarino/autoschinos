@@ -1,3 +1,4 @@
+import ExternalLink from '@/components/ExternalLink';
 import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 
 export const metadata = legalMetadata(
@@ -52,14 +53,14 @@ export default function CookiesPage() {
           información sobre el uso de datos por parte de Google:
         </p>
         <p>
-          <a
+          <ExternalLink
             href="https://policies.google.com/technologies/partner-sites"
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary-600 underline"
           >
             policies.google.com/technologies/partner-sites
-          </a>
+          </ExternalLink>
         </p>
       </section>
 
@@ -71,14 +72,14 @@ export default function CookiesPage() {
           <li>Desde la configuración de cookies de tu navegador.</li>
           <li>
             Desde la{' '}
-            <a
+            <ExternalLink
               href="https://adssettings.google.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary-600 underline"
             >
               configuración de anuncios de Google
-            </a>
+            </ExternalLink>
             .
           </li>
         </ul>

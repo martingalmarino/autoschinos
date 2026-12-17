@@ -8,6 +8,7 @@ import {
   sourceLabel,
 } from '@/lib/technical/editorial';
 import type { ModelSheet, Source } from '@/lib/technical/types';
+import ExternalLink from '@/components/ExternalLink';
 import SourceList from '@/components/SourceList';
 
 interface TechnicalSheetProps {
@@ -89,14 +90,14 @@ export default function TechnicalSheet({ model, sheet }: TechnicalSheetProps) {
                 const edition = quietEdition(source);
                 return (
                   <li key={source.id} className="text-sm text-gray-700">
-                    <a
+                    <ExternalLink
                       href={source.url}
                       className="font-medium text-primary-600 underline break-all"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
                       {sourceLabel(source)}
-                    </a>
+                    </ExternalLink>
                     {edition && <span className="block text-gray-500">{edition}</span>}
                   </li>
                 );

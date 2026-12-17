@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import ExternalLink from '@/components/ExternalLink';
 import { linkifyParagraph } from '@/lib/blog-links';
 
 function linkClass(label: string): string {
@@ -21,7 +22,7 @@ export default function RichText({ text }: { text: string }) {
           );
         }
         return (
-          <a
+          <ExternalLink
             key={index}
             href={part.href}
             className={linkClass(part.label)}
@@ -29,7 +30,7 @@ export default function RichText({ text }: { text: string }) {
             rel="noopener noreferrer"
           >
             {part.label}
-          </a>
+          </ExternalLink>
         );
       })}
     </>

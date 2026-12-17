@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import ExternalLink from '@/components/ExternalLink';
 import { linkifyParagraph } from '@/lib/blog-links';
 import type { ContentBlock, ContentSection } from '@/lib/content-blocks';
 
@@ -22,7 +23,7 @@ function RichLinks({ text }: { text: string }) {
           );
         }
         return (
-          <a
+          <ExternalLink
             key={index}
             href={part.href}
             className={linkClass(part.label)}
@@ -30,7 +31,7 @@ function RichLinks({ text }: { text: string }) {
             rel="noopener noreferrer"
           >
             {part.label}
-          </a>
+          </ExternalLink>
         );
       })}
     </>

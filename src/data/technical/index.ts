@@ -10,6 +10,7 @@ import { geelySheets } from './geely';
 import { gwmSheets } from './gwm';
 import { jacSheets } from './jac';
 import { jetourSheets } from './jetour';
+import { kaiyiSheets } from './kaiyi';
 import { lifanSheets } from './lifan';
 import { mgSheets } from './mg';
 import { omodaSheets } from './omoda';
@@ -33,6 +34,7 @@ export const technicalSheets: ModelSheet[] = [
   ...soueastSheets,
   ...omodaSheets,
   ...jetourSheets,
+  ...kaiyiSheets,
 ];
 
 const byId = new Map(technicalSheets.map((sheet) => [sheet.id, sheet]));

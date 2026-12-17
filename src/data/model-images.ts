@@ -55,6 +55,22 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'Omoda O7 dorado, vista tres cuartos delantera',
     credit: 'Imagen: OMODA & JAECOO Argentina',
   },
+  'kaiyi-x3-2026': {
+    alt: 'Kaiyi X3 blanco, vista tres cuartos delantera frente a un portón',
+    credit: 'Imagen: Kaiyi Argentina',
+  },
+  'kaiyi-x3-pro-2026': {
+    alt: 'Kaiyi X3 Pro plateado, vista tres cuartos delantera en una calle urbana',
+    credit: 'Imagen: Kaiyi Argentina',
+  },
+  'kaiyi-x7-pro-2026': {
+    alt: 'Kaiyi X7 Pro negro, vista tres cuartos delantera en un camino arbolado',
+    credit: 'Imagen: Kaiyi Argentina',
+  },
+  'kaiyi-x7-hybrid-2026': {
+    alt: 'Kaiyi X7 Hybrid gris, vista tres cuartos delantera frente a un portón',
+    credit: 'Imagen: Kaiyi Argentina',
+  },
 };
 
 export function modelPhotoAlt(model: { id: string; brand: string; nombre: string }): string {

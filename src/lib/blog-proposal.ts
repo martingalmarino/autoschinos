@@ -478,7 +478,7 @@ export const FORMAT_SLOTS: Array<{ id: BlogSeries; title: string; text: string }
   {
     id: 'radar',
     title: 'Radar de novedades',
-    text: 'Acuerdos, llegadas y cambios, en una nota corta de la semana.',
+    text: 'Acuerdos, llegadas y cambios, en una nota corta.',
   },
   {
     id: 'balance-anual',

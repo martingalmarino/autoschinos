@@ -9,7 +9,7 @@ export const BLOG_INDEX_TITLE =
 export const BLOG_INDEX_H1 = 'Blog de autos chinos en Argentina';
 
 export const BLOG_INDEX_INTRO =
-  'Lanzamientos, precios y novedades de las marcas que se venden en el país. Tres notas por semana: lunes, miércoles y viernes.';
+  'Lanzamientos, precios y novedades de las marcas que se venden en el país.';
 
 export interface BlogCategory {
   slug: string;

@@ -140,6 +140,11 @@ describe('propuesta de blog', () => {
       absolute: 'Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades',
     });
     assert.equal(
+      index.description,
+      'Lanzamientos, precios y novedades de las marcas que se venden en el país.'
+    );
+    assert.doesNotMatch(String(index.description), /semana|lunes|viernes/i);
+    assert.equal(
       index.alternates && 'canonical' in index.alternates ? index.alternates.canonical : '',
       'https://www.autoschinos.ar/blog'
     );
@@ -182,7 +187,9 @@ describe('propuesta de blog', () => {
 
     const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view: home }));
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
-    assert.match(html, /Tres notas por semana/);
+    assert.match(html, /Lanzamientos, precios y novedades de las marcas que se venden en el país\./);
+    assert.match(html, /La lista vigente:/);
+    assert.doesNotMatch(html, /Tres notas por semana|lunes, miércoles y viernes|por semana|cada semana/i);
     assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de diciembre 2026/);
     assert.match(html, /href="\/blog\/page\/2"/);
     assert.match(html, /Precios del mes/);

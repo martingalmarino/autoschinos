@@ -10,12 +10,22 @@ import { brandEditorial } from '../src/data/editorial/brands';
 import { marcasSections } from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getSheet } from '../src/data/technical';
-import { getPosts, type BlogPost } from '../src/lib/blog';
+import { getAllPosts, getPosts, type BlogPost } from '../src/lib/blog';
 import { presentArticle } from '../src/lib/blog-proposal';
 import { getAllModels } from '../src/lib/models';
 
 const DECEMBER = 'precios-autos-chinos-argentina-diciembre-2026';
+const COMPARE = 'haval-jolion-hev-vs-chery-tiggo-4-pro';
 const SHEET_WITH_SOURCES = 'chery-tiggo-8-pro-2023';
+const KAIYI_SHEETS = ['kaiyi-x3-2026', 'kaiyi-x3-pro-2026', 'kaiyi-x7-pro-2026', 'kaiyi-x7-hybrid-2026'];
+const COMPARE_SOURCES = [
+  'https://gwm.com.ar/modelos/jolion-hev',
+  'https://gwm.com.ar/FT-Jolion-HEV.pdf',
+  'https://gwm.com.ar/modelos/jolion-pro-hev',
+  'https://chery.com.ar/lista_de_precios',
+  'https://chery.com.ar/storage/uploads/version/xYVANOcrdeXKTMtilOoegrYAhQgbhFnadAYTosIu.pdf',
+  'https://chery.com.ar/tiggo4pro',
+];
 
 function isExternalHref(href: string): boolean {
   const value = href.trim();
@@ -65,11 +75,18 @@ describe('nofollow en enlaces externos', () => {
     const posts = getPosts();
     const december = posts.find((post) => post.slug === DECEMBER);
     assert.ok(december, DECEMBER);
+    const compare = getAllPosts().find((post) => post.slug === COMPARE);
+    assert.ok(compare, COMPARE);
+    assert.deepEqual(
+      compare.sources.map((source) => source.url),
+      COMPARE_SOURCES
+    );
 
     const found: Anchor[] = [];
     for (const post of posts) {
       found.push(...anchors(articleHtml(post), `/blog/${post.slug}`));
     }
+    found.push(...anchors(articleHtml(compare), `/blog/${COMPARE}`));
 
     const models = getAllModels();
     const sheetModel = models.find((model) => model.id === SHEET_WITH_SOURCES);
@@ -170,5 +187,27 @@ describe('nofollow en enlaces externos', () => {
     assert.ok(motos);
     assert.equal(motos.rel, 'noopener nofollow');
     assert.equal(motos.where, 'footer');
+
+    const compareLinks = found.filter((link) => link.where === `/blog/${COMPARE}`);
+    assert.deepEqual(
+      compareLinks.filter((link) => isExternalHref(link.href)).map((link) => link.href).sort(),
+      [...COMPARE_SOURCES].sort()
+    );
+    for (const url of COMPARE_SOURCES) {
+      const link = compareLinks.find((item) => item.href === url);
+      assert.ok(link, url);
+      assert.equal(link.rel, 'noopener noreferrer nofollow', url);
+    }
+    assert.ok(
+      compareLinks.some((link) => link.href.startsWith('/marcas/') && !link.rel.split(/\s+/).includes('nofollow'))
+    );
+
+    for (const id of KAIYI_SHEETS) {
+      const links = found.filter((link) => link.where === `ficha ${id}` && isExternalHref(link.href));
+      assert.ok(links.length > 0, `la ficha ${id} no muestra fuentes`);
+      for (const link of links) {
+        assert.equal(link.rel, 'noopener noreferrer nofollow', `${id} ${link.href}`);
+      }
+    }
   });
 });

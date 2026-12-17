@@ -7,6 +7,7 @@ import BrandPills from '@/components/BrandPills';
 import FAQ from '@/components/FAQ';
 import BlogTeaser from '@/components/BlogTeaser';
 import { getPosts } from '@/lib/blog';
+import { syncPublishClock } from '@/lib/publish-clock';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { toSearchChoices } from '@/lib/listing-card';
 import { getAllModels, getTotalBrandCount, getTotalModelCount } from '@/lib/models';
@@ -27,7 +28,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  await syncPublishClock();
   const models = getAllModels();
 
   return (

@@ -1,5 +1,5 @@
 import { getSheet } from '@/data/technical';
-import { AUTHOR_ORG, editorialDateTime, postModifiedDate, type BlogPost } from '@/lib/blog';
+import { AUTHOR_ORG, postModifiedDateTime, postPublishedDateTime, type BlogPost } from '@/lib/blog';
 import { displayName } from '@/lib/display-name';
 import { absoluteUrl, CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/lib/site';
 import type { CarModel } from '@/lib/models';
@@ -76,8 +76,8 @@ export function blogPostingJsonLd(post: BlogPost, path = `/blog/${post.slug}`) {
       height: post.image.height,
       caption: post.image.credit,
     },
-    datePublished: editorialDateTime(post.date),
-    dateModified: editorialDateTime(postModifiedDate(post)),
+    datePublished: postPublishedDateTime(post),
+    dateModified: postModifiedDateTime(post),
     articleSection: post.category,
     inLanguage: 'es-AR',
     mainEntityOfPage: {

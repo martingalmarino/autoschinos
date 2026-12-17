@@ -10,6 +10,7 @@ import {
   type BlogPost,
   type BlogSection,
   type BlogSeries,
+  blogNow,
   getPostBySlug,
   getPosts,
 } from '@/lib/blog';
@@ -187,8 +188,8 @@ function pageCount(posts: BlogPost[]): number {
   return Math.ceil(rest / PAGE_SIZE);
 }
 
-export function loadIndex(category?: string, pageRaw?: string): IndexView | null {
-  const posts = getPosts();
+export function loadIndex(category?: string, pageRaw?: string, now = blogNow()): IndexView | null {
+  const posts = getPosts(now);
   const facets = categoryFacets(posts);
   const facet = category ? facets.find((item) => item.slug === category) : undefined;
   if (category && !facet) return null;
@@ -210,8 +211,7 @@ export function loadIndex(category?: string, pageRaw?: string): IndexView | null
   };
 }
 
-export function indexRoutes(): Array<{ category?: string; page?: number }> {
-  const posts = getPosts();
+export function indexRoutes(posts: BlogPost[] = getPosts()): Array<{ category?: string; page?: number }> {
   const facets = categoryFacets(posts);
   const routes: Array<{ category?: string; page?: number }> = [{}];
   for (let page = 2; page <= pageCount(posts); page += 1) routes.push({ page });
@@ -456,7 +456,7 @@ export function proposalPostMetadata(slug: string): Metadata {
       type: 'article',
       title: post.title,
       description: post.description,
-      publishedTime: post.date,
+      publishedTime: post.publishAt ?? post.date,
       images: [
         {
           url: post.image.src,

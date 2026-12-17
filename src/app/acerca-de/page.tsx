@@ -57,8 +57,7 @@ export default function AcercaDePage() {
               <ul className="list-disc list-inside space-y-2">
                 <li>Catálogo de marcas y modelos con fichas técnicas.</li>
                 <li>Precios de referencia cuando hay datos públicos disponibles.</li>
-                <li>Blog para los artículos que publique el sitio.</li>
-                <li>Navegación simple para explorar por marca o por modelo.</li>
+                <li>Blog con lanzamientos, precios y novedades de los autos chinos en Argentina.</li>
               </ul>
             </section>
 

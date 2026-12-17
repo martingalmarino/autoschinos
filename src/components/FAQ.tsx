@@ -17,12 +17,13 @@ function faqJsonLd(items: { question: string; answer: string }[]) {
   };
 }
 
-export function faqItems(brandCount: number, modelCount: number) {
+export function faqItems(modelCount: number) {
   return [
   {
     id: 1,
     question: '¿Qué marcas chinas de autos hay en Argentina?',
-    answer: `En este portal reunimos información de ${brandCount} marcas con datos de Argentina, entre ellas Chery, Geely, BYD, Haval, ORA, JAC, DFSK, Great Wall, Changan, MG, BAIC, Foton, FAW, Dongfeng, Lifan, KYC, Jetour, Soueast y Omoda.`,
+    answer:
+      'En Argentina se venden, entre otras, Chery, Geely, BYD, Haval, ORA, JAC, DFSK, Great Wall, Changan, MG, BAIC, Foton, FAW, Dongfeng, Lifan, KYC, Jetour, Soueast y Omoda, además de Kaiyi, Jaecoo y Deepal.',
   },
   {
     id: 2,
@@ -51,19 +52,13 @@ export function faqItems(brandCount: number, modelCount: number) {
     id: 6,
     question: '¿Hay autos chinos eléctricos en Argentina?',
     answer:
-      'Sí. Marcas como BYD lideran la oferta de eléctricos e híbridos. En el catálogo podés filtrar por combustible para ver opciones electrificadas.',
+      'Sí. BYD ofrece eléctricos como el Dolphin Mini y el Yuan Pro e híbridos enchufables como el Song Pro DM-i; también hay eléctricos de ORA, BAIC y MG, e híbridos de Haval, Chery, Jetour y Soueast.',
     },
   ];
 }
 
-export default function FAQ({
-  brandCount,
-  modelCount,
-}: {
-  brandCount: number;
-  modelCount: number;
-}) {
-  const items = faqItems(brandCount, modelCount);
+export default function FAQ({ modelCount }: { modelCount: number }) {
+  const items = faqItems(modelCount);
   const [openItems, setOpenItems] = useState<number[]>([]);
 
   const toggleItem = (id: number) => {
@@ -125,7 +120,7 @@ export default function FAQ({
               ¿Tenés más preguntas?
             </h3>
             <p className="text-gray-600 mb-6">
-              Escribinos o explorá el catálogo completo
+              Escribinos o mirá todos los modelos
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/catalogo" className="btn-primary text-center">

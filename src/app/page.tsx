@@ -9,7 +9,7 @@ import BlogTeaser from '@/components/BlogTeaser';
 import { getPosts } from '@/lib/blog';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { toSearchChoices } from '@/lib/listing-card';
-import { getAllModels, getTotalBrandCount, getTotalModelCount } from '@/lib/models';
+import { getAllModels, getTotalModelCount } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, pageTitle } from '@/lib/site';
 
@@ -38,7 +38,7 @@ export default function HomePage() {
       <CalculatorTeaser />
       <BlogTeaser posts={getPosts()} />
       <BrandPills />
-      <FAQ brandCount={getTotalBrandCount()} modelCount={getTotalModelCount()} />
+      <FAQ modelCount={getTotalModelCount()} />
     </SiteShell>
   );
 }

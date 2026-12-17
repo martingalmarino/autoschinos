@@ -156,7 +156,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
               <div>
                 <p className="font-semibold text-gray-900">{view.author}</p>
                 <p className="mt-1 text-sm leading-6 text-gray-600">
-                  Notas de autoschinos.ar sobre marcas, precios y lanzamientos en Argentina.
+                  Lanzamientos, precios y novedades de los autos chinos en Argentina.
                 </p>
               </div>
             </div>

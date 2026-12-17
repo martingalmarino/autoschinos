@@ -37,7 +37,7 @@ function RichLinks({ text }: { text: string }) {
   );
 }
 
-function RichText({ text }: { text: string }) {
+export function LinkedText({ text }: { text: string }) {
   const chunks = text.split(/(\*\*[^*]+\*\*)/g);
   return (
     <>
@@ -59,7 +59,7 @@ function BlockView({ block }: { block: ContentBlock }) {
   if (block.type === 'paragraph') {
     return (
       <p className="mb-4">
-        <RichText text={block.text} />
+        <LinkedText text={block.text} />
       </p>
     );
   }
@@ -68,7 +68,7 @@ function BlockView({ block }: { block: ContentBlock }) {
       <ul className="mb-4 list-disc space-y-2 pl-5">
         {block.items.map((item) => (
           <li key={item}>
-            <RichText text={item} />
+            <LinkedText text={item} />
           </li>
         ))}
       </ul>
@@ -78,7 +78,7 @@ function BlockView({ block }: { block: ContentBlock }) {
     <figure className="mb-6">
       {block.caption ? (
         <figcaption className="mb-2 text-sm font-semibold text-gray-900">
-          <RichText text={block.caption} />
+          <LinkedText text={block.caption} />
         </figcaption>
       ) : null}
       <div className="overflow-x-auto rounded-lg border border-gray-200">
@@ -87,7 +87,7 @@ function BlockView({ block }: { block: ContentBlock }) {
             <tr>
               {block.headers.map((header) => (
                 <th key={header} scope="col" className="border-b border-gray-200 px-3 py-2 font-semibold align-bottom">
-                  <RichText text={header} />
+                  <LinkedText text={header} />
                 </th>
               ))}
             </tr>
@@ -97,7 +97,7 @@ function BlockView({ block }: { block: ContentBlock }) {
               <tr key={row.join('|')} className="odd:bg-white even:bg-gray-50">
                 {row.map((cell, cellIndex) => (
                   <td key={cellIndex} className="border-b border-gray-100 px-3 py-2 align-top text-gray-800">
-                    <RichText text={cell} />
+                    <LinkedText text={cell} />
                   </td>
                 ))}
               </tr>
@@ -107,7 +107,7 @@ function BlockView({ block }: { block: ContentBlock }) {
       </div>
       {block.note ? (
         <p className="mt-2 text-xs text-gray-500">
-          <RichText text={block.note} />
+          <LinkedText text={block.note} />
         </p>
       ) : null}
     </figure>

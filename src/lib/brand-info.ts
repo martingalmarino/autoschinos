@@ -1,28 +1,28 @@
 export const brandDescriptions: Record<string, string> = {
-  jac: 'JAC Motors es una de las marcas chinas más importantes en Argentina, ofreciendo vehículos de alta calidad con tecnología moderna y precios competitivos. Desde SUV familiares hasta pick-ups robustas, JAC combina diseño, confort y eficiencia.',
+  jac: 'JAC Motors vende en Argentina el SUV S2, la pick-up T8 y el utilitario X200, que tiene versiones diésel y naftera.',
   chery:
-    'Chery es una de las marcas chinas más reconocidas en Argentina, destacándose por su innovación tecnológica y diseño moderno. Ofrece SUV compactos y familiares que combinan elegancia, confort y tecnología a precios accesibles.',
+    'Chery ofrece en Argentina SUV, sedanes y pick-ups. Entre sus SUV están el Tiggo 2 Pro, el Tiggo 4 Pro y el Tiggo 8 Pro, de tres filas.',
   geely:
     'Geely es una de las marcas chinas más innovadoras en Argentina, reconocida por su compromiso con la tecnología y el diseño moderno. Ofrece SUV que combinan elegancia, confort y tecnología de vanguardia.',
   haval:
     'Haval es la marca de SUV de Great Wall Motors (GWM) en Argentina. Su gama incluye el H6, el H6 GT, el H6 PRO HEV, el H7 y el H7 HEV, además de los híbridos Jolion HEV y Jolion PRO HEV.',
-  dfsk: 'DFSK es una marca china especializada en vehículos comerciales y SUV en Argentina, ofreciendo soluciones versátiles para el trabajo y la familia a precios accesibles.',
-  baic: 'BAIC es una de las marcas chinas más prestigiosas en Argentina, reconocida por su innovación tecnológica y diseño. Ofrece SUV familiares y sedanes a precios competitivos.',
+  dfsk: 'DFSK vende en Argentina las pick-ups C31 (cabina simple) y C32 (doble cabina), la C35 Cargo Van y el SUV compacto Glory 500.',
+  baic: 'BAIC vende en Argentina SUV como la X55 II, la X55 Plus, la BJ30 híbrida y los todoterreno BJ40 y BJ60, además de los sedanes U5 Plus y EU5, este último eléctrico.',
   foton:
-    'Foton es una marca china especializada en vehículos comerciales y pick-ups en Argentina, ofreciendo soluciones robustas y confiables para el trabajo.',
-  mg: 'MG es una marca con herencia británica y tecnología china establecida en Argentina. Ofrece SUV y sedanes modernos con buena relación calidad-precio.',
+    'Foton es representada en Argentina por Grupo Corven. Su gama incluye camiones livianos Aumark TM1, utilitarios Gratour T3 y Wonder, vans View y la pick-up diésel Tunland G7.',
+  mg: 'MG Motor Argentina vende el hatchback New MG 3, el SUV New MG ZS y el roadster eléctrico MG Cyberster, además de versiones híbridas del MG 3, el ZS y el HS.',
   lifan:
-    'Lifan es una marca china consolidada en Argentina con vehículos accesibles y confiables, enfocada en movilidad práctica con buena relación calidad-precio.',
+    'Lifan tiene en Argentina el SUV X70, con motor 2.0 de 140 CV, y el MyWay, un SUV de siete plazas con motor de 1.794 cm³ y 132 CV.',
   dongfeng:
-    'Dongfeng es una de las marcas chinas más grandes del mundo, presente en Argentina con una variada gama de vehículos familiares y comerciales.',
+    'Dongfeng ofrece en Argentina camiones livianos, medianos y pesados de la línea Captain, además de vans y minibuses como la Van 312 y la U-Van 414.',
   'great-wall':
-    'Great Wall es una marca china de prestigio en Argentina, reconocida por calidad e innovación. Ofrece pick-ups y vehículos robustos y confiables.',
+    'Great Wall, de GWM (Great Wall Motors), vende en Argentina las pick-ups medianas Poer Elite y Poer Luxury, diésel, en versiones de tracción simple y 4x4.',
   changan:
-    'Changan es una de las marcas chinas más antiguas y respetadas, presente en Argentina con SUV modernos y tecnología avanzada.',
-  byd: 'BYD es líder mundial en vehículos eléctricos e híbridos, llegando a Argentina con tecnología de vanguardia en movilidad sustentable.',
-  faw: 'FAW (First Automotive Works) es una de las marcas automotrices más grandes de China, con décadas de experiencia en manufactura y una amplia gama de vehículos.',
-  ora: 'ORA es la marca eléctrica de GWM. En Argentina el ORA 03 no forma parte de la gama Haval.',
-  kyc: 'KYC es la marca del utilitario Mamut documentado por el importador en Argentina. No es la pickup diésel que alguna vez figuró bajo Lifan.',
+    'Changan es representada en Argentina por el Grupo Antelo y ofrece los híbridos enchufables CS55 Plus (SUV) y EADO Plus (sedán). Su línea de utilitarios incluye el MD201 Cargo Box, la M201 Cargo Van y la MD201 Pickup.',
+  byd: 'BYD vende en Argentina eléctricos como el Dolphin Mini y el Yuan Pro, y el SUV híbrido enchufable Song Pro DM-i, en versiones GL y GS.',
+  faw: 'FAW (First Automotive Works) vende en Argentina el furgón Actis Box, el mini truck Actis Truck y el SUV T33, con motor 1.2 turbo y caja DCT de 7 marchas.',
+  ora: 'ORA es la marca eléctrica de GWM (Great Wall Motors). En Argentina ofrece el ORA 3 (Good Cat), con 126 kW, batería LFP de 48 kWh y 370 km de autonomía NEDC, y el Ora 5 HEV, un SUV híbrido.',
+  kyc: 'KYC vende en Argentina el utilitario Mamut, con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera, en versiones de cabina simple, doble cabina y box.',
   soueast:
     'Soueast volvió a la Argentina con el Grupo Antelo como importador y distribuidor exclusivo. La gama publicada arranca con el S06, un SUV híbrido enchufable.',
   omoda:

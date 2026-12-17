@@ -141,7 +141,7 @@ describe('propuesta de blog', () => {
     });
     assert.equal(
       index.description,
-      'Lanzamientos, precios y novedades de las marcas que se venden en el país.'
+      'Lanzamientos, precios por marca y versión y novedades de los autos chinos que se venden en Argentina.'
     );
     assert.doesNotMatch(String(index.description), /semana|lunes|viernes/i);
     assert.equal(
@@ -187,7 +187,7 @@ describe('propuesta de blog', () => {
 
     const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view: home }));
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
-    assert.match(html, /Lanzamientos, precios y novedades de las marcas que se venden en el país\./);
+    assert.match(html, /Lanzamientos, precios por marca y versión y novedades de los autos chinos que se venden en Argentina\./);
     assert.match(html, /La lista vigente:/);
     assert.doesNotMatch(html, /Tres notas por semana|lunes, miércoles y viernes|por semana|cada semana|una vez por mes|actualizados por mes|Una nota por mes|No se reescribe/i);
     assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de diciembre 2026/);

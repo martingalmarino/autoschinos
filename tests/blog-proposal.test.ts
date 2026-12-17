@@ -9,7 +9,7 @@ import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex
 import { getPostBySlug, getPosts, parsePost } from '../src/lib/blog';
 import { brandSlug, modelPath, modelSlug } from '../src/lib/catalog';
 import { getModelBySlugs } from '../src/lib/models';
-import { categoryIsIndexable, priceAnchor, priceMonthLinks } from '../src/lib/blog-seo';
+import { categoryIsIndexable, previousPricesLinkText, priceAnchor, priceMonthLinks } from '../src/lib/blog-seo';
 import { crumbSchema } from '../src/lib/blog-proposal';
 import {
   articleCrumbs,
@@ -189,7 +189,7 @@ describe('propuesta de blog', () => {
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
     assert.match(html, /Lanzamientos, precios y novedades de las marcas que se venden en el país\./);
     assert.match(html, /La lista vigente:/);
-    assert.doesNotMatch(html, /Tres notas por semana|lunes, miércoles y viernes|por semana|cada semana/i);
+    assert.doesNotMatch(html, /Tres notas por semana|lunes, miércoles y viernes|por semana|cada semana|una vez por mes|actualizados por mes|Una nota por mes|No se reescribe/i);
     assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de diciembre 2026/);
     assert.match(html, /href="\/blog\/page\/2"/);
     assert.match(html, /Precios del mes/);
@@ -252,7 +252,7 @@ describe('propuesta de blog', () => {
     assert.doesNotMatch(html, /href="\/acerca-de"/);
     assert.match(html, /Redacción Autoschinos/);
     assert.doesNotMatch(html, /Martín Galmarino/);
-    assert.match(html, /Una nota por mes/);
+    assert.doesNotMatch(html, /Una nota por mes|No se reescribe/);
     assert.match(html, /BlogPosting/);
     assert.match(html, /BreadcrumbList/);
     assert.match(html, /Modelos mencionados/);
@@ -298,6 +298,39 @@ describe('propuesta de blog', () => {
     assert.equal(modelsInPost(getPostBySlug('renault-geely-distribuidor-oficial-argentina')!).length, 0);
     assert.match(news, /https:\/\/www\.autoschinos\.ar\/blog\/renault-geely-distribuidor-oficial-argentina/);
     assert.doesNotMatch(news, /propuesta-blog/);
+  });
+
+  it('los posts de precios no muestran la nota interna ni la promesa de frecuencia', () => {
+    const slugs = getPosts()
+      .filter((post) => post.series === 'precios-mensuales')
+      .map((post) => post.slug);
+    assert.deepEqual(slugs.sort(), [
+      'precios-autos-chinos-argentina-diciembre-2026',
+      'precios-autos-chinos-argentina-noviembre-2026',
+    ]);
+
+    for (const slug of slugs) {
+      const html = renderArticle(slug);
+      assert.doesNotMatch(html, /Una nota por mes/);
+      assert.doesNotMatch(html, /No se reescribe/);
+    }
+
+    const november = getPostBySlug('precios-autos-chinos-argentina-noviembre-2026');
+    assert.ok(november);
+    const label = previousPricesLinkText(november);
+    assert.equal(label, 'Ver los precios de noviembre de 2026');
+
+    const decemberHtml = renderArticle('precios-autos-chinos-argentina-diciembre-2026');
+    assert.match(decemberHtml, new RegExp(`>${label}<`));
+    assert.match(
+      decemberHtml,
+      /href="\/blog\/precios-autos-chinos-argentina-noviembre-2026"/
+    );
+    assert.equal(getPostBySlug('precios-autos-chinos-argentina-noviembre-2026')?.slug, november.slug);
+
+    const novemberHtml = renderArticle(november.slug);
+    assert.doesNotMatch(novemberHtml, /Ver los precios de/);
+    assert.doesNotMatch(novemberHtml, /Mes anterior|Mes siguiente|Listas mensuales/);
   });
 
   it('arma la serie mensual, el ancla de precios y las notas de una ficha', () => {

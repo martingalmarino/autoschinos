@@ -473,7 +473,7 @@ export const FORMAT_SLOTS: Array<{ id: BlogSeries; title: string; text: string }
   {
     id: 'precios-mensuales',
     title: 'Precios del mes',
-    text: 'La lista que publica cada marca, reunida una vez por mes.',
+    text: 'La lista que publica cada marca, reunida en una nota.',
   },
   {
     id: 'radar',

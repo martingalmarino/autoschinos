@@ -62,22 +62,22 @@ Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión
 ```
 
 - La firma visible es siempre «Redacción Autoschinos». No se pone un autor persona en el JSON. El schema usa `Organization` con nombre `Autoschinos` y `url` `https://www.autoschinos.ar`. Quien opera el sitio sigue nombrado en Acerca de, el aviso legal y la privacidad.
-- `series`: `precios-mensuales`, `radar` o `balance-anual`. Pone el chip del formato en la tarjeta y en la nota. No reemplaza a `category`. `precios-mensuales` es el relevamiento del mes: la home y `/blog` enlazan el de fecha más nueva.
+- `series`: `precios-mensuales`, `radar` o `balance-anual`. Pone el chip del formato en la tarjeta y en la nota. No reemplaza a `category`. `precios-mensuales` marca el relevamiento de precios: la home y `/blog` enlazan el de fecha más nueva.
 - `updated`: `YYYY-MM-DD`, solo si la nota se corrigió después de `date`. Pasa a `dateModified` en ISO 8601 con zona `-03:00`. Si falta, `dateModified` es `date` con la misma zona. La página muestra la fecha de publicación y, si hay `updated`, la de actualización.
 - `relatedModels`: ids del catálogo (`haval-h6-2025`, no el slug de la URL). Alimenta el bloque «Modelos mencionados» al pie. Si un id no tiene ficha, esa tarjeta no se muestra. Si el campo no está, las tarjetas salen de los enlaces `/marcas/{marca}/{modelo}` del texto.
 
 Categorías en uso: `Novedades`, `Lanzamientos`, `Precios`. Una nota puede ser `Precios` y, además, `precios-mensuales`.
 
-Cómo se reparte la semana:
+Formatos:
 
-| Día | Qué suele salir | `series` | `category` |
-| --- | --- | --- | --- |
-| Lunes | Precios, ficha o lanzamiento con número | `precios-mensuales` solo en la nota mensual | `Precios` o `Lanzamientos` |
-| Miércoles | Radar de novedades | `radar` | `Novedades` |
-| Viernes | Lanzamiento, acuerdo o seguimiento | — | `Lanzamientos` o `Novedades` |
-| Diciembre | Balance del año | `balance-anual` | `Novedades` o `Precios` |
+| Formato | `series` | `category` |
+| --- | --- | --- |
+| Precios, ficha o lanzamiento con número | `precios-mensuales` solo en el relevamiento de precios | `Precios` o `Lanzamientos` |
+| Radar de novedades | `radar` | `Novedades` |
+| Lanzamiento, acuerdo o seguimiento | — | `Lanzamientos` o `Novedades` |
+| Balance del año | `balance-anual` | `Novedades` o `Precios` |
 
-La nota de noviembre de 2026 es `precios-mensuales`. Cada mes tiene su propia URL (`/blog/precios-autos-chinos-argentina-{mes}-{año}`). No se reescribe el mes anterior en la misma dirección. La nota enlaza el mes anterior y el siguiente cuando esas notas existen. El ancla de la lista vigente es `Precios de autos chinos en Argentina: lista actualizada de {mes} {año}`.
+Cada relevamiento de precios publicado tiene su URL (`/blog/precios-autos-chinos-argentina-{mes}-{año}`). Si ya existe uno anterior, la nota puede enlazarlo con un texto como «Ver los precios de {mes} de {año}», sin título ni explicación. Si no hay uno anterior, ese enlace no se muestra. El ancla de la lista vigente es `Precios de autos chinos en Argentina: lista actualizada de {mes} {año}`.
 
 La URL de una nota es `/blog/{slug}`. Si un slug cambia, la anterior responde 301.
 

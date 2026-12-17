@@ -147,7 +147,7 @@ La home enlaza la nota `precios-mensuales` vigente desde el bloque de destacados
 
 La miga de una nota es `Inicio › Blog › {Categoría} › {Post}`. La categoría es un enlace. El `BreadcrumbList` usa los mismos nombres y las mismas URLs.
 
-`/blog/categoria/{categoria}` se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Hoy Precios llega a 3; Novedades y Lanzamientos, no.
+`/blog/categoria/{categoria}` responde 200 cuando hay al menos una nota ya publicada, sin `publishAt` futuro. El breadcrumb, la etiqueta de categoría y el listado enlazan esa URL solo en ese caso. Si no hay nota publicada, el nombre queda como texto y el BreadcrumbList no incluye la URL. La página se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Hoy Precios llega a 3; Novedades y Lanzamientos, no.
 
 La paginación es `/blog/page/2` (y `/blog/categoria/{categoria}/page/2`) con `<a href>`. La página 1 es la URL limpia. Cada página se canoniciza a sí misma, no a `/blog`, y entra al sitemap. `Pagination.tsx` no se usa para el blog.
 

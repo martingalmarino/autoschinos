@@ -4,9 +4,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sitemap from '../src/app/sitemap';
 import robots from '../src/app/robots';
+import Breadcrumbs from '../src/components/Breadcrumbs';
 import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
 import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex';
-import { getPostBySlug, getPosts, parsePost } from '../src/lib/blog';
+import { getAllPosts, getPostBySlug, getPosts, parsePost } from '../src/lib/blog';
 import { brandSlug, modelPath, modelSlug } from '../src/lib/catalog';
 import { getModelBySlugs } from '../src/lib/models';
 import { categoryIsIndexable, previousPricesLinkText, priceAnchor, priceMonthLinks } from '../src/lib/blog-seo';
@@ -14,6 +15,7 @@ import { crumbSchema } from '../src/lib/blog-proposal';
 import {
   articleCrumbs,
   blogPath,
+  categoryPageExists,
   loadIndex,
   modelsInPost,
   postsAboutModel,
@@ -377,4 +379,54 @@ describe('propuesta de blog', () => {
       true
     );
   });
+
+  it('no enlaza una categoría cuya página no existe', () => {
+    const live = getPosts();
+    const index = loadIndex();
+    assert.ok(index);
+    const indexHtml = renderToStaticMarkup(createElement(ProposalIndexBody, { view: index }));
+    for (const href of categoryHrefs(indexHtml)) {
+      const slug = href.slice('/blog/categoria/'.length).split('/')[0];
+      assert.equal(categoryPageExists(slug, live), true, href);
+      assert.notEqual(loadIndex(slug), null, href);
+    }
+
+    for (const post of getAllPosts()) {
+      const path = blogPath({ slug: post.slug });
+      const html = renderToStaticMarkup(
+        createElement(ProposalArticleBody, { view: presentArticle(post), path })
+      );
+      const crumbs = articleCrumbs(post, path);
+      const crumbHtml = renderToStaticMarkup(createElement(Breadcrumbs, { items: crumbs }));
+      const schema = JSON.stringify(crumbSchema(crumbs));
+      for (const href of [...categoryHrefs(html), ...categoryHrefs(crumbHtml)]) {
+        const slug = href.slice('/blog/categoria/'.length).split('/')[0];
+        assert.equal(categoryPageExists(slug, live), true, `${post.slug} ${href}`);
+        assert.notEqual(loadIndex(slug), null, href);
+      }
+      for (const match of schema.matchAll(/\/blog\/categoria\/([a-z0-9-]+)/g)) {
+        assert.equal(categoryPageExists(match[1], live), true, `${post.slug} ${match[0]}`);
+      }
+    }
+
+    const scheduled = getAllPosts().find((post) => post.slug === 'haval-jolion-hev-vs-chery-tiggo-4-pro');
+    assert.ok(scheduled);
+    const path = blogPath({ slug: scheduled.slug });
+    const html = renderToStaticMarkup(
+      createElement(ProposalArticleBody, { view: presentArticle(scheduled), path })
+    );
+    assert.match(html, />Comparativas</);
+    assert.doesNotMatch(html, /href="\/blog\/categoria\/comparativas"/);
+    const crumbs = articleCrumbs(scheduled, path);
+    assert.equal(crumbs[2]?.name, 'Comparativas');
+    assert.equal(crumbs[2]?.href, undefined);
+    assert.equal(JSON.stringify(crumbSchema(crumbs)).includes('/blog/categoria/comparativas'), false);
+    const published = getPosts(Date.parse('2026-12-17T14:00:00-03:00'));
+    assert.equal(loadIndex('comparativas', undefined, Date.parse('2026-12-17T14:00:00-03:00')) != null, true);
+    assert.equal(articleCrumbs(scheduled, path, published)[2]?.href, '/blog/categoria/comparativas');
+  });
 });
+
+function categoryHrefs(html: string): string[] {
+  return [...html.matchAll(/href="(\/blog\/categoria\/[^"]+)"/g)].map((match) => match[1]);
+}

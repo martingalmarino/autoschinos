@@ -153,6 +153,11 @@ export function seriesOf(post: BlogPost): SeriesChip | undefined {
   return { id, label: SERIES_LABEL[id] };
 }
 
+/** La página de categoría responde 200 cuando hay al menos una nota ya publicada. */
+export function categoryPageExists(slug: string, posts: BlogPost[] = getPosts()): boolean {
+  return posts.some((post) => slugify(post.category) === slug);
+}
+
 export function categoryFacets(posts: BlogPost[]): CategoryFacet[] {
   const order = ['novedades', 'lanzamientos', 'precios'];
   const map = new Map<string, CategoryFacet>();
@@ -378,20 +383,21 @@ export function indexCrumbs(view: Pick<IndexView, 'category'>): BreadcrumbItem[]
     { name: 'Blog', href: blogPath() },
   ];
   if (view.category) {
-    items.push({
-      name: view.category.name,
-      href: blogPath({ category: view.category.slug }),
-    });
+    const item: BreadcrumbItem = { name: view.category.name };
+    if (categoryPageExists(view.category.slug)) item.href = blogPath({ category: view.category.slug });
+    items.push(item);
   }
   return items;
 }
 
-export function articleCrumbs(post: BlogPost, path: string): BreadcrumbItem[] {
+export function articleCrumbs(post: BlogPost, path: string, posts: BlogPost[] = getPosts()): BreadcrumbItem[] {
   const category = slugify(post.category);
+  const categoryItem: BreadcrumbItem = { name: post.category };
+  if (categoryPageExists(category, posts)) categoryItem.href = blogPath({ category });
   return [
     { name: 'Inicio', href: '/' },
     { name: 'Blog', href: blogPath() },
-    { name: post.category, href: blogPath({ category }) },
+    categoryItem,
     { name: post.title, href: path },
   ];
 }

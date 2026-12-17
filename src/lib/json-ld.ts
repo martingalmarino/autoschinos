@@ -44,7 +44,7 @@ export function websiteJsonLd() {
 }
 
 export function breadcrumbJsonLd(
-  items: { name: string; path: string }[]
+  items: { name: string; path?: string }[]
 ) {
   return {
     '@context': 'https://schema.org',
@@ -53,7 +53,7 @@ export function breadcrumbJsonLd(
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: absoluteUrl(item.path),
+      ...(item.path ? { item: absoluteUrl(item.path) } : {}),
     })),
   };
 }

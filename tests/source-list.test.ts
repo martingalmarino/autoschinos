@@ -127,14 +127,18 @@ describe('lista de fuentes plegable', () => {
   it('muestra Fuentes (N), abre hasta 5 y deja todos los href en el HTML', () => {
     for (const count of [1, 5]) {
       const urls = Array.from({ length: count }, (_, index) => `https://example.com/fuente-${index}`);
-      const html = renderToStaticMarkup(createElement(SourceList, { count }, linkList(urls)));
+      const html = renderToStaticMarkup(
+        createElement(SourceList, { count, children: linkList(urls) })
+      );
       assertSummary(html, count);
       assertStartsOpen(html, true);
       assert.deepEqual(hrefsIn(sourceListHtml(html)), urls);
     }
 
     const urls = Array.from({ length: 6 }, (_, index) => `https://example.com/fuente-${index}`);
-    const html = renderToStaticMarkup(createElement(SourceList, { count: 6 }, linkList(urls)));
+    const html = renderToStaticMarkup(
+      createElement(SourceList, { count: 6, children: linkList(urls) })
+    );
     assertSummary(html, 6);
     assertStartsOpen(html, false);
     assert.deepEqual(hrefsIn(sourceListHtml(html)), urls);
@@ -171,7 +175,7 @@ describe('lista de fuentes plegable', () => {
     }
 
     for (const count of [5, 6]) {
-      const post = { ...diciembre, sources: diciembre.sources.slice(0, count) };
+      const post: BlogPost = { ...diciembre, sources: diciembre.sources.slice(0, count) };
       const html = renderPost(post);
       assertSummary(html, count);
       assertStartsOpen(html, count <= 5);

@@ -38,7 +38,8 @@ describe('displayName', () => {
   it('exige un corte de palabra y no recorta un alias ni la marca en el medio', () => {
     assert.equal(displayName('ORA', 'ORANGE Cat'), 'ORA ORANGE Cat');
     assert.equal(displayName('Geely', 'Géely Atlas'), 'Géely Atlas');
-    assert.equal(displayName('MG', 'New MG 3'), 'MG New MG 3');
+    assert.equal(displayName('MG', 'New MG 3'), 'MG 3 (New MG 3)');
+    assert.equal(displayName('MG', 'New MG ZS'), 'MG ZS (New MG ZS)');
     assert.equal(displayName('Great Wall', 'GWM Poer'), 'Great Wall GWM Poer');
     assert.equal(displayName('Great Wall', 'Poer Luxury'), 'Great Wall Poer Luxury');
   });
@@ -94,6 +95,12 @@ describe('displayName', () => {
       .filter((model) => displayName(model.brand, model.nombre) !== `${model.brand} ${model.nombre}`)
       .map((model) => model.id)
       .sort();
-    assert.deepEqual(changed, ['mg-4-2025', 'mg-cyberster-2025', 'ora-3-2025']);
+    assert.deepEqual(changed, [
+      'mg-3-2025',
+      'mg-4-2025',
+      'mg-cyberster-2025',
+      'mg-zs-2025',
+      'ora-3-2025',
+    ]);
   });
 });

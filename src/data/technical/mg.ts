@@ -1,3 +1,4 @@
+import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion, SIN_TANQUE } from './helpers';
 
 const mg3 = fuente(
@@ -25,7 +26,19 @@ const cyber = fuente(
   'mgargentina.ar devolvió 403. No se extrajeron potencia ni tiempos de carga.'
 );
 
+const mgWeb = fuente(
+  'mg-oficial',
+  'MG Motor Argentina',
+  'https://www.mgargentina.ar/',
+  'primaria',
+  'Consultado el 16/12/2026',
+  'Precios desde, en dólares.',
+  CONSULTA_FECHA_DIC
+);
+
 const condiciones = 'Sin condiciones comerciales completas. No es un presupuesto cerrado.';
+const mgDesde =
+  'Consultado el 16 de diciembre de 2026. Precio desde, en dólares.';
 
 export const mgSheets = [
   ficha({
@@ -33,7 +46,7 @@ export const mgSheets = [
     cobertura: 'integrada',
     correspondencia:
       'La ficha local encontrada es Luxury naftera de 2026, no una confirmación MY2025 ni un híbrido. 114 HP y CVT. El diagrama de medidas se descarta frente a la tabla.',
-    fuentes: [mg3, zs],
+    fuentes: [mg3, zs, mgWeb],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.498 cm³', 'mg3-ice'),
@@ -75,6 +88,15 @@ export const mgSheets = [
         fuenteId: 'mg-zs-prensa',
         estado: 'prensa-sin-condiciones',
       }),
+      precio({
+        version: 'Versión de entrada',
+        lista: 21900,
+        fechaLista: 'no explicitada',
+        vigencia: mgDesde,
+        exclusiones: mgDesde,
+        fuenteId: 'mg-oficial',
+        estado: 'observado-sin-vencimiento',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -82,7 +104,7 @@ export const mgSheets = [
       combustible: 'Nafta',
       transmision: 'CVT',
       precio:
-        'Prensa del 2/10/2026: MG3 ICE USD 21.900. Sin condiciones completas; no es un presupuesto cerrado.',
+        'USD 21.900 desde, sitio oficial de MG Motor Argentina consultado el 16/12/2026.',
       especificaciones: {
         motor: '1.498 cm³ (Luxury ICE 2026)',
         potencia: '114 HP',
@@ -104,7 +126,7 @@ export const mgSheets = [
     cobertura: 'integrada',
     correspondencia:
       'No hay PDF argentino cerrado de las versiones nafteras. La prensa del 2/10/2026 separa Comfort ICE 1.5/114 CV y Luxury ICE 1.5T/168 CV/275 Nm. No se usa el PDF del ZS Hybrid+ ni se mantienen 118 HP, tanque de 48 L ni un solo motor.',
-    fuentes: [zs],
+    fuentes: [zs, mgWeb],
     secciones: [
       seccion('motor', 'Motores', [
         hecho('Comfort ICE', '1.5, 114 CV', 'mg-zs-prensa'),
@@ -133,6 +155,15 @@ export const mgSheets = [
         fuenteId: 'mg-zs-prensa',
         estado: 'prensa-sin-condiciones',
       }),
+      precio({
+        version: 'Versión de entrada',
+        lista: 24900,
+        fechaLista: 'no explicitada',
+        vigencia: mgDesde,
+        exclusiones: mgDesde,
+        fuenteId: 'mg-oficial',
+        estado: 'observado-sin-vencimiento',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -140,7 +171,7 @@ export const mgSheets = [
       combustible: 'Nafta',
       transmision: 'Sin confirmar',
       precio:
-        'Prensa del 2/10/2026: Comfort ICE USD 23.900 y Luxury ICE USD 25.900. Sin condiciones completas.',
+        'USD 24.900 desde, sitio oficial de MG Motor Argentina consultado el 16/12/2026.',
       especificaciones: {
         motor: 'Comfort 1.5 o Luxury 1.5T, según versión',
         potencia: '114 CV Comfort / 168 CV Luxury',
@@ -193,7 +224,7 @@ export const mgSheets = [
     cobertura: 'integrada',
     correspondencia:
       'PDF local GT AWD de concesionario: 375 kW, 725 Nm, batería de 77 kWh, 446 km WLTP y 0–100 en 3,7 s. Se retiran 536 HP, 500 km y 3,2 s. No hay tiempos de carga extraídos.',
-    fuentes: [cyber],
+    fuentes: [cyber, mgWeb],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Potencia', '375 kW', 'mg-cyber'),
@@ -227,13 +258,24 @@ export const mgSheets = [
     ],
     conflictos: [],
     pendientes: ['Potencia de carga y tiempos. El sitio del importador no pudo usarse (403).'],
-    precios: [],
+    precios: [
+      precio({
+        version: 'Versión de entrada',
+        lista: 130000,
+        fechaLista: 'no explicitada',
+        vigencia: mgDesde,
+        exclusiones: mgDesde,
+        fuenteId: 'mg-oficial',
+        estado: 'observado-sin-vencimiento',
+      }),
+    ],
     public: basePublic({
       descripcion:
         'Roadster eléctrico GT de tracción integral: 375 kW, batería de 77 kWh, 446 km WLTP y 0 a 100 km/h en 3,7 segundos.',
       combustible: '100% Eléctrico',
       transmision: 'AWD',
-      precio: 'Consultar precio.',
+      precio:
+        'USD 130.000 desde, sitio oficial de MG Motor Argentina consultado el 16/12/2026.',
       especificaciones: {
         motor: 'Eléctrico, GT AWD',
         potencia: '375 kW',

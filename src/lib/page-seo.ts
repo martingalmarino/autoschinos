@@ -3,34 +3,31 @@ import { modelEditorial } from '@/data/editorial/models';
 import type { CarModel } from '@/lib/catalog';
 import { brandSlug, modelPath } from '@/lib/catalog';
 import { displayName } from '@/lib/display-name';
-import { SITE_NAME } from '@/lib/site';
 import type { PublicProfile } from '@/lib/technical/editorial';
 
-/** El title visible incluye " | autoschinos.ar". El texto de la ficha entra en lo que falta. */
-export const FICHA_TITLE_LIMIT = 65;
+const NO_PRICE_TAIL = ': ficha técnica, versiones y medidas';
 
-const TITLE_SUFFIX = ` | ${SITE_NAME}`;
+function listedAmount(amount: string): number | undefined {
+  const match = amount.match(/(?:USD|ARS)\s+([\d.]+)/);
+  if (!match) return undefined;
+  const value = Number(match[1].replace(/\./g, ''));
+  return Number.isFinite(value) ? value : undefined;
+}
 
-const TITLE_TAILS = [
-  ' en Argentina: precio, versiones y ficha técnica',
-  ' en Argentina: precio y ficha técnica',
-  ': precio, versiones y ficha técnica',
-  ': precio y ficha técnica',
-  ' en Argentina',
-];
-
-export function fichaTitle(brand: string, nombre: string): string {
+/** Title de la ficha, sin el sufijo « | autoschinos.ar» que agrega el layout. */
+export function fichaTitle(
+  brand: string,
+  nombre: string,
+  prices: { amount: string }[] = []
+): string {
   const head = displayName(brand, nombre);
-  const budget = FICHA_TITLE_LIMIT - TITLE_SUFFIX.length;
-  for (const tail of TITLE_TAILS) {
-    const title = `${head}${tail}`;
-    if (title.length <= budget) return title;
-  }
-  if (head.length <= budget) return head;
-  const words = head.split(' ');
-  while (words.length > 1 && words.join(' ').length > budget) words.pop();
-  const trimmed = words.join(' ');
-  return trimmed.length <= budget ? trimmed : trimmed.slice(0, budget).trim();
+  const amounts = prices
+    .map((price) => listedAmount(price.amount))
+    .filter((value): value is number => value != null);
+  if (!amounts.length) return `${head}${NO_PRICE_TAIL}`;
+  const figure = new Intl.NumberFormat('es-AR').format(Math.min(...amounts));
+  if (prices.length > 1) return `${head}: desde US$ ${figure} y ficha técnica`;
+  return `${head}: precio US$ ${figure} y ficha técnica`;
 }
 
 /** Next escribe este string tal cual en meta robots y no agrega googlebot. */
@@ -48,7 +45,7 @@ export function modelPageSeo(
 ): { title: string; description: string } {
   const custom = modelEditorial[model.id];
   const year = profile.anio ? ` ${profile.anio}` : '';
-  const title = custom?.title?.trim() || fichaTitle(model.brand, model.nombre);
+  const title = custom?.title?.trim() || fichaTitle(model.brand, model.nombre, profile.precios);
   const description =
     custom?.description?.trim() ||
     [`${displayName(model.brand, model.nombre)}${year} en Argentina.`, profile.descripcion].filter(Boolean).join(' ');

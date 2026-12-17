@@ -20,10 +20,9 @@ import {
   modelPath,
   type CarModel,
 } from '../src/lib/models';
-import { FICHA_TITLE_LIMIT, fichaTitle, modelCrumbs, modelPageSeo } from '../src/lib/page-seo';
+import { fichaTitle, modelCrumbs, modelPageSeo } from '../src/lib/page-seo';
 import { priceMismatches } from '../src/lib/price-agreement';
 import { publicProfile } from '../src/lib/technical/editorial';
-import { SITE_NAME } from '../src/lib/site';
 
 function byId(id: string): CarModel {
   const model = getAllModels().find((item) => item.id === id);
@@ -40,21 +39,21 @@ function hrefs(html: string): string[] {
 }
 
 describe('title de la ficha', () => {
-  it('arma el title con el sufijo dentro de 65 caracteres y respeta uno propio', () => {
-    const suffix = ` | ${SITE_NAME}`;
+  it('arma el title con la plantilla de precio o de ficha y respeta uno propio', () => {
     for (const model of getAllModels()) {
-      const title = fichaTitle(model.brand, model.nombre);
+      const profile = publicProfile(model, getSheet(model.id));
+      const title = fichaTitle(model.brand, model.nombre, profile.precios);
       assert.ok(title.startsWith(model.brand), model.id);
       assert.match(title, / /);
-      assert.ok(title.length + suffix.length <= FICHA_TITLE_LIMIT, `${model.id}: ${title}${suffix}`);
-      const seo = modelPageSeo(model, publicProfile(model, getSheet(model.id)));
+      const seo = modelPageSeo(model, profile);
       const custom = modelEditorial[model.id]?.title?.trim();
       assert.equal(seo.title, custom || title, model.id);
     }
 
-    const h6 = fichaTitle('Haval', 'H6');
+    const h6Model = byId('haval-h6-2025');
+    const h6 = fichaTitle('Haval', 'H6', publicProfile(h6Model, getSheet(h6Model.id)).precios);
     assert.match(h6, /Haval H6/);
-    assert.match(h6, /precio/);
+    assert.match(h6, /precio US\$|desde US\$/);
     assert.match(h6, /ficha técnica/);
 
     const jolion = byId('haval-jolion-2025');

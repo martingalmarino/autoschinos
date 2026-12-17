@@ -96,7 +96,18 @@ function rowMatches(model: CarModel, rowModel: string, catalog: CarModel[]): boo
   if (exactModel(model, rowModel)) return true;
   if (catalog.some((item) => exactModel(item, rowModel))) return false;
   const prefixed = catalog.filter((item) => prefixModel(item, rowModel));
-  return prefixed.length === 1 && prefixed[0]?.id === model.id;
+  if (prefixed.length > 0) return prefixed.length === 1 && prefixed[0]?.id === model.id;
+  const row = fold(rowModel);
+  const extended = catalog.filter((item) => {
+    const name = fold(item.nombre);
+    if (!name || !row.startsWith(`${name} `)) return false;
+    const blocked = catalog.some((other) => {
+      const otherName = fold(other.nombre);
+      return other.id !== item.id && otherName.startsWith(`${name} `);
+    });
+    return !blocked;
+  });
+  return extended.length === 1 && extended[0]?.id === model.id;
 }
 
 function sameVersion(priceVersion: string, row: ListedPrice): boolean {

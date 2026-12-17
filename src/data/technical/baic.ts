@@ -1,4 +1,6 @@
-import { anioDe, basePublic, ficha, fuente, hecho, PEND, seccion } from './helpers';
+import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
+import type { PriceQuote } from '@/lib/technical/types';
+import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
 const centro = fuente(
   'baic-centro',
@@ -72,8 +74,29 @@ const x35 = fuente(
   'Luxury 1.5T CVT.'
 );
 
+const autocosmos = fuente(
+  'baic-autocosmos',
+  'Catálogo de Autocosmos',
+  'https://www.autocosmos.com.ar/catalogo/vigente/baic',
+  'secundaria',
+  'Consultado el 16/12/2026',
+  'Precios de lista en dólares del catálogo vigente de BAIC.',
+  CONSULTA_FECHA_DIC
+);
+
+function listaBaic(version: string, monto: number, desde = false): PriceQuote {
+  return precio({
+    version,
+    lista: monto,
+    fechaLista: '16/12/2026',
+    vigencia: 'Catálogo de Autocosmos consultado el 16/12/2026.',
+    exclusiones: desde ? 'Lista (desde). Precios de lista en dólares.' : 'Precio de lista en dólares.',
+    fuenteId: 'baic-autocosmos',
+    estado: 'lista-fechada',
+  });
+}
+
 const anioBaic = anioDe('folleto argentino de ruta julio 2025; el año-modelo no queda certificado por la etiqueta del catálogo');
-const sinPrecio = 'Consultar precio. No hay lista primaria fechada y consistente para BAIC.';
 
 export const baicSheets = [
   ficha({
@@ -81,7 +104,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El folleto es X55 II Luxury 1.5T. La potencia no se unifica: el texto comercial dice 183 HP y la tabla 138 kW a 5.500 rpm. No se “corrige” a 188 HP. Los airbags también contradicen 6 y 8.',
-    fuentes: [x55, centro],
+    fuentes: [x55, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Código y cilindrada', 'A156T2H, 1.498 cm³', 'baic-x55'),
@@ -116,13 +139,14 @@ export const baicSheets = [
       'Peso no confirmado en el extracto (se retira el valor aproximado de 1.580 kg).',
       'Garantía específica de esta variante, sin copiar una fórmula institucional única.',
     ],
-    precios: [],
+    precios: [listaBaic('Luxury', 36900), listaBaic('HEV', 36900)],
     public: basePublic({
       descripcion:
         'SUV 1.5 turbo con DCT de 7 marchas y tracción delantera.',
       combustible: 'Nafta',
       transmision: 'DCT 7',
-      precio: sinPrecio,
+      precio:
+        'USD 36.900 — Luxury y HEV, precio de lista del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: '1.498 cm³ A156T2H',
         potencia: 'Sin cifra única',
@@ -143,7 +167,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El X55 Plus documentado es 1.5T con DCT de 7 marchas y tracción delantera. No es CVT ni 174 HP. El tanque del folleto es 60 L.',
-    fuentes: [x55p, centro],
+    fuentes: [x55p, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Motor', '1.5T A156T2H', 'baic-x55-plus'),
@@ -177,13 +201,14 @@ export const baicSheets = [
     ],
     conflictos: [],
     pendientes: ['Garantía específica de la variante, no tomada del slogan institucional.'],
-    precios: [],
+    precios: [listaBaic('1.5T', 42500, true)],
     public: basePublic({
       descripcion:
         'SUV 1.5 turbo con doble embrague de 7 marchas y 185 HP.',
       combustible: 'Nafta',
       transmision: 'DCT 7',
-      precio: sinPrecio,
+      precio:
+        'USD 42.500 — 1.5T, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: '1.5T A156T2H',
         potencia: '185 HP',
@@ -204,7 +229,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El brochure argentino del BJ30 4x4 es híbrido HEV con transmisión DHT y tracción AWD. No es el naftero con automática de 8 marchas publicado antes. La cifra térmica “116” no tiene unidad identificada y no se le asigna una.',
-    fuentes: [bj30, centro],
+    fuentes: [bj30, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Tipo', 'Híbrido HEV: nafta más batería', 'baic-bj30'),
@@ -241,14 +266,15 @@ export const baicSheets = [
       'Capacidad de batería.',
       'Garantía específica de la variante.',
     ],
-    precios: [],
+    precios: [listaBaic('1.5T 4x2', 35800), listaBaic('1.5T 4x4', 42499)],
     public: basePublic({
       descripcion:
         'SUV híbrido BJ30 4x4 con caja DHT y tracción integral.',
       combustible: 'Híbrido (HEV)',
       transmision: 'DHT',
       categoria: 'SUV híbrido',
-      precio: sinPrecio,
+      precio:
+        'USD 35.800 el 1.5T 4x2 y USD 42.499 el 1.5T 4x4, precio de lista del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: 'HEV nafta + batería (BJ30 4x4)',
         potencia: '404 HP y 685 Nm combinados; eléctricos 174 HP y 74 HP',
@@ -271,7 +297,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El PDF corresponde a BJ40 PLUS, no a otra generación, Pro o BJ40 genérico. Trae doble airbag frontal: no respalda los 7 airbags que figuraban. La potencia del folleto es 221 HP.',
-    fuentes: [bj40, centro],
+    fuentes: [bj40, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Motor', '2.0 turbo', 'baic-bj40'),
@@ -308,13 +334,14 @@ export const baicSheets = [
       'Cámara 360° y asistente de pendiente no están en este extracto.',
       'Garantía específica.',
     ],
-    precios: [],
+    precios: [listaBaic('Pro', 54500, true), listaBaic('2.0T Plus', 63900, true)],
     public: basePublic({
       descripcion:
         'BJ40 PLUS: motor 2.0 turbo de 221 HP y tracción 2WD o 4WD seleccionable.',
       combustible: 'Nafta',
       transmision: '2WD/4WD seleccionable',
-      precio: sinPrecio,
+      precio:
+        'USD 54.500 el Pro y USD 63.900 el 2.0T Plus, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: '2.0 turbo (BJ40 PLUS)',
         potencia: '221 HP',
@@ -336,7 +363,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'Flagship 2.0T mild hybrid 48 V, 263 HP, AT8 y tracción seleccionable. La suspensión del folleto es doble brazo y multibrazo: no se mantiene la suspensión neumática publicada. El tanque es 85 L.',
-    fuentes: [bj60, centro],
+    fuentes: [bj60, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Motor', '2.0 turbo mild hybrid 48 V', 'baic-bj60'),
@@ -375,13 +402,14 @@ export const baicSheets = [
       'Bloqueos de diferencial: no están en el extracto y se retiran.',
       'Garantía específica.',
     ],
-    precios: [],
+    precios: [listaBaic('2.0L', 78599, true)],
     public: basePublic({
       descripcion:
         'SUV grande: motor 2.0 turbo mild hybrid de 48 V, 263 HP, caja automática de 8 marchas y siete plazas.',
       combustible: 'Nafta (mild hybrid 48 V)',
       transmision: 'AT8, 2WD/4WD seleccionable',
-      precio: sinPrecio,
+      precio:
+        'USD 78.599 — 2.0L, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: '2.0 turbo mild hybrid 48 V',
         potencia: '263 HP',
@@ -404,7 +432,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'Eléctrico con batería CATL ternaria de 49,6 kWh y 416 km NEDC. Se retira la batería de 60 kWh. En la carga se prioriza la tabla del PDF, no el texto comercial de 6 horas.',
-    fuentes: [eu5, centro],
+    fuentes: [eu5, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Potencia', '120 kW / 163 HP', 'baic-eu5'),
@@ -443,13 +471,14 @@ export const baicSheets = [
       'El texto comercial habla de 6 horas de carga y la tabla publica otros tiempos. Se muestra la tabla.',
     ],
     pendientes: ['Tipo de conector y potencias AC/DC en kW no salieron del extracto.'],
-    precios: [],
+    precios: [listaBaic('163HP', 28900, true)],
     public: basePublic({
       descripcion:
         'Sedán eléctrico: 120 kW, batería de 49,6 kWh y 416 km NEDC.',
       combustible: '100% Eléctrico',
       transmision: 'Una marcha',
-      precio: sinPrecio,
+      precio:
+        'USD 28.900 — 163HP, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: 'Eléctrico',
         potencia: '120 kW / 163 HP',
@@ -472,7 +501,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'U5 Plus Honor: 1.499 cm³, 111 HP y CVT delantera. La cantidad de airbags queda en conflicto entre la tabla y el texto comercial.',
-    fuentes: [u5, centro],
+    fuentes: [u5, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.499 cm³', 'baic-u5'),
@@ -508,13 +537,14 @@ export const baicSheets = [
       'Airbags: la tabla indica frontales y laterales; el texto comercial dice 6. No se elige una cantidad.',
     ],
     pendientes: ['Garantía específica.'],
-    precios: [],
+    precios: [listaBaic('1.5T', 25600, true)],
     public: basePublic({
       descripcion:
         'Sedán 1.5 de 111 HP con CVT.',
       combustible: 'Nafta',
       transmision: 'CVT',
-      precio: sinPrecio,
+      precio:
+        'USD 25.600 — 1.5T, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: '1.499 cm³',
         potencia: '111 HP',
@@ -536,7 +566,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'Luxury 1.5T CVT. La potencia de tabla “110(100)” está mal rotulada y no se publica como HP. Se retiran los 116 HP aproximados.',
-    fuentes: [x35, centro],
+    fuentes: [x35, centro, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.499 cm³ turbo', 'baic-x35'),
@@ -571,13 +601,14 @@ export const baicSheets = [
       'La tabla de potencia dice “110(100)” sin un rótulo utilizable. No se traduce a HP.',
     ],
     pendientes: ['Potencia en una unidad explícita.', 'Garantía específica.'],
-    precios: [],
+    precios: [listaBaic('1.5 Luxury Aut', 28200, true)],
     public: basePublic({
       descripcion:
         'SUV chico Luxury con motor 1.5 turbo, CVT, dos airbags y tanque de 46 litros.',
       combustible: 'Nafta',
       transmision: 'CVT',
-      precio: sinPrecio,
+      precio:
+        'USD 28.200 — 1.5 Luxury Aut, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: '1.499 cm³ turbo',
         potencia: 'Sin cifra única',

@@ -73,7 +73,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.ok(jolion && song && tiggo);
 
     const jolionMeta = await modelMetadata({ params: Promise.resolve({ brand: 'haval', model: 'jolion' }) });
-    assert.equal(jolionMeta.title, 'Haval Jolion: versiones, ficha técnica y precio');
+    assert.equal(jolionMeta.title, 'Haval Jolion: ficha técnica, versiones y medidas');
     assert.equal(
       jolionMeta.description,
       'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas, medidas y diferencias con el Jolion HEV y el Jolion PRO HEV.'
@@ -82,13 +82,13 @@ describe('textos de fichas, marcas y home', () => {
     const songMeta = await modelMetadata({
       params: Promise.resolve({ brand: 'byd', model: 'song-pro-dm-i' }),
     });
-    assert.equal(songMeta.title, 'BYD Song Pro DM-i: versiones, medidas y precio');
+    assert.equal(songMeta.title, 'BYD Song Pro DM-i: desde US$ 35.490 y ficha técnica');
     assert.match(String(songMeta.description), /GL y GS/);
 
     const tiggoMeta = await modelMetadata({
       params: Promise.resolve({ brand: 'chery', model: 'tiggo-2-pro' }),
     });
-    assert.equal(tiggoMeta.title, 'Chery Tiggo 2 Pro: precio y ficha técnica');
+    assert.equal(tiggoMeta.title, 'Chery Tiggo 2 Pro: desde US$ 23.000 y ficha técnica');
     assert.equal(modelEditorial[tiggo.id], undefined);
 
     assert.equal(
@@ -107,9 +107,8 @@ describe('textos de fichas, marcas y home', () => {
 
     const jolionHtml = renderToStaticMarkup(createElement(ModelDetail, { model: jolion }));
     assert.match(jolionHtml, /Versiones del Haval Jolion/);
-    assert.match(jolionHtml, /28\.990/);
-    assert.match(jolionHtml, /32\.990/);
-    assert.match(jolionHtml, /30\.990/);
+    assert.doesNotMatch(jolionHtml, /28\.990|32\.990|30\.990/);
+    assert.doesNotMatch(jolionHtml, /Precio del Haval Jolion/);
     assert.match(jolionHtml, /href="\/marcas\/haval\/jolion-pro-hev"/);
     assert.match(jolionHtml, /Modelos parecidos/);
     assert.doesNotMatch(jolionHtml, />https?:\/\//);

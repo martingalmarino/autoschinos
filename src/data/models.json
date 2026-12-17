@@ -1995,5 +1995,86 @@
         "caracteristicas": ["4WD con 600 CV combinados", "Batería de 43,24 kWh en 4WD"]
       }
     ]
+  },
+  "Kaiyi": {
+    "marca": "Kaiyi",
+    "modelos": [
+      {
+        "id": "kaiyi-x3-2026",
+        "nombre": "X3",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "CVT",
+        "precio": "",
+        "imagen": "/images/models/kaiyi/kaiyi-x3-2026.jpg",
+        "descripcion": "SUV naftero de cinco plazas, con motor 1.5 y caja CVT.",
+        "especificaciones": {
+          "motor": "1.5 naftero",
+          "potencia": "114 HP",
+          "traccion": "",
+          "capacidad_tanque": "51 L",
+          "peso": ""
+        },
+        "caracteristicas": ["Doble airbag delantero, ESP y cámara de retroceso"]
+      },
+      {
+        "id": "kaiyi-x3-pro-2026",
+        "nombre": "X3 Pro",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "CVT",
+        "precio": "",
+        "imagen": "/images/models/kaiyi/kaiyi-x3-pro-2026.jpg",
+        "descripcion": "SUV naftero de cinco plazas, con motor 1.5 turbo y caja CVT.",
+        "especificaciones": {
+          "motor": "1.5 turbo",
+          "potencia": "145 HP",
+          "traccion": "",
+          "capacidad_tanque": "51 L",
+          "peso": ""
+        },
+        "caracteristicas": ["Techo panorámico, cámara 360° y llantas de 18 pulgadas"]
+      },
+      {
+        "id": "kaiyi-x7-pro-2026",
+        "nombre": "X7 Pro",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Nafta",
+        "transmision": "DCT de 7 marchas",
+        "precio": "",
+        "imagen": "/images/models/kaiyi/kaiyi-x7-pro-2026.jpg",
+        "descripcion": "SUV naftero de siete plazas, con motor 2.0 turbo, caja DCT y tracción delantera.",
+        "especificaciones": {
+          "motor": "2.0 turbo",
+          "potencia": "234 HP",
+          "traccion": "Delantera",
+          "capacidad_tanque": "60 L",
+          "peso": ""
+        },
+        "caracteristicas": ["Siete plazas, pantalla de 14,6 pulgadas y cámara 360°"]
+      },
+      {
+        "id": "kaiyi-x7-hybrid-2026",
+        "nombre": "X7 Hybrid",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "DHT",
+        "precio": "",
+        "imagen": "/images/models/kaiyi/kaiyi-x7-hybrid-2026.jpg",
+        "descripcion": "SUV híbrido enchufable de siete plazas, con tracción delantera y caja DHT.",
+        "especificaciones": {
+          "motor": "1.5 turbo e híbrido enchufable",
+          "potencia": "154 HP el naftero y 201 HP el eléctrico",
+          "traccion": "Delantera",
+          "capacidad_tanque": "60 L",
+          "peso": ""
+        },
+        "caracteristicas": ["Hasta 80 km WLTC en modo eléctrico y batería de 18,67 kWh"]
+      }
+    ]
   }
 }

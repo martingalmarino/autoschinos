@@ -12,6 +12,7 @@ const LOGO_FILES = new Set([
   'haval',
   'jac',
   'jetour',
+  'kaiyi',
   'lifan',
   'mg',
   'omoda',
@@ -20,6 +21,7 @@ const LOGO_FILES = new Set([
 
 const BRAND_LOGO_CREDIT: Record<string, string> = {
   jetour: 'Imagen: Jetour',
+  kaiyi: 'Imagen: Kaiyi Argentina',
   omoda: 'Imagen: OMODA',
   soueast: 'Imagen: SOUEAST Argentina',
 };

@@ -29,6 +29,8 @@ export const brandDescriptions: Record<string, string> = {
     'Omoda es una de las dos marcas de Chery Omoda&Jaecoo Argentina S.A.U., filial directa del Grupo Chery. Comparte empresa y red con Jaecoo. En el sitio oficial, la línea con modelos es la de Omoda: el O5, el E5 y el O7.',
   jetour:
     'Jetour se comercializa en Argentina por Lifcar S.A. La gama incluye SUV nafteros e híbridos enchufables, con precios sugeridos publicados por la marca.',
+  kaiyi:
+    'Kaiyi se comercializa en Argentina con el Grupo Empresario Prieto. La gama oficial son los SUV X3, X3 Pro, X7 Pro y X7 Hybrid.',
 };
 
 export function getBrandDescription(brandSlug: string, displayName: string): string {

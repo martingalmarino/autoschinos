@@ -9,7 +9,18 @@ export const BLOG_INDEX_TITLE =
 export const BLOG_INDEX_H1 = 'Blog de autos chinos en Argentina';
 
 export const BLOG_INDEX_INTRO =
-  'Lanzamientos, precios y novedades de las marcas que se venden en el país.';
+  'Lanzamientos, precios por marca y versión y novedades de los autos chinos que se venden en Argentina.';
+
+const CATEGORY_INTROS: Record<string, string> = {
+  lanzamientos:
+    'Lanzamientos de autos chinos en Argentina: versiones, equipamiento y precios.',
+  novedades:
+    'Acuerdos, llegadas de marcas y cambios en la oferta de autos chinos en Argentina.',
+};
+
+export function categoryIntro(slug: string, name: string): string {
+  return CATEGORY_INTROS[slug] ?? `Notas de ${name.toLowerCase()} sobre autos chinos en Argentina.`;
+}
 
 export interface BlogCategory {
   slug: string;

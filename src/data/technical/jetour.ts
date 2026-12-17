@@ -505,11 +505,7 @@ export const jetourSheets: ModelSheet[] = [
       'La ficha delantera anota 26,7 en la batería sin imprimir la unidad.',
     ],
     precios: [
-      lista(
-        'T2 Híbrido',
-        66500,
-        'La lista usa ese nombre y no distingue la versión delantera de la 4WD.'
-      ),
+      lista('T2 Híbrido', 66500),
     ],
     public: basePublic({
       descripcion:

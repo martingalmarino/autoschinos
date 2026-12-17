@@ -161,10 +161,9 @@ export default function ModelDetail({ model }: ModelDetailProps) {
       {rivals.length >= 2 && (
         <section className="py-16 bg-gray-50" aria-labelledby="comparar-con">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 id="comparar-con" className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+            <h2 id="comparar-con" className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
               Comparar con
             </h2>
-            <p className="text-gray-600 mb-6">Otros modelos del mismo segmento.</p>
             <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {rivals.map((item) => (
                 <li key={item.id}>
@@ -207,10 +206,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
 
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">¿Te interesa este modelo?</h2>
-          <p className="text-lg text-gray-600 mb-8">
-            Seguí explorando {model.brand} o volvé al catálogo completo
-          </p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">¿Te interesa este modelo?</h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href={`/marcas/${brand}`}

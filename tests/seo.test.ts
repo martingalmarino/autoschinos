@@ -261,7 +261,7 @@ describe('blog, hero, indexnow y llms.txt', () => {
     assert.match(text, /## Cómo citar y qué fuentes usa/);
     assert.match(text, /https:\/\/www\.autoschinos\.ar\/catalogo/);
     assert.match(text, /https:\/\/www\.autoschinos\.ar\/marcas\/haval/);
-    assert.match(text, /precios-autos-chinos-argentina-noviembre-2026/);
+    assert.match(text, /precios-autos-chinos-argentina-diciembre-2026/);
     assert.match(text, /Martín Galmarino/);
     assert.match(text, /no es concesionario/i);
     assert.doesNotMatch(text, /Cargando catálogo|BAILOUT|TODO|FIXME/);

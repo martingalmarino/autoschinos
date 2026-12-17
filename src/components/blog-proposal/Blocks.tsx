@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { BlogBlock, BlogKeyFactsBlock, BlogCalloutBlock, BlogTableBlock } from '@/lib/blog';
 import { catalogHref } from '@/lib/blog-proposal';
 import { getModelBySlugs } from '@/lib/models';
+import { modelPhotoAlt } from '@/data/model-images';
 import { displayName } from '@/lib/display-name';
 import { publicCategory, publicFuel, publicTransmission } from '@/lib/technical/editorial';
 import type { CarModel } from '@/lib/catalog';
@@ -116,7 +117,7 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
                 <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-gray-100">
                   <Image
                     src={model.imagen}
-                    alt={displayName(model.brand, model.nombre)}
+                    alt={modelPhotoAlt(model)}
                     fill
                     sizes="128px"
                     className="object-cover"

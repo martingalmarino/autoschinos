@@ -190,7 +190,9 @@ describe('marcas nuevas', () => {
     assert.doesNotMatch(list, /USD|39\.900|precio/i);
 
     assert.match(getBrandDescription('jetour', 'Jetour'), /Jetour/);
-    assert.match(getBrandLogo('Jetour'), /^data:image\/svg\+xml/);
+    assert.equal(getBrandLogo('Jetour'), '/images/brands/logos/jetour-logo.png');
+    assert.equal(getBrandLogo('Soueast'), '/images/brands/logos/soueast-logo.png');
+    assert.equal(getBrandLogo('Omoda'), '/images/brands/logos/omoda-logo.png');
     assert.match(getBrandLogo('Kaiyi'), /^data:image\/svg\+xml/);
     assert.match(getBrandLogo('Maxus'), /^data:image\/svg\+xml/);
     assert.match(getBrandLogo('GAC'), /^data:image\/svg\+xml/);

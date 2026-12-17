@@ -807,6 +807,7 @@
       },
       {
         "id": "foton-v9-2025",
+        "noindex": true,
         "nombre": "V9",
         "año": "2025",
         "categoria": "Van / transporte de pasajeros",
@@ -963,6 +964,7 @@
       },
       {
         "id": "greatwall-wingle-7-2025",
+        "noindex": true,
         "nombre": "Wingle 7",
         "año": "2025",
         "categoria": "Pick-up mediana",
@@ -1124,6 +1126,7 @@
       },
       {
         "id": "mg-4-2025",
+        "noindex": true,
         "nombre": "MG 4",
         "año": "2025",
         "categoria": "Hatchback eléctrico",
@@ -1406,6 +1409,7 @@
       },
       {
         "id": "dongfeng-captain-d-2025",
+        "noindex": true,
         "nombre": "Captain D",
         "año": "2025",
         "categoria": "Camión urbano",
@@ -1760,7 +1764,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "Automática 1-DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/soueast/soueast-s06-2026.jpg",
         "descripcion": "SUV híbrido enchufable de cinco plazas, con 265 CV combinados.",
         "especificaciones": {
           "motor": "1.5 turbo y motor eléctrico",
@@ -1784,7 +1788,7 @@
         "combustible": "Sin confirmar",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/omoda/omoda-o5-2026.jpg",
         "descripcion": "SUV de la línea Omoda, presentado con Super Hybrid System.",
         "especificaciones": {
           "motor": "Por especificar",
@@ -1803,7 +1807,7 @@
         "combustible": "Sin confirmar",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/omoda/omoda-e5-2026.jpg",
         "descripcion": "SUV de la línea Omoda.",
         "especificaciones": {
           "motor": "Por especificar",
@@ -1822,7 +1826,7 @@
         "combustible": "Sin confirmar",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/omoda/omoda-o7-2026.jpg",
         "descripcion": "SUV de la línea Omoda.",
         "especificaciones": {
           "motor": "Por especificar",
@@ -1846,7 +1850,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 6 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-x50-2025.jpg",
         "descripcion": "SUV con motor 1.5 turbo de 156 CV y tracción delantera.",
         "especificaciones": {
           "motor": "1.5 turbo",
@@ -1865,7 +1869,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 6 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-x70-fl-2026.jpg",
         "descripcion": "SUV de siete plazas con motor 1.5 turbo de 156 CV.",
         "especificaciones": {
           "motor": "1.5 turbo",
@@ -1884,7 +1888,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 7 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-x70-plus-2025.jpg",
         "descripcion": "SUV de siete plazas con motor 1.6 turbo de 197 CV.",
         "especificaciones": {
           "motor": "1.6 turbo",
@@ -1903,7 +1907,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 6 o de 7 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-dashing-2026.jpg",
         "descripcion": "SUV de cinco plazas con versiones 1.5 turbo y 1.6 turbo.",
         "especificaciones": {
           "motor": "1.5 turbo o 1.6 turbo",
@@ -1922,7 +1926,7 @@
         "combustible": "Nafta",
         "transmision": "Automática de 8 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-t1-2025.jpg",
         "descripcion": "SUV con motor 2.0 turbo de 254 CV y tracción integral.",
         "especificaciones": {
           "motor": "2.0 turbo",
@@ -1941,7 +1945,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "DHT de 1 marcha",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-t1-hibrido-2026.jpg",
         "descripcion": "SUV híbrido enchufable con naftero de 140 CV y motor eléctrico de 150 kW.",
         "especificaciones": {
           "motor": "1.5 turbo y motor eléctrico",
@@ -1960,7 +1964,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 7 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-t2-2025.jpg",
         "descripcion": "SUV con motor 2.0 turbo de 254 CV y tracción integral.",
         "especificaciones": {
           "motor": "2.0 turbo",
@@ -1979,7 +1983,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jetour/jetour-t2-hibrido-2026.jpg",
         "descripcion": "SUV híbrido enchufable con versión delantera y versión 4WD.",
         "especificaciones": {
           "motor": "1.5 turbo y motores eléctricos",

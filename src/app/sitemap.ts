@@ -70,15 +70,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  const modelRoutes: MetadataRoute.Sitemap = getAllModels().map((model) => {
-    const pathname = `/marcas/${brandSlug(model.brand)}/${modelSlug(model.nombre)}`;
-    return {
-      url: `${SITE_URL}${pathname}`,
-      lastModified: contentDate(pathname),
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    };
-  });
+  const modelRoutes: MetadataRoute.Sitemap = getAllModels()
+    .filter((model) => model.noindex !== true)
+    .map((model) => {
+      const pathname = `/marcas/${brandSlug(model.brand)}/${modelSlug(model.nombre)}`;
+      return {
+        url: `${SITE_URL}${pathname}`,
+        lastModified: contentDate(pathname),
+        changeFrequency: 'weekly' as const,
+        priority: 0.7,
+      };
+    });
 
   return [...staticRoutes, ...pageRoutes, ...postRoutes, ...categoryRoutes, ...brandRoutes, ...modelRoutes];
 }

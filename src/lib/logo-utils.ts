@@ -11,9 +11,18 @@ const LOGO_FILES = new Set([
   'great-wall',
   'haval',
   'jac',
+  'jetour',
   'lifan',
   'mg',
+  'omoda',
+  'soueast',
 ]);
+
+const BRAND_LOGO_CREDIT: Record<string, string> = {
+  jetour: 'Imagen: Jetour',
+  omoda: 'Imagen: OMODA',
+  soueast: 'Imagen: SOUEAST Argentina',
+};
 
 export function getBrandLogo(brandName: string): string {
   const normalizedName = brandName.toLowerCase().replace(/\s+/g, '-');
@@ -21,6 +30,11 @@ export function getBrandLogo(brandName: string): string {
     return getBrandFallbackLogo(brandName);
   }
   return `/images/brands/logos/${normalizedName}-logo.png`;
+}
+
+export function getBrandLogoCredit(brandName: string): string | undefined {
+  const normalizedName = brandName.toLowerCase().replace(/\s+/g, '-');
+  return BRAND_LOGO_CREDIT[normalizedName];
 }
 
 export function getBrandFallbackLogo(

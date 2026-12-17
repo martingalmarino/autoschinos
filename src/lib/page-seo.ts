@@ -77,7 +77,7 @@ function joinParts(parts: string[]): string {
 }
 
 const DANGLING =
-  /^(?:el|la|los|las|un|una|unos|unas|de|del|en|y|o|u|e|con|por|para|que|su|sus|al|a|se|lo|le|les|como|según|entre|sobre|hasta|desde|sin|tras|dos|tres|hay|también)$/i;
+  /^(?:el|la|los|las|un|una|unos|unas|de|del|en|y|o|u|e|con|por|para|que|su|sus|al|a|se|lo|le|les|como|según|entre|sobre|hasta|desde|sin|tras|dos|tres|hay|también|junto)$/i;
 
 function tidyClause(value: string): string {
   const words = value.trim().split(/\s+/).filter(Boolean);

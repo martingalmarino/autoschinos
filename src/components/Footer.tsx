@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import ExternalLink from '@/components/ExternalLink';
 import { CONTACT_EMAIL } from '@/lib/site';
 
 const navigationLinks = [
@@ -116,14 +117,15 @@ export default function Footer() {
           <h4 className="text-lg font-semibold text-white mb-4">Sitios relacionados</h4>
           <ul className="space-y-2">
             <li>
-              <a
+              <ExternalLink
                 href="https://www.motoguia.com.ar/motos-chinas/"
                 target="_blank"
                 rel="noopener"
+                follow
                 className="text-gray-300 hover:text-white transition-colors underline"
               >
                 Motos Chinas en Argentina
-              </a>
+              </ExternalLink>
             </li>
           </ul>
         </div>

@@ -13,6 +13,7 @@ import {
   modelPath,
 } from '@/lib/models';
 import ContentSections from '@/components/ContentSections';
+import RichText from '@/components/blog-proposal/RichText';
 import { brandEditorial } from '@/data/editorial/brands';
 import { getBrandDescription } from '@/lib/brand-info';
 import { getBrandLogo, getBrandLogoCredit } from '@/lib/logo-utils';
@@ -99,7 +100,9 @@ export default async function BrandPage({ params }: PageProps) {
                 className="w-28 h-28 object-contain rounded-full shadow-lg bg-white p-3"
               />
               {logoCredit ? (
-                <figcaption className="mt-2 text-xs text-gray-500">{logoCredit}</figcaption>
+                <figcaption className="mt-2 text-xs text-gray-500">
+                  <RichText text={logoCredit} />
+                </figcaption>
               ) : null}
             </figure>
           </div>

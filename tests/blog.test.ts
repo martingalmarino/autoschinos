@@ -79,7 +79,7 @@ describe('blog', () => {
     assert.doesNotMatch(footer, /\/guias/);
     assert.match(
       footer,
-      /<a href="https:\/\/www\.motoguia\.com\.ar\/motos-chinas\/" target="_blank" rel="noopener" class="[^"]+">Motos Chinas en Argentina<\/a>/
+      /<a href="https:\/\/www\.motoguia\.com\.ar\/motos-chinas\/" target="_blank" class="[^"]+" rel="noopener">Motos Chinas en Argentina<\/a>/
     );
     assert.doesNotMatch(footer, /nofollow/);
     assert.equal(navigation.find((item) => item.name === 'Blog')?.href, '/blog');

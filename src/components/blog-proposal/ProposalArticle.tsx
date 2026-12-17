@@ -19,6 +19,7 @@ import PostCard from '@/components/blog-proposal/PostCard';
 import ShareBar from '@/components/blog-proposal/ShareBar';
 import { BlockView, Callout, KeyFacts, ModelCards } from '@/components/blog-proposal/Blocks';
 import RichText from '@/components/blog-proposal/RichText';
+import ExternalLink from '@/components/ExternalLink';
 import SourceList from '@/components/SourceList';
 
 function monogram(name: string): string {
@@ -97,7 +98,9 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
               className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
             />
           </div>
-          <figcaption className="mt-2 text-xs text-gray-500">{post.image.credit}</figcaption>
+          <figcaption className="mt-2 text-xs text-gray-500">
+            <RichText text={post.image.credit} />
+          </figcaption>
         </figure>
 
         <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-center lg:gap-12">
@@ -135,9 +138,9 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
                     {post.sources.map((source) => (
                       <li key={`${source.title}-${source.url ?? ''}`}>
                         {source.url ? (
-                          <a href={source.url} className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2" target="_blank" rel="noopener noreferrer">
+                          <ExternalLink href={source.url} className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2" target="_blank" rel="noopener noreferrer">
                             {source.title}
-                          </a>
+                          </ExternalLink>
                         ) : (
                           source.title
                         )}

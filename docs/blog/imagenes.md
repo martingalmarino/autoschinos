@@ -59,3 +59,12 @@ Mismo formato que Jetour, Soueast y Omoda: JPEG de 800×600 para las fotos y PNG
 | `/images/models/kaiyi/kaiyi-x3-pro-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/x3pro/x3_7.jpg | Imagen: Kaiyi Argentina | Foto oficial publicada en https://www.kaiyiauto.com.ar/x3pro.html. No hay licencia Creative Commons. Mismo recorte que el X3. |
 | `/images/models/kaiyi/kaiyi-x7-pro-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/x3/Kaiyi_x7Pro.jpg | Imagen: Kaiyi Argentina | Foto oficial de la home. La ruta del archivo está bajo `/x3/` aunque el auto es el X7 Pro. No hay licencia Creative Commons. Mismo recorte que el X3. |
 | `/images/models/kaiyi/kaiyi-x7-hybrid-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/hybrid/K_X7_HYBRID.jpg | Imagen: Kaiyi Argentina | Foto oficial de la home de https://www.kaiyiauto.com.ar/. No hay licencia Creative Commons. Mismo recorte que el X3. |
+
+## Logos de ORA y KYC
+
+Consulta del 2026-12-17. Los dos archivos son PNG de 192×192 con fondo transparente. El dibujo queda centrado, con 18 px de margen a izquierda y derecha, igual que `jetour-logo.png`, `omoda-logo.png` y `soueast-logo.png`. No se redibujó el logo.
+
+| archivo | origen | licencia | fecha |
+| --- | --- | --- | --- |
+| `/images/brands/logos/ora-logo.png` | https://commons.wikimedia.org/wiki/File:Ora_logo.svg | Dominio público. El archivo de Commons acredita a Great Wall Motor y toma el logo de https://www.gwm.com.cn/. Es el logo de marca (emblema y wordmark, con los caracteres 欧拉), no el lockup blanco «ORA 03» de https://gwm.com.ar/logo-ora.svg. Se rasterizó en negro sobre transparente y se encuadró en 192×192, sin cambiar el dibujo. El crédito público es «Imagen: ORA». | 2026-12-17 |
+| `/images/brands/logos/kyc-logo.png` | https://kyc.com.ar/wp-content/uploads/2025/05/Capa_1.svg | Logotipo oficial publicado en https://kyc.com.ar/ (imagen con alt «Logo KYC»). No hay licencia Creative Commons. Se encuadró en 192×192, sin cambiar el dibujo. El crédito público es «Imagen: KYC». | 2026-12-17 |

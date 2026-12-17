@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import ContentSections from '@/components/ContentSections';
+import RichText from '@/components/blog-proposal/RichText';
 import JsonLd from '@/components/JsonLd';
 import ModelNotes from '@/components/ModelNotes';
 import MonthlyPricesLink from '@/components/MonthlyPricesLink';
@@ -61,7 +62,9 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                 className="model-image-detail"
               />
               {photoCredit ? (
-                <figcaption className="mt-2 text-xs text-gray-500">{photoCredit}</figcaption>
+                <figcaption className="mt-2 text-xs text-gray-500">
+                  <RichText text={photoCredit} />
+                </figcaption>
               ) : null}
             </figure>
             <div>

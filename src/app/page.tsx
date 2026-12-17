@@ -10,18 +10,18 @@ import { getPosts } from '@/lib/blog';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { toSearchChoices } from '@/lib/listing-card';
 import { getAllModels, getTotalBrandCount, getTotalModelCount } from '@/lib/models';
-import { HOME_DESCRIPTION, HOME_TITLE } from '@/data/editorial/home';
+import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, pageTitle } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
     absolute: pageTitle(HOME_TITLE),
   },
-  description: HOME_DESCRIPTION,
+  description: homeDescription(),
   alternates: { canonical: absoluteUrl('/') },
   openGraph: {
     title: pageTitle(HOME_TITLE),
-    description: HOME_DESCRIPTION,
+    description: homeDescription(),
     url: absoluteUrl('/'),
     images: [{ url: absoluteUrl('/images/hero-bg.jpg') }],
   },

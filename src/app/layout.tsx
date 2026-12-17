@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import { HOME_DESCRIPTION, HOME_TITLE } from '@/data/editorial/home';
+import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, pageTitle, SITE_NAME, SITE_URL } from '@/lib/site';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/json-ld';
 import JsonLd from '@/components/JsonLd';
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: pageTitle(HOME_TITLE),
     template: `%s | ${SITE_NAME}`,
   },
-  description: HOME_DESCRIPTION,
+  description: homeDescription(),
   verification: {
     google: 'lbDenuhkDKb6-ShFhLocZ1qHqo-gP94tEZuM5Clgh-4',
   },

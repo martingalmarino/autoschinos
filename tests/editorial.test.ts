@@ -7,10 +7,11 @@ import { metadata as marcasMetadata } from '../src/app/marcas/page';
 import { generateMetadata as brandMetadata } from '../src/app/marcas/[brand]/page';
 import { generateMetadata as modelMetadata } from '../src/app/marcas/[brand]/[model]/page';
 import BlogTeaser from '../src/components/BlogTeaser';
+import FeaturedCatalog from '../src/components/FeaturedCatalog';
 import ContentSections from '../src/components/ContentSections';
 import ModelDetail from '../src/components/ModelDetail';
 import { brandEditorial } from '../src/data/editorial/brands';
-import { HOME_DESCRIPTION, HOME_TITLE } from '../src/data/editorial/home';
+import { homeDescription, HOME_TITLE } from '../src/data/editorial/home';
 import { marcasIntro, marcasSections } from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getPosts } from '../src/lib/blog';
@@ -164,11 +165,26 @@ describe('textos de fichas, marcas y home', () => {
     assert.deepEqual(homeMetadata.title, {
       absolute: pageTitle(HOME_TITLE),
     });
-    assert.equal(homeMetadata.description, HOME_DESCRIPTION);
+    assert.equal(homeMetadata.description, homeDescription());
     assert.equal(pageTitle(HOME_TITLE), 'Autos chinos en Argentina 2026: marcas y precios | autoschinos.ar');
-    assert.doesNotMatch(HOME_DESCRIPTION, /US\$|\d{2}\.\d{3}/);
+    assert.doesNotMatch(homeDescription(), /US\$|\d{2}\.\d{3}/);
     const teaser = renderToStaticMarkup(createElement(BlogTeaser, { posts: getPosts() }));
     assert.doesNotMatch(teaser, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(teaser, /diciembre 2026/);
+  });
+
+  it('la home y /marcas muestran el mismo conteo de marcas publicadas', () => {
+    const count = getTotalBrandCount();
+    const home = renderToStaticMarkup(
+      createElement(FeaturedCatalog, { models: getAllModels() })
+    );
+    const intro = marcasIntro(count, getTotalModelCount());
+    assert.match(home, new RegExp(`Explorá modelos de las ${count} marcas`));
+    assert.match(intro, new RegExp(`hay ${count} marcas`));
+    assert.match(String(homeMetadata.description), new RegExp(`: ${count} marcas`));
+    assert.equal(homeMetadata.description, homeDescription(count));
+    assert.equal(count, 19);
+    assert.doesNotMatch(home, /16 marcas/);
+    assert.doesNotMatch(intro, /16 marcas/);
   });
 });

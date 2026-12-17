@@ -158,7 +158,7 @@ describe('propuesta de blog', () => {
   it('arma el índice con destacado, filtros y página 2', () => {
     const home = loadIndex();
     assert.ok(home);
-    assert.equal(home.featured?.slug, 'renault-geely-distribuidor-oficial-argentina');
+    assert.equal(home.featured?.slug, 'precios-autos-chinos-argentina-diciembre-2026');
     assert.equal(home.cards.length, 3);
     assert.equal(home.totalPages, 2);
     assert.deepEqual(
@@ -169,8 +169,9 @@ describe('propuesta de blog', () => {
     const page = loadIndex(undefined, '2');
     assert.ok(page);
     assert.equal(page.featured, undefined);
-    assert.equal(page.cards.length, 1);
-    assert.equal(page.cards[0].slug, 'baic-x55-ii-hybrid-argentina-lanzamiento-precio');
+    assert.equal(page.cards.length, 2);
+    assert.equal(page.cards[0].slug, 'kaiyi-x3-pro-argentina-precio-oficial');
+    assert.equal(page.cards[1].slug, 'baic-x55-ii-hybrid-argentina-lanzamiento-precio');
 
     const prices = loadIndex('precios');
     assert.ok(prices);

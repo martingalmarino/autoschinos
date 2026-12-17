@@ -12,6 +12,7 @@ import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArt
 import { getSheet } from '../src/data/technical';
 import {
   getAllPosts,
+  getPostBySlug,
   getPosts,
   isPostLive,
   latestMonthlyPricesPost,
@@ -23,6 +24,7 @@ import { categoryIsIndexable } from '../src/lib/blog-seo';
 import { loadIndex, presentArticle, proposalIndexMetadata } from '../src/lib/blog-proposal';
 import { brandPath, modelPath } from '../src/lib/catalog';
 import { displayName } from '../src/lib/display-name';
+import { previewArticleNow } from '../src/lib/preview-clock';
 import { priceMismatches } from '../src/lib/price-agreement';
 import { getAllModels, getModelBySlugs } from '../src/lib/models';
 import { publicProfile } from '../src/lib/technical/editorial';
@@ -217,5 +219,19 @@ describe('Haval Jolion HEV vs Chery Tiggo 4 Pro', () => {
     assert.match(joined, /29\.200/);
     assert.match(joined, /32\.990/);
     assert.match(joined, /30\.990/);
+  });
+
+  it('la ruta de preview solo adelanta el reloj con VERCEL_ENV=preview', () => {
+    assert.equal(previewArticleNow(PUBLISH_AT, undefined), null);
+    assert.equal(previewArticleNow(PUBLISH_AT, 'production'), null);
+    assert.equal(previewArticleNow(PUBLISH_AT, 'development'), null);
+    assert.equal(previewArticleNow(undefined, 'preview')! >= AT, true);
+    assert.equal(previewArticleNow('no-es-una-fecha', 'preview')! >= AT, true);
+    assert.equal(previewArticleNow('2026-12-17T13:59:00-03:00', 'preview'), Date.parse('2026-12-17T13:59:00-03:00'));
+    assert.equal(previewArticleNow(PUBLISH_AT, 'preview'), AT);
+    assert.equal(getPostBySlug(SLUG, previewArticleNow(undefined, 'preview')!)?.slug, SLUG);
+    assert.equal(getPostBySlug(SLUG, previewArticleNow('2026-12-17T13:59:00-03:00', 'preview')!), undefined);
+    const urls = sitemap().map((entry) => entry.url);
+    assert.equal(urls.some((url) => url.includes('/blog/preview/')), false);
   });
 });

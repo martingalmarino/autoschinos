@@ -6,20 +6,25 @@ import ModelCard from '../src/components/ModelCard';
 import TechnicalSheet from '../src/components/TechnicalSheet';
 import { getAllSheets, getSheet } from '../src/data/technical';
 import sitemap from '../src/app/sitemap';
+import { generateStaticParams } from '../src/app/marcas/[brand]/page';
 import { resolveEfficiency } from '../src/lib/efficiency';
 import { isCombustion, isElectrified } from '../src/lib/efficiency';
 import { accreditedVehicleModelDate, vehicleJsonLd } from '../src/lib/json-ld';
 import {
   brandSlug,
   filterModels,
+  brandNamesWithModels,
   getAllModels,
   getBrandNames,
+  getBrands,
   getModelsByBrand,
   getModelBySlugs,
+  getPublishedBrandNames,
   modelPath,
   modelSlug,
   sortModels,
 } from '../src/lib/models';
+import { getBrandDescription } from '../src/lib/brand-info';
 import { publicPrices, publicSurfaceText, publicTransmission } from '../src/lib/technical/editorial';
 import { legacyRedirects } from '../src/lib/technical/redirects';
 import { coverageCounts } from '../src/lib/technical/coverage';
@@ -132,8 +137,9 @@ describe('catálogo y rutas', () => {
     assert.equal(models.length, 78);
     assert.equal(new Set(models.map((model) => model.id)).size, 78);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
-    assert.equal(getBrandNames().length, 20);
-    assert.equal(getModelsByBrand('Jaecoo').length, 0);
+    assert.equal(getBrandNames().length, 19);
+    assert.equal(getPublishedBrandNames().length, 19);
+    assert.equal(getBrandNames().includes('Jaecoo'), false);
     assert.ok(getModelBySlugs('soueast', 's06'));
     assert.ok(getModelBySlugs('omoda', 'o5'));
     assert.ok(getModelBySlugs('omoda', 'e5'));
@@ -169,8 +175,18 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/e5')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o7')));
-    assert.ok(urls.some((url) => url.endsWith('/marcas/jaecoo')));
+    assert.equal(urls.some((url) => url.includes('/marcas/jaecoo')), false);
     assert.ok(urls.some((url) => url.endsWith('/marcas/jetour/t2-hibrido')));
+    const published = new Set(getPublishedBrandNames().map((name) => brandSlug(name)));
+    for (const url of urls.filter((item) => /\/marcas\/[^/]+$/.test(item))) {
+      const slug = url.split('/').at(-1)!;
+      assert.equal(published.has(slug), true, url);
+    }
+    assert.ok(getBrands().every((brand) => brand.modelCount > 0));
+    assert.deepEqual(
+      generateStaticParams().map((item) => item.brand).sort(),
+      [...published].sort()
+    );
 
     const sorted = sortModels(models, 'precio');
     const priced = sorted.filter((model) => model.precioOrden);
@@ -661,5 +677,26 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.doesNotMatch(ficha(byId('omoda-o5-2026')), /174|224|346|208|USD/);
     assert.match(ficha(byId('omoda-o5-2026')), /Super Hybrid/);
     assert.equal(byId('omoda-e5-2026').combustible, '');
+    assert.match(getBrandDescription('omoda', 'Omoda'), /Jaecoo/);
+    assert.doesNotMatch(getBrandDescription('omoda', 'Omoda'), /\/marcas\/jaecoo|sin confirmar|pendiente/i);
+    for (const model of getAllModels()) {
+      const text = ficha(model);
+      assert.doesNotMatch(text, /sin confirmar/i, model.id);
+      assert.doesNotMatch(text, /(?<!en )pendiente/i, model.id);
+    }
+  });
+
+  it('no publica una marca sin modelos', () => {
+    assert.deepEqual(
+      brandNamesWithModels([
+        { name: 'Omoda', modelCount: 3 },
+        { name: 'Jaecoo', modelCount: 0 },
+      ]),
+      ['Omoda']
+    );
+    assert.equal(
+      getPublishedBrandNames().every((name) => getModelsByBrand(name).length > 0),
+      true
+    );
   });
 });

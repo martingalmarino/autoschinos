@@ -8,9 +8,9 @@ Imágenes: los sitios oficiales no conceden una licencia de reutilización. Las 
 
 ## Cómo operan Omoda y Jaecoo
 
-Son dos marcas, no una submarca. Las opera una sola filial, Chery Omoda&Jaecoo Argentina S.A.U. (CUIT 30-71947408-6), con una red de concesionarios común. Omoda es la línea urbana; Jaecoo, la más exploradora. Por eso hay `/marcas/omoda` y `/marcas/jaecoo`.
+Son dos marcas, no una submarca. Las opera una sola filial, Chery Omoda&Jaecoo Argentina S.A.U. (CUIT 30-71947408-6), con una red de concesionarios común. Omoda es la línea urbana; Jaecoo, la más exploradora.
 
-El 17/12/2026 el sitio https://www.omodajaecoo.com.ar/ nombra solo Omoda O5, E5 y O7. La home muestra cifras de potencia sin el nombre del modelo al lado: no se publican. No hay precio de lista. Jaecoo no tiene modelo en ese listado, así que `/marcas/jaecoo` existe y no tiene ficha.
+El 17/12/2026 el sitio https://www.omodajaecoo.com.ar/ nombra solo Omoda O5, E5 y O7. La home muestra cifras de potencia sin el nombre del modelo al lado: no se publican. No hay precio de lista. No hay ficha del Jaecoo J7 en ese sitio, ni un comunicado de la filial, ni un configurador. Los PDF que circularon en octubre 2026 (Autoblog y Mega Autos) no son esa fuente. `/marcas/jaecoo` no se publica. Jaecoo queda nombrado en el texto de `/marcas/omoda`, sin enlace.
 
 Fuentes:
 
@@ -59,7 +59,7 @@ Estado: creado en esta tanda, o qué falta para crearlo. "Página" es https://ww
 | Soueast | S06 | Creado |
 | Soueast | S07 | No creado. En octubre 2026 el importador lo anunció para más adelante. No hay ficha en soueast.com.ar. |
 | Omoda | O5, E5, O7 | Creados con el nombre oficial. Faltan potencia, batería, medidas y precio rotulados por modelo. |
-| Jaecoo | J7 y el resto | Marca creada, sin ficha. El sitio oficial no lista un modelo. Falta la ficha argentina de la filial. |
+| Jaecoo | J7 y el resto | No publicado. El sitio de la filial no lista un modelo. Falta esa ficha, un comunicado de la filial o el configurador. |
 | Jetour | X50, X70 FL, X70 Plus, Dashing, T1, T1 Híbrido, T2, T2 Híbrido | Creados |
 | JAC | JS4 | No creado. La página lo nombra desde u$s 27.500. Falta la ficha y la lista fechada del importador. |
 | JAC | JS8 Pro | No creado. La página lo nombra desde u$s 38.900. Falta la ficha oficial. |

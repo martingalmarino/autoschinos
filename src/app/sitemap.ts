@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import {
   brandSlug,
   getAllModels,
-  getBrandNames,
+  getPublishedBrandNames,
   modelSlug,
 } from '@/lib/models';
 import { getPosts } from '@/lib/blog';
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  const brandRoutes: MetadataRoute.Sitemap = getBrandNames().map((brand) => ({
+  const brandRoutes: MetadataRoute.Sitemap = getPublishedBrandNames().map((brand) => ({
     url: `${SITE_URL}/marcas/${brandSlug(brand)}`,
     lastModified: now,
     changeFrequency: 'weekly',

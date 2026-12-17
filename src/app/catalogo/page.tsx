@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import SiteShell from '@/components/SiteShell';
-import CatalogClient from '@/components/CatalogClient';
+import CatalogFilters from '@/components/CatalogFilters';
+import CatalogResults from '@/components/CatalogResults';
+import { catalogPageData, parseCatalogQuery } from '@/lib/catalog';
+import { toListingCards } from '@/lib/listing-card';
+import { catalogFilterOptions } from '@/lib/catalog-options';
 import { getAllModels } from '@/lib/models';
 import { absoluteUrl } from '@/lib/site';
 
@@ -16,8 +19,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CatalogoPage() {
+type SearchParams = Record<string, string | string[] | undefined>;
+
+export default async function CatalogoPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const query = parseCatalogQuery(await searchParams);
   const models = getAllModels();
+  const { filtered, totalPages, page, pageItems, indexModels } = catalogPageData(models, query);
 
   return (
     <SiteShell
@@ -41,15 +52,17 @@ export default function CatalogoPage() {
 
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense
-            fallback={
-              <div className="text-center py-12 text-gray-600">
-                Cargando catálogo…
-              </div>
-            }
-          >
-            <CatalogClient models={models} />
-          </Suspense>
+          <div className="flex flex-col lg:flex-row gap-8">
+            <CatalogFilters query={{ ...query, page }} options={catalogFilterOptions(models)} />
+            <CatalogResults
+              indexModels={toListingCards(indexModels)}
+              pageItems={toListingCards(pageItems)}
+              filteredCount={filtered.length}
+              page={page}
+              totalPages={totalPages}
+              query={{ ...query, page }}
+            />
+          </div>
         </div>
       </section>
     </SiteShell>

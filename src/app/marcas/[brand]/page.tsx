@@ -9,11 +9,12 @@ import {
   getBrandBySlug,
   getBrandNames,
   getModelsByBrand,
+  modelPath,
 } from '@/lib/models';
 import { getBrandDescription } from '@/lib/brand-info';
 import { getBrandLogo } from '@/lib/logo-utils';
 import { absoluteUrl } from '@/lib/site';
-import { breadcrumbJsonLd } from '@/lib/json-ld';
+import { breadcrumbJsonLd, itemListJsonLd } from '@/lib/json-ld';
 
 interface PageProps {
   params: Promise<{ brand: string }>;
@@ -64,6 +65,17 @@ export default async function BrandPage({ params }: PageProps) {
           { name: brandName, path: `/marcas/${brand}` },
         ])}
       />
+      {models.length > 0 && (
+        <JsonLd
+          data={itemListJsonLd(
+            `Modelos ${brandName}`,
+            models.map((model) => ({
+              name: `${model.brand} ${model.nombre}`,
+              path: modelPath(model),
+            }))
+          )}
+        />
+      )}
 
       <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

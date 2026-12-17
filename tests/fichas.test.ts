@@ -263,7 +263,8 @@ describe('correcciones críticas', () => {
     assert.doesNotMatch(tiggo2.precio, /29\.500\.000/);
     assert.match(ficha(byId('chery-tiggo-4-pro-2025')), /28\.700/);
     assert.match(getSheet('chery-tiggo-4-pro-2025')?.public.anioNota || '', /2026/);
-    assert.match(ficha(byId('chery-tiggo-8-pro-2023')), /41\.800/);
+    assert.match(ficha(byId('chery-tiggo-8-pro-2023')), /42\.800/);
+    assert.doesNotMatch(ficha(byId('chery-tiggo-8-pro-2023')), /41\.800/);
     assert.doesNotMatch(ficha(byId('chery-tiggo-8-pro-2023')), /54\.056|54056|32\.000\.000/);
 
     const bj40 = ficha(byId('baic-bj40-2025'));

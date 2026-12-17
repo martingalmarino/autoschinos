@@ -97,6 +97,20 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   return data;
 }
 
+export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
 export function faqJsonLd(
   items: { question: string; answer: string }[]
 ) {

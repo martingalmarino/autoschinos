@@ -12,6 +12,7 @@ import {
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbJsonLd, vehicleJsonLd } from '@/lib/json-ld';
 import { getSheet } from '@/data/technical';
+import { modelCrumbs, modelPageSeo } from '@/lib/page-seo';
 import { publicProfile } from '@/lib/technical/editorial';
 
 interface PageProps {
@@ -31,15 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!model) return { title: 'Modelo no encontrado' };
 
   const profile = publicProfile(model, getSheet(model.id));
-  const year = profile.anio ? ` ${profile.anio}` : '';
-  const subject = profile.precios.length ? 'Precio y ficha técnica' : 'Ficha técnica';
-  const title = `${model.brand} ${model.nombre}${year}: ${subject} en Argentina`;
-  const description = [
-    `${model.brand} ${model.nombre}${year} en Argentina.`,
-    profile.descripcion,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const { title, description } = modelPageSeo(model, profile);
 
   return {
     title,
@@ -59,27 +52,15 @@ export default async function ModelPage({ params }: PageProps) {
   const model = getModelBySlugs(brand, modelParam);
   if (!model) notFound();
 
-  const path = `/marcas/${brand}/${modelParam}`;
+  const crumbs = modelCrumbs(model);
 
   return (
     <SiteShell
       className="min-h-screen bg-gray-50"
-      breadcrumbs={[
-        { name: 'Inicio', href: '/' },
-        { name: 'Marcas', href: '/marcas' },
-        { name: model.brand, href: `/marcas/${brand}` },
-        { name: model.nombre, href: path },
-      ]}
+      breadcrumbs={crumbs.map((item) => ({ name: item.name, href: item.path }))}
     >
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: 'Inicio', path: '/' },
-          { name: 'Marcas', path: '/marcas' },
-          { name: model.brand, path: `/marcas/${brand}` },
-          { name: model.nombre, path },
-        ])}
-      />
-      <JsonLd data={vehicleJsonLd(model, path)} />
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={vehicleJsonLd(model, crumbs[crumbs.length - 1].path)} />
       <ModelDetail model={model} />
     </SiteShell>
   );

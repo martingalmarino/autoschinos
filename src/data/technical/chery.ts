@@ -9,6 +9,15 @@ const lista = fuente(
   'Vigente desde esa fecha hasta su reemplazo. Excluye administrativos, patentamiento, seguro de transporte y flete. La conversión a pesos depende del tipo de cambio al cierre. No certifica que no exista una lista posterior.'
 );
 
+const lista16 = fuente(
+  'chery-lista-20261204',
+  'Lista pública Chery Argentina N°16',
+  'https://chery.com.ar/lista_de_precios',
+  'primaria',
+  '4/12/2026, lista N°16',
+  'Precio público sugerido con impuestos del Tiggo 8 Pro 290T Luxury. Excluye administrativos, patentamiento, seguro de transporte y flete.'
+);
+
 const pdf2 = fuente(
   'chery-tiggo2-my25',
   'PDF MY25 Tiggo 2 PRO MAX',
@@ -212,7 +221,7 @@ export const cherySheets = [
     cobertura: 'integrada',
     correspondencia:
       'El PDF es MY25 290T 1.6T 7DCT Luxury y no confirma la ficha que el catálogo etiqueta como 2023. El baúl de 890 L no se muestra como volumen con siete ocupantes. El precio de lista no es el valor viejo de U$S 54.056.',
-    fuentes: [pdf8, lista],
+    fuentes: [pdf8, lista16],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.598 cm³ turbo', 'chery-tiggo8-my25'),
@@ -233,7 +242,8 @@ export const cherySheets = [
       seccion('seguridad', 'Seguridad', [
         hecho('Airbags', '6', 'chery-tiggo8-my25'),
         hecho('Estabilidad', 'ESP y TCS', 'chery-tiggo8-my25'),
-        hecho('ADAS', 'Incluye ADAS en la versión Luxury', 'chery-tiggo8-my25'),
+        hecho('ADAS', 'ACC, FCW, AEB, LDA, RTC, BSD y RCTB', 'chery-lista-20261204'),
+        hecho('Faros', 'Full LED', 'chery-lista-20261204'),
       ]),
       seccion('confort', 'Confort y multimedia', [
         hecho('Plazas', '7, en la versión Luxury MY25', 'chery-tiggo8-my25'),
@@ -242,6 +252,11 @@ export const cherySheets = [
         hecho('Cámara', '360°', 'chery-tiggo8-my25'),
         hecho('Techo', 'Panorámico', 'chery-tiggo8-my25'),
         hecho('Asientos delanteros', 'Eléctricos y calefaccionados', 'chery-tiggo8-my25'),
+        hecho('Llantas', 'Aleación de 18 pulgadas', 'chery-lista-20261204'),
+        hecho('Climatizador', 'Bizona', 'chery-lista-20261204'),
+        hecho('Acceso', 'Arranque sin llave y encendido remoto', 'chery-lista-20261204'),
+        hecho('Tapizado', 'Cuero', 'chery-lista-20261204'),
+        hecho('Carga', 'Cargador inalámbrico', 'chery-lista-20261204'),
       ]),
       seccion('garantia', 'Garantía', [
         hecho('Vehículo MY25', '7 años o 150.000 km', 'chery-tiggo8-my25'),
@@ -255,11 +270,11 @@ export const cherySheets = [
     precios: [
       precio({
         version: 'Tiggo 8 PRO 290T 1.6T 7DCT Luxury',
-        lista: 41800,
-        fechaLista: '6/10/2026',
-        vigencia: 'Desde el 6/10/2026 hasta el reemplazo de la lista. No valúa una unidad 2023.',
+        lista: 42800,
+        fechaLista: '4/12/2026',
+        vigencia: 'Desde el 4/12/2026 hasta el reemplazo de la lista. No valúa una unidad 2023.',
         exclusiones,
-        fuenteId: 'chery-lista-20261006',
+        fuenteId: 'chery-lista-20261204',
         estado: 'lista-fechada',
       }),
     ],
@@ -269,8 +284,8 @@ export const cherySheets = [
       combustible: 'Nafta',
       transmision: 'DCT 7 (MY25 290T Luxury)',
       precio:
-        'USD 41.800 — Tiggo 8 PRO 290T 1.6T 7DCT Luxury, lista Chery 6/10/2026 hasta su reemplazo.',
-      precioOrden: { moneda: 'USD', monto: 41800 },
+        'USD 42.800 — Tiggo 8 PRO 290T 1.6T 7DCT Luxury, lista Chery 4/12/2026 hasta su reemplazo.',
+      precioOrden: { moneda: 'USD', monto: 42800 },
       especificaciones: {
         motor: '1.598 cm³ turbo (MY25 290T)',
         potencia: '137 kW / 186 CV a 5.500 rpm',

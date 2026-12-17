@@ -97,3 +97,32 @@ Una URL escrita suelta sigue funcionando, para no romper las notas ya publicadas
 - Párrafos cortos.
 - Los precios van en una tabla, con columnas `Modelo`, `Versión`, `Precio (US$)` y `Tipo de precio`. No van en un párrafo corrido.
 - La nota de la tabla dice la fuente, la fecha y qué no incluye el importe.
+
+## Post comparativo
+
+Una nota que compara dos o tres modelos usa este mismo formato. El título nombra los modelos y el eje de la comparación: precio, motor, consumo o equipamiento. Cada modelo enlaza a su ficha con el ancla `{Marca} {Modelo}`, por ejemplo [Haval Jolion](/marcas/haval/jolion) y [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro).
+
+La comparación va en una tabla. Con dos modelos, la primera columna es el dato y las otras son un modelo cada una. Con tres, puede ser una fila por modelo. Solo entran cifras que ya publica la ficha o la fuente oficial, y la nota de la tabla dice la fecha.
+
+```json
+{
+  "heading": "Haval Jolion y Chery Tiggo 4 Pro",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "La [Haval Jolion](/marcas/haval/jolion) y el [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro) están entre los SUV compactos chinos que se ofrecen en el país."
+    },
+    {
+      "type": "table",
+      "caption": "Datos publicados de cada modelo",
+      "headers": ["Dato", "Haval Jolion", "Chery Tiggo 4 Pro"],
+      "rows": [
+        ["Motor", "1.5 turbo", "1.498 cm³ turbo"]
+      ],
+      "note": "Cifras tomadas de las fichas. Si hay precio, es el de la lista con su fecha."
+    }
+  ]
+}
+```
+
+No se declara un ganador si la fuente no lo dice. No se comparan versiones que la ficha no distingue.

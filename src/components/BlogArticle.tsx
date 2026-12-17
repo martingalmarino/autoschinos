@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { linkifyParagraph } from '@/lib/blog-links';
 import { formatPostDate, type BlogBlock, type BlogPost } from '@/lib/blog';
+import { modelsInPost } from '@/lib/model-links';
+import { modelPath } from '@/lib/models';
 
 function linkClass(label: string): string {
   const base = 'text-primary-600 underline';
@@ -107,6 +109,8 @@ function BlockView({ block }: { block: BlogBlock }) {
 }
 
 export default function BlogArticle({ post }: { post: BlogPost }) {
+  const models = modelsInPost(post);
+
   return (
     <article className="py-12">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -144,6 +148,21 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
               </section>
             ))}
           </div>
+
+          {models.length > 0 && (
+            <section className="mt-12 pt-8 border-t border-gray-200">
+              <h2 className="text-xl font-semibold text-gray-900 mb-3">Modelos de esta nota</h2>
+              <ul className="space-y-2">
+                {models.map((model) => (
+                  <li key={model.id}>
+                    <Link href={modelPath(model)} className="text-primary-600 underline">
+                      {model.brand} {model.nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {post.sources.length > 0 && (
             <section className="mt-12 pt-8 border-t border-gray-200">

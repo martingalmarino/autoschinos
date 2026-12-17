@@ -110,6 +110,10 @@ const INVENTARIO = [
   'jetour/t1-hibrido',
   'jetour/t2',
   'jetour/t2-hibrido',
+  'kaiyi/x3',
+  'kaiyi/x3-pro',
+  'kaiyi/x7-pro',
+  'kaiyi/x7-hybrid',
 ];
 
 function byId(id: string): CarModel {
@@ -133,13 +137,13 @@ function ficha(model: CarModel): string {
 }
 
 describe('catálogo y rutas', () => {
-  it('conserva 78 modelos y las rutas, con redirects de marca o nombre', () => {
+  it('conserva 82 modelos y las rutas, con redirects de marca o nombre', () => {
     const models = getAllModels();
-    assert.equal(models.length, 78);
-    assert.equal(new Set(models.map((model) => model.id)).size, 78);
+    assert.equal(models.length, 82);
+    assert.equal(new Set(models.map((model) => model.id)).size, 82);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
-    assert.equal(getBrandNames().length, 19);
-    assert.equal(getPublishedBrandNames().length, 19);
+    assert.equal(getBrandNames().length, 20);
+    assert.equal(getPublishedBrandNames().length, 20);
     assert.equal(getBrandNames().includes('Jaecoo'), false);
     assert.ok(getModelBySlugs('soueast', 's06'));
     assert.ok(getModelBySlugs('omoda', 'o5'));
@@ -170,13 +174,18 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/changan/m201-cargo-van')));
     assert.equal(urls.some((url) => url.includes('/marcas/haval/ora-3-good-cat')), false);
     assert.equal(urls.some((url) => url.includes('/marcas/lifan/mamut')), false);
-    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 74);
+    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 78);
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast/s06')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/e5')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o7')));
     assert.equal(urls.some((url) => url.includes('/marcas/jaecoo')), false);
+    assert.ok(urls.some((url) => url.endsWith('/marcas/kaiyi')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/kaiyi/x3')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/kaiyi/x3-pro')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/kaiyi/x7-pro')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/kaiyi/x7-hybrid')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/jetour/t2-hibrido')));
     const published = new Set(getPublishedBrandNames().map((name) => brandSlug(name)));
     for (const url of urls.filter((item) => /\/marcas\/[^/]+$/.test(item))) {
@@ -191,7 +200,7 @@ describe('catálogo y rutas', () => {
 
     const sorted = sortModels(models, 'precio');
     const priced = sorted.filter((model) => model.precioOrden);
-    assert.equal(priced[0]?.id, 'chery-tiggo-2-pro-2025');
+    assert.equal(priced[0]?.id, 'kaiyi-x3-2026');
     assert.equal(priced.at(-1)?.precioOrden?.moneda, 'USD');
     assert.equal(sorted.at(-1)?.precioOrden, null);
     assert.ok(legacyRedirects.some((item) => item.destination === '/marcas/ora/ora-3-good-cat'));
@@ -348,7 +357,7 @@ describe('correcciones críticas', () => {
 
 describe('fuentes, precios y datos pendientes', () => {
   it('fecha cada fuente con la consulta y no la usa como vigencia', () => {
-    assert.equal(getAllSheets().length, 78);
+    assert.equal(getAllSheets().length, 82);
     const ids = new Set(getAllModels().map((model) => model.id));
     for (const sheet of getAllSheets()) {
       assert.ok(ids.has(sheet.id), sheet.id);
@@ -370,9 +379,9 @@ describe('fuentes, precios y datos pendientes', () => {
       }
     }
     const counts = coverageCounts();
-    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 78);
+    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 82);
     for (const sheet of getAllSheets()) {
-      if (/^(soueast|omoda|jetour)-/.test(sheet.id)) {
+      if (/^(soueast|omoda|jetour|kaiyi)-/.test(sheet.id)) {
         assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-17'), sheet.id);
       }
     }

@@ -47,3 +47,15 @@ Las fotos de ficha se exportaron a JPEG de 800×600, el mismo tamaño que el res
 | `/images/models/omoda/omoda-o5-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-05-Dg-huWYK.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del importador en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Se recortó al auto y se exportó a JPEG de 800×600. |
 | `/images/models/omoda/omoda-e5-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-05-ev-BOD38_-6.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del E5 (archivo `omoda-05-ev`) en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Mismo recorte que el O5. |
 | `/images/models/omoda/omoda-o7-2026.jpg` | https://www.omodajaecoo.com.ar/assets/omoda-07-IRzTYVd0.webp | Imagen: OMODA & JAECOO Argentina | Foto oficial del importador en https://www.omodajaecoo.com.ar/. No hay licencia Creative Commons. Mismo recorte que el O5. |
+
+## Logos y fichas de Kaiyi
+
+Mismo formato que Jetour, Soueast y Omoda: JPEG de 800×600 para las fotos y PNG de 192×192 con fondo transparente para el logo. Jaecoo no tiene ficha: el sitio de la filial no publica un modelo, así que no hay logo ni foto de esa marca.
+
+| archivo | origen | crédito | licencia |
+| --- | --- | --- | --- |
+| `/images/brands/logos/kaiyi-logo.png` | https://www.kaiyiauto.com.ar/assets/img/logos/kaiyi_logo_b.svg | Imagen: Kaiyi Argentina | Wordmark oficial publicado en https://www.kaiyiauto.com.ar/. No hay licencia Creative Commons. Se rasterizó en negro sobre transparente y se encuadró en 192×192, sin cambiar el dibujo. |
+| `/images/models/kaiyi/kaiyi-x3-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/x3/Kaiyi_x3.JPG | Imagen: Kaiyi Argentina | Foto oficial de la home de https://www.kaiyiauto.com.ar/. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/kaiyi/kaiyi-x3-pro-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/x3pro/x3_7.jpg | Imagen: Kaiyi Argentina | Foto oficial publicada en https://www.kaiyiauto.com.ar/x3pro.html. No hay licencia Creative Commons. Mismo recorte que el X3. |
+| `/images/models/kaiyi/kaiyi-x7-pro-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/x3/Kaiyi_x7Pro.jpg | Imagen: Kaiyi Argentina | Foto oficial de la home. La ruta del archivo está bajo `/x3/` aunque el auto es el X7 Pro. No hay licencia Creative Commons. Mismo recorte que el X3. |
+| `/images/models/kaiyi/kaiyi-x7-hybrid-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/hybrid/K_X7_HYBRID.jpg | Imagen: Kaiyi Argentina | Foto oficial de la home de https://www.kaiyiauto.com.ar/. No hay licencia Creative Commons. Mismo recorte que el X3. |

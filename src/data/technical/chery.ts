@@ -15,7 +15,7 @@ const lista16 = fuente(
   'https://chery.com.ar/lista_de_precios',
   'primaria',
   '4/12/2026, lista N°16',
-  'Precio público sugerido con impuestos del Tiggo 8 Pro 290T Luxury. Excluye administrativos, patentamiento, seguro de transporte y flete.'
+  'Precio público sugerido con impuestos. Excluye administrativos, patentamiento, seguro de transporte y flete.'
 );
 
 const pdf2 = fuente(
@@ -54,7 +54,7 @@ export const cherySheets = [
     cobertura: 'integrada',
     correspondencia:
       'La página sigue llamándose Tiggo 2 Pro, pero el PDF oficial hoy enlazado es el Tiggo 2 PRO MAX MY25 (Comfort MT y CVT). Esos datos no sustituyen en silencio al nombre de la ficha ni a un supuesto MY2025 genérico. Los precios son solo de esas dos versiones Pro Max.',
-    fuentes: [pdf2, lista],
+    fuentes: [pdf2, lista16],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.499 cm³', 'chery-tiggo2-my25'),
@@ -96,19 +96,19 @@ export const cherySheets = [
       precio({
         version: 'Tiggo 2 PRO MAX Comfort MT',
         lista: 23000,
-        fechaLista: '6/10/2026',
-        vigencia: 'Desde el 6/10/2026 hasta el reemplazo de la lista. No es una vigencia de noviembre.',
+        fechaLista: '4/12/2026',
+        vigencia: 'Desde el 4/12/2026 hasta el reemplazo de la lista.',
         exclusiones,
-        fuenteId: 'chery-lista-20261006',
+        fuenteId: 'chery-lista-20261204',
         estado: 'lista-fechada',
       }),
       precio({
         version: 'Tiggo 2 PRO MAX Comfort CVT',
         lista: 25500,
-        fechaLista: '6/10/2026',
-        vigencia: 'Desde el 6/10/2026 hasta el reemplazo de la lista. No es una vigencia de noviembre.',
+        fechaLista: '4/12/2026',
+        vigencia: 'Desde el 4/12/2026 hasta el reemplazo de la lista.',
         exclusiones,
-        fuenteId: 'chery-lista-20261006',
+        fuenteId: 'chery-lista-20261204',
         estado: 'lista-fechada',
       }),
     ],
@@ -118,7 +118,7 @@ export const cherySheets = [
       combustible: 'Nafta',
       transmision: 'MT5 o CVT (Tiggo 2 PRO MAX MY25)',
       precio:
-        'USD 23.000 MT / USD 25.500 CVT — solo Tiggo 2 PRO MAX Comfort, lista Chery 6/10/2026 hasta su reemplazo.',
+        'USD 23.000 MT / USD 25.500 CVT — solo Tiggo 2 PRO MAX Comfort, lista Chery 4/12/2026 hasta su reemplazo.',
       precioOrden: { moneda: 'USD', monto: 23000 },
       especificaciones: {
         motor: '1.499 cm³ (Tiggo 2 PRO MAX MY25)',

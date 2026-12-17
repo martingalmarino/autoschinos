@@ -2,22 +2,22 @@ import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion, SIN_TANQUE } from './helpers';
 
 const h6 = fuente('gwm-h6', 'Ficha Haval H6 4WD', 'https://gwm.com.ar/FT-Haval-H6-4WD.pdf', 'primaria', 'Ficha actual en el sitio GWM', 'Otro conjunto mecánico respecto del H6 201 HP/DCT7 publicado. No lo actualiza en silencio.');
-const h6web = fuente('gwm-h6-web', 'Página Haval H6', 'https://gwm.com.ar/modelos/h6', 'primaria', 'Observada el 8/11/2026', 'Precio USD 39.900 del H6 4WD. Sin fecha de inicio ni de fin.');
+const h6web = fuente('gwm-h6-web', 'Página Haval H6', 'https://gwm.com.ar/modelos/h6', 'primaria', 'Observada el 17/12/2026', 'Precio USD 39.900 del H6 4WD. Sin fecha de inicio ni de fin.', CONSULTA_FECHA_DIC);
 const h6hev = fuente('gwm-h6-hev', 'Ficha Haval H6 HEV', 'https://gwm.com.ar/FT-H6-HEV.pdf', 'primaria', 'Ficha H6 HEV Deluxe/Supreme', 'No es el H6 PRO HEV.');
 const gt = fuente('gwm-h6gt', 'Ficha Haval H6 GT', 'https://gwm.com.ar/FT-Haval-H6-GT.pdf', 'primaria', 'Ficha actual', 'Dimensiones y suspensión del PDF no se incorporan.');
-const gtweb = fuente('gwm-h6gt-web', 'Página H6 GT', 'https://gwm.com.ar/modelos/h6-gt', 'primaria', 'Observada el 8/11/2026', 'Lista USD 44.400 y bonificado USD 41.990. Sin vencimiento comprobado.');
+const gtweb = fuente('gwm-h6gt-web', 'Página H6 GT', 'https://gwm.com.ar/modelos/h6-gt', 'primaria', 'Observada el 17/12/2026', 'Lista USD 44.400 y bonificado USD 41.990. Sin vencimiento comprobado.', CONSULTA_FECHA_DIC);
 const jolion = fuente('gwm-jolion', 'Ficha Jolion facelift', 'https://gwm.com.ar/FT-Jolion-FACELIFT.pdf', 'primaria', 'Deluxe/Supreme nafteros', 'El torque trae la unidad mal rotulada. Sin precio oficial actual de esta variante.');
 const jhev = fuente('gwm-jolion-hev', 'Ficha Jolion PRO HEV', 'https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf', 'primaria', 'Ficha Jolion PRO HEV', '1.5 atmosférico, no turbo.');
-const jhevweb = fuente('gwm-jolion-hev-web', 'Página Jolion PRO HEV', 'https://gwm.com.ar/modelos/jolion-pro-hev', 'primaria', 'Observada el 8/11/2026', 'Precios de Supreme. Sin vencimiento comprobado.');
+const jhevweb = fuente('gwm-jolion-hev-web', 'Página Jolion PRO HEV', 'https://gwm.com.ar/modelos/jolion-pro-hev', 'primaria', 'Observada el 17/12/2026', 'Precios de Supreme. Sin vencimiento comprobado.', CONSULTA_FECHA_DIC);
 const ora = fuente('gwm-ora', 'Ficha ORA 03', 'https://gwm.com.ar/FT-ORA-03.pdf', 'primaria', 'PDF ORA 03', 'Marca ORA, grupo GWM. No es un modelo Haval.');
 const oraweb = fuente('gwm-ora-web', 'Página ORA', 'https://gwm.com.ar/modelos/ora', 'primaria', 'Observada el 16/12/2026', 'Redondea 170 HP y publica otra ventana de carga DC.', CONSULTA_FECHA_DIC);
 const poerL = fuente('gwm-poer-l', 'Ficha Poer Luxury', 'https://gwm.com.ar/FT-Poer-Luxury.pdf', 'primaria', 'Documento 4WD Super Luxury 8AT', '163 CV, no 188 HP.');
-const poerLweb = fuente('gwm-poer-l-web', 'Página Poer Luxury', 'https://gwm.com.ar/modelos/poer-luxury', 'primaria', 'Observada el 8/11/2026', 'Super Luxury 8AT.');
+const poerLweb = fuente('gwm-poer-l-web', 'Página Poer Luxury', 'https://gwm.com.ar/modelos/poer-luxury', 'primaria', 'Observada el 17/12/2026', 'Super Luxury 8AT. Lista USD 41.990 y bonificado USD 39.990.', CONSULTA_FECHA_DIC);
 const poerE = fuente('gwm-poer-e', 'Ficha Poer Elite', 'https://gwm.com.ar/FT-Poer-Elite.pdf', 'primaria', 'Ficha Elite', 'PBV no trasladado: parece inconsistente con tara y carga.');
 const poerEweb = fuente('gwm-poer-e-web', 'Página Poer Elite', 'https://gwm.com.ar/modelos/poer-elite', 'primaria', 'Observada el 16/12/2026', 'Sugerido 2WD USD 28.700 y 4WD USD 32.700. Bonificado 2WD USD 28.000 y 4WD USD 30.700.', CONSULTA_FECHA_DIC);
 const poerObservado = 'Observado el 16/12/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA. La consulta no prueba vigencia.';
 
-const observado = 'Observado el 8/11/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA. La consulta no prueba vigencia.';
+const observado = 'Observado el 17/12/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA. La consulta no prueba vigencia.';
 const anioGwm = anioDe('ficha oficial GWM vigente en la consulta; no se la asigna a la etiqueta 2025');
 
 export const gwmSheets = [
@@ -79,7 +79,7 @@ export const gwmSheets = [
       combustible: 'Nafta',
       transmision: '9DCT',
       precio:
-        'USD 39.900 — H6 4WD, observado en gwm.com.ar el 8/11/2026, sin vencimiento comprobado.',
+        'USD 39.900 — H6 4WD, observado en gwm.com.ar el 17/12/2026, sin vencimiento comprobado.',
       precioOrden: { moneda: 'USD', monto: 39900 },
       especificaciones: {
         motor: '2.0 turbo (H6 4WD actual)',
@@ -207,7 +207,7 @@ export const gwmSheets = [
       combustible: 'Nafta',
       transmision: 'DCT 7',
       precio:
-        'Lista USD 44.400 / bonificado USD 41.990 — H6GT, web GWM observada el 8/11/2026, sin vencimiento comprobado.',
+        'Lista USD 44.400 / bonificado USD 41.990 — H6GT, web GWM observada el 17/12/2026, sin vencimiento comprobado.',
       precioOrden: { moneda: 'USD', monto: 44400 },
       especificaciones: {
         motor: '2.0 turbo',
@@ -334,7 +334,7 @@ export const gwmSheets = [
       combustible: 'Híbrido (HEV)',
       transmision: 'DHT',
       precio:
-        'Lista USD 32.990 / bonificado USD 30.990 — solo Jolion PRO HEV Supreme, web GWM el 8/11/2026, sin vencimiento comprobado.',
+        'Lista USD 32.990 / bonificado USD 30.990 — solo Jolion PRO HEV Supreme, web GWM el 17/12/2026, sin vencimiento comprobado.',
       precioOrden: { moneda: 'USD', monto: 32990 },
       especificaciones: {
         motor: '1.5 atmosférico 94 HP + eléctrico 154 HP',
@@ -491,7 +491,7 @@ export const gwmSheets = [
       combustible: 'Diésel',
       transmision: 'ZF AT8',
       precio:
-        'Lista USD 41.990 / bonificado USD 39.990 — Poer Super Luxury 8AT, web GWM el 8/11/2026, sin vencimiento comprobado.',
+        'Lista USD 41.990 / bonificado USD 39.990 — Poer Super Luxury 8AT, web GWM el 17/12/2026, sin vencimiento comprobado.',
       precioOrden: { moneda: 'USD', monto: 41990 },
       especificaciones: {
         motor: '2.0 diésel',

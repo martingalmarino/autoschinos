@@ -644,7 +644,7 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.doesNotMatch(`${gsHtml} ${gsCard}`, /El ESP no corresponde/);
 
     const chery = publicPrices(getSheet('chery-tiggo-2-pro-2025'));
-    assert.ok(chery.some((price) => price.note === 'Lista del 6 de octubre de 2026'));
+    assert.ok(chery.some((price) => price.note === 'Lista del 4 de diciembre de 2026'));
     assert.equal(publicPrices(getSheet('byd-dolphin-mini-2025')).length, 0);
     assert.equal(publicPrices(getSheet('jac-s2-2025')).length, 1);
     assert.equal(publicPrices(getSheet('mg-zs-2025')).length, 1);
@@ -660,7 +660,7 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(byId('jac-s2-2025').especificaciones.potencia, '');
     assert.equal(
       byId('baic-x55-ii-2025').descripcion,
-      'SUV 1.5 turbo con DCT de 7 marchas y tracción delantera.'
+      'El BAIC X55 II, el X55 de BAIC, es un SUV 1.5 turbo con DCT de 7 marchas y tracción delantera.'
     );
     assert.equal(byId('baic-x55-ii-2025').especificaciones.potencia, '');
     assert.equal(

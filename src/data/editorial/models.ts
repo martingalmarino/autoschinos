@@ -6,10 +6,14 @@ const JOLION_PRO = 'https://gwm.com.ar/modelos/jolion-pro-hev';
 const JOLION_PRO_PDF = 'https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf';
 
 export const modelEditorial: Record<string, EditorialEntry> = {
+  'foton-view-cs2-2025': {
+    description:
+      'Foton View CS2 en Argentina: van de la gama de utilitarios Foton. Comparte catálogo con las pickups Tunland y los Aumark.',
+  },
   'haval-jolion-2025': {
     title: 'Haval Jolion: ficha técnica, versiones y medidas',
     description:
-      'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas, medidas y diferencias con el Jolion HEV y el Jolion PRO HEV.',
+      'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas y diferencias con el Jolion HEV y el Jolion PRO HEV.',
     sections: [
       {
         heading: 'Versiones del Haval Jolion',
@@ -50,7 +54,7 @@ export const modelEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Motor y consumo',
+        heading: 'Motor y consumo del Haval Jolion',
         blocks: [
           {
             type: 'paragraph',
@@ -107,8 +111,23 @@ export const modelEditorial: Record<string, EditorialEntry> = {
   'byd-song-pro-dmi-2025': {
     title: 'BYD Song Pro DM-i: desde US$ 35.490 y ficha técnica',
     description:
-      'BYD Song Pro DM-i en Argentina: versiones GL y GS, medidas, autonomía eléctrica, diferencias de equipamiento y precio oficial en dólares.',
+      'Precio del BYD Song Pro DM-i en Argentina: desde US$ 35.490 (GL), precio oficial. SUV híbrido enchufable, versiones GL y GS y ficha técnica.',
     sections: [
+      {
+        heading: 'Precio del BYD Song Pro DM-i',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Versión', 'Precio (US$)', 'Tipo de precio'],
+            rows: [
+              ['Song Pro DM-i', 'GL', '35.490', 'Precio de compra publicado'],
+              ['Song Pro DM-i', 'GS, interior Gravel Beige', '36.990', 'Precio de compra publicado'],
+              ['Song Pro DM-i', 'GS, interior Black', '37.490', 'Precio de compra publicado'],
+            ],
+            note: 'Fuente: [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-song-pro), consultado el 16/12/2026. El GL (71 km) sale igual en todas las combinaciones. El GS (100 km) cambia según el interior, con los nombres que usa el configurador. BYD indica que los precios están sujetos a cambios y remite al distribuidor. No hay fecha de vigencia publicada.',
+          },
+        ],
+      },
       {
         heading: 'Versiones del BYD Song Pro DM-i: GL y GS',
         blocks: [
@@ -148,21 +167,6 @@ export const modelEditorial: Record<string, EditorialEntry> = {
               ['Neumáticos', '225/60 R18'],
             ],
             note: 'Fuente: [ficha técnica Song Pro de BYD Argentina](https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-SONG-PRO-20250903.pdf).',
-          },
-        ],
-      },
-      {
-        heading: 'Precio del BYD Song Pro DM-i',
-        blocks: [
-          {
-            type: 'table',
-            headers: ['Modelo', 'Versión', 'Precio (US$)', 'Tipo de precio'],
-            rows: [
-              ['Song Pro DM-i', 'GL', '35.490', 'Precio de compra publicado'],
-              ['Song Pro DM-i', 'GS, interior Gravel Beige', '36.990', 'Precio de compra publicado'],
-              ['Song Pro DM-i', 'GS, interior Black', '37.490', 'Precio de compra publicado'],
-            ],
-            note: 'Fuente: [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-song-pro), consultado el 16/12/2026. El GL (71 km) sale igual en todas las combinaciones. El GS (100 km) cambia según el interior, con los nombres que usa el configurador. BYD indica que los precios están sujetos a cambios y remite al distribuidor. No hay fecha de vigencia publicada.',
           },
         ],
       },

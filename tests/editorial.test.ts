@@ -162,7 +162,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.equal(pageTitle(HOME_TITLE), 'Autos chinos en Argentina 2026: marcas y precios | autoschinos.ar');
     assert.doesNotMatch(HOME_DESCRIPTION, /US\$|\d{2}\.\d{3}/);
     const teaser = renderToStaticMarkup(createElement(BlogTeaser, { posts: getPosts() }));
-    assert.doesNotMatch(teaser, /US\$|\bUSD\b/);
-    assert.match(teaser, /BYD Ti7 DM-p/);
+    assert.doesNotMatch(teaser, /US\$|\bUSD\b|\d{2}\.\d{3}/);
+    assert.match(teaser, /diciembre 2026/);
   });
 });

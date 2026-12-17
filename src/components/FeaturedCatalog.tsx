@@ -11,8 +11,8 @@ interface FeaturedCatalogProps {
 }
 
 export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
-  if (!models.length) return null;
   const cards = toListingCards(models);
+  if (!cards.length) return null;
   const prices = latestMonthlyPricesPost(getPosts());
 
   return (

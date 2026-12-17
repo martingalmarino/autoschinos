@@ -159,9 +159,10 @@ export const modelEditorial: Record<string, EditorialEntry> = {
             headers: ['Modelo', 'Versión', 'Precio (US$)', 'Tipo de precio'],
             rows: [
               ['Song Pro DM-i', 'GL', '35.490', 'Precio de compra publicado'],
-              ['Song Pro DM-i', 'GS', '37.490', 'Precio de compra publicado'],
+              ['Song Pro DM-i', 'GS, interior Gravel Beige', '36.990', 'Precio de compra publicado'],
+              ['Song Pro DM-i', 'GS, interior Black', '37.490', 'Precio de compra publicado'],
             ],
-            note: 'Fuente: [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-song-pro), consultado el 16/12/2026. BYD indica que los precios están sujetos a cambios y remite al distribuidor. No hay fecha de vigencia publicada.',
+            note: 'Fuente: [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-song-pro), consultado el 16/12/2026. El GL (71 km) sale igual en todas las combinaciones. El GS (100 km) cambia según el interior, con los nombres que usa el configurador. BYD indica que los precios están sujetos a cambios y remite al distribuidor. No hay fecha de vigencia publicada.',
           },
         ],
       },

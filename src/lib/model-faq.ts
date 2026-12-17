@@ -13,12 +13,18 @@ function joinList(items: string[]): string {
   return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`;
 }
 
+function sentence(text: string): string {
+  const trimmed = text.replace(/\.$/, '').trim();
+  if (!trimmed) return '';
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
+
 function priceAnswer(price: ReturnType<typeof publicPrices>[number]): string {
   const parts = [`${price.version}: ${price.amount}`];
-  if (price.bonificado) parts.push(`con bonificación ${price.bonificado}`);
-  if (price.note) parts.push(price.note.charAt(0).toLowerCase() + price.note.slice(1));
-  if (price.condiciones) parts.push(price.condiciones.replace(/\.$/, ''));
-  return `${parts.join('. ')}.`;
+  if (price.bonificado) parts.push(`Con bonificación ${price.bonificado}`);
+  if (price.note) parts.push(sentence(price.note));
+  if (price.condiciones) parts.push(sentence(price.condiciones));
+  return `${parts.filter(Boolean).join('. ')}.`;
 }
 
 /** Preguntas que se pueden responder con lo que la ficha ya muestra. */

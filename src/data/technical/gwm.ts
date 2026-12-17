@@ -1,3 +1,4 @@
+import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion, SIN_TANQUE } from './helpers';
 
 const h6 = fuente('gwm-h6', 'Ficha Haval H6 4WD', 'https://gwm.com.ar/FT-Haval-H6-4WD.pdf', 'primaria', 'Ficha actual en el sitio GWM', 'Otro conjunto mecánico respecto del H6 201 HP/DCT7 publicado. No lo actualiza en silencio.');
@@ -9,11 +10,12 @@ const jolion = fuente('gwm-jolion', 'Ficha Jolion facelift', 'https://gwm.com.ar
 const jhev = fuente('gwm-jolion-hev', 'Ficha Jolion PRO HEV', 'https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf', 'primaria', 'Ficha Jolion PRO HEV', '1.5 atmosférico, no turbo.');
 const jhevweb = fuente('gwm-jolion-hev-web', 'Página Jolion PRO HEV', 'https://gwm.com.ar/modelos/jolion-pro-hev', 'primaria', 'Observada el 8/11/2026', 'Precios de Supreme. Sin vencimiento comprobado.');
 const ora = fuente('gwm-ora', 'Ficha ORA 03', 'https://gwm.com.ar/FT-ORA-03.pdf', 'primaria', 'PDF ORA 03', 'Marca ORA, grupo GWM. No es un modelo Haval.');
-const oraweb = fuente('gwm-ora-web', 'Página ORA', 'https://gwm.com.ar/modelos/ora', 'primaria', 'Observada el 17/12/2026', 'Redondea 170 HP y publica otra ventana de carga DC.');
+const oraweb = fuente('gwm-ora-web', 'Página ORA', 'https://gwm.com.ar/modelos/ora', 'primaria', 'Observada el 16/12/2026', 'Redondea 170 HP y publica otra ventana de carga DC.', CONSULTA_FECHA_DIC);
 const poerL = fuente('gwm-poer-l', 'Ficha Poer Luxury', 'https://gwm.com.ar/FT-Poer-Luxury.pdf', 'primaria', 'Documento 4WD Super Luxury 8AT', '163 CV, no 188 HP.');
 const poerLweb = fuente('gwm-poer-l-web', 'Página Poer Luxury', 'https://gwm.com.ar/modelos/poer-luxury', 'primaria', 'Observada el 8/11/2026', 'Super Luxury 8AT.');
 const poerE = fuente('gwm-poer-e', 'Ficha Poer Elite', 'https://gwm.com.ar/FT-Poer-Elite.pdf', 'primaria', 'Ficha Elite', 'PBV no trasladado: parece inconsistente con tara y carga.');
-const poerEweb = fuente('gwm-poer-e-web', 'Página Poer Elite', 'https://gwm.com.ar/modelos/poer-elite', 'primaria', 'Observada el 8/11/2026', 'Precios 2WD y 4WD por separado.');
+const poerEweb = fuente('gwm-poer-e-web', 'Página Poer Elite', 'https://gwm.com.ar/modelos/poer-elite', 'primaria', 'Observada el 16/12/2026', 'Sugerido 2WD USD 28.700 y 4WD USD 32.700. Bonificado 2WD USD 28.000 y 4WD USD 30.700.', CONSULTA_FECHA_DIC);
+const poerObservado = 'Observado el 16/12/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA. La consulta no prueba vigencia.';
 
 const observado = 'Observado el 8/11/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA. La consulta no prueba vigencia.';
 const anioGwm = anioDe('ficha oficial GWM vigente en la consulta; no se la asigna a la etiqueta 2025');
@@ -398,7 +400,7 @@ export const gwmSheets = [
         lista: 31000,
         bonificado: 29000,
         fechaLista: 'no explicitada',
-        vigencia: 'Observado el 17/12/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA.',
+        vigencia: 'Observado el 16/12/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA.',
         fuenteId: 'gwm-ora-web',
         estado: 'observado-sin-vencimiento',
       }),
@@ -409,7 +411,7 @@ export const gwmSheets = [
       combustible: '100% Eléctrico',
       transmision: 'Delantera, relación del motor eléctrico',
       precio:
-        'Lista USD 31.000 / bonificado USD 29.000 — ORA 03 Deluxe, web GWM el 17/12/2026, sin vencimiento comprobado.',
+        'Lista USD 31.000 / bonificado USD 29.000 — ORA 03 Deluxe, web GWM el 16/12/2026, sin vencimiento comprobado.',
       precioOrden: { moneda: 'USD', monto: 31000 },
       especificaciones: {
         motor: 'Eléctrico',
@@ -553,20 +555,20 @@ export const gwmSheets = [
     precios: [
       precio({
         version: 'Poer Elite 2WD',
-        lista: 28730,
-        bonificado: 28030,
+        lista: 28700,
+        bonificado: 28000,
         fechaLista: 'no explicitada',
-        vigencia: observado,
+        vigencia: poerObservado,
         fuenteId: 'gwm-poer-e-web',
         estado: 'observado-sin-vencimiento',
         nota: 'La web llama “final” al valor bonificado.',
       }),
       precio({
         version: 'Poer Elite 4WD',
-        lista: 32697,
-        bonificado: 30697,
+        lista: 32700,
+        bonificado: 30700,
         fechaLista: 'no explicitada',
-        vigencia: observado,
+        vigencia: poerObservado,
         fuenteId: 'gwm-poer-e-web',
         estado: 'observado-sin-vencimiento',
       }),
@@ -577,8 +579,8 @@ export const gwmSheets = [
       combustible: 'Diésel',
       transmision: 'Manual 6 velocidades',
       precio:
-        'Elite 2WD lista USD 28.730 / final USD 28.030; Elite 4WD lista USD 32.697 / final USD 30.697. Web GWM el 8/11/2026, sin vencimiento comprobado.',
-      precioOrden: { moneda: 'USD', monto: 28730 },
+        'Elite 2WD lista USD 28.700 / final USD 28.000; Elite 4WD lista USD 32.700 / final USD 30.700. Web GWM el 16/12/2026, sin vencimiento comprobado.',
+      precioOrden: { moneda: 'USD', monto: 28700 },
       especificaciones: {
         motor: '2.0 diésel',
         potencia: '161 HP a 3.600 rpm',

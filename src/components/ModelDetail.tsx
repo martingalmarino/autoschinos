@@ -11,6 +11,8 @@ import { modelEditorial } from '@/data/editorial/models';
 import { getSheet } from '@/data/technical';
 import { latestMonthlyPricesPost, getPosts } from '@/lib/blog';
 import { modelPhotoAlt, modelPhotoCredit } from '@/data/model-images';
+import { modelImageSize } from '@/data/model-image-sizes';
+import { compareWith } from '@/lib/compare-with';
 import { displayName } from '@/lib/display-name';
 import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
@@ -29,7 +31,8 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   const profile = publicProfile(model, sheet);
   const catalog = getAllModels();
   const related = relatedModels(model, catalog);
-  const rivals = compareWith(model, related);
+  const rivals = compareWith(model, catalog, related);
+  const photoSize = modelImageSize(model.imagen);
   const versions = versionRows(model, sheet);
   const showMotor = versions.some((row) => row.motor);
   const posts = getPosts();
@@ -54,6 +57,8 @@ export default function ModelDetail({ model }: ModelDetailProps) {
               <img
                 src={model.imagen}
                 alt={modelPhotoAlt(model)}
+                width={photoSize?.width}
+                height={photoSize?.height}
                 className="model-image-detail"
               />
               {photoCredit ? (
@@ -230,8 +235,3 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   );
 }
 
-function compareWith(current: CarModel, related: CarModel[]): CarModel[] {
-  const others = related.filter((item) => item.brand !== current.brand);
-  const pool = others.length >= 2 ? others : related;
-  return pool.slice(0, 3);
-}

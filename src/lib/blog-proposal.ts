@@ -332,15 +332,19 @@ export function modelById(id: string): CarModel | undefined {
   return getAllModels().find((model) => model.id === id);
 }
 
+function withoutNoindex(models: CarModel[]): CarModel[] {
+  return models.filter((model) => model.noindex !== true);
+}
+
 /** Tarjetas del pie. Si la nota trae `relatedModels`, manda ese campo. */
 export function mentionedModels(post: BlogPost): CarModel[] {
   if (post.relatedModels) {
     const seen = new Set<string>();
     const models: CarModel[] = [];
     for (const id of post.relatedModels) addModel(models, seen, modelById(id) ?? null);
-    return models;
+    return withoutNoindex(models);
   }
-  return modelsInPost(post);
+  return withoutNoindex(modelsInPost(post));
 }
 
 export function postsAboutModel(model: CarModel, posts: BlogPost[] = getPosts()): BlogPost[] {
@@ -370,9 +374,11 @@ export function presentArticle(post: BlogPost): ArticleView {
     sectionIds: sectionIds(post.sections),
     leadKeyfacts: ownKeyfacts ?? extra?.keyfacts ?? null,
     leadCallout: ownCallout ?? extra?.callout ?? null,
-    railModels: post.relatedModels
-      ? mentionedModels(post)
-      : linkedModels(post).filter((model) => !inlineIds.has(model.id)),
+    railModels: withoutNoindex(
+      post.relatedModels
+        ? mentionedModels(post)
+        : linkedModels(post).filter((model) => !inlineIds.has(model.id))
+    ),
     related: relatedPosts(post, getPosts()),
     months: priceMonthLinks(post, getPosts()),
   };

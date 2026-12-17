@@ -28,6 +28,7 @@ function lista(version: string, monto: number, extra?: string): PriceQuote {
     exclusiones: extra ? `${exclusiones} ${extra}` : exclusiones,
     fuenteId: 'jetour-precios',
     estado: 'observado-sin-vencimiento',
+    validoHasta: '2026-12-31',
   });
 }
 

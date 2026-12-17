@@ -8,7 +8,7 @@ const sitio = fuente(
   'OMODA & JAECOO Argentina',
   'https://www.omodajaecoo.com.ar/',
   'primaria',
-  '17/12/2026',
+  '16/12/2026',
   'El HTML nombra O5, E5 y O7. La imagen principal asocia el O5 al Super Hybrid System. No hay precios ni una ficha por modelo.',
   dic
 );
@@ -29,7 +29,7 @@ function omoda(id: string, nombre: string, descripcion: string, hechoValor: stri
     id,
     cobertura: 'integrada',
     correspondencia:
-      'Chery Omoda&Jaecoo Argentina S.A.U. opera dos marcas, Omoda y Jaecoo, con una sola filial y una sola red. El 17/12/2026 el sitio nombra solo Omoda O5, E5 y O7. Jaecoo no tiene modelo en ese listado. Los cuadros de potencia de la home no traen el nombre del modelo al lado del número, y no se asignan. No hay precio de lista.',
+      'Chery Omoda&Jaecoo Argentina S.A.U. opera dos marcas, Omoda y Jaecoo, con una sola filial y una sola red. El 16/12/2026 el sitio nombra solo Omoda O5, E5 y O7. Jaecoo no tiene modelo en ese listado. Los cuadros de potencia de la home no traen el nombre del modelo al lado del número, y no se asignan. No hay precio de lista.',
     fuentes: [sitio, legales],
     secciones: [
       seccion('linea', 'Línea en Argentina', [
@@ -58,7 +58,7 @@ function omoda(id: string, nombre: string, descripcion: string, hechoValor: stri
         peso: PEND,
       },
       caracteristicas: [hechoValor],
-      anioNota: anioDe('sitio oficial del 17/12/2026'),
+      anioNota: anioDe('sitio oficial del 16/12/2026'),
     }),
   });
 }

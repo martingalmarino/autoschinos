@@ -41,7 +41,7 @@ export function toListingCard(model: CarModel): ListingCard {
 }
 
 export function toListingCards(models: CarModel[]): ListingCard[] {
-  return models.map(toListingCard);
+  return models.filter((model) => model.noindex !== true).map(toListingCard);
 }
 
 export function toSearchChoice(model: CarModel): SearchChoice {
@@ -54,5 +54,5 @@ export function toSearchChoice(model: CarModel): SearchChoice {
 }
 
 export function toSearchChoices(models: CarModel[]): SearchChoice[] {
-  return models.map(toSearchChoice);
+  return models.filter((model) => model.noindex !== true).map(toSearchChoice);
 }

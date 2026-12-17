@@ -26,7 +26,6 @@ import { publicProfile } from '../src/lib/technical/editorial';
 
 const BANNED_PATHS = [
   '/marcas/jaecoo',
-  '/blog/precios-autos-chinos-argentina-diciembre-2026',
 ];
 
 const DRAFT_IDS = [
@@ -118,7 +117,8 @@ describe('textos de fichas, marcas y home', () => {
     assert.match(songHtml, /35\.490/);
     assert.match(songHtml, /37\.490/);
     assert.match(songHtml, /href="\/calculadora-ahorro"/);
-    assert.doesNotMatch(songHtml, /34\.990|36\.990|51\.900\.000/);
+    assert.match(songHtml, /36\.990/);
+    assert.doesNotMatch(songHtml, /34\.990|51\.900\.000/);
     assert.doesNotMatch(songHtml, />https?:\/\//);
 
     const havalText = contentStrings(brandEditorial.haval.sections ?? []).join('\n');

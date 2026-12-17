@@ -2,6 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 import { formatPostDate, type BlogPost } from '@/lib/blog';
 
+/** La home no muestra importes. La bajada del post sí puede traer el precio. */
+function cardDescription(description: string): string {
+  return description
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !/US\$|\bUSD\b/.test(sentence))
+    .join(' ');
+}
+
 export default function BlogTeaser({ posts }: { posts: BlogPost[] }) {
   const preview = posts.slice(0, 3);
 
@@ -29,7 +37,9 @@ export default function BlogTeaser({ posts }: { posts: BlogPost[] }) {
                   {post.category}
                 </p>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{post.title}</h3>
-                <p className="text-sm text-gray-600 mb-3 line-clamp-3">{post.description}</p>
+                {cardDescription(post.description) ? (
+                  <p className="text-sm text-gray-600 mb-3 line-clamp-3">{cardDescription(post.description)}</p>
+                ) : null}
                 <time dateTime={post.date} className="block text-xs text-gray-500 mb-3">
                   {formatPostDate(post.date)}
                 </time>

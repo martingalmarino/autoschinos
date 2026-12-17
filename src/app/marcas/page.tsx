@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import BrandGrid from '@/components/BrandGrid';
+import ContentSections from '@/components/ContentSections';
+import {
+  MARCAS_DESCRIPTION,
+  MARCAS_H1,
+  MARCAS_TITLE,
+  marcasIntro,
+  marcasSections,
+} from '@/data/editorial/marcas';
 import {
   getTotalBrandCount,
   getTotalModelCount,
@@ -9,12 +17,12 @@ import { absoluteUrl } from '@/lib/site';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Marcas de Autos Chinos en Argentina: Guía y Modelos',
-  description:
-    'Guía de marcas de autos chinos en Argentina: Chery, JAC, Haval, Geely, BYD, DFSK y más, con modelos y fichas técnicas.',
+  title: MARCAS_TITLE,
+  description: MARCAS_DESCRIPTION,
   alternates: { canonical: absoluteUrl('/marcas') },
   openGraph: {
-    title: 'Marcas de Autos Chinos en Argentina: Guía y Modelos | autoschinos.ar',
+    title: `${MARCAS_TITLE} | autoschinos.ar`,
+    description: MARCAS_DESCRIPTION,
     url: absoluteUrl('/marcas'),
   },
 };
@@ -34,11 +42,10 @@ export default function MarcasPage() {
       <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
-            Marcas de Autos Chinos
+            {MARCAS_H1}
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-            {brandCount} marcas y {modelCount} modelos con información técnica
-            en Argentina.
+          <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto">
+            {marcasIntro(brandCount, modelCount)}
           </p>
         </div>
       </section>
@@ -51,7 +58,14 @@ export default function MarcasPage() {
             </span>
           </div>
           <BrandGrid />
-          <div className="text-center mt-12">
+        </div>
+      </section>
+
+      <ContentSections sections={marcasSections()} />
+
+      <section className="pb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
             <Link href="/catalogo" className="btn-primary inline-block">
               Ir al catálogo completo
             </Link>

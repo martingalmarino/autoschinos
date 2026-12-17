@@ -1,0 +1,468 @@
+{
+  "slug": "consumo-autos-chinos-hibridos-argentina",
+  "title": "Autos chinos híbridos vs nafteros: consumo comparado en Argentina y precios",
+  "date": "2026-12-18",
+  "publishAt": "2026-12-18T10:00:00-03:00",
+  "description": "Cuánto consumen los autos chinos híbridos frente a sus versiones nafteras en Argentina: MG 3, MG ZS y Chery Tiggo 4, consumo declarado y precios.",
+  "category": "Consumo",
+  "image": {
+    "src": "/blog/consumo-autos-chinos-hibridos-argentina/portada.webp",
+    "alt": "Chery Tiggo 4 Pro plateado, visto de costado, circulando por una autopista elevada con el skyline de una ciudad al fondo",
+    "credit": "Imagen: Chery Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "MG Motor Argentina — MG 3 Hybrid",
+      "url": "https://www.mgargentina.ar/model/MG-3-HEV"
+    },
+    {
+      "title": "MG Motor Argentina — New MG 3",
+      "url": "https://www.mgargentina.ar/model/NEW-MG-3/2025"
+    },
+    {
+      "title": "MG Motor Argentina — MG ZS Hybrid",
+      "url": "https://www.mgargentina.ar/model/MG-ZS-HEV"
+    },
+    {
+      "title": "MG Motor Argentina — New MG ZS",
+      "url": "https://www.mgargentina.ar/model/NEW-MG-ZS"
+    },
+    {
+      "title": "MG Motor Argentina — Ficha técnica MG 3 Hybrid (PDF)",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-3-hev.pdf"
+    },
+    {
+      "title": "MG Motor Argentina — Ficha técnica New MG 3 (PDF)",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf"
+    },
+    {
+      "title": "MG Motor Argentina — Ficha técnica MG ZS Hybrid (PDF)",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-zs-hev.pdf"
+    },
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (4/12/2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "Chery Argentina — Ficha técnica Tiggo 4 CSH (PDF)",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo4csh"
+    },
+    {
+      "title": "Chery Argentina — Tiggo 4 CSH",
+      "url": "https://chery.com.ar/tiggo4csh"
+    },
+    {
+      "title": "Chery Argentina — Ficha técnica Tiggo 4 Pro 1.5T CVT Luxury (PDF)",
+      "url": "https://chery.com.ar/storage/uploads/version/xYVANOcrdeXKTMtilOoegrYAhQgbhFnadAYTosIu.pdf"
+    },
+    {
+      "title": "GWM Argentina — Ficha técnica Haval H6 Pro HEV (PDF)",
+      "url": "https://gwm.com.ar/FT-H6-Pro-HEV.pdf"
+    },
+    {
+      "title": "Autocosmos — MG 3 1.5L (2026)",
+      "url": "https://www.autocosmos.com.ar/catalogo/2026/mg/3/15l/170412"
+    },
+    {
+      "title": "Autocosmos — Chery Tiggo 4 Hybrid Premium (2026)",
+      "url": "https://www.autocosmos.com.ar/catalogo/2026/chery/tiggo-4-hybrid/premium/169538"
+    },
+    {
+      "title": "MG Motor Argentina — Ficha técnica MG HS Hybrid (PDF)",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Autos chinos híbridos vs nafteros: consumo comparado",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "En Argentina, tres modelos chinos se venden con motorización híbrida y con motor naftero: el MG 3, el MG ZS y el Chery Tiggo 4. En los tres casos, la versión híbrida declara menos consumo que la naftera y cuesta más: el MG 3 Hybrid, por ejemplo, parte de US$ 23.500 frente a los US$ 21.900 del New MG 3, según el sitio oficial de MG Argentina consultado el 17 de diciembre de 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "La diferencia de consumo depende del modelo. En uso mixto, el MG 3 Hybrid declara 23,8 km/L y el New MG 3, 15,2 km/L, según MG. En el Chery Tiggo 4, la etiqueta de eficiencia energética indica 4,9 L/100 km en ciclo mixto para el Tiggo 4 Hybrid y 7,4 L/100 km para el Tiggo 4 Pro."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los datos de consumo y precios salen de las páginas, fichas técnicas y etiquetas oficiales de MG y Chery Argentina, consultadas el 17 de diciembre de 2026. Para comparar, conviene mirar siempre cifras medidas con el mismo criterio dentro de cada marca."
+        }
+      ]
+    },
+    {
+      "heading": "Cómo leer el consumo declarado",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cada marca informa el consumo a su manera. MG lo publica en km/L, como consumo mixto, en las páginas de sus modelos, y como consumo combinado en L/100 km en sus fichas técnicas. Chery incluye en la ficha técnica de cada modelo la etiqueta de eficiencia energética argentina, con consumos de laboratorio en ciclo urbano, extraurbano y mixto, según la norma IRAM/AITA 10274-2:2018."
+        },
+        {
+          "type": "paragraph",
+          "text": "Por eso, la comparación más confiable es la que se hace dentro de una misma marca, entre el híbrido y el naftero del mismo modelo, con la misma fuente y la misma unidad."
+        },
+        {
+          "type": "list",
+          "items": [
+            "En km/L, un número más alto significa menor consumo.",
+            "En L/100 km, un número más bajo significa menor consumo.",
+            "Para pasar de L/100 km a km/L, se divide 100 por el consumo en L/100 km."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "MG 3 Hybrid vs New MG 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El MG 3 Hybrid es un full hybrid con 191 HP de potencia combinada, mientras que el [New MG 3](https://www.autoschinos.ar/marcas/mg/new-mg-3) usa un motor naftero 1.5 de 114 HP con caja CVT, según las fichas técnicas de MG."
+        },
+        {
+          "type": "table",
+          "caption": "Consumo declarado del MG 3 Hybrid y del New MG 3",
+          "headers": [
+            "Dato",
+            "MG 3 Hybrid",
+            "New MG 3"
+          ],
+          "rows": [
+            [
+              "Motorización",
+              "Full hybrid: naftero 1.5 + motor eléctrico",
+              "Naftero 1.5"
+            ],
+            [
+              "Consumo mixto (km/L)",
+              "23,8",
+              "15,2"
+            ],
+            [
+              "Consumo combinado en ficha técnica (L/100 km)",
+              "4,4",
+              "5,9"
+            ]
+          ],
+          "note": "Páginas oficiales del MG 3 Hybrid y del New MG 3, secciones de eficiencia y rendimiento, y fichas técnicas de MG Motor Argentina, consultadas el 17/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "En consumo mixto, el MG 3 Hybrid declara 8,6 km/L más que el New MG 3. En las fichas técnicas, el consumo combinado del híbrido es 1,5 L/100 km menor."
+        },
+        {
+          "type": "paragraph",
+          "text": "MG también publica otros valores de rendimiento: 43,5 km/L en ciudad para el MG 3 Hybrid y 18,8 km/L en carretera para el New MG 3."
+        }
+      ]
+    },
+    {
+      "heading": "MG ZS Hybrid vs New MG ZS",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El MG ZS Hybrid+ combina un naftero 1.5 de 100 HP con un motor eléctrico, con 191 HP de potencia combinada. El [New MG ZS](https://www.autoschinos.ar/marcas/mg/new-mg-zs) naftero tiene un 1.5 turbo de 168 HP con caja CVT, según las fichas técnicas de MG."
+        },
+        {
+          "type": "table",
+          "caption": "Consumo declarado del MG ZS Hybrid y del New MG ZS",
+          "headers": [
+            "Dato",
+            "MG ZS Hybrid",
+            "New MG ZS"
+          ],
+          "rows": [
+            [
+              "Motorización",
+              "Full hybrid: naftero 1.5 + motor eléctrico",
+              "Naftero 1.5 turbo"
+            ],
+            [
+              "Consumo mixto (km/L)",
+              "21,3",
+              "14"
+            ]
+          ],
+          "note": "Páginas oficiales del MG ZS Hybrid y del New MG ZS y ficha técnica del MG ZS Hybrid de MG Motor Argentina, consultadas el 17/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "El MG ZS Hybrid declara 21,3 km/L en uso mixto, 7,3 km/L más que los 14 km/L del New MG ZS naftero."
+        }
+      ]
+    },
+    {
+      "heading": "Chery Tiggo 4 Hybrid vs Chery Tiggo 4 Pro",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Tiggo 4 Hybrid, que Chery también presenta como Tiggo 4 CSH, usa un sistema híbrido 1.5 con transmisión DHT y 160 CV de potencia combinada. El [Chery Tiggo 4 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-4-pro) usa un 1.5 turbo de 147 CV con caja CVT, según las fichas técnicas y la lista de precios de Chery."
+        },
+        {
+          "type": "table",
+          "caption": "Consumo según la etiqueta de eficiencia energética",
+          "headers": [
+            "Ciclo",
+            "Chery Tiggo 4 Hybrid (L/100 km)",
+            "Chery Tiggo 4 Pro (L/100 km)",
+            "Tiggo 4 Hybrid (km/L)",
+            "Tiggo 4 Pro (km/L)"
+          ],
+          "rows": [
+            [
+              "Urbano",
+              "3,0",
+              "9,6",
+              "33,3",
+              "10,4"
+            ],
+            [
+              "Extraurbano",
+              "6,0",
+              "7,3",
+              "16,7",
+              "13,7"
+            ],
+            [
+              "Mixto",
+              "4,9",
+              "7,4",
+              "20,4",
+              "13,5"
+            ]
+          ],
+          "note": "Etiquetas de eficiencia energética de las fichas técnicas del Tiggo 4 CSH (Tiggo 4 Hybrid 1.5L HEV Premium) y del Tiggo 4 Pro de Chery Argentina, con consumos de laboratorio según la Resolución 797/2017 y la norma IRAM/AITA 10274-2:2018. Consultadas el 17/12/2026. Los km/L son la conversión de los L/100 km."
+        },
+        {
+          "type": "paragraph",
+          "text": "La mayor diferencia está en ciudad: en ciclo urbano, el híbrido declara 3,0 L/100 km y el naftero, 9,6 L/100 km. En ciclo mixto, el híbrido consume 2,5 L/100 km menos."
+        },
+        {
+          "type": "paragraph",
+          "text": "La página oficial del Tiggo 4 CSH informa un consumo medio de 5,0 L/100 km y una autonomía de hasta 1.000 km según el ciclo WLTP. La etiqueta de la ficha técnica, con el valor de ciclo mixto, indica 4,9 L/100 km."
+        }
+      ]
+    },
+    {
+      "heading": "Precios: cuánto más cuesta el híbrido",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "En los tres modelos, la versión híbrida tiene un precio de lista más alto que la naftera. La diferencia va de US$ 1.600 en el MG 3 a US$ 3.300 en el Chery Tiggo 4."
+        },
+        {
+          "type": "table",
+          "caption": "Precios del híbrido y del naftero de cada modelo",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Motorización",
+            "Moneda",
+            "Precio",
+            "Tipo de precio",
+            "Vigencia"
+          ],
+          "rows": [
+            [
+              "New MG 3",
+              "1.5L Luxury",
+              "Naftero",
+              "US$",
+              "21.900",
+              "Lista (desde)",
+              "Consultado el 17/12/2026"
+            ],
+            [
+              "MG 3 Hybrid",
+              "1.5L HEV Comfort",
+              "Híbrido",
+              "US$",
+              "23.500",
+              "Lista (desde)",
+              "Consultado el 17/12/2026"
+            ],
+            [
+              "MG 3 Hybrid",
+              "1.5L HEV Luxury",
+              "Híbrido",
+              "US$",
+              "25.900",
+              "Lista (desde)",
+              "Consultado el 17/12/2026"
+            ],
+            [
+              "New MG ZS",
+              "1.5T Comfort",
+              "Naftero",
+              "US$",
+              "24.900",
+              "Lista (desde)",
+              "Consultado el 17/12/2026"
+            ],
+            [
+              "MG ZS Hybrid",
+              "1.5L AT Comfort",
+              "Híbrido",
+              "US$",
+              "27.500",
+              "Lista (desde)",
+              "Consultado el 17/12/2026"
+            ],
+            [
+              "MG ZS Hybrid",
+              "1.5L AT Luxury",
+              "Híbrido",
+              "US$",
+              "29.900",
+              "Lista (desde)",
+              "Consultado el 17/12/2026"
+            ],
+            [
+              "Chery Tiggo 4 Pro",
+              "1.5T CVT Luxury FL",
+              "Naftero",
+              "US$",
+              "29.200",
+              "Público sugerido",
+              "Lista N°16 del 4/12/2026"
+            ],
+            [
+              "Chery Tiggo 4 Hybrid",
+              "1.5L DHT HEV Premium",
+              "Híbrido",
+              "US$",
+              "32.500",
+              "Público sugerido",
+              "Lista N°16 del 4/12/2026"
+            ]
+          ],
+          "note": "MG: sitio oficial de MG Motor Argentina, consultado el 17/12/2026; precios desde, en dólares. Chery: lista de precios N°16 del 4/12/2026, vigente hasta una nueva comunicación de la marca; precios públicos sugeridos con impuestos, en dólares, para el continente, sin gastos administrativos, patentamiento, seguro de transporte ni flete."
+        },
+        {
+          "type": "table",
+          "caption": "Diferencia de precio entre el híbrido y el naftero",
+          "headers": [
+            "Modelo",
+            "Moneda",
+            "Híbrido",
+            "Naftero",
+            "Diferencia",
+            "Vigencia"
+          ],
+          "rows": [
+            [
+              "MG 3",
+              "US$",
+              "23.500",
+              "21.900",
+              "1.600",
+              "Diciembre de 2026"
+            ],
+            [
+              "MG ZS",
+              "US$",
+              "27.500",
+              "24.900",
+              "2.600",
+              "Diciembre de 2026"
+            ],
+            [
+              "Chery Tiggo 4",
+              "US$",
+              "32.500",
+              "29.200",
+              "3.300",
+              "Diciembre de 2026"
+            ]
+          ],
+          "note": "Diferencia calculada entre los precios de entrada de cada versión. MG: sitio oficial de MG Motor Argentina, consultado el 17/12/2026. Chery: lista N°16 del 4/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los precios de otras marcas chinas están en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-diciembre-2026). Para estimar cuánto se gasta en combustible según el uso, se puede usar la [calculadora de ahorro](https://www.autoschinos.ar/calculadora-ahorro)."
+        }
+      ]
+    },
+    {
+      "heading": "Otros híbridos chinos y su consumo declarado",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Además de estos tres modelos, otras marcas chinas publican el consumo de sus híbridos. El MG HS Hybrid declara un consumo combinado de 5,5 L/100 km en su ficha técnica, y la Haval H6 Pro HEV, la versión híbrida del H6 de Haval, declara 3,5 L/100 km en ciudad, 6,2 L/100 km en ruta y 5,2 L/100 km en uso mixto en su ficha técnica."
+        },
+        {
+          "type": "paragraph",
+          "text": "Estos valores sirven como referencia de cada modelo, pero conviene no compararlos con los de otras marcas, porque cada fuente informa el consumo con su propio criterio."
+        }
+      ]
+    },
+    {
+      "heading": "¿Conviene un híbrido o un naftero?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La elección depende del uso y del precio. Estos son los datos que surgen de las fuentes oficiales:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "En ciudad, el híbrido muestra su mayor ventaja: el Chery Tiggo 4 Hybrid declara 3,0 L/100 km en ciclo urbano, frente a 9,6 L/100 km del Tiggo 4 Pro.",
+            "La diferencia de precio es menor en el MG 3 (US$ 1.600) que en el MG ZS (US$ 2.600) y el Chery Tiggo 4 (US$ 3.300).",
+            "Los híbridos de MG y Chery funcionan sin enchufe: la batería se recarga con el propio sistema del auto.",
+            "El consumo real depende del manejo, el tránsito y el uso del aire acondicionado, por lo que puede diferir del valor declarado."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Otras opciones de cada marca están en las páginas de [MG](https://www.autoschinos.ar/marcas/mg), [Chery](https://www.autoschinos.ar/marcas/chery) y [Haval](https://www.autoschinos.ar/marcas/haval)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto consume el MG 3 Hybrid?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El MG 3 Hybrid declara 23,8 km/L en consumo mixto y 43,5 km/L en ciudad, según la página oficial de MG Argentina. Su ficha técnica indica un consumo combinado de 4,4 L/100 km."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto consume el Chery Tiggo 4 Hybrid?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Según la etiqueta de eficiencia energética de su ficha técnica, el Tiggo 4 Hybrid declara 4,9 L/100 km en ciclo mixto, 3,0 L/100 km en ciclo urbano y 6,0 L/100 km en ciclo extraurbano."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto más caro es un híbrido que su versión naftera?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Con los precios de diciembre de 2026, el MG 3 Hybrid cuesta US$ 1.600 más que el New MG 3, el MG ZS Hybrid US$ 2.600 más que el New MG ZS y el Chery Tiggo 4 Hybrid US$ 3.300 más que el Tiggo 4 Pro."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Hay que enchufar estos híbridos?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. El MG 3 Hybrid y el MG ZS Hybrid son full hybrid que se autorecargan, según MG, y el Chery Tiggo 4 Hybrid es un híbrido con transmisión DHT. Ninguno necesita enchufarse para funcionar."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Por qué el consumo en ciudad es tan distinto entre un híbrido y un naftero?"
+        },
+        {
+          "type": "paragraph",
+          "text": "En ciudad, el híbrido puede usar el motor eléctrico en parte del recorrido. En el Chery Tiggo 4, por ejemplo, el híbrido declara 3,0 L/100 km en ciclo urbano y el naftero, 9,6 L/100 km, según las etiquetas de eficiencia energética de Chery."
+        }
+      ]
+    }
+  ]
+}

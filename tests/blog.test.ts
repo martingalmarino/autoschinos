@@ -726,6 +726,9 @@ describe('blog', () => {
       'renault-geely-distribuidor-oficial-argentina',
       'haval-jolion-hev-vs-chery-tiggo-4-pro',
       'garantia-autos-chinos-argentina-por-marca',
+      'consumo-autos-chinos-hibridos-argentina',
+      'cuanto-cuesta-service-auto-chino',
+      'geely-icon-ex5-argentina',
     ]);
     const refreshedPosts = new Set([
       'baic-x55-ii-hybrid-argentina-lanzamiento-precio',

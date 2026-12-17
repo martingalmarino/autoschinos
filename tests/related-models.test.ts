@@ -14,6 +14,7 @@ import {
   modelPath,
   type CarModel,
 } from '../src/lib/models';
+import { displayName } from '../src/lib/display-name';
 import { toListingCard, toListingCards } from '../src/lib/listing-card';
 import { RELATED_LIMIT, relatedModels, segmentFamily } from '../src/lib/related-models';
 
@@ -25,6 +26,10 @@ function byId(id: string): CarModel {
 
 function hrefs(html: string): string[] {
   return [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function textContent(html: string): string {
@@ -166,11 +171,13 @@ describe('modelos parecidos', () => {
       assert.doesNotMatch(html, /Consultar/);
       assert.doesNotMatch(html, /wa\.me/);
       assert.doesNotMatch(html, /¿Te interesa este vehículo/);
-      assert.match(html, new RegExp(`Modelos parecidos al ${model.brand} ${model.nombre}`));
+      const visible = displayName(model.brand, model.nombre);
+      assert.match(html, new RegExp(`Modelos parecidos al ${escapeRegExp(visible)}`));
+      assert.doesNotMatch(html, /ORA ORA|MG MG/);
       assert.match(html, /De la misma marca o de un segmento parecido\./);
       const h1 = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? '';
-      assert.equal(textContent(h1), `${model.brand} ${model.nombre}`);
-      assert.match(html, new RegExp(`alt="${model.brand} ${model.nombre}"`));
+      assert.equal(textContent(h1), visible);
+      assert.match(html, new RegExp(`alt="${escapeRegExp(visible)}"`));
 
       for (const item of related) {
         const path = modelPath(item);

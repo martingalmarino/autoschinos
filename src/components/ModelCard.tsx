@@ -7,7 +7,7 @@ interface ModelCardProps {
 }
 
 export default function ModelCard({ model }: ModelCardProps) {
-  const ficha = `${model.brand} ${model.nombre}`;
+  const ficha = model.label;
 
   return (
     <article className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">

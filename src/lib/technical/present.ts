@@ -56,7 +56,13 @@ export function presentCatalogModel<T extends CatalogRecord>(
     categoria: pub.categoria ?? model.categoria,
     caracteristicas: pub.caracteristicas,
   };
-  const preciosPublicos = publicPrices(sheet);
+  const preciosPublicos = publicPrices(sheet).map((price) => ({
+    version: price.version,
+    amount: price.amount,
+    bonificado: price.bonificado,
+    note: price.note,
+    condiciones: price.condiciones,
+  }));
   const retiro = sheet.cobertura === 'retiro' || sheet.cobertura === 'pendiente';
 
   return {

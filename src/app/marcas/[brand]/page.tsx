@@ -9,14 +9,16 @@ import {
   getBrandBySlug,
   getModelsByBrand,
   getPublishedBrandNames,
+  modelPath,
 } from '@/lib/models';
 import ContentSections from '@/components/ContentSections';
 import { brandEditorial } from '@/data/editorial/brands';
 import { getBrandDescription } from '@/lib/brand-info';
 import { getBrandLogo } from '@/lib/logo-utils';
+import { displayName } from '@/lib/display-name';
 import { brandPageSeo } from '@/lib/page-seo';
 import { absoluteUrl } from '@/lib/site';
-import { breadcrumbJsonLd } from '@/lib/json-ld';
+import { breadcrumbJsonLd, itemListJsonLd } from '@/lib/json-ld';
 import { toListingCards } from '@/lib/listing-card';
 
 interface PageProps {
@@ -71,6 +73,17 @@ export default async function BrandPage({ params }: PageProps) {
           { name: brandName, path: `/marcas/${brand}` },
         ])}
       />
+      {models.length > 0 && (
+        <JsonLd
+          data={itemListJsonLd(
+            `Modelos ${brandName}`,
+            models.map((model) => ({
+              name: displayName(model.brand, model.nombre),
+              path: modelPath(model),
+            }))
+          )}
+        />
+      )}
 
       <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

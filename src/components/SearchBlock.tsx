@@ -24,9 +24,16 @@ export default function SearchBlock({ choices }: SearchBlockProps) {
 
   const modelos = useMemo(() => {
     const list = formData.marca
-      ? choices.filter((choice) => choice.brand === formData.marca).map((choice) => choice.nombre)
-      : choices.map((choice) => choice.nombre);
-    return [...new Set(list)].sort((a, b) => a.localeCompare(b, 'es'));
+      ? choices.filter((choice) => choice.brand === formData.marca)
+      : choices;
+    const seen = new Set<string>();
+    const unique: SearchChoice[] = [];
+    for (const choice of list) {
+      if (seen.has(choice.nombre)) continue;
+      seen.add(choice.nombre);
+      unique.push(choice);
+    }
+    return unique.sort((a, b) => a.label.localeCompare(b.label, 'es'));
   }, [choices, formData.marca]);
 
   const handleInputChange = (field: 'marca' | 'modelo', value: string) => {
@@ -126,20 +133,20 @@ export default function SearchBlock({ choices }: SearchBlockProps) {
                     className="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-left relative"
                   >
                     <span className={formData.modelo ? 'text-gray-900' : 'text-gray-500'}>
-                      {formData.modelo || 'Elegí el modelo'}
+                      {modelos.find((choice) => choice.nombre === formData.modelo)?.label || 'Elegí el modelo'}
                     </span>
                     <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                   </button>
                   {isDropdownOpen.modelo && (
                     <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-60 overflow-auto">
-                      {modelos.map((modelo) => (
+                      {modelos.map((choice) => (
                         <button
-                          key={modelo}
+                          key={`${choice.brand}-${choice.nombre}`}
                           type="button"
-                          onClick={() => handleInputChange('modelo', modelo)}
+                          onClick={() => handleInputChange('modelo', choice.nombre)}
                           className="w-full text-left px-4 py-2 hover:bg-gray-100"
                         >
-                          {modelo}
+                          {choice.label}
                         </button>
                       ))}
                     </div>

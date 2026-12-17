@@ -10,7 +10,7 @@ import { getPosts } from '@/lib/blog';
 import { syncPublishClock } from '@/lib/publish-clock';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { toSearchChoices } from '@/lib/listing-card';
-import { getAllModels, getTotalBrandCount, getTotalModelCount } from '@/lib/models';
+import { getAllModels, getTotalModelCount } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, pageTitle } from '@/lib/site';
 
@@ -40,7 +40,7 @@ export default async function HomePage() {
       <CalculatorTeaser />
       <BlogTeaser posts={getPosts()} />
       <BrandPills />
-      <FAQ brandCount={getTotalBrandCount()} modelCount={getTotalModelCount()} />
+      <FAQ modelCount={getTotalModelCount()} />
     </SiteShell>
   );
 }

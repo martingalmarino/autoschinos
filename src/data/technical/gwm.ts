@@ -499,7 +499,7 @@ export const gwmSheets = [
         peso: PEND,
       },
       caracteristicas: [
-        'Versión documentada: 4WD Super Luxury 8AT',
+        'Versión 4WD Super Luxury 8AT',
         '6 airbags, ESC, ACC, AEB, LKA y cámara 360°',
         'Pantalla de 9 pulgadas y asientos eléctricos calefaccionados',
         'Garantía 6 años o 150.000 km',

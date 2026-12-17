@@ -12,14 +12,14 @@ import ContentSections from '../src/components/ContentSections';
 import ModelDetail from '../src/components/ModelDetail';
 import { brandEditorial } from '../src/data/editorial/brands';
 import { homeDescription, HOME_TITLE } from '../src/data/editorial/home';
-import { marcasIntro, marcasSections } from '../src/data/editorial/marcas';
+import { marcasIntroParagraphs, marcasSections } from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getPosts } from '../src/lib/blog';
 import { linkifyParagraph } from '../src/lib/blog-links';
 import { brandPath, modelPath } from '../src/lib/catalog';
 import { contentStrings } from '../src/lib/content-blocks';
 import { getBrandDescription } from '../src/lib/brand-info';
-import { getAllModels, getBrandNames, getModelBySlugs, getTotalBrandCount, getTotalModelCount } from '../src/lib/models';
+import { getAllModels, getBrandNames, getModelBySlugs, getTotalBrandCount } from '../src/lib/models';
 import { pageTitle } from '../src/lib/site';
 import { getSheet } from '../src/data/technical';
 import { publicProfile } from '../src/lib/technical/editorial';
@@ -122,26 +122,27 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(songHtml, />https?:\/\//);
 
     const havalText = contentStrings(brandEditorial.haval.sections ?? []).join('\n');
-    const marcasText = [
-      marcasIntro(getTotalBrandCount(), getTotalModelCount()),
-      ...contentStrings(marcasSections()),
-    ].join('\n');
-    assert.match(marcasText, /20 marcas/);
-    assert.match(marcasText, /82 modelos/);
+    const introText = marcasIntroParagraphs().join('\n');
+    const marcasSectionsText = contentStrings(marcasSections()).join('\n');
+    assert.match(introText, /45\.360/);
+    assert.match(introText, /\/marcas\/kaiyi/);
+    assert.doesNotMatch(introText, /19 marcas|20 marcas|78 modelos|82 modelos|\/blog\/precios-autos-chinos|\/marcas\/jaecoo/);
     assert.doesNotMatch(havalText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
-    assert.doesNotMatch(marcasText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
+    assert.doesNotMatch(introText, /US\$|\bUSD\b/);
+    assert.doesNotMatch(marcasSectionsText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(havalText, /\/marcas\/haval\/jolion/);
     assert.equal(getBrandDescription('haval', 'Haval').includes('US$'), false);
   });
 
   it('arma /marcas y Haval con enlaces internos que existen', async () => {
     const sections = [...(brandEditorial.haval.sections ?? []), ...marcasSections()];
-    assertCopy(contentStrings(sections), routes);
+    assertCopy([...marcasIntroParagraphs(), ...contentStrings(sections)], routes);
     assertCopy(contentStrings(modelEditorial['haval-jolion-2025'].sections ?? []), routes);
     assertCopy(contentStrings(modelEditorial['byd-song-pro-dmi-2025'].sections ?? []), routes);
 
     const html = renderToStaticMarkup(createElement(ContentSections, { sections: marcasSections() }));
-    assert.match(html, /Marcas con ficha en Autoschinos/);
+    assert.match(html, /Marcas de autos chinos en Argentina/);
+    assert.doesNotMatch(html, /Logos de marcas de autos chinos/);
     assert.match(html, /href="\/marcas\/great-wall"/);
     assert.match(html, /href="\/marcas\/jetour"/);
     assert.match(html, /href="\/marcas\/soueast"/);
@@ -157,7 +158,10 @@ describe('textos de fichas, marcas y home', () => {
     assert.equal(chery.title, 'Chery Argentina: Modelos, Precios y Ficha Técnica');
 
     assert.equal(marcasMetadata.title, 'Marcas de autos chinos en Argentina: lista y logos');
-    assert.equal(marcasMetadata.description, 'Lista de marcas de autos chinos en Argentina: qué modelos tiene cada una, su logo y a qué grupo pertenece. SUV, pick-ups, eléctricos e híbridos.');
+    assert.equal(
+      marcasMetadata.description,
+      'Marcas de autos chinos en Argentina: qué modelos vende cada una, a qué grupo pertenece y quién la representa. SUV, pick-ups, eléctricos e híbridos.'
+    );
   });
 
   it('actualiza title y description de la home', () => {
@@ -177,9 +181,9 @@ describe('textos de fichas, marcas y home', () => {
     const home = renderToStaticMarkup(
       createElement(FeaturedCatalog, { models: getAllModels() })
     );
-    const intro = marcasIntro(count, getTotalModelCount());
+    const intro = marcasIntroParagraphs().join('\n');
     assert.match(home, new RegExp(`Explorá modelos de las ${count} marcas`));
-    assert.match(intro, new RegExp(`hay ${count} marcas`));
+    assert.doesNotMatch(intro, /19 marcas|78 modelos/);
     assert.match(String(homeMetadata.description), new RegExp(`: ${count} marcas`));
     assert.equal(homeMetadata.description, homeDescription(count));
     assert.equal(count, 20);

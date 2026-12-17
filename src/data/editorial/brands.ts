@@ -24,7 +24,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
               ['Haval H7', 'SUV grande', 'Nafta'],
               ['Haval H7 HEV', 'SUV grande híbrido', 'Híbrido'],
             ],
-            note: 'Fuentes: [modelos de GWM Argentina](https://gwm.com.ar/modelos), [GWM Argentina](https://gwm.com.ar/) y las páginas de cada modelo, consultadas el 16/12/2026. Jolion HEV, H6 PRO HEV, H7 y H7 HEV no tienen ficha propia en Autoschinos.',
+            note: 'Fuentes: [modelos de GWM Argentina](https://gwm.com.ar/modelos), [GWM Argentina](https://gwm.com.ar/) y las páginas de cada modelo, consultadas el 16/12/2026.',
           },
         ],
       },

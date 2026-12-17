@@ -158,7 +158,7 @@ function takeUnique(pools: CarModel[][], limit: number): CarModel[] {
 }
 
 function rankedPools(current: CarModel, catalog: CarModel[]): CarModel[][] {
-  const others = catalog.filter((model) => model.id !== current.id);
+  const others = catalog.filter((model) => model.id !== current.id && model.noindex !== true);
   const family = segmentFamily(current.categoria);
   const sameSegment = (model: CarModel) =>
     family !== 'otro' && segmentFamily(model.categoria) === family;
@@ -210,7 +210,7 @@ function balanceInbound(catalog: CarModel[], lists: Map<string, CarModel[]>, min
   for (let guard = 0; guard < catalog.length * minimum; guard += 1) {
     const counts = inboundCounts(lists);
     const needy = catalog
-      .filter((model) => (counts.get(model.id) ?? 0) < minimum)
+      .filter((model) => model.noindex !== true && (counts.get(model.id) ?? 0) < minimum)
       .sort(
         (a, b) =>
           (counts.get(a.id) ?? 0) - (counts.get(b.id) ?? 0) || byLabel(a, b)

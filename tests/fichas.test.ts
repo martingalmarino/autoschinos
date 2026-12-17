@@ -364,7 +364,7 @@ describe('fuentes, precios y datos pendientes', () => {
       const fuentes = new Set(sheet.fuentes.map((fuente) => fuente.id));
       assert.equal(fuentes.size, sheet.fuentes.length);
       for (const fuente of sheet.fuentes) {
-        assert.ok(fuente.consulta === '2026-11-08' || fuente.consulta === '2026-12-17');
+        assert.ok(fuente.consulta === '2026-11-08' || fuente.consulta === '2026-12-16');
         assert.ok(fuente.url.startsWith('http'));
         assert.doesNotMatch(fuente.edicion, /vigente en noviembre/i);
       }
@@ -382,7 +382,7 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 82);
     for (const sheet of getAllSheets()) {
       if (/^(soueast|omoda|jetour|kaiyi)-/.test(sheet.id)) {
-        assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-17'), sheet.id);
+        assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-16'), sheet.id);
       }
     }
     assert.equal(counts.retiro, 2);
@@ -397,8 +397,9 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.match(byId('ora-3-2025').precio, /31\.000/);
     assert.match(byId('ora-3-2025').precio, /29\.000/);
     assert.match(byId('greatwall-poer-luxury-2025').precio, /41\.990/);
-    assert.match(byId('greatwall-poer-elite-2025').precio, /28\.730/);
-    assert.match(byId('greatwall-poer-elite-2025').precio, /32\.697/);
+    assert.match(byId('greatwall-poer-elite-2025').precio, /28\.700/);
+    assert.match(byId('greatwall-poer-elite-2025').precio, /32\.700/);
+    assert.doesNotMatch(byId('greatwall-poer-elite-2025').precio, /28\.730|32\.697/);
     assert.match(byId('haval-jolion-pro-hev-2025').precio, /32\.990/);
     assert.match(byId('haval-jolion-pro-hev-2025').precio, /30\.990/);
 
@@ -410,10 +411,12 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(byId('jac-x200-2025').precio, '');
     assert.match(getSheet('byd-dolphin-mini-2025')?.public.precio || '', /8\/10\/2025/);
     assert.match(getSheet('byd-yuan-pro-2025')?.public.precio || '', /29\.990/);
-    assert.match(getSheet('byd-song-pro-dmi-2025')?.public.precio || '', /36\.990/);
+    assert.match(getSheet('byd-song-pro-dmi-2025')?.public.precio || '', /35\.490/);
+    assert.match(getSheet('byd-song-pro-dmi-2025')?.public.precio || '', /37\.490/);
     assert.equal(byId('byd-dolphin-mini-2025').precio, '');
     assert.equal(byId('byd-yuan-pro-2025').precio, '');
-    assert.equal(byId('byd-song-pro-dmi-2025').precio, '');
+    assert.match(byId('byd-song-pro-dmi-2025').precio, /35\.490/);
+    assert.doesNotMatch(byId('byd-song-pro-dmi-2025').precio, /34\.990/);
     assert.doesNotMatch(ficha(byId('byd-song-pro-dmi-2025')), /197/);
     assert.equal(getSheet('baic-x35-2025')?.public.precio.startsWith('Consultar precio'), true);
     assert.equal(byId('baic-x35-2025').precio, '');

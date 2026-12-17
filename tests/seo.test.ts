@@ -46,7 +46,7 @@ describe('catálogo en el HTML', () => {
     assert.doesNotMatch(html, /Cargando catálogo/);
     const hrefs = new Set([...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]));
     for (const model of models) {
-      assert.equal(hrefs.has(modelPath(model)), true, modelPath(model));
+      assert.equal(hrefs.has(modelPath(model)), model.noindex !== true, modelPath(model));
     }
     assert.equal(hrefs.has('/catalogo?page=2'), true);
     assert.equal(hrefs.has(catalogHref({ ...query, page: 2 })), true);

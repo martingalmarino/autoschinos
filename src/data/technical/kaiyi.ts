@@ -7,11 +7,11 @@ const dic = CONSULTA_FECHA_DIC;
 const garantia = 'Garantía de 5 años o 150.000 km';
 
 function web(id: string, url: string) {
-  return fuente(id, 'Kaiyi Argentina', url, 'primaria', '17/12/2026', undefined, dic);
+  return fuente(id, 'Kaiyi Argentina', url, 'primaria', '16/12/2026', undefined, dic);
 }
 
 function pdf(id: string, titulo: string, url: string, nota: string) {
-  return fuente(id, titulo, url, 'primaria', '17/12/2026', nota, dic);
+  return fuente(id, titulo, url, 'primaria', '16/12/2026', nota, dic);
 }
 
 function desde(fuenteId: string, version: string, monto: number): PriceQuote {
@@ -31,7 +31,7 @@ const novedades = fuente(
   'Novedades de Kaiyi Argentina',
   'https://www.kaiyiauto.com.ar/novedades.html',
   'primaria',
-  '17/12/2026',
+  '16/12/2026',
   'Lanzamiento de X3, X3 Pro, X7 Pro y X7 Hybrid con el Grupo Empresario Prieto. Garantía de 5 años o 150.000 km.',
   dic
 );
@@ -39,7 +39,7 @@ const novedades = fuente(
 const chile =
   'El PDF enlazado desde el sitio argentino imprime el contacto de kaiyi.cl. Ese teléfono y ese correo no se publican.';
 
-const anio = anioDe('sitio oficial de Kaiyi Argentina, 17/12/2026');
+const anio = anioDe('sitio oficial de Kaiyi Argentina, 16/12/2026');
 
 export const kaiyiSheets: ModelSheet[] = [
   ficha({

@@ -10,7 +10,7 @@ interface RelatedModelsProps {
 }
 
 export default function RelatedModels({ current, models }: RelatedModelsProps) {
-  if (models.length < 3) return null;
+  if (models.length === 0) return null;
 
   return (
     <section className="py-16 bg-white" aria-labelledby="modelos-parecidos">

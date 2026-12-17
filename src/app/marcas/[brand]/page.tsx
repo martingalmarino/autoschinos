@@ -9,6 +9,7 @@ import {
   getBrandBySlug,
   getModelsByBrand,
   getPublishedBrandNames,
+  indexableModels,
   modelPath,
 } from '@/lib/models';
 import ContentSections from '@/components/ContentSections';
@@ -52,8 +53,9 @@ export default async function BrandPage({ params }: PageProps) {
   const brandName = getBrandBySlug(brand);
   if (!brandName) notFound();
 
-  const models = getModelsByBrand(brandName);
-  if (models.length === 0) notFound();
+  const allModels = getModelsByBrand(brandName);
+  if (allModels.length === 0) notFound();
+  const models = indexableModels(allModels);
   const description = getBrandDescription(brand, brandName);
   const logo = getBrandLogo(brandName);
   const logoCredit = getBrandLogoCredit(brandName);

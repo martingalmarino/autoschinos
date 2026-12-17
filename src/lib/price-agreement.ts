@@ -99,12 +99,67 @@ function rowMatches(model: CarModel, rowModel: string, catalog: CarModel[]): boo
   return prefixed.length === 1 && prefixed[0]?.id === model.id;
 }
 
-function sameVersion(priceVersion: string, row: ListedPrice): boolean {
-  const price = new Set(fold(priceVersion).split(' ').filter((token) => token.length > 2));
-  const other = new Set(`${fold(row.version)} ${fold(row.model)}`.split(' ').filter((token) => token.length > 2));
-  let shared = 0;
-  for (const token of price) if (other.has(token)) shared += 1;
-  return shared > 0;
+function tokens(value: string): string[] {
+  return fold(value).split(' ').filter((token) => token.length > 2);
+}
+
+/** Con varias filas, la versión de la fila tiene que estar entera en la de la ficha. */
+function versionScore(priceVersion: string, row: ListedPrice): number {
+  const priceTokens = new Set(tokens(priceVersion));
+  const versionTokens = tokens(row.version);
+  if (!versionTokens.length) return 0;
+  const hits = versionTokens.filter((token) => priceTokens.has(token)).length;
+  if (hits === 0) return 0;
+  return (hits === versionTokens.length ? 100 : 0) + hits;
+}
+
+export function pickListedRow(priceVersion: string, candidates: ListedPrice[]): ListedPrice | undefined {
+  if (candidates.length === 1) return candidates[0];
+  const scored = candidates
+    .map((row) => ({ row, score: versionScore(priceVersion, row) }))
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score);
+  if (!scored.length) return undefined;
+  if (scored.length > 1 && scored[0].score === scored[1].score) return undefined;
+  return scored[0].row;
+}
+
+export function compareVersions(
+  modelId: string,
+  prices: { version: string; amount: string; bonificado?: string }[],
+  candidates: ListedPrice[]
+): PriceMismatch[] {
+  const mismatches: PriceMismatch[] = [];
+  for (const price of prices) {
+    const amount = amountFromLabel(price.amount);
+    if (amount == null) continue;
+    const row = pickListedRow(price.version, candidates);
+    if (!row) continue;
+    if (row.amount !== amount) {
+      mismatches.push({
+        ficha: modelId,
+        version: price.version,
+        fichaAmount: amount,
+        postModel: row.model,
+        postVersion: row.version,
+        postAmount: row.amount,
+        campo: 'lista',
+      });
+    }
+    const bonus = price.bonificado ? amountFromLabel(price.bonificado) : undefined;
+    if (bonus != null && row.bonificado != null && bonus !== row.bonificado) {
+      mismatches.push({
+        ficha: modelId,
+        version: price.version,
+        fichaAmount: bonus,
+        postModel: row.model,
+        postVersion: row.version,
+        postAmount: row.bonificado,
+        campo: 'bonificado',
+      });
+    }
+  }
+  return mismatches;
 }
 
 export function priceMismatches(catalog: CarModel[], post: BlogPost | undefined): PriceMismatch[] {
@@ -116,40 +171,7 @@ export function priceMismatches(catalog: CarModel[], post: BlogPost | undefined)
     const prices = publicPrices(getSheet(model.id));
     const candidates = rows.filter((row) => rowMatches(model, row.model, catalog));
     if (!prices.length || !candidates.length) continue;
-
-    for (const price of prices) {
-      const amount = amountFromLabel(price.amount);
-      if (amount == null) continue;
-      const pool =
-        candidates.length === 1
-          ? candidates
-          : candidates.filter((row) => sameVersion(price.version, row));
-      const row = pool.length === 1 ? pool[0] : undefined;
-      if (!row) continue;
-      if (row.amount !== amount) {
-        mismatches.push({
-          ficha: model.id,
-          version: price.version,
-          fichaAmount: amount,
-          postModel: row.model,
-          postVersion: row.version,
-          postAmount: row.amount,
-          campo: 'lista',
-        });
-      }
-      const bonus = price.bonificado ? amountFromLabel(price.bonificado) : undefined;
-      if (bonus != null && row.bonificado != null && bonus !== row.bonificado) {
-        mismatches.push({
-          ficha: model.id,
-          version: price.version,
-          fichaAmount: bonus,
-          postModel: row.model,
-          postVersion: row.version,
-          postAmount: row.bonificado,
-          campo: 'bonificado',
-        });
-      }
-    }
+    mismatches.push(...compareVersions(model.id, prices, candidates));
   }
 
   return mismatches;

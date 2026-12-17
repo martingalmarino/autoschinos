@@ -2,7 +2,7 @@
 
 export const CONSULTA_FECHA = '2026-11-08' as const;
 /** Segunda consulta, para las fichas agregadas en diciembre. No refecha las anteriores. */
-export const CONSULTA_FECHA_DIC = '2026-12-17' as const;
+export const CONSULTA_FECHA_DIC = '2026-12-16' as const;
 export const CONSULTA_ZONA = 'America/Argentina/Cordoba' as const;
 export type ConsultaFecha = typeof CONSULTA_FECHA | typeof CONSULTA_FECHA_DIC;
 
@@ -62,6 +62,8 @@ export interface PriceQuote {
   fuenteId: string;
   estado: PriceStatus;
   nota?: string;
+  /** Fin de vigencia AAAA-MM-DD solo cuando la fuente publica esa fecha. */
+  validoHasta?: string;
 }
 
 export interface SpecSummary {

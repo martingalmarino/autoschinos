@@ -5,7 +5,7 @@ import CatalogResults from '@/components/CatalogResults';
 import { catalogPageData, parseCatalogQuery } from '@/lib/catalog';
 import { toListingCards } from '@/lib/listing-card';
 import { catalogFilterOptions } from '@/lib/catalog-options';
-import { getAllModels } from '@/lib/models';
+import { getAllModels, indexableModels } from '@/lib/models';
 import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default async function CatalogoPage({
   searchParams: Promise<SearchParams>;
 }) {
   const query = parseCatalogQuery(await searchParams);
-  const models = getAllModels();
+  const models = indexableModels(getAllModels());
   const { filtered, totalPages, page, pageItems, indexModels } = catalogPageData(models, query);
 
   return (

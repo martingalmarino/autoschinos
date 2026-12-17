@@ -45,6 +45,16 @@ export function priceAnchor(post: BlogPost): string {
   return monthlyPricesLinkText(post);
 }
 
+/** Enlace visible al relevamiento anterior. Sin título ni explicación de frecuencia. */
+export function previousPricesLinkText(post: BlogPost): string {
+  const [year, month] = post.date.split('-').map(Number);
+  const monthName = new Intl.DateTimeFormat('es-AR', {
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, 1)));
+  return `Ver los precios de ${monthName} de ${year}`;
+}
+
 export function currentPricePost(posts: BlogPost[] = getPosts()): BlogPost | undefined {
   return latestMonthlyPricesPost(posts);
 }

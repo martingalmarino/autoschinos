@@ -605,7 +605,7 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(byId('baic-x55-ii-2025').especificaciones.potencia, '');
     assert.equal(
       byId('byd-song-pro-dmi-2025').descripcion,
-      'SUV híbrido enchufable. Motor naftero de 78 kW y motor eléctrico de 145 kW. GL y GS tienen batería y asistencias distintas.'
+      'El BYD Song Pro DM-i es un SUV híbrido enchufable de cinco plazas que se vende en Argentina en dos versiones, GL y GS. Combina un motor naftero 1.5 de 78 kW con uno eléctrico de 145 kW y mide 4.738 mm de largo, 1.860 mm de ancho y 1.710 mm de alto.'
     );
     const x200 = getSheet('jac-x200-2025');
     assert.match(

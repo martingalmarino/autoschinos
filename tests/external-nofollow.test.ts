@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import ContentSections from '../src/components/ContentSections';
+import ContentSections, { LinkedText } from '../src/components/ContentSections';
 import Footer from '../src/components/Footer';
 import TechnicalSheet from '../src/components/TechnicalSheet';
 import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
 import { brandEditorial } from '../src/data/editorial/brands';
-import { marcasSections } from '../src/data/editorial/marcas';
+import { marcasIntroParagraphs, marcasSections } from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getSheet } from '../src/data/technical';
 import { getAllPosts, getPosts, type BlogPost } from '../src/lib/blog';
@@ -126,6 +126,20 @@ describe('nofollow en enlaces externos', () => {
         'marcas'
       )
     );
+    found.push(
+      ...anchors(
+        renderToStaticMarkup(
+          createElement(
+            'div',
+            null,
+            marcasIntroParagraphs().map((paragraph) =>
+              createElement('p', { key: paragraph }, createElement(LinkedText, { text: paragraph }))
+            )
+          )
+        ),
+        'intro marcas'
+      )
+    );
     found.push(...anchors(renderToStaticMarkup(createElement(Footer)), 'footer'));
 
     assert.deepEqual([...NOFOLLOW_EXCEPTIONS], [MOTOGUIA]);
@@ -224,6 +238,26 @@ describe('nofollow en enlaces externos', () => {
     assert.ok(
       compareLinks.some((link) => link.href.startsWith('/marcas/') && !link.rel.split(/\s+/).includes('nofollow'))
     );
+
+    const introLinks = found.filter((link) => link.where === 'intro marcas');
+    const autodata = introLinks.find((link) => link.href.includes('autodataar.com'));
+    assert.ok(autodata, 'falta el enlace a AutodataAR en la intro de /marcas');
+    assert.equal(autodata.rel, 'noopener noreferrer nofollow');
+    const introInternal = introLinks.filter((link) => !isExternalHref(link.href));
+    assert.deepEqual(
+      introInternal.map((link) => link.href).sort(),
+      [
+        '/blog/precios-autos-chinos-argentina-diciembre-2026',
+        '/marcas/baic',
+        '/marcas/byd',
+        '/marcas/geely',
+        '/marcas/ora',
+      ]
+    );
+    for (const link of introInternal) {
+      assert.equal(link.rel.includes('nofollow'), false, link.href);
+      assert.equal(link.href.startsWith('/'), true, link.href);
+    }
 
     for (const id of KAIYI_SHEETS) {
       const links = found.filter((link) => link.where === `ficha ${id}` && isExternalHref(link.href));

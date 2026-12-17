@@ -200,6 +200,8 @@ export interface PublicPrice {
   actualizado?: string;
   fuente?: string;
   listaFechada?: boolean;
+  /** Catálogo secundario, no el sitio del importador. */
+  secundaria?: boolean;
   /** AAAA-MM-DD. Solo si la cotización trae un fin de vigencia fechado. */
   validoHasta?: string;
 }
@@ -236,13 +238,17 @@ export function priceIntro(prices: PublicPrice[]): string | undefined {
   if (!prices.length) return undefined;
   const monedas = [...new Set(prices.map((price) => price.moneda).filter(Boolean))];
   const moneda = monedas.length === 1 ? monedas[0] : 'USD';
+  const months = [...new Set(prices.map((price) => price.actualizado).filter(Boolean))];
+  const sources = [...new Set(prices.map((price) => price.fuente).filter(Boolean))];
+  const source = sources.length === 1 ? `, fuente ${sources[0]}` : '';
+  if (prices.every((price) => price.secundaria)) {
+    const when = months.length === 1 ? `, consultado en ${months[0]}` : '';
+    return `Precio de lista en ${moneda}${when}${source}.`;
+  }
   const kind = prices.every((price) => price.listaFechada)
     ? 'Precio de lista oficial'
     : 'Precio oficial';
-  const months = [...new Set(prices.map((price) => price.actualizado).filter(Boolean))];
-  const sources = [...new Set(prices.map((price) => price.fuente).filter(Boolean))];
   const when = months.length === 1 ? `, actualizado en ${months[0]}` : '';
-  const source = sources.length === 1 ? `, fuente ${sources[0]}` : '';
   return `${kind} en ${moneda}${when}${source}.`;
 }
 
@@ -254,12 +260,15 @@ export function publicPrices(sheet: ModelSheet | undefined): PublicPrice[] {
       return [];
     }
     const date = listDate(quote.fechaLista);
-    const note =
-      quote.estado === 'lista-fechada' && date
-        ? `Lista del ${date}`
-        : 'Precio publicado en el sitio oficial';
-    const condiciones = quote.exclusiones && !isAuditCopy(quote.exclusiones) ? quote.exclusiones : undefined;
     const source = sheet.fuentes.find((item) => item.id === quote.fuenteId);
+    const secundaria = source?.tipo === 'secundaria' && quote.estado === 'lista-fechada';
+    const note =
+      secundaria && date
+        ? `Consultado el ${date}`
+        : quote.estado === 'lista-fechada' && date
+          ? `Lista del ${date}`
+          : 'Precio publicado en el sitio oficial';
+    const condiciones = quote.exclusiones && !isAuditCopy(quote.exclusiones) ? quote.exclusiones : undefined;
     const fuente = source ? sourceLabel(source) : undefined;
     const actualizado =
       (quote.estado === 'lista-fechada' ? monthYearFrom(quote.fechaLista) : undefined) ||
@@ -276,6 +285,7 @@ export function publicPrices(sheet: ModelSheet | undefined): PublicPrice[] {
         actualizado,
         fuente: fuente && !isAuditCopy(fuente) ? fuente : undefined,
         listaFechada: quote.estado === 'lista-fechada',
+        secundaria,
         validoHasta: /^\d{4}-\d{2}-\d{2}$/.test(quote.validoHasta ?? '') ? quote.validoHasta : undefined,
       },
     ];

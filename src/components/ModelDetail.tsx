@@ -13,7 +13,7 @@ import { latestMonthlyPricesPost, getPosts } from '@/lib/blog';
 import { modelPhotoAlt, modelPhotoCredit } from '@/data/model-images';
 import { modelImageSize } from '@/data/model-image-sizes';
 import { compareWith } from '@/lib/compare-with';
-import { displayName, startsWithBrand } from '@/lib/display-name';
+import { displayName } from '@/lib/display-name';
 import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
 import { brandSlug, getAllModels, modelPath, type CarModel } from '@/lib/models';
@@ -69,16 +69,16 @@ export default function ModelDetail({ model }: ModelDetailProps) {
             </figure>
             <div>
               <h1 className="mt-2 mb-4">
-                {startsWithBrand(model.brand, model.nombre) ? (
-                  <span className="block text-4xl md:text-5xl font-bold text-gray-900">
-                    {displayName(model.brand, model.nombre)}
-                  </span>
-                ) : (
+                {displayName(model.brand, model.nombre) === `${model.brand} ${model.nombre}` ? (
                   <>
                     <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
                     {' '}
                     <span className="block text-4xl md:text-5xl font-bold text-gray-900">{model.nombre}</span>
                   </>
+                ) : (
+                  <span className="block text-4xl md:text-5xl font-bold text-gray-900">
+                    {displayName(model.brand, model.nombre)}
+                  </span>
                 )}
               </h1>
               {profile.descripcion && (

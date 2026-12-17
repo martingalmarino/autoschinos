@@ -1,3 +1,4 @@
+import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
 const s2 = fuente(
@@ -41,8 +42,21 @@ const lista = fuente(
   'Histórica respecto de noviembre 2026. IVA incluido excepto Tierra del Fuego. No incluye flete, seguro de transporte ni patentamiento. Aunque la tabla imprime $, el pie declara dólares.'
 );
 
+const jacWeb = fuente(
+  'jac-modelos-20261216',
+  'JAC Motors Argentina — Modelos',
+  'https://jacargentina.com.ar/modelos/',
+  'primaria',
+  'Consultado el 16/12/2026',
+  'Precio sugerido en dólares para la red de concesionarios.',
+  CONSULTA_FECHA_DIC
+);
+
 const jacPrecioNota =
   'Lista con vigencia 1/5/2026. No está vigente por el solo hecho de consultar el 8/11/2026.';
+
+const jacSugerido =
+  'Consultado el 16 de diciembre de 2026. Precio sugerido en dólares para la red de concesionarios, que pacta el precio final con el cliente.';
 
 export const jacSheets = [
   ficha({
@@ -50,7 +64,7 @@ export const jacSheets = [
     cobertura: 'integrada',
     correspondencia:
       'Intelligent MT y Luxury CVT. La tabla dice 111 CV/83 kW y la portada 105 CV: no se publica el rango 105–113. Las llantas del folleto son 205/55 R16, no 17 pulgadas. El precio es la lista de mayo 2026, histórica.',
-    fuentes: [s2, lista],
+    fuentes: [s2, lista, jacWeb],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.499 cm³', 'jac-s2'),
@@ -105,6 +119,15 @@ export const jacSheets = [
         fuenteId: 'jac-lista-mayo-2026',
         estado: 'historico',
       }),
+      precio({
+        version: 'S2',
+        lista: 23900,
+        fechaLista: 'no explicitada',
+        vigencia: jacSugerido,
+        exclusiones: jacSugerido,
+        fuenteId: 'jac-modelos-20261216',
+        estado: 'observado-sin-vencimiento',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -112,7 +135,7 @@ export const jacSheets = [
       combustible: 'Nafta',
       transmision: 'Manual (Intelligent) o CVT (Luxury)',
       precio:
-        'Lista histórica del 1/5/2026: Intelligent MT USD 20.900 y Luxury CVT USD 22.900. No es vigencia de noviembre 2026.',
+        'USD 23.900 sugerido, fichas de JAC Motors Argentina consultadas el 16/12/2026. La lista del 1/5/2026 (Intelligent MT USD 20.900 y Luxury CVT USD 22.900) queda histórica.',
       especificaciones: {
         motor: '1.499 cm³',
         potencia: 'Sin cifra única',
@@ -127,7 +150,7 @@ export const jacSheets = [
         'Neumáticos 205/55 R16',
       ],
       anioNota: anioDe('folleto que declara características de agosto de 2025'),
-      avisoCorto: 'Potencia en conflicto dentro del folleto. Precio de mayo 2026.',
+      avisoCorto: 'Potencia en conflicto dentro del folleto.',
     }),
   }),
   ficha({
@@ -135,7 +158,7 @@ export const jacSheets = [
     cobertura: 'historica',
     correspondencia:
       'El folleto Intelligent es de marzo de 2023. No certifica la etiqueta 2024 como año-modelo. Potencia 136 CV, no un rango hasta 139. El precio de mayo 2026 es histórico y de otra fecha que el folleto.',
-    fuentes: [t8, lista],
+    fuentes: [t8, lista, jacWeb],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Motor', '2.0 diésel common rail, turbo, intercooler y DPF', 'jac-t8', 'historico'),
@@ -184,6 +207,15 @@ export const jacSheets = [
         estado: 'historico',
         nota: 'La lista es posterior al folleto de marzo 2023. No unifica año-modelo.',
       }),
+      precio({
+        version: 'T8',
+        lista: 37900,
+        fechaLista: 'no explicitada',
+        vigencia: jacSugerido,
+        exclusiones: jacSugerido,
+        fuenteId: 'jac-modelos-20261216',
+        estado: 'observado-sin-vencimiento',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -191,7 +223,7 @@ export const jacSheets = [
       combustible: 'Diésel',
       transmision: 'Manual 6 velocidades',
       precio:
-        'Lista histórica del 1/5/2026: Intelligent 4x4 MT USD 34.900. El folleto técnico es de marzo de 2023.',
+        'USD 37.900 sugerido, fichas de JAC Motors Argentina consultadas el 16/12/2026. La lista del 1/5/2026 (Intelligent 4x4 MT USD 34.900) queda histórica.',
       especificaciones: {
         motor: '2.0 diésel turbo',
         potencia: '136 CV / 100 kW a 3.600 rpm',
@@ -205,15 +237,15 @@ export const jacSheets = [
         'Garantía: 5 años o 150.000 km',
       ],
       anioNota: anioDe('folleto de marzo de 2023, que no certifica la etiqueta 2024'),
-      avisoCorto: 'Folleto de marzo 2023. Precio de lista mayo 2026, histórico.',
+      avisoCorto: 'Folleto de marzo 2023.',
     }),
   }),
   ficha({
     id: 'jac-x200-2025',
     cobertura: 'integrada',
     correspondencia:
-      'El documento separa diésel Luxury y nafteras nuevas. No se mezclan ni se mantiene un 2.8 ni 134 HP ni normas Euro de otro país. Las cabinas tienen medidas distintas y no se resume una sola. El precio único de USD 31.900 se reemplaza por la lista histórica de mayo, por versión.',
-    fuentes: [x200, x200web, lista],
+      'El documento separa diésel Luxury y nafteras nuevas. No se mezclan ni se mantiene un 2.8 ni 134 HP ni normas Euro de otro país. Las cabinas tienen medidas distintas y no se resume una sola. La lista de mayo queda por versión; el sugerido de diciembre 2026 es un solo USD 31.900.',
+    fuentes: [x200, x200web, lista, jacWeb],
     secciones: [
       seccion('motor', 'Motores', [
         hecho('Diésel', '2.0, 136 CV / 100 kW, 285 Nm entre 2.200 y 2.600 rpm, manual de 6 marchas', 'jac-x200'),
@@ -271,6 +303,15 @@ export const jacSheets = [
         fuenteId: 'jac-lista-mayo-2026',
         estado: 'historico',
       }),
+      precio({
+        version: 'X200',
+        lista: 31900,
+        fechaLista: 'no explicitada',
+        vigencia: jacSugerido,
+        exclusiones: jacSugerido,
+        fuenteId: 'jac-modelos-20261216',
+        estado: 'observado-sin-vencimiento',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -278,7 +319,7 @@ export const jacSheets = [
       combustible: 'Nafta / Diésel',
       transmision: 'MT6 diésel o MT5 nafta, según versión',
       precio:
-        'Lista histórica del 1/5/2026: CS nafta USD 24.700, CD nafta USD 25.500 y CS diésel USD 31.500.',
+        'USD 31.900 sugerido, fichas de JAC Motors Argentina consultadas el 16/12/2026. La lista del 1/5/2026 queda histórica.',
       especificaciones: {
         motor: 'Diésel 2.0 o nafta 2.0, según versión',
         potencia: '136 CV diésel / 150 CV nafta',
@@ -293,7 +334,7 @@ export const jacSheets = [
         'Garantía publicada en la web: 5 años o 150.000 km',
       ],
       anioNota: anioDe('ficha cuyo archivo se llama 20251203; la carpeta 2018 no fecha el contenido'),
-      avisoCorto: 'Hay versión nafta y diésel. No queda un precio único.',
+      avisoCorto: 'Hay versión nafta y diésel.',
     }),
   }),
 ];

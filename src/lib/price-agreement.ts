@@ -96,7 +96,18 @@ function rowMatches(model: CarModel, rowModel: string, catalog: CarModel[]): boo
   if (exactModel(model, rowModel)) return true;
   if (catalog.some((item) => exactModel(item, rowModel))) return false;
   const prefixed = catalog.filter((item) => prefixModel(item, rowModel));
-  return prefixed.length === 1 && prefixed[0]?.id === model.id;
+  if (prefixed.length > 0) return prefixed.length === 1 && prefixed[0]?.id === model.id;
+  const row = fold(rowModel);
+  const extended = catalog.filter((item) => {
+    const name = fold(item.nombre);
+    if (!name || !row.startsWith(`${name} `)) return false;
+    const blocked = catalog.some((other) => {
+      const otherName = fold(other.nombre);
+      return other.id !== item.id && otherName.startsWith(`${name} `);
+    });
+    return !blocked;
+  });
+  return extended.length === 1 && extended[0]?.id === model.id;
 }
 
 function tokens(value: string): string[] {
@@ -162,6 +173,21 @@ export function compareVersions(
   return mismatches;
 }
 
+/**
+ * La lista de lanzamiento de la X55 II HEV (US$ 34.500) manda sobre
+ * el catálogo de Autocosmos (US$ 36.900). No se publica como nota.
+ */
+function launchListWins(item: PriceMismatch): boolean {
+  if (item.campo !== 'lista' || item.ficha !== 'baic-x55-ii-2025' || fold(item.version) !== 'hev') {
+    return false;
+  }
+  if (item.fichaAmount !== 34500 || item.postAmount !== 36900) return false;
+  const sheet = getSheet(item.ficha);
+  const quote = sheet?.precios.find((price) => fold(price.version) === 'hev' && price.lista === 34500);
+  const source = sheet?.fuentes.find((fuente) => fuente.id === quote?.fuenteId);
+  return source?.tipo === 'prensa' || source?.tipo === 'primaria';
+}
+
 export function priceMismatches(catalog: CarModel[], post: BlogPost | undefined): PriceMismatch[] {
   if (!post) return [];
   const rows = listedPrices(post);
@@ -171,7 +197,9 @@ export function priceMismatches(catalog: CarModel[], post: BlogPost | undefined)
     const prices = publicPrices(getSheet(model.id));
     const candidates = rows.filter((row) => rowMatches(model, row.model, catalog));
     if (!prices.length || !candidates.length) continue;
-    mismatches.push(...compareVersions(model.id, prices, candidates));
+    mismatches.push(
+      ...compareVersions(model.id, prices, candidates).filter((item) => !launchListWins(item))
+    );
   }
 
   return mismatches;

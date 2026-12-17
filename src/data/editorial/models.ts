@@ -7,7 +7,7 @@ const JOLION_PRO_PDF = 'https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf';
 
 export const modelEditorial: Record<string, EditorialEntry> = {
   'haval-jolion-2025': {
-    title: 'Haval Jolion: versiones, ficha técnica y precio',
+    title: 'Haval Jolion: ficha técnica, versiones y medidas',
     description:
       'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas, medidas y diferencias con el Jolion HEV y el Jolion PRO HEV.',
     sections: [
@@ -88,28 +88,6 @@ export const modelEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Precio del Haval Jolion',
-        blocks: [
-          {
-            type: 'paragraph',
-            text: 'GWM Argentina publica hoy precios para los híbridos de la familia Jolion:',
-          },
-          {
-            type: 'table',
-            headers: ['Modelo', 'Versión', 'Precio (US$)', 'Con bonificación (US$)', 'Tipo de precio'],
-            rows: [
-              ['Jolion HEV', 'Supreme', '28.990', '—', 'Sugerido'],
-              ['Jolion PRO HEV', 'Supreme', '32.990', '30.990', 'Sugerido'],
-            ],
-            note: `Fuente: páginas de GWM Argentina del [Jolion HEV](${JOLION_HEV}) y del [Jolion PRO HEV](${JOLION_PRO}), consultadas el 16/12/2026. Precios sugeridos de venta al público en dólares, a la cotización oficial del BNA, sin fecha de vigencia publicada.`,
-          },
-          {
-            type: 'paragraph',
-            text: 'Los precios de otras marcas están en [los precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026).',
-          },
-        ],
-      },
-      {
         heading: 'Rivales y modelos relacionados',
         blocks: [
           {
@@ -127,7 +105,7 @@ export const modelEditorial: Record<string, EditorialEntry> = {
     ],
   },
   'byd-song-pro-dmi-2025': {
-    title: 'BYD Song Pro DM-i: versiones, medidas y precio',
+    title: 'BYD Song Pro DM-i: desde US$ 35.490 y ficha técnica',
     description:
       'BYD Song Pro DM-i en Argentina: versiones GL y GS, medidas, autonomía eléctrica, diferencias de equipamiento y precio oficial en dólares.',
     sections: [

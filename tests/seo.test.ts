@@ -21,6 +21,7 @@ import {
 import { GUIDE_REDIRECTS, guideHttpResult } from '../src/lib/guide-redirects';
 import { INDEXNOW_KEY, indexNowPayload } from '../src/lib/indexnow';
 import { blogPostingJsonLd } from '../src/lib/json-ld';
+import { toListingCards, toSearchChoices } from '../src/lib/listing-card';
 import { llmsTxt } from '../src/lib/llms';
 import { getAllModels } from '../src/lib/models';
 
@@ -35,8 +36,8 @@ describe('catálogo en el HTML', () => {
 
     const html = renderToStaticMarkup(
       createElement(CatalogListing, {
-        indexModels: data.indexModels,
-        pageItems: data.pageItems,
+        indexModels: toListingCards(data.indexModels),
+        pageItems: toListingCards(data.pageItems),
         page: data.page,
         totalPages: data.totalPages,
         query: { ...query, page: data.page },
@@ -53,8 +54,8 @@ describe('catálogo en el HTML', () => {
     const pageTwo = catalogPageData(models, { ...query, page: 2 });
     const pageTwoHtml = renderToStaticMarkup(
       createElement(CatalogListing, {
-        indexModels: pageTwo.indexModels,
-        pageItems: pageTwo.pageItems,
+        indexModels: toListingCards(pageTwo.indexModels),
+        pageItems: toListingCards(pageTwo.pageItems),
         page: pageTwo.page,
         totalPages: pageTwo.totalPages,
         query: { ...query, page: 2 },
@@ -69,6 +70,26 @@ describe('catálogo en el HTML', () => {
     assert.ok(suv.filtered.length < models.length);
     assert.ok(suv.filtered.every((model) => model.categoria.includes('SUV')));
     assert.equal(suv.indexModels.length, models.length);
+  });
+});
+
+describe('payload de los listados', () => {
+  it('el DTO de tarjetas y del buscador no incluye precios', () => {
+    const models = getAllModels();
+    const payload = JSON.stringify({
+      cards: toListingCards(models),
+      choices: toSearchChoices(models),
+    });
+    assert.equal(models.length, 66);
+    assert.equal(payload.includes('USD'), false);
+    assert.equal(payload.includes('precio'), false);
+    assert.equal(payload.includes('preciosPublicos'), false);
+    assert.equal(payload.includes('precioOrden'), false);
+    assert.equal(payload.includes('especificaciones'), false);
+    const tiggo = toListingCards(models).find((card) => card.id === 'chery-tiggo-2-pro-2025');
+    assert.ok(tiggo);
+    assert.equal(tiggo.href, modelPath(models.find((model) => model.id === tiggo.id)!));
+    assert.match(tiggo.detalle || '', /Nafta/);
   });
 });
 

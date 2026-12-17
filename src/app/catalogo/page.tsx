@@ -3,6 +3,7 @@ import SiteShell from '@/components/SiteShell';
 import CatalogFilters from '@/components/CatalogFilters';
 import CatalogResults from '@/components/CatalogResults';
 import { catalogPageData, parseCatalogQuery } from '@/lib/catalog';
+import { toListingCards } from '@/lib/listing-card';
 import { catalogFilterOptions } from '@/lib/catalog-options';
 import { getAllModels } from '@/lib/models';
 import { absoluteUrl } from '@/lib/site';
@@ -54,8 +55,8 @@ export default async function CatalogoPage({
           <div className="flex flex-col lg:flex-row gap-8">
             <CatalogFilters query={{ ...query, page }} options={catalogFilterOptions(models)} />
             <CatalogResults
-              indexModels={indexModels}
-              pageItems={pageItems}
+              indexModels={toListingCards(indexModels)}
+              pageItems={toListingCards(pageItems)}
               filteredCount={filtered.length}
               page={page}
               totalPages={totalPages}

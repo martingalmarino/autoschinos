@@ -14,6 +14,7 @@ import {
   modelPath,
   type CarModel,
 } from '../src/lib/models';
+import { toListingCard, toListingCards } from '../src/lib/listing-card';
 import { RELATED_LIMIT, relatedModels, segmentFamily } from '../src/lib/related-models';
 
 function byId(id: string): CarModel {
@@ -29,7 +30,7 @@ function hrefs(html: string): string[] {
 describe('tarjetas sin precio', () => {
   it('la tarjeta no muestra importe ni fecha de lista en home, catálogo ni marcas', () => {
     const tiggo = byId('chery-tiggo-2-pro-2025');
-    const card = renderToStaticMarkup(createElement(ModelCard, { model: tiggo }));
+    const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(tiggo) }));
     const home = renderToStaticMarkup(
       createElement(FeaturedCatalog, { models: getAllModels() })
     );
@@ -37,7 +38,9 @@ describe('tarjetas sin precio', () => {
       createElement(
         'div',
         null,
-        getModelsByBrand('Chery').map((model) => createElement(ModelCard, { key: model.id, model }))
+        toListingCards(getModelsByBrand('Chery')).map((model) =>
+          createElement(ModelCard, { key: model.id, model })
+        )
       )
     );
     const priced = getAllModels().filter((model) => model.preciosPublicos.length > 0);
@@ -45,7 +48,7 @@ describe('tarjetas sin precio', () => {
       createElement(
         'div',
         null,
-        priced.map((model) => createElement(ModelCard, { key: model.id, model }))
+        toListingCards(priced).map((model) => createElement(ModelCard, { key: model.id, model }))
       )
     );
 
@@ -158,7 +161,7 @@ describe('modelos parecidos', () => {
       for (const item of related) {
         const path = modelPath(item);
         assert.ok(links.includes(path), `${id} missing ${path}`);
-        const card = renderToStaticMarkup(createElement(ModelCard, { model: item }));
+        const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(item) }));
         assert.doesNotMatch(card, /USD|ARS|Lista del/);
       }
     }

@@ -1,12 +1,13 @@
 import React from 'react';
-import type { CarModel, CatalogQuery } from '@/lib/catalog';
-import { catalogHref, modelPath } from '@/lib/catalog';
+import type { CatalogQuery } from '@/lib/catalog';
+import { catalogHref } from '@/lib/catalog';
+import type { ListingCard } from '@/lib/listing-card';
 import ModelCard from '@/components/ModelCard';
 import CatalogSort from '@/components/CatalogSort';
 
 interface CatalogResultsProps {
-  indexModels: CarModel[];
-  pageItems: CarModel[];
+  indexModels: ListingCard[];
+  pageItems: ListingCard[];
   filteredCount: number;
   page: number;
   totalPages: number;
@@ -53,7 +54,7 @@ export function CatalogListing({
           {indexModels.map((model) => (
             <li key={model.id}>
               <a
-                href={modelPath(model)}
+                href={model.href}
                 className="text-sm text-primary-700 hover:text-primary-800 underline"
               >
                 {model.brand} {model.nombre}

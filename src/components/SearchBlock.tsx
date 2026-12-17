@@ -3,14 +3,13 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
-import type { CarModel } from '@/lib/catalog';
-import { brandSlug, modelSlug } from '@/lib/catalog';
+import type { SearchChoice } from '@/lib/listing-card';
 
 interface SearchBlockProps {
-  models: CarModel[];
+  choices: SearchChoice[];
 }
 
-export default function SearchBlock({ models }: SearchBlockProps) {
+export default function SearchBlock({ choices }: SearchBlockProps) {
   const router = useRouter();
   const [formData, setFormData] = useState({ marca: '', modelo: '' });
   const [isDropdownOpen, setIsDropdownOpen] = useState({
@@ -19,16 +18,16 @@ export default function SearchBlock({ models }: SearchBlockProps) {
   });
 
   const marcas = useMemo(
-    () => [...new Set(models.map((m) => m.brand))].sort((a, b) => a.localeCompare(b, 'es')),
-    [models]
+    () => [...new Set(choices.map((choice) => choice.brand))].sort((a, b) => a.localeCompare(b, 'es')),
+    [choices]
   );
 
   const modelos = useMemo(() => {
     const list = formData.marca
-      ? models.filter((m) => m.brand === formData.marca).map((m) => m.nombre)
-      : models.map((m) => m.nombre);
+      ? choices.filter((choice) => choice.brand === formData.marca).map((choice) => choice.nombre)
+      : choices.map((choice) => choice.nombre);
     return [...new Set(list)].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [models, formData.marca]);
+  }, [choices, formData.marca]);
 
   const handleInputChange = (field: 'marca' | 'modelo', value: string) => {
     if (field === 'marca') {
@@ -43,11 +42,11 @@ export default function SearchBlock({ models }: SearchBlockProps) {
     e.preventDefault();
 
     if (formData.marca && formData.modelo) {
-      const match = models.find(
-        (m) => m.brand === formData.marca && m.nombre === formData.modelo
+      const match = choices.find(
+        (choice) => choice.brand === formData.marca && choice.nombre === formData.modelo
       );
       if (match) {
-        router.push(`/marcas/${brandSlug(match.brand)}/${modelSlug(match.nombre)}`);
+        router.push(match.href);
         return;
       }
     }

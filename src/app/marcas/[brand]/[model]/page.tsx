@@ -12,6 +12,7 @@ import {
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbJsonLd, vehicleJsonLd } from '@/lib/json-ld';
 import { getSheet } from '@/data/technical';
+import { modelPageSeo } from '@/lib/page-seo';
 import { publicProfile } from '@/lib/technical/editorial';
 
 interface PageProps {
@@ -31,15 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!model) return { title: 'Modelo no encontrado' };
 
   const profile = publicProfile(model, getSheet(model.id));
-  const year = profile.anio ? ` ${profile.anio}` : '';
-  const subject = profile.precios.length ? 'Precio y ficha técnica' : 'Ficha técnica';
-  const title = `${model.brand} ${model.nombre}${year}: ${subject} en Argentina`;
-  const description = [
-    `${model.brand} ${model.nombre}${year} en Argentina.`,
-    profile.descripcion,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const { title, description } = modelPageSeo(model, profile);
 
   return {
     title,

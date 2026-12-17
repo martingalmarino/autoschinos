@@ -10,19 +10,18 @@ import { getPosts } from '@/lib/blog';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { toSearchChoices } from '@/lib/listing-card';
 import { getAllModels, getTotalBrandCount, getTotalModelCount } from '@/lib/models';
-import { absoluteUrl } from '@/lib/site';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/data/editorial/home';
+import { absoluteUrl, pageTitle } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Autos Chinos Argentina 2026: Marcas, Precios y Modelos | autoschinos.ar',
+    absolute: pageTitle(HOME_TITLE),
   },
-  description:
-    'Autos chinos en Argentina 2026: marcas, precios de referencia, modelos y fichas técnicas para comparar antes de comprar.',
+  description: HOME_DESCRIPTION,
   alternates: { canonical: absoluteUrl('/') },
   openGraph: {
-    title: 'Autos Chinos Argentina 2026: Marcas, Precios y Modelos | autoschinos.ar',
-    description:
-      'Autos chinos en Argentina 2026: marcas, precios de referencia, modelos y fichas técnicas.',
+    title: pageTitle(HOME_TITLE),
+    description: HOME_DESCRIPTION,
     url: absoluteUrl('/'),
     images: [{ url: absoluteUrl('/images/hero-bg.jpg') }],
   },

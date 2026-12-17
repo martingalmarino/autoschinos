@@ -206,7 +206,7 @@ describe('blog', () => {
     const slug = 'baic-x55-ii-hybrid-argentina-lanzamiento-precio';
     const post = getPostBySlug(slug);
     assert.ok(post);
-    assert.equal(post.title, 'BAIC X55 II Hybrid: lanzamiento formal en Argentina, precio y lugar en la gama');
+    assert.equal(post.title, 'BAIC X55 II Hybrid en Argentina: precio 2026');
     assert.equal(post.date, '2026-11-09');
     assert.equal(getPosts().filter((item) => item.slug === slug).length, 1);
 
@@ -219,9 +219,10 @@ describe('blog', () => {
     assert.doesNotMatch(list, /Todavía no hay artículos publicados/);
 
     const html = articleHtml(post);
-    assert.match(html, /<h1[^>]*>BAIC X55 II Hybrid: lanzamiento formal en Argentina, precio y lugar en la gama<\/h1>/);
+    assert.match(html, /<h1[^>]*>BAIC X55 II Hybrid en Argentina: precio 2026<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-09">9 de noviembre de 2026<\/time>/);
-    assert.match(html, /BAIC presentó formalmente la X55 II Hybrid/);
+    assert.match(html, /US\$ 34\.500 en el lanzamiento del 4 de noviembre de 2026/);
+    assert.match(html, /BAIC realizó el lanzamiento formal/);
     for (const heading of [
       'Presentación formal en la red BAIC',
       'Qué dice BAIC sobre la mecánica',
@@ -234,9 +235,10 @@ describe('blog', () => {
     assert.match(html, /US\$ 34\.500/);
     assert.match(html, /href="\/marcas\/baic"/);
     assert.match(html, /href="\/marcas\/baic\/x55-ii"/);
+    assert.match(html, /modelos de/);
     assert.match(html, />BAIC</);
     assert.match(html, />BAIC X55 II</);
-    assert.doesNotMatch(html, />https:\/\/www\.autoschinos\.ar\/marcas\/baic</);
+    assert.doesNotMatch(html, />https?:\/\//);
     assert.match(html, /BAIC Argentina — X55 Hybrid/);
     assert.match(html, /href="https:\/\/baic.com.ar\/baic-x55-hybrid\/"/);
     assert.match(html, /href="https:\/\/autoxarg.com.ar\/2026\/11\/04\//);
@@ -275,7 +277,7 @@ describe('blog', () => {
     assert.equal(schema.author.name, 'Autoschinos');
     assert.equal(schema.author.url, 'https://www.autoschinos.ar');
     assert.equal(schema.publisher.logo.url, 'https://www.autoschinos.ar/icon-192.svg');
-    assert.equal(schema.dateModified, '2026-12-17T12:00:00-03:00');
+    assert.equal(schema.dateModified, '2026-11-09T12:00:00-03:00');
     assert.equal(schema.articleSection, 'Lanzamientos');
     assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar/blog/${slug}`);
   });
@@ -295,17 +297,17 @@ describe('blog', () => {
     assert.match(list, /Kaiyi X3 Pro blanco, de tres cuartos delanteros, sobre una calle urbana/);
 
     const html = articleHtml(post);
-    assert.match(html, /<h1[^>]*>Kaiyi X3 Pro en Argentina: precio oficial, mecánica y lugar en la gama<\/h1>/);
+    assert.match(html, /<h1[^>]*>Kaiyi X3 Pro en Argentina: precio y versiones<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-11">11 de noviembre de 2026<\/time>/);
     assert.match(html, /US\$ 26\.000/);
     assert.match(html, /<img[^>]+alt="Kaiyi X3 Pro blanco, de tres cuartos delanteros, sobre una calle urbana"/);
     assert.match(html, /width="1920"/);
     assert.match(html, /height="1280"/);
     assert.match(html, /Imagen: Kaiyi Argentina/);
-    assert.match(
-      html,
-      /Más información en el sitio oficial de la marca: <a href="https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html"[^>]*>https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html<\/a>\./
-    );
+    assert.match(html, /sitio oficial del Kaiyi X3 Pro/);
+    assert.match(html, /href="https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html"/);
+    assert.match(html, /href="\/blog\/precios-autos-chinos-argentina-noviembre-2026"/);
+    assert.doesNotMatch(html, />https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html</);
     assert.doesNotMatch(html, /x3_7\.jpg/);
     assert.doesNotMatch(
       articleBody(html),
@@ -335,19 +337,18 @@ describe('blog', () => {
     assert.equal(modelPath(song), '/marcas/byd/song-pro-dm-i');
 
     const html = articleHtml(post);
-    assert.match(html, /<h1[^>]*>BYD Ti7 en Argentina: versiones, precios de lanzamiento y mecánica oficial<\/h1>/);
+    assert.match(html, /<h1[^>]*>BYD Ti7 en Argentina: precio y versiones 2026<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-13">13 de noviembre de 2026<\/time>/);
     assert.match(html, /US\$ 59\.990/);
+    assert.match(html, /US\$ 62\.990/);
     assert.match(html, /<img[^>]+alt="BYD Ti7 verde, de tres cuartos delanteros, circulando por una calle urbana"/);
     assert.match(html, /width="1920"/);
     assert.match(html, /height="1075"/);
     assert.match(html, /Imagen: BYD Argentina/);
     assert.match(html, /href="\/marcas\/byd"/);
     assert.match(html, /href="\/marcas\/byd\/song-pro-dm-i"/);
-    assert.match(
-      html,
-      /Sitio oficial del <a href="https:\/\/www\.byd\.com\/ar\/byd-ti7"[^>]*target="_blank"[^>]*>BYD Ti7<\/a>\./
-    );
+    assert.match(html, /sitio oficial del BYD Ti7/);
+    assert.match(html, /href="https:\/\/www\.byd\.com\/ar\/byd-ti7"/);
     assert.match(html, />BYD Song Pro DM-i</);
     assert.doesNotMatch(html, />https:\/\/www\.byd\.com\/ar\/byd-ti7</);
     assert.doesNotMatch(html, /imagen4\.jpeg/);
@@ -576,7 +577,7 @@ describe('blog', () => {
     const slug = 'precios-autos-chinos-argentina-diciembre-2026';
     const post = getPostBySlug(slug);
     assert.ok(post);
-    assert.equal(post.date, '2026-12-17');
+    assert.equal(post.date, '2026-12-16');
     assert.equal(post.category, 'Precios');
     assert.equal(post.image.width, 1920);
     assert.equal(post.image.height, 1280);
@@ -671,6 +672,7 @@ describe('blog', () => {
     );
 
     const html = articleHtml(post);
+    assert.match(html, /<time dateTime="2026-12-16">16 de diciembre de 2026<\/time>/);
     const body = html.split('>Fuentes<')[0] || '';
     assert.doesNotMatch(body, />https?:\/\//);
     assert.doesNotMatch(html, /noindex/i);
@@ -721,12 +723,25 @@ describe('blog', () => {
       'precios-autos-chinos-argentina-diciembre-2026',
       'renault-geely-distribuidor-oficial-argentina',
     ]);
+    const refreshedPosts = new Set([
+      'baic-x55-ii-hybrid-argentina-lanzamiento-precio',
+      'byd-ti7-argentina-precio-oficial',
+      'kaiyi-x3-pro-argentina-precio-oficial',
+    ]);
     for (const published of getPosts()) {
       if (blockPosts.has(published.slug)) {
         for (const section of published.sections) {
           assert.deepEqual(section.paragraphs, []);
           assert.ok(section.blocks.length > 0, section.heading);
         }
+        continue;
+      }
+      if (refreshedPosts.has(published.slug)) {
+        for (const section of published.sections) {
+          assert.ok(section.paragraphs.length > 0, published.slug);
+        }
+        const tables = published.sections.flatMap((section) => section.blocks).filter((block) => block.type === 'table');
+        assert.ok(tables.length > 0, published.slug);
         continue;
       }
       for (const section of published.sections) {

@@ -5,10 +5,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import FeaturedCatalog from '../src/components/FeaturedCatalog';
 import {
   MONTHLY_PRICES_SERIES,
+  editorialDateTime,
   getPosts,
   latestMonthlyPricesPost,
   monthlyPricesLinkText,
   parsePost,
+  postModifiedDate,
   type BlogPost,
   type BlogSeries,
 } from '../src/lib/blog';
@@ -91,18 +93,19 @@ describe('enlace al relevamiento mensual de precios', () => {
     const label = 'Precios de autos chinos en Argentina: lista actualizada de diciembre 2026';
     assert.equal(home.includes(label), true);
     assert.match(home, new RegExp(`href="/blog/${DECEMBER_SLUG}"`));
-    assert.match(home, /Actualizado el 17 de diciembre de 2026/);
+    assert.match(home, /Actualizado el 16 de diciembre de 2026/);
     assert.doesNotMatch(home, /https?:\/\//);
     assert.doesNotMatch(home, /USD|Lista del/);
   });
 
-  it('publica el relevamiento del día siguiente en Córdoba si el blog ya lo lista', () => {
-    const cordobaDay = '2026-12-16';
+  it('fecha el relevamiento de diciembre el 16 y lo deja como nota vigente', () => {
     const posts = getPosts();
     const december = posts.find((post) => post.slug === DECEMBER_SLUG);
     assert.ok(december);
-    assert.equal(december.date, '2026-12-17');
-    assert.ok(december.date > cordobaDay);
+    assert.equal(december.date, '2026-12-16');
+    assert.equal(december.updated, undefined);
+    assert.equal(editorialDateTime(december.date), '2026-12-16T12:00:00-03:00');
+    assert.equal(editorialDateTime(postModifiedDate(december)), '2026-12-16T12:00:00-03:00');
     assert.equal(latestMonthlyPricesPost(posts)?.slug, DECEMBER_SLUG);
     assert.equal(
       monthlyPricesLinkText(december),

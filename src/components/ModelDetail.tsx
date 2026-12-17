@@ -1,8 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
+import ContentSections from '@/components/ContentSections';
 import ModelNotes from '@/components/ModelNotes';
 import RelatedModels from '@/components/RelatedModels';
 import TechnicalSheet from '@/components/TechnicalSheet';
+import { modelEditorial } from '@/data/editorial/models';
 import { getSheet } from '@/data/technical';
 import { brandSlug, getAllModels, type CarModel } from '@/lib/models';
 import { relatedModels } from '@/lib/related-models';
@@ -87,6 +89,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
 
       {sheet ? <TechnicalSheet model={model} sheet={sheet} /> : null}
 
+      <ContentSections sections={modelEditorial[model.id]?.sections ?? []} />
       <ModelNotes model={model} />
 
       <RelatedModels current={model} models={related} />

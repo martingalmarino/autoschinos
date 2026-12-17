@@ -1,5 +1,6 @@
 import { getSheet } from '@/data/technical';
 import { AUTHOR_ORG, editorialDateTime, postModifiedDate, type BlogPost } from '@/lib/blog';
+import { displayName } from '@/lib/display-name';
 import { absoluteUrl, CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/lib/site';
 import type { CarModel } from '@/lib/models';
 import { publicProfile } from '@/lib/technical/editorial';
@@ -114,7 +115,7 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Vehicle',
-    name: `${model.brand} ${model.nombre}`,
+    name: displayName(model.brand, model.nombre),
     brand: {
       '@type': 'Brand',
       name: model.brand,
@@ -161,6 +162,21 @@ function offerFromAmount(amount: string, name: string): VehicleOffer | undefined
     name,
     price,
     priceCurrency: match[1],
+  };
+}
+
+
+export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
   };
 }
 

@@ -12,7 +12,7 @@ import {
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbJsonLd, vehicleJsonLd } from '@/lib/json-ld';
 import { getSheet } from '@/data/technical';
-import { modelPageSeo } from '@/lib/page-seo';
+import { modelCrumbs, modelPageSeo } from '@/lib/page-seo';
 import { publicProfile } from '@/lib/technical/editorial';
 
 interface PageProps {
@@ -52,27 +52,15 @@ export default async function ModelPage({ params }: PageProps) {
   const model = getModelBySlugs(brand, modelParam);
   if (!model) notFound();
 
-  const path = `/marcas/${brand}/${modelParam}`;
+  const crumbs = modelCrumbs(model);
 
   return (
     <SiteShell
       className="min-h-screen bg-gray-50"
-      breadcrumbs={[
-        { name: 'Inicio', href: '/' },
-        { name: 'Marcas', href: '/marcas' },
-        { name: model.brand, href: `/marcas/${brand}` },
-        { name: model.nombre, href: path },
-      ]}
+      breadcrumbs={crumbs.map((item) => ({ name: item.name, href: item.path }))}
     >
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: 'Inicio', path: '/' },
-          { name: 'Marcas', path: '/marcas' },
-          { name: model.brand, path: `/marcas/${brand}` },
-          { name: model.nombre, path },
-        ])}
-      />
-      <JsonLd data={vehicleJsonLd(model, path)} />
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={vehicleJsonLd(model, crumbs[crumbs.length - 1].path)} />
       <ModelDetail model={model} />
     </SiteShell>
   );

@@ -47,7 +47,7 @@ Se escribe `[texto visible](url)`. El texto es un ancla. La URL no se muestra.
 - `https://www.autoschinos.ar/ruta`, `https://autoschinos.ar/ruta` y una ruta `/ruta` enlazan adentro.
 - Cualquier otra URL `http://` o `https://` enlaza afuera, en una pestaña nueva.
 - El punto o la coma queda fuera del enlace.
-- La ficha se enlaza con el ancla `{Marca} {Modelo}`, por ejemplo `[BAIC X55 II](/marcas/baic/x55-ii)`. La página de marca, con el nombre de la marca: `[BAIC](/marcas/baic)`. La URL no es el ancla.
+- La ficha se enlaza con el ancla `{Marca} {Modelo}`, por ejemplo `[BAIC X55 II](/marcas/baic/x55-ii)`. Si el nombre del modelo ya empieza con la marca, el ancla es ese nombre, sin repetirla: `[ORA 3 (Good Cat)](/marcas/ora/ora-3-good-cat)`. La página de marca, con el nombre de la marca: `[BAIC](/marcas/baic)`. La URL no es el ancla.
 
 Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión`, `Precio (US$)` y `Tipo de precio`. La nota de la tabla dice la fuente, la fecha y qué no incluye el importe. En pantallas chicas cada fila se apila: el encabezado pasa a ser la etiqueta de la celda.
 
@@ -162,6 +162,35 @@ La paginación es `/blog/page/2` (y `/blog/categoria/{categoria}/page/2`) con `<
 
 ## Pie de la nota y fichas
 
-- «Modelos mencionados»: tarjetas desde `relatedModels`. El enlace dice `Ver ficha del {Marca} {Modelo}`. Sin precio.
+- «Modelos mencionados»: tarjetas desde `relatedModels`. El enlace dice `Ver ficha del {Marca} {Modelo}`, sin repetir la marca si el modelo ya la trae. Sin precio.
 - «Seguir leyendo»: 3 notas, primero de la misma categoría.
-- En la ficha, «Notas sobre el {Marca} {Modelo}» lista las notas cuyo `relatedModels` incluye ese id, o que la enlazan en el texto. El enlace va a `/blog/{slug}`.
+- En la ficha, «Notas sobre el {Marca} {Modelo}» lista el relevamiento mensual vigente y las notas cuyo `relatedModels` incluye ese id, o que la enlazan en el texto. El enlace va a `/blog/{slug}`.
+
+## Post comparativo
+
+Una nota que compara dos o tres modelos usa este mismo formato. El título nombra los modelos y el eje de la comparación: precio, motor, consumo o equipamiento. Cada modelo enlaza a su ficha con el ancla `{Marca} {Modelo}`, por ejemplo [Haval Jolion](/marcas/haval/jolion) y [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro). Si el nombre del modelo ya empieza con la marca, el ancla no la repite.
+
+La comparación va en una tabla. Con dos modelos, la primera columna es el dato y las otras son un modelo cada una. Con tres, puede ser una fila por modelo. Solo entran cifras que ya publica la ficha o la fuente oficial, y la nota de la tabla dice la fecha.
+
+```json
+{
+  "heading": "Haval Jolion y Chery Tiggo 4 Pro",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "La [Haval Jolion](/marcas/haval/jolion) y el [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro) están entre los SUV compactos chinos que se ofrecen en el país."
+    },
+    {
+      "type": "table",
+      "caption": "Datos publicados de cada modelo",
+      "headers": ["Dato", "Haval Jolion", "Chery Tiggo 4 Pro"],
+      "rows": [
+        ["Motor", "1.5 turbo", "1.498 cm³ turbo"]
+      ],
+      "note": "Cifras tomadas de las fichas. Si hay precio, es el de la lista con su fecha."
+    }
+  ]
+}
+```
+
+No se declara un ganador si la fuente no lo dice. No se comparan versiones que la ficha no distingue.

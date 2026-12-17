@@ -1,4 +1,5 @@
 import { getPosts } from '@/lib/blog';
+import { displayName } from '@/lib/display-name';
 import { brandPath, getBrands, getModelsByBrand, modelPath } from '@/lib/models';
 import { absoluteUrl, CONTACT_EMAIL, EDITOR_NAME, SITE_NAME, SITE_URL } from '@/lib/site';
 
@@ -32,7 +33,7 @@ export function llmsTxt(): string {
   for (const brand of brands) {
     lines.push(link(brandPath(brand.name), brand.name, `${brand.modelCount} modelos`));
     for (const model of getModelsByBrand(brand.name)) {
-      lines.push(`  - [${brand.name} ${model.nombre}](${absoluteUrl(modelPath(model))})`);
+      lines.push(`  - [${displayName(brand.name, model.nombre)}](${absoluteUrl(modelPath(model))})`);
     }
   }
 

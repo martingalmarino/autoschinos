@@ -1,14 +1,21 @@
 import React from 'react';
 import Link from 'next/link';
 import ContentSections from '@/components/ContentSections';
+import JsonLd from '@/components/JsonLd';
 import ModelNotes from '@/components/ModelNotes';
+import MonthlyPricesLink from '@/components/MonthlyPricesLink';
 import RelatedModels from '@/components/RelatedModels';
 import TechnicalSheet from '@/components/TechnicalSheet';
 import { modelEditorial } from '@/data/editorial/models';
 import { getSheet } from '@/data/technical';
-import { brandSlug, getAllModels, type CarModel } from '@/lib/models';
+import { latestMonthlyPricesPost, getPosts } from '@/lib/blog';
+import { displayName, startsWithBrand } from '@/lib/display-name';
+import { faqJsonLd } from '@/lib/json-ld';
+import { modelFaqs } from '@/lib/model-faq';
+import { brandSlug, getAllModels, modelPath, type CarModel } from '@/lib/models';
 import { relatedModels } from '@/lib/related-models';
-import { publicProfile } from '@/lib/technical/editorial';
+import { priceIntro, publicProfile } from '@/lib/technical/editorial';
+import { versionRows } from '@/lib/version-table';
 
 interface ModelDetailProps {
   model: CarModel;
@@ -18,7 +25,15 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   const brand = brandSlug(model.brand);
   const sheet = getSheet(model.id);
   const profile = publicProfile(model, sheet);
-  const related = relatedModels(model, getAllModels());
+  const catalog = getAllModels();
+  const related = relatedModels(model, catalog);
+  const rivals = compareWith(model, related);
+  const versions = versionRows(model, sheet);
+  const showMotor = versions.some((row) => row.motor);
+  const posts = getPosts();
+  const faqs = modelFaqs(model, sheet);
+  const monthly = latestMonthlyPricesPost(posts);
+  const intro = priceIntro(profile.precios);
   const facts = [
     profile.anio ? { label: 'Año', value: profile.anio } : null,
     profile.categoria ? { label: 'Categoría', value: profile.categoria } : null,
@@ -35,15 +50,23 @@ export default function ModelDetail({ model }: ModelDetailProps) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={model.imagen}
-                alt={`${model.brand} ${model.nombre}`}
+                alt={displayName(model.brand, model.nombre)}
                 className="model-image-detail"
               />
             </div>
             <div>
               <h1 className="mt-2 mb-4">
-                <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
-                {' '}
-                <span className="block text-4xl md:text-5xl font-bold text-gray-900">{model.nombre}</span>
+                {startsWithBrand(model.brand, model.nombre) ? (
+                  <span className="block text-4xl md:text-5xl font-bold text-gray-900">
+                    {displayName(model.brand, model.nombre)}
+                  </span>
+                ) : (
+                  <>
+                    <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
+                    {' '}
+                    <span className="block text-4xl md:text-5xl font-bold text-gray-900">{model.nombre}</span>
+                  </>
+                )}
               </h1>
               {profile.descripcion && (
                 <p className="text-xl text-gray-600 leading-relaxed mb-6">{profile.descripcion}</p>
@@ -60,9 +83,9 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                 </div>
               )}
 
-              {profile.precios.length > 0 && (
+              {profile.precios.length > 0 ? (
                 <div className="bg-primary-50 border border-primary-200 p-6 rounded-xl mb-6 space-y-3">
-                  <span className="text-sm text-primary-600 font-medium">Precio</span>
+                  {intro && <p className="text-sm text-primary-700 font-medium">{intro}</p>}
                   {profile.precios.map((price) => (
                     <div key={`${price.version}-${price.amount}`}>
                       <p className="text-lg md:text-xl font-bold text-primary-600 break-words">
@@ -81,18 +104,101 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                     </div>
                   ))}
                 </div>
-              )}
+              ) : monthly ? (
+                <MonthlyPricesLink post={monthly} />
+              ) : null}
             </div>
           </div>
         </div>
       </section>
 
+      {versions.length > 0 && (
+        <section className="py-16 bg-white" aria-labelledby="versiones">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="versiones" className="text-3xl font-bold text-gray-900 mb-6">
+              Versiones
+            </h2>
+            <div className="overflow-x-auto rounded-lg border border-gray-200">
+              <table className="min-w-full text-left text-sm">
+                <thead className="bg-gray-50 text-gray-900">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">Versión</th>
+                    {showMotor && (
+                      <th scope="col" className="px-4 py-3 font-semibold">Motorización</th>
+                    )}
+                    <th scope="col" className="px-4 py-3 font-semibold">Precio</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Fecha</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {versions.map((row) => (
+                    <tr key={`${row.version}-${row.precio}`} className="border-t border-gray-100">
+                      <th scope="row" className="px-4 py-3 font-semibold text-gray-900">{row.version}</th>
+                      {showMotor && <td className="px-4 py-3 text-gray-700">{row.motor}</td>}
+                      <td className="px-4 py-3 text-gray-900">
+                        {row.precio}
+                        {row.bonificado && (
+                          <span className="block text-gray-600">Con bonificación: {row.bonificado}</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-gray-700">{row.fecha}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
       {sheet ? <TechnicalSheet model={model} sheet={sheet} /> : null}
+
+      {rivals.length >= 2 && (
+        <section className="py-16 bg-gray-50" aria-labelledby="comparar-con">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="comparar-con" className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+              Comparar con
+            </h2>
+            <p className="text-gray-600 mb-6">Otros modelos del mismo segmento.</p>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {rivals.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={modelPath(item)}
+                    className="block rounded-xl border border-gray-200 bg-white px-5 py-4 font-semibold text-primary-600 hover:border-primary-300"
+                  >
+                    {displayName(item.brand, item.nombre)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <ContentSections sections={modelEditorial[model.id]?.sections ?? []} />
       <ModelNotes model={model} />
 
       <RelatedModels current={model} models={related} />
+
+      {faqs.length > 0 && (
+        <section className="py-16 bg-gray-50" aria-labelledby="preguntas-ficha">
+          <JsonLd data={faqJsonLd(faqs)} />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="preguntas-ficha" className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+              Preguntas frecuentes
+            </h2>
+            <div className="space-y-6">
+              {faqs.map((item) => (
+                <article key={item.question}>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.question}</h3>
+                  <p className="text-gray-700 leading-relaxed">{item.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -118,4 +224,10 @@ export default function ModelDetail({ model }: ModelDetailProps) {
       </section>
     </>
   );
+}
+
+function compareWith(current: CarModel, related: CarModel[]): CarModel[] {
+  const others = related.filter((item) => item.brand !== current.brand);
+  const pool = others.length >= 2 ? others : related;
+  return pool.slice(0, 3);
 }

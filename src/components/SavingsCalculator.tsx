@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { CarModel } from '@/lib/catalog';
 import { modelPath } from '@/lib/catalog';
+import { displayName } from '@/lib/display-name';
 import {
   DEFAULT_PRICES,
   computeSavings,
@@ -316,14 +317,14 @@ export default function SavingsCalculator({
           {result.years === 1 ? 'año' : 'años'}
         </p>
         <p className="text-sm opacity-90">
-          Comparando {evModel.brand} {evModel.nombre} vs {iceModel.brand}{' '}
-          {iceModel.nombre} · {annualKm.toLocaleString('es-AR')} km/año
+          Comparando {displayName(evModel.brand, evModel.nombre)} vs{' '}
+          {displayName(iceModel.brand, iceModel.nombre)} · {annualKm.toLocaleString('es-AR')} km/año
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <CostCard
-          title={`${evModel.brand} ${evModel.nombre}`}
+          title={displayName(evModel.brand, evModel.nombre)}
           cost={result.electrified.annualCost}
           perKm={result.electrified.costPerKm}
           fuelLabel={result.electrified.fuelLabel}
@@ -331,7 +332,7 @@ export default function SavingsCalculator({
           href={modelPath(evModel)}
         />
         <CostCard
-          title={`${iceModel.brand} ${iceModel.nombre}`}
+          title={displayName(iceModel.brand, iceModel.nombre)}
           cost={result.combustion.annualCost}
           perKm={result.combustion.costPerKm}
           fuelLabel={result.combustion.fuelLabel}
@@ -472,12 +473,12 @@ function ModelSummary({ model }: { model: CarModel }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={model.imagen}
-        alt={`${model.brand} ${model.nombre}`}
+        alt={displayName(model.brand, model.nombre)}
         className="w-24 h-16 object-cover rounded-lg bg-gray-100"
       />
       <div className="text-sm">
         <p className="font-semibold text-gray-900">
-          {model.brand} {model.nombre}
+          {displayName(model.brand, model.nombre)}
         </p>
         {category && <p className="text-gray-600">{category}</p>}
         {eff.estimated && (

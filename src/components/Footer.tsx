@@ -121,6 +121,7 @@ export default function Footer() {
                 href="https://www.motoguia.com.ar/motos-chinas/"
                 target="_blank"
                 rel="noopener"
+                follow
                 className="text-gray-300 hover:text-white transition-colors underline"
               >
                 Motos Chinas en Argentina

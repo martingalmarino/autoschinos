@@ -11,6 +11,7 @@ import { marcasSections } from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getSheet } from '../src/data/technical';
 import { getAllPosts, getPosts, type BlogPost } from '../src/lib/blog';
+import { externalRel, NOFOLLOW_EXCEPTIONS } from '../src/lib/external-rel';
 import { presentArticle } from '../src/lib/blog-proposal';
 import { getAllModels } from '../src/lib/models';
 
@@ -18,6 +19,7 @@ const DECEMBER = 'precios-autos-chinos-argentina-diciembre-2026';
 const COMPARE = 'haval-jolion-hev-vs-chery-tiggo-4-pro';
 const SHEET_WITH_SOURCES = 'chery-tiggo-8-pro-2023';
 const KAIYI_SHEETS = ['kaiyi-x3-2026', 'kaiyi-x3-pro-2026', 'kaiyi-x7-pro-2026', 'kaiyi-x7-hybrid-2026'];
+const MOTOGUIA = 'https://www.motoguia.com.ar/motos-chinas/';
 const COMPARE_SOURCES = [
   'https://gwm.com.ar/modelos/jolion-hev',
   'https://gwm.com.ar/FT-Jolion-HEV.pdf',
@@ -126,14 +128,32 @@ describe('nofollow en enlaces externos', () => {
     );
     found.push(...anchors(renderToStaticMarkup(createElement(Footer)), 'footer'));
 
+    assert.deepEqual([...NOFOLLOW_EXCEPTIONS], [MOTOGUIA]);
+    assert.equal(externalRel(MOTOGUIA, 'noopener', true), 'noopener');
+    assert.equal(externalRel(MOTOGUIA, 'noopener'), 'noopener nofollow');
+    assert.equal(externalRel('https://www.motoguia.com.ar/otra/', 'noopener', true), 'noopener nofollow');
+    assert.equal(
+      externalRel('https://policies.google.com/technologies/partner-sites', 'noopener noreferrer', true),
+      'noopener noreferrer nofollow'
+    );
+    assert.equal(
+      externalRel('https://adssettings.google.com/', 'noopener noreferrer', true),
+      'noopener noreferrer nofollow'
+    );
+
     const failures: string[] = [];
     let external = 0;
     let internal = 0;
     for (const link of found) {
       const tokens = link.rel.split(/\s+/).filter(Boolean);
+      const motoguiaFooter = link.where === 'footer' && link.href === MOTOGUIA;
       if (isExternalHref(link.href)) {
         external += 1;
-        if (!tokens.includes('nofollow')) {
+        if (motoguiaFooter) {
+          if (tokens.includes('nofollow') || link.rel !== 'noopener') {
+            failures.push(`el footer de Motoguía debe quedar en rel="noopener": rel="${link.rel}"`);
+          }
+        } else if (!tokens.includes('nofollow')) {
           failures.push(`externo sin nofollow en ${link.where}: ${link.href} rel="${link.rel}"`);
         }
       } else if (tokens.includes('nofollow')) {
@@ -183,10 +203,13 @@ describe('nofollow en enlaces externos', () => {
     assert.ok(jolion.length > 0, 'la ficha editorial del Jolion no muestra fuentes');
     for (const link of jolion) assert.equal(link.rel, 'noopener noreferrer nofollow', link.href);
 
-    const motos = found.find((link) => link.href === 'https://www.motoguia.com.ar/motos-chinas/');
-    assert.ok(motos);
-    assert.equal(motos.rel, 'noopener nofollow');
-    assert.equal(motos.where, 'footer');
+    const withoutNofollow = found.filter(
+      (link) => isExternalHref(link.href) && !link.rel.split(/\s+/).includes('nofollow')
+    );
+    assert.deepEqual(
+      withoutNofollow.map((link) => ({ href: link.href, rel: link.rel, where: link.where })),
+      [{ href: MOTOGUIA, rel: 'noopener', where: 'footer' }]
+    );
 
     const compareLinks = found.filter((link) => link.where === `/blog/${COMPARE}`);
     assert.deepEqual(

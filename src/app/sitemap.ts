@@ -6,6 +6,7 @@ import {
   modelSlug,
 } from '@/lib/models';
 import { getPosts } from '@/lib/blog';
+import { paginatedBlogPaths } from '@/lib/blog-proposal';
 import { categoryGroups, categoryIsIndexable, categoryPath } from '@/lib/blog-seo';
 import { SITE_URL } from '@/lib/site';
 
@@ -33,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  const pageRoutes: MetadataRoute.Sitemap = paginatedBlogPaths().map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.5,
+  }));
+
   const categoryRoutes: MetadataRoute.Sitemap = categoryGroups()
     .filter((group) => categoryIsIndexable(group.count))
     .map((group) => ({
@@ -56,5 +64,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...postRoutes, ...categoryRoutes, ...brandRoutes, ...modelRoutes];
+  return [...staticRoutes, ...pageRoutes, ...postRoutes, ...categoryRoutes, ...brandRoutes, ...modelRoutes];
 }

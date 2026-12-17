@@ -104,8 +104,8 @@ export interface BlogImage {
   height: number;
 }
 
-export const DEFAULT_AUTHOR = 'Martín Galmarino';
-export const AUTHOR_PATH = '/acerca-de';
+export const DEFAULT_AUTHOR = 'Redacción Autoschinos';
+export const AUTHOR_ORG = 'Autoschinos';
 export const MIN_COVER_WIDTH = 1200;
 
 export interface BlogPost {
@@ -114,7 +114,6 @@ export interface BlogPost {
   date: string;
   description: string;
   category: string;
-  series?: string;
   image: BlogImage;
   sources: BlogSource[];
   sections: BlogSection[];

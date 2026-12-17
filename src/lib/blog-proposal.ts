@@ -26,13 +26,9 @@ import {
   priceMonthLinks,
 } from '@/lib/blog-seo';
 
-export const PROPOSAL_ROOT = '/propuesta-blog';
-export const VARIANTS = ['revista', 'redaccion'] as const;
-export type ProposalVariant = (typeof VARIANTS)[number];
 export const PAGE_SIZE = 3;
 export const AUTHOR_NAME = DEFAULT_AUTHOR;
 export { BLOG_INDEX_H1, BLOG_INDEX_INTRO, BLOG_INDEX_TITLE, categoryIsIndexable };
-export const PROPOSAL_ROBOTS = { index: false, follow: false } as const;
 
 export const SERIES_LABEL: Record<BlogSeries, string> = {
   'precios-mensuales': 'Precios del mes',
@@ -128,7 +124,6 @@ export interface SeriesChip {
 }
 
 export interface IndexView {
-  variant: ProposalVariant;
   category?: CategoryFacet;
   facets: CategoryFacet[];
   page: number;
@@ -149,10 +144,6 @@ export interface ArticleView {
   railModels: CarModel[];
   related: BlogPost[];
   months: { previous?: BlogPost; next?: BlogPost } | null;
-}
-
-export function isVariant(value: string): value is ProposalVariant {
-  return (VARIANTS as readonly string[]).includes(value);
 }
 
 export function seriesOf(post: BlogPost): SeriesChip | undefined {
@@ -178,12 +169,9 @@ export function categoryFacets(posts: BlogPost[]): CategoryFacet[] {
   });
 }
 
-export function variantPath(
-  variant: ProposalVariant,
-  options?: { category?: string; page?: number; slug?: string }
-): string {
-  if (options?.slug) return `${PROPOSAL_ROOT}/${variant}/nota/${options.slug}`;
-  let path = `${PROPOSAL_ROOT}/${variant}`;
+export function blogPath(options?: { category?: string; page?: number; slug?: string }): string {
+  if (options?.slug) return `/blog/${options.slug}`;
+  let path = '/blog';
   if (options?.category) path += `/categoria/${options.category}`;
   if (options?.page && options.page > 1) path += `/page/${options.page}`;
   return path;
@@ -199,12 +187,7 @@ function pageCount(posts: BlogPost[]): number {
   return Math.ceil(rest / PAGE_SIZE);
 }
 
-export function loadIndex(
-  variant: string,
-  category?: string,
-  pageRaw?: string
-): IndexView | null {
-  if (!isVariant(variant)) return null;
+export function loadIndex(category?: string, pageRaw?: string): IndexView | null {
   const posts = getPosts();
   const facets = categoryFacets(posts);
   const facet = category ? facets.find((item) => item.slug === category) : undefined;
@@ -217,7 +200,6 @@ export function loadIndex(
   const [featured, ...rest] = filtered;
   const start = (page - 1) * PAGE_SIZE;
   return {
-    variant,
     category: facet,
     facets,
     page,
@@ -228,22 +210,25 @@ export function loadIndex(
   };
 }
 
-export function indexRoutes(): Array<{ variant: ProposalVariant; category?: string; page?: number }> {
+export function indexRoutes(): Array<{ category?: string; page?: number }> {
   const posts = getPosts();
   const facets = categoryFacets(posts);
-  const routes: Array<{ variant: ProposalVariant; category?: string; page?: number }> = [];
-  for (const variant of VARIANTS) {
-    routes.push({ variant });
-    for (let page = 2; page <= pageCount(posts); page += 1) routes.push({ variant, page });
-    for (const facet of facets) {
-      const filtered = posts.filter((post) => slugify(post.category) === facet.slug);
-      routes.push({ variant, category: facet.slug });
-      for (let page = 2; page <= pageCount(filtered); page += 1) {
-        routes.push({ variant, category: facet.slug, page });
-      }
+  const routes: Array<{ category?: string; page?: number }> = [{}];
+  for (let page = 2; page <= pageCount(posts); page += 1) routes.push({ page });
+  for (const facet of facets) {
+    const filtered = posts.filter((post) => slugify(post.category) === facet.slug);
+    routes.push({ category: facet.slug });
+    for (let page = 2; page <= pageCount(filtered); page += 1) {
+      routes.push({ category: facet.slug, page });
     }
   }
   return routes;
+}
+
+export function paginatedBlogPaths(): string[] {
+  return indexRoutes()
+    .filter((route) => !route.category && route.page)
+    .map((route) => blogPath({ page: route.page }));
 }
 
 function collectTexts(post: BlogPost): string[] {
@@ -373,7 +358,7 @@ export function presentArticle(post: BlogPost): ArticleView {
   const inlineIds = new Set(blockModels(post).map((model) => model.id));
   return {
     post,
-    author: post.author || AUTHOR_NAME,
+    author: AUTHOR_NAME,
     series: seriesOf(post),
     minutes: readingMinutes(post),
     sectionIds: sectionIds(post.sections),
@@ -387,33 +372,26 @@ export function presentArticle(post: BlogPost): ArticleView {
   };
 }
 
-export function rewriteHref(href: string, variant: ProposalVariant): string {
-  if (href === '/blog') return variantPath(variant);
-  const match = href.match(/^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
-  if (match) return variantPath(variant, { slug: match[1] });
-  return href;
-}
-
-export function indexCrumbs(view: Pick<IndexView, 'variant' | 'category'>): BreadcrumbItem[] {
+export function indexCrumbs(view: Pick<IndexView, 'category'>): BreadcrumbItem[] {
   const items: BreadcrumbItem[] = [
     { name: 'Inicio', href: '/' },
-    { name: 'Blog', href: variantPath(view.variant) },
+    { name: 'Blog', href: blogPath() },
   ];
   if (view.category) {
     items.push({
       name: view.category.name,
-      href: variantPath(view.variant, { category: view.category.slug }),
+      href: blogPath({ category: view.category.slug }),
     });
   }
   return items;
 }
 
-export function articleCrumbs(variant: ProposalVariant, post: BlogPost, path: string): BreadcrumbItem[] {
+export function articleCrumbs(post: BlogPost, path: string): BreadcrumbItem[] {
   const category = slugify(post.category);
   return [
     { name: 'Inicio', href: '/' },
-    { name: 'Blog', href: variantPath(variant) },
-    { name: post.category, href: variantPath(variant, { category }) },
+    { name: 'Blog', href: blogPath() },
+    { name: post.category, href: blogPath({ category }) },
     { name: post.title, href: path },
   ];
 }
@@ -435,7 +413,7 @@ export function proposalListSchema(view: IndexView) {
     itemListElement: posts.map((post, index) => ({
       '@type': 'ListItem',
       position: (view.page - 1) * PAGE_SIZE + index + 1,
-      url: absoluteUrl(variantPath(view.variant, { slug: post.slug })),
+      url: absoluteUrl(blogPath({ slug: post.slug })),
       name: post.title,
     })),
   };
@@ -447,34 +425,32 @@ export function catalogHref(model: CarModel): string {
 
 const INDEX_DESCRIPTION = BLOG_INDEX_INTRO;
 
-export function proposalIndexMetadata(variant: string, category?: string, pageRaw?: string): Metadata {
-  const view = isVariant(variant) ? loadIndex(variant, category, pageRaw) : null;
-  const path = isVariant(variant)
-    ? variantPath(variant, { category: view?.category?.slug, page: view?.page })
-    : `${PROPOSAL_ROOT}/${variant}`;
+export function proposalIndexMetadata(category?: string, pageRaw?: string): Metadata {
+  const view = loadIndex(category, pageRaw);
+  const path = blogPath({ category: view?.category?.slug, page: view?.page });
   const name = view?.category?.name;
   const page = view && view.page > 1 ? ` · Página ${view.page}` : '';
   const title = name
     ? `${name}: notas de autos chinos en Argentina${page}`
     : `${BLOG_INDEX_TITLE}${page}`;
+  const thin = Boolean(view?.category && !categoryIsIndexable(view.category.count));
   return {
     title: { absolute: title },
     description: name
       ? `Notas de ${name.toLowerCase()} sobre autos chinos en Argentina.`
       : INDEX_DESCRIPTION,
-    robots: PROPOSAL_ROBOTS,
+    robots: thin ? { index: false, follow: true } : { index: true, follow: true },
     alternates: { canonical: absoluteUrl(path) },
   };
 }
 
-export function proposalPostMetadata(variant: string, slug: string): Metadata {
-  const post = isVariant(variant) ? getPostBySlug(slug) : undefined;
-  if (!post) return { title: 'Nota', robots: PROPOSAL_ROBOTS };
-  const path = variantPath(variant as ProposalVariant, { slug });
+export function proposalPostMetadata(slug: string): Metadata {
+  const post = getPostBySlug(slug);
+  if (!post) return { title: 'Nota' };
+  const path = blogPath({ slug });
   return {
     title: post.title,
     description: post.description,
-    robots: PROPOSAL_ROBOTS,
     alternates: { canonical: absoluteUrl(path) },
     openGraph: {
       type: 'article',

@@ -2,7 +2,7 @@
 
 Documento interno. No se publica en el sitio. Revisión del índice `/blog`, de la plantilla de nota y del formato de bloques, con el blog como está en diciembre de 2026 (5 notas).
 
-Las notas de referencia son [Renault y Geely](https://www.autoschinos.ar/blog/renault-geely-distribuidor-oficial-argentina) y [precios de noviembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-noviembre-2026). El render vive en `BlogList`, `BlogArticle` y `src/lib/blog.ts`. El contrato de Redacción es `src/data/blog/FORMATO.md`.
+Las notas de referencia son [Renault y Geely](https://www.autoschinos.ar/blog/renault-geely-distribuidor-oficial-argentina) y [precios de noviembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-noviembre-2026). El render vive en `src/components/blog-proposal` y `src/lib/blog.ts`. El contrato de Redacción es `src/data/blog/FORMATO.md`.
 
 ## Qué ya está bien
 
@@ -58,21 +58,15 @@ Con tres notas por semana, eso no alcanza para que el blog se lea como una publi
 
 Sin eso, el post mensual de precios y el radar de novedades se ven igual que cualquier otra nota.
 
-## Input SEO del 16/12/2026
+## Decisión del 16/12/2026
 
-El rediseño visual sigue en `/propuesta-blog` (`noindex`, fuera del sitemap) para elegir entre Revista y Redacción. Esta vuelta incorpora el input de la sección 7 de la auditoría SEO, y el borrador está en `FORMATO.propuesta.md`.
+Revista es la plantilla de `/blog`. La firma visible es «Redacción Autoschinos». El autor del `BlogPosting` es la organización Autoschinos, con la URL del sitio.
 
-En el preview y, donde la URL ya existe, también en la plantilla actual:
-
-- `BlogPosting` con autor `Person` (Martín Galmarino, `/acerca-de`), publisher con logo, `dateModified` desde `updated`, imagen absoluta de al menos 1200 px, `mainEntityOfPage` y `articleSection`. La firma y las dos fechas se ven en la nota.
-- Miga `Inicio › Blog › {Categoría} › {Post}`, igual al schema. La categoría enlaza a `/blog/categoria/{slug}`.
-- Anclas `{Marca} {Modelo}` en las notas de BAIC y BYD Ti7, que antes mostraban la URL. Pie «Modelos mencionados» desde `relatedModels` y «Seguir leyendo» con 3 notas.
-- En la ficha, «Notas sobre el {Marca} {Modelo}». En la home y en `/blog`, enlace a la lista mensual vigente.
-- Una URL por mes. El preview muestra el cruce con el mes anterior y el siguiente cuando la otra nota existe.
+- `dateModified` sale de `updated`, la imagen es absoluta y de al menos 1200 px, y hay `mainEntityOfPage` y `articleSection`.
+- Miga `Inicio › Blog › {Categoría} › {Post}`. La categoría enlaza a `/blog/categoria/{slug}`.
+- Pie «Modelos mencionados» desde `relatedModels` y «Seguir leyendo» con 3 notas.
+- En la ficha, «Notas sobre el {Marca} {Modelo}».
+- La home enlaza la lista mensual con el ancla de main: `Precios de autos chinos en Argentina: lista actualizada de {mes} {año}`. La serie es `precios-mensuales`. `/blog` usa el mismo ancla.
 - `/blog/categoria/precios` es indexable (3 notas). Novedades y Lanzamientos quedan en `noindex` y fuera del sitemap.
-- La paginación del preview es `/propuesta-blog/{variante}/page/2`, con `<a href>` y canonical a sí misma. `/blog/page/2` sigue sin existir: hoy el índice cabe en una página. `Pagination.tsx` no se usa para el blog.
+- La paginación es `/blog/page/2`, con `<a href>` y canonical a sí misma.
 - `/blog` tiene title y H1 descriptivos, párrafo de intro y la primera imagen sin `loading="lazy"`.
-
-## Qué no se elige todavía
-
-La variante visual no reemplaza el diseño de `/blog`. El PR queda en draft.

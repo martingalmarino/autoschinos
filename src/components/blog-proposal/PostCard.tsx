@@ -2,24 +2,21 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatPostDate, type BlogPost } from '@/lib/blog';
-import { imageFit, seriesOf, variantPath, type ProposalVariant } from '@/lib/blog-proposal';
+import { blogPath, imageFit, seriesOf } from '@/lib/blog-proposal';
 
 export default function PostCard({
   post,
-  variant,
   layout,
   priority = false,
 }: {
   post: BlogPost;
-  variant: ProposalVariant;
   layout: 'feature' | 'grid' | 'row';
   priority?: boolean;
 }) {
   const series = seriesOf(post);
   const fit = imageFit(post.image);
-  const href = variantPath(variant, { slug: post.slug });
+  const href = blogPath({ slug: post.slug });
   const imageClass = fit === 'contain' ? 'object-contain' : 'object-cover';
-  const serif = variant === 'revista';
 
   if (layout === 'row') {
     return (
@@ -62,7 +59,7 @@ export default function PostCard({
             {post.category}
             {series ? <span className="ml-2 rounded-full bg-stone-900 px-2 py-0.5 text-[10px] tracking-normal text-white">{series.label}</span> : null}
           </span>
-          <span className={`mt-2 text-xl leading-snug text-stone-900 ${serif ? 'font-serif' : 'font-semibold'}`}>
+          <span className="mt-2 font-serif text-xl leading-snug text-stone-900">
             {post.title}
           </span>
           <span className="mt-2 line-clamp-3 text-sm leading-6 text-stone-600">{post.description}</span>
@@ -77,7 +74,7 @@ export default function PostCard({
 
   return (
     <Link href={href} className="group block">
-      <div className={`relative overflow-hidden bg-stone-100 ${variant === 'revista' ? 'aspect-[16/9] rounded-[1.75rem]' : 'aspect-[16/10] rounded-2xl'}`}>
+      <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-stone-100">
         <Image
           src={post.image.src}
           alt={post.image.alt}
@@ -92,7 +89,7 @@ export default function PostCard({
         {post.category}
         {series ? <span className="ml-2 rounded-full bg-stone-900 px-2.5 py-1 text-[11px] font-semibold tracking-normal text-white">{series.label}</span> : null}
       </p>
-      <h2 className={`mt-2 text-3xl leading-tight text-stone-950 md:text-5xl ${serif ? 'font-serif' : 'font-bold tracking-tight'}`}>
+      <h2 className="mt-2 font-serif text-3xl leading-tight text-stone-950 md:text-5xl">
         {post.title}
       </h2>
       <p className="mt-3 max-w-3xl text-lg leading-8 text-stone-700">{post.description}</p>

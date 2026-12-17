@@ -10,12 +10,13 @@ import {
   monthlyPricesLinkText,
   parsePost,
   type BlogPost,
+  type BlogSeries,
 } from '../src/lib/blog';
 import { getAllModels } from '../src/lib/models';
 
 const NOVEMBER_SLUG = 'precios-autos-chinos-argentina-noviembre-2026';
 
-function draft(partial: Pick<BlogPost, 'slug' | 'date' | 'category'> & { series?: string }): BlogPost {
+function draft(partial: Pick<BlogPost, 'slug' | 'date' | 'category'> & { series?: BlogSeries }): BlogPost {
   return {
     title: partial.slug,
     description: 'Resumen.',

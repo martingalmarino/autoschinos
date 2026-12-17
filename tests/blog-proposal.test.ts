@@ -13,6 +13,7 @@ import { categoryIsIndexable, priceAnchor, priceMonthLinks } from '../src/lib/bl
 import { crumbSchema } from '../src/lib/blog-proposal';
 import {
   articleCrumbs,
+  blogPath,
   loadIndex,
   modelsInPost,
   postsAboutModel,
@@ -20,7 +21,6 @@ import {
   proposalArticleSchema,
   proposalIndexMetadata,
   proposalPostMetadata,
-  variantPath,
 } from '../src/lib/blog-proposal';
 const base = {
   slug: 'nota',
@@ -39,13 +39,11 @@ const base = {
   sections: [{ heading: 'Apartado', paragraphs: ['Párrafo.'] }],
 };
 
-function renderArticle(variant: 'revista' | 'redaccion', slug: string) {
+function renderArticle(slug: string) {
   const post = getPostBySlug(slug);
   assert.ok(post);
-  const path = variantPath(variant, { slug });
-  return renderToStaticMarkup(
-    createElement(ProposalArticleBody, { variant, view: presentArticle(post), path })
-  );
+  const path = blogPath({ slug });
+  return renderToStaticMarkup(createElement(ProposalArticleBody, { view: presentArticle(post), path }));
 }
 
 describe('propuesta de blog', () => {
@@ -118,40 +116,47 @@ describe('propuesta de blog', () => {
     }
   });
 
-  it('no indexa la propuesta ni la mete en el sitemap', () => {
+  it('indexa el blog, pagina a sí mismo y deja noindex las categorías chicas', () => {
     const urls = sitemap().map((item) => item.url);
     assert.equal(urls.some((url) => url.includes('propuesta-blog')), false);
-    assert.equal(urls.some((url) => url.endsWith('/blog')), true);
+    assert.equal(urls.filter((url) => url.endsWith('/blog')).length, 1);
+    assert.equal(urls.filter((url) => url.endsWith('/blog/page/2')).length, 1);
+    assert.equal(urls.filter((url) => url.endsWith('/blog/categoria/precios')).length, 1);
+    assert.equal(urls.some((url) => url.includes('/blog/categoria/novedades')), false);
 
     const rules = robots().rules;
     const rule = Array.isArray(rules) ? rules[0] : rules;
-    assert.equal(rule.disallow, '/propuesta-blog');
+    assert.equal(rule.allow, '/');
+    assert.equal(rule.disallow, undefined);
 
-    const index = proposalIndexMetadata('revista');
-    const category = proposalIndexMetadata('redaccion', 'precios');
-    const article = proposalPostMetadata('revista', 'renault-geely-distribuidor-oficial-argentina');
-    assert.deepEqual(index.robots, { index: false, follow: false });
+    const index = proposalIndexMetadata();
+    const category = proposalIndexMetadata('precios');
+    const thin = proposalIndexMetadata('novedades');
+    const article = proposalPostMetadata('renault-geely-distribuidor-oficial-argentina');
+    assert.deepEqual(index.robots, { index: true, follow: true });
     assert.deepEqual(index.title, {
       absolute: 'Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades',
     });
     assert.equal(
       index.alternates && 'canonical' in index.alternates ? index.alternates.canonical : '',
-      'https://www.autoschinos.ar/propuesta-blog/revista'
+      'https://www.autoschinos.ar/blog'
     );
-    const page = proposalIndexMetadata('revista', undefined, '2');
+    const page = proposalIndexMetadata(undefined, '2');
     assert.equal(
       page.alternates && 'canonical' in page.alternates ? page.alternates.canonical : '',
-      'https://www.autoschinos.ar/propuesta-blog/revista/page/2'
+      'https://www.autoschinos.ar/blog/page/2'
     );
+    assert.deepEqual(category.robots, { index: true, follow: true });
+    assert.deepEqual(thin.robots, { index: false, follow: true });
     assert.deepEqual(category.title, { absolute: 'Precios: notas de autos chinos en Argentina' });
-    assert.equal(article.robots && typeof article.robots === 'object' ? article.robots.index : true, false);
+    assert.equal(article.robots, undefined);
     assert.equal(article.title, 'Renault y Geely anuncian un acuerdo de distribución de vehículos de nuevas energías en Argentina');
     assert.equal(categoryIsIndexable(3), true);
     assert.equal(categoryIsIndexable(2), false);
   });
 
   it('arma el índice con destacado, filtros y página 2', () => {
-    const home = loadIndex('revista');
+    const home = loadIndex();
     assert.ok(home);
     assert.equal(home.featured?.slug, 'renault-geely-distribuidor-oficial-argentina');
     assert.equal(home.cards.length, 3);
@@ -161,13 +166,13 @@ describe('propuesta de blog', () => {
       ['novedades', 'lanzamientos', 'precios']
     );
 
-    const page = loadIndex('revista', undefined, '2');
+    const page = loadIndex(undefined, '2');
     assert.ok(page);
     assert.equal(page.featured, undefined);
     assert.equal(page.cards.length, 1);
     assert.equal(page.cards[0].slug, 'baic-x55-ii-hybrid-argentina-lanzamiento-precio');
 
-    const prices = loadIndex('redaccion', 'precios');
+    const prices = loadIndex('precios');
     assert.ok(prices);
     assert.equal(prices.featured?.category, 'Precios');
     assert.equal(prices.cards.every((post) => post.category === 'Precios'), true);
@@ -176,14 +181,14 @@ describe('propuesta de blog', () => {
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
     assert.match(html, /Tres notas por semana/);
     assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de noviembre 2026/);
-    assert.match(html, /href="\/propuesta-blog\/revista\/page\/2"/);
+    assert.match(html, /href="\/blog\/page\/2"/);
     assert.match(html, /Precios del mes/);
     assert.match(html, /Radar de novedades/);
     assert.match(html, /Balance anual/);
-    assert.match(html, new RegExp(`href="${variantPath('revista', { slug: home.featured!.slug })}"`));
+    assert.match(html, new RegExp(`href="${blogPath({ slug: home.featured!.slug })}"`));
     assert.match(html, /alt="Logos de Renault Group y Geely/);
     assert.match(html, /Imagen: Renault Argentina/);
-    assert.match(html, /href="\/propuesta-blog\/revista\/categoria\/precios"/);
+    assert.match(html, /href="\/blog\/categoria\/precios"/);
     assert.doesNotMatch(html, /lorem ipsum/i);
 
     const second = renderToStaticMarkup(createElement(ProposalIndexBody, { view: page }));
@@ -192,8 +197,8 @@ describe('propuesta de blog', () => {
     assert.match(second, /BAIC X55 II Hybrid/);
     assert.doesNotMatch(second, /Renault y Geely anuncian un acuerdo/);
 
-    const news = renderToStaticMarkup(createElement(ProposalIndexBody, { view: loadIndex('redaccion')! }));
-    assert.match(news, /Lunes · Miércoles · Viernes/);
+    const news = renderToStaticMarkup(createElement(ProposalIndexBody, { view: loadIndex()! }));
+    assert.doesNotMatch(news, /Lunes · Miércoles · Viernes/);
     assert.match(news, /aria-current="page"/);
   });
 
@@ -217,7 +222,7 @@ describe('propuesta de blog', () => {
       assert.equal(paths.includes(path), true, path);
     }
 
-    const html = renderArticle('revista', slug);
+    const html = renderArticle(slug);
     assert.match(html, /<h1[^>]*>Los precios de los autos chinos en la Argentina en noviembre de 2026<\/h1>/);
     assert.match(html, /alt="Haval H6 beige, de tres cuartos delanteros, sobre un paseo junto a un puente"/);
     assert.match(html, /Imagen: GWM Argentina/);
@@ -225,17 +230,18 @@ describe('propuesta de blog', () => {
     assert.match(html, /data-section="keyfacts"/);
     assert.match(html, /data-block="table"/);
     assert.match(html, /data-label="Precio \(US\$\)"/);
-    const crumbs = articleCrumbs('revista', post, variantPath('revista', { slug }));
+    const crumbs = articleCrumbs(post, blogPath({ slug }));
     assert.deepEqual(
       crumbs.map((item) => item.name),
       ['Inicio', 'Blog', 'Precios', post.title]
     );
-    assert.equal(crumbs[1].href, '/propuesta-blog/revista');
-    assert.equal(crumbs[3].href, variantPath('revista', { slug }));
+    assert.equal(crumbs[1].href, '/blog');
+    assert.equal(crumbs[3].href, blogPath({ slug }));
     assert.match(html, /data-section="share"/);
     assert.match(html, /Copiar enlace/);
-    assert.match(html, /href="\/acerca-de"/);
-    assert.match(html, /Martín Galmarino/);
+    assert.doesNotMatch(html, /href="\/acerca-de"/);
+    assert.match(html, /Redacción Autoschinos/);
+    assert.doesNotMatch(html, /Martín Galmarino/);
     assert.match(html, /Una nota por mes/);
     assert.match(html, /BlogPosting/);
     assert.match(html, /BreadcrumbList/);
@@ -249,18 +255,18 @@ describe('propuesta de blog', () => {
     assert.doesNotMatch(models, /Consultar precio/);
     assert.doesNotMatch(models, /US\$/);
 
-    const schema = proposalArticleSchema(post, variantPath('revista', { slug }), article.author);
+    const schema = proposalArticleSchema(post, blogPath({ slug }), article.author);
     assert.equal(schema['@type'], 'BlogPosting');
     assert.equal(schema.datePublished, '2026-11-16T00:00:00-03:00');
     assert.equal(schema.dateModified, '2026-11-16T00:00:00-03:00');
-    assert.equal(schema.author['@type'], 'Person');
-    assert.equal(schema.author.name, 'Martín Galmarino');
-    assert.equal(schema.author.url, 'https://www.autoschinos.ar/acerca-de');
+    assert.equal(schema.author['@type'], 'Organization');
+    assert.equal(schema.author.name, 'Autoschinos');
+    assert.equal(schema.author.url, 'https://www.autoschinos.ar');
     assert.equal(schema.publisher['@id'], 'https://www.autoschinos.ar/#organization');
     assert.equal(schema.publisher.logo['@type'], 'ImageObject');
     assert.equal(schema.image.url.startsWith('https://www.autoschinos.ar/'), true);
     assert.equal(schema.image.width >= 1200, true);
-    assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar${variantPath('revista', { slug })}`);
+    assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar${blogPath({ slug })}`);
     assert.equal(schema.articleSection, 'Precios');
     const schemaCrumbs = crumbSchema(crumbs);
     assert.deepEqual(
@@ -272,7 +278,7 @@ describe('propuesta de blog', () => {
       crumbs.map((item) => `https://www.autoschinos.ar${item.href}`)
     );
 
-    const news = renderArticle('redaccion', 'renault-geely-distribuidor-oficial-argentina');
+    const news = renderArticle('renault-geely-distribuidor-oficial-argentina');
     assert.match(news, /<h1[^>]*>Renault y Geely anuncian/);
     assert.match(news, /Dos comunicados, una marca/);
     assert.match(news, /alt="Logos de Renault Group y Geely/);
@@ -280,7 +286,8 @@ describe('propuesta de blog', () => {
     assert.match(news, /href="#el-anuncio-de-renault-y-geely"/);
     assert.equal(news.includes('data-section="models"'), false);
     assert.equal(modelsInPost(getPostBySlug('renault-geely-distribuidor-oficial-argentina')!).length, 0);
-    assert.match(news, /href="\/propuesta-blog\/redaccion\/nota\//);
+    assert.match(news, /https:\/\/www\.autoschinos\.ar\/blog\/renault-geely-distribuidor-oficial-argentina/);
+    assert.doesNotMatch(news, /propuesta-blog/);
   });
 
   it('arma la serie mensual, el ancla de precios y las notas de una ficha', () => {

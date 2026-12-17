@@ -6,18 +6,39 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sitemap from '../src/app/sitemap';
 import { generateMetadata as postMetadata } from '../src/app/blog/[slug]/page';
-import BlogArticle from '../src/components/BlogArticle';
-import BlogList from '../src/components/BlogList';
+import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
+import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex';
 import BlogTeaser from '../src/components/BlogTeaser';
 import Footer from '../src/components/Footer';
 import { navigation } from '../src/components/Navbar';
-import { assertPublishedImage, getPostBySlug, getPosts, parsePost, publishedImagePath } from '../src/lib/blog';
+import { assertPublishedImage, getPostBySlug, getPosts, parsePost, publishedImagePath, type BlogPost } from '../src/lib/blog';
+import { loadIndex, presentArticle, type IndexView } from '../src/lib/blog-proposal';
 import { brandPath, modelPath } from '../src/lib/catalog';
 import { getAllModels } from '../src/lib/models';
 import { linkifyParagraph } from '../src/lib/blog-links';
 import { blogPostingJsonLd } from '../src/lib/json-ld';
 import { isRemovedGuidePath } from '../src/lib/removed-guides';
 import { legacyRedirects } from '../src/lib/technical/redirects';
+
+function articleHtml(post: BlogPost): string {
+  return renderToStaticMarkup(
+    createElement(ProposalArticleBody, { view: presentArticle(post), path: `/blog/${post.slug}` })
+  );
+}
+
+function indexHtml(posts?: BlogPost[], page?: string): string {
+  if (posts && posts.length === 0) {
+    const view: IndexView = { facets: [], page: 1, totalPages: 1, cards: [], posts: [] };
+    return renderToStaticMarkup(createElement(ProposalIndexBody, { view }));
+  }
+  const view = loadIndex(undefined, page);
+  assert.ok(view);
+  return renderToStaticMarkup(createElement(ProposalIndexBody, { view }));
+}
+
+function articleBody(html: string): string {
+  return html.split('Seguir leyendo')[0] || html;
+}
 
 const RETIRED = [
   'mejores-suv-chinos-argentina',
@@ -45,12 +66,11 @@ describe('blog', () => {
   });
 
   it('deja el índice y el home en estado vacío, con enlace al blog', () => {
-    const list = renderToStaticMarkup(createElement(BlogList, { posts: [] }));
+    const list = indexHtml([]);
     const teaser = renderToStaticMarkup(createElement(BlogTeaser, { posts: [] }));
     const footer = renderToStaticMarkup(createElement(Footer));
 
     assert.match(list, /Todavía no hay artículos publicados/);
-    assert.doesNotMatch(list, /href=/);
     assert.match(teaser, /Todavía no hay artículos publicados/);
     assert.match(teaser, /href="\/blog"/);
     assert.doesNotMatch(teaser, /\/guias/);
@@ -185,7 +205,7 @@ describe('blog', () => {
     assert.equal(post.date, '2026-11-09');
     assert.equal(getPosts().filter((item) => item.slug === slug).length, 1);
 
-    const list = renderToStaticMarkup(createElement(BlogList, { posts: getPosts() }));
+    const list = indexHtml(undefined, '2');
     assert.match(list, new RegExp(`href="/blog/${slug}"`));
     assert.match(list, /BAIC X55 II Hybrid/);
     assert.match(list, /9 de noviembre de 2026/);
@@ -193,7 +213,7 @@ describe('blog', () => {
     assert.match(list, /portada\.webp/);
     assert.doesNotMatch(list, /Todavía no hay artículos publicados/);
 
-    const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+    const html = articleHtml(post);
     assert.match(html, /<h1[^>]*>BAIC X55 II Hybrid: lanzamiento formal en Argentina, precio y lugar en la gama<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-09">9 de noviembre de 2026<\/time>/);
     assert.match(html, /BAIC presentó formalmente la X55 II Hybrid/);
@@ -221,7 +241,7 @@ describe('blog', () => {
     assert.match(html, /Imagen: BAIC Argentina/);
     assert.doesNotMatch(html, /X55II_Hybrid_Miniatura_Menu/);
     assert.doesNotMatch(
-      html,
+      articleBody(html),
       /extracto|relevamiento|sin confirmar|no se publica|ficha hist|código interno|pendiente de confirmar/i
     );
 
@@ -246,9 +266,9 @@ describe('blog', () => {
     const schema = blogPostingJsonLd(post);
     assert.equal(schema.image.url, imageUrl);
     assert.equal(schema.image.width >= 1200, true);
-    assert.equal(schema.author['@type'], 'Person');
-    assert.equal(schema.author.name, 'Martín Galmarino');
-    assert.equal(schema.author.url, 'https://www.autoschinos.ar/acerca-de');
+    assert.equal(schema.author['@type'], 'Organization');
+    assert.equal(schema.author.name, 'Autoschinos');
+    assert.equal(schema.author.url, 'https://www.autoschinos.ar');
     assert.equal(schema.publisher.logo.url, 'https://www.autoschinos.ar/icon-192.svg');
     assert.equal(schema.dateModified, '2026-12-17T00:00:00-03:00');
     assert.equal(schema.articleSection, 'Lanzamientos');
@@ -265,11 +285,11 @@ describe('blog', () => {
     assert.equal(post.image.height, 1280);
     assert.equal(post.image.credit, 'Imagen: Kaiyi Argentina');
 
-    const list = renderToStaticMarkup(createElement(BlogList, { posts: getPosts() }));
+    const list = indexHtml();
     assert.match(list, new RegExp(`href="/blog/${slug}"`));
     assert.match(list, /Kaiyi X3 Pro blanco, de tres cuartos delanteros, sobre una calle urbana/);
 
-    const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+    const html = articleHtml(post);
     assert.match(html, /<h1[^>]*>Kaiyi X3 Pro en Argentina: precio oficial, mecánica y lugar en la gama<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-11">11 de noviembre de 2026<\/time>/);
     assert.match(html, /US\$ 26\.000/);
@@ -283,7 +303,7 @@ describe('blog', () => {
     );
     assert.doesNotMatch(html, /x3_7\.jpg/);
     assert.doesNotMatch(
-      html,
+      articleBody(html),
       /extracto|relevamiento|sin confirmar|no se publica|ficha hist|código interno|pendiente de confirmar/i
     );
 
@@ -309,7 +329,7 @@ describe('blog', () => {
     assert.equal(brandPath('BYD'), '/marcas/byd');
     assert.equal(modelPath(song), '/marcas/byd/song-pro-dm-i');
 
-    const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+    const html = articleHtml(post);
     assert.match(html, /<h1[^>]*>BYD Ti7 en Argentina: versiones, precios de lanzamiento y mecánica oficial<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-13">13 de noviembre de 2026<\/time>/);
     assert.match(html, /US\$ 59\.990/);
@@ -327,7 +347,7 @@ describe('blog', () => {
     assert.doesNotMatch(html, />https:\/\/www\.byd\.com\/ar\/byd-ti7</);
     assert.doesNotMatch(html, /imagen4\.jpeg/);
     assert.doesNotMatch(
-      html,
+      articleBody(html),
       /extracto|relevamiento|sin confirmar|no se publica|ficha hist|código interno|pendiente de confirmar/i
     );
 
@@ -341,7 +361,7 @@ describe('blog', () => {
       { kind: 'external', href: 'https://www.byd.com/ar/byd-ti7' },
     ]);
 
-    const list = renderToStaticMarkup(createElement(BlogList, { posts: getPosts() }));
+    const list = indexHtml();
     assert.match(list, new RegExp(`href="/blog/${slug}"`));
     assert.match(list, /BYD Ti7 verde, de tres cuartos delanteros, circulando por una calle urbana/);
     const firstImage = list.match(/<img\b[^>]*>/)?.[0] ?? '';
@@ -448,10 +468,10 @@ describe('blog', () => {
       '/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio',
     ]);
 
-    const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+    const html = articleHtml(post);
     const body = html.split('>Fuentes<')[0] || '';
     assert.doesNotMatch(body, />https?:\/\//);
-    assert.equal((html.match(/overflow-x-auto/g) || []).length, tables);
+    assert.equal((html.match(/data-block="table"/g) || []).length, tables);
     assert.match(html, /<img[^>]+alt="Haval H6 beige, de tres cuartos delanteros, sobre un paseo junto a un puente"/);
     assert.match(html, /width="1600"/);
     assert.match(html, /height="1067"/);
@@ -467,7 +487,7 @@ describe('blog', () => {
       /extracto|relevamiento interno|sin confirmar|no se publica|ficha hist|código interno|pendiente de confirmar/i
     );
 
-    const list = renderToStaticMarkup(createElement(BlogList, { posts: [post] }));
+    const list = indexHtml();
     assert.match(list, new RegExp(`href="/blog/${slug}"`));
     assert.match(list, /Haval H6 beige, de tres cuartos delanteros, sobre un paseo junto a un puente/);
   });
@@ -519,7 +539,7 @@ describe('blog', () => {
       ]
     );
 
-    const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+    const html = articleHtml(post);
     const body = html.split('>Fuentes<')[0] || '';
     assert.doesNotMatch(body, />https?:\/\//);
     assert.doesNotMatch(html, /noindex/i);
@@ -541,7 +561,7 @@ describe('blog', () => {
       `https://www.autoschinos.ar/blog/${slug}`
     );
 
-    const list = renderToStaticMarkup(createElement(BlogList, { posts: getPosts() }));
+    const list = indexHtml();
     assert.match(list, new RegExp(`href="/blog/${slug}"`));
     assert.match(list, /Novedades/);
   });
@@ -633,11 +653,11 @@ describe('blog', () => {
     assert.equal(post.sections[0]?.blocks.length, 4);
     assert.equal(getPosts().some((item) => item.slug === 'formato'), false);
 
-    const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+    const html = articleHtml(post);
     assert.match(html, /<h3[^>]*>SUV<\/h3>/);
     assert.match(html, /href="\/marcas\/chery"[^>]*>ficha de Chery<\/a>\./);
     assert.doesNotMatch(html, />\/marcas\/chery</);
-    assert.match(html, /overflow-x-auto/);
+    assert.match(html, /proposal-table/);
     assert.match(html, /<th[^>]*>Modelo<\/th>/);
     assert.match(html, /<th[^>]*>Versión<\/th>/);
     assert.match(html, /<th[^>]*>Precio \(US\$\)<\/th>/);

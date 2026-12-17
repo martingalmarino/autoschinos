@@ -1,5 +1,5 @@
 import { getSheet } from '@/data/technical';
-import { DEFAULT_AUTHOR, AUTHOR_PATH, type BlogPost } from '@/lib/blog';
+import { AUTHOR_ORG, type BlogPost } from '@/lib/blog';
 import { absoluteUrl, SITE_NAME, SITE_URL, CONTACT_EMAIL } from '@/lib/site';
 import type { CarModel } from '@/lib/models';
 import { publicProfile } from '@/lib/technical/editorial';
@@ -76,9 +76,9 @@ export function blogPostingJsonLd(post: BlogPost, path = `/blog/${post.slug}`) {
       '@id': absoluteUrl(path),
     },
     author: {
-      '@type': 'Person',
-      name: post.author || DEFAULT_AUTHOR,
-      url: absoluteUrl(AUTHOR_PATH),
+      '@type': 'Organization',
+      name: AUTHOR_ORG,
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',

@@ -4,6 +4,7 @@
   "date": "2026-11-16",
   "description": "Relevamiento de los precios públicos sugeridos que las marcas chinas publican en sus sitios oficiales en Argentina, consultados el 16 de noviembre de 2026.",
   "category": "Precios",
+  "series": "precios-mensuales",
   "image": {
     "src": "/blog/precios-autos-chinos-argentina-noviembre-2026/portada.webp",
     "alt": "Haval H6 beige, de tres cuartos delanteros, sobre un paseo junto a un puente",

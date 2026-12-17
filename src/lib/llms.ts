@@ -33,6 +33,7 @@ export function llmsTxt(): string {
   for (const brand of brands) {
     lines.push(link(brandPath(brand.name), brand.name, `${brand.modelCount} modelos`));
     for (const model of getModelsByBrand(brand.name)) {
+      if (model.noindex === true) continue;
       lines.push(`  - [${displayName(brand.name, model.nombre)}](${absoluteUrl(modelPath(model))})`);
     }
   }

@@ -1,5 +1,6 @@
 import type { BlogPost, BlogTableBlock } from '@/lib/blog';
 import type { CarModel } from '@/lib/catalog';
+import { displayName } from '@/lib/display-name';
 import { publicPrices } from '@/lib/technical/editorial';
 import { getSheet } from '@/data/technical';
 
@@ -80,13 +81,13 @@ function rowsOf(block: BlogTableBlock): ListedPrice[] {
 
 function exactModel(model: CarModel, rowModel: string): boolean {
   const row = fold(rowModel);
-  return row === fold(`${model.brand} ${model.nombre}`) || row === fold(model.nombre);
+  return row === fold(displayName(model.brand, model.nombre)) || row === fold(model.nombre);
 }
 
 function prefixModel(model: CarModel, rowModel: string): boolean {
   const row = fold(rowModel);
   const name = fold(model.nombre);
-  const full = fold(`${model.brand} ${model.nombre}`);
+  const full = fold(displayName(model.brand, model.nombre));
   const rowName = row.startsWith(`${fold(model.brand)} `) ? row.slice(fold(model.brand).length).trim() : row;
   return full.startsWith(`${row} `) || name.startsWith(`${rowName} `);
 }

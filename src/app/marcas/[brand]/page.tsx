@@ -15,6 +15,7 @@ import ContentSections from '@/components/ContentSections';
 import { brandEditorial } from '@/data/editorial/brands';
 import { getBrandDescription } from '@/lib/brand-info';
 import { getBrandLogo } from '@/lib/logo-utils';
+import { displayName } from '@/lib/display-name';
 import { brandPageSeo } from '@/lib/page-seo';
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbJsonLd, itemListJsonLd } from '@/lib/json-ld';
@@ -76,7 +77,7 @@ export default async function BrandPage({ params }: PageProps) {
           data={itemListJsonLd(
             `Modelos ${brandName}`,
             models.map((model) => ({
-              name: `${model.brand} ${model.nombre}`,
+              name: displayName(model.brand, model.nombre),
               path: modelPath(model),
             }))
           )}

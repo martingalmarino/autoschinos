@@ -8,6 +8,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from '@/lib/site';
+import { displayName } from '@/lib/display-name';
 import type { CarModel } from '@/lib/models';
 import { publicProfile } from '@/lib/technical/editorial';
 
@@ -110,7 +111,7 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Vehicle',
-    name: `${model.brand} ${model.nombre}`,
+    name: displayName(model.brand, model.nombre),
     brand: {
       '@type': 'Brand',
       name: model.brand,

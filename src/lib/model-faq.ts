@@ -1,4 +1,5 @@
 import type { CarModel } from '@/lib/catalog';
+import { displayName } from '@/lib/display-name';
 import { isAuditCopy, publicPrices, publicSections } from '@/lib/technical/editorial';
 import type { ModelSheet } from '@/lib/technical/types';
 
@@ -22,7 +23,7 @@ function priceAnswer(price: ReturnType<typeof publicPrices>[number]): string {
 
 /** Preguntas que se pueden responder con lo que la ficha ya muestra. */
 export function modelFaqs(model: CarModel, sheet?: ModelSheet): ModelFaq[] {
-  const name = `${model.brand} ${model.nombre}`;
+  const name = displayName(model.brand, model.nombre);
   const faqs: ModelFaq[] = [];
   const prices = publicPrices(sheet);
 

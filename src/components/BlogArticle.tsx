@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { linkifyParagraph } from '@/lib/blog-links';
 import { formatPostDate, type BlogBlock, type BlogPost } from '@/lib/blog';
+import { displayName } from '@/lib/display-name';
 import { modelsInPost } from '@/lib/model-links';
 import { modelPath } from '@/lib/models';
 import { EDITOR_NAME, EDITOR_PATH } from '@/lib/site';
@@ -166,7 +167,7 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
                 {models.map((model) => (
                   <li key={model.id}>
                     <Link href={modelPath(model)} className="text-primary-600 underline">
-                      {model.brand} {model.nombre}
+                      {displayName(model.brand, model.nombre)}
                     </Link>
                   </li>
                 ))}

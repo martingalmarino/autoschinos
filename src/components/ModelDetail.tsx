@@ -8,6 +8,7 @@ import TechnicalSheet from '@/components/TechnicalSheet';
 import { modelEditorial } from '@/data/editorial/models';
 import { getSheet } from '@/data/technical';
 import { latestMonthlyPricesPost, getPosts } from '@/lib/blog';
+import { displayName, startsWithBrand } from '@/lib/display-name';
 import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
 import { notesForModel } from '@/lib/model-links';
@@ -50,15 +51,23 @@ export default function ModelDetail({ model }: ModelDetailProps) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={model.imagen}
-                alt={`${model.brand} ${model.nombre}`}
+                alt={displayName(model.brand, model.nombre)}
                 className="model-image-detail"
               />
             </div>
             <div>
               <h1 className="mt-2 mb-4">
-                <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
-                {' '}
-                <span className="block text-4xl md:text-5xl font-bold text-gray-900">{model.nombre}</span>
+                {startsWithBrand(model.brand, model.nombre) ? (
+                  <span className="block text-4xl md:text-5xl font-bold text-gray-900">
+                    {displayName(model.brand, model.nombre)}
+                  </span>
+                ) : (
+                  <>
+                    <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
+                    {' '}
+                    <span className="block text-4xl md:text-5xl font-bold text-gray-900">{model.nombre}</span>
+                  </>
+                )}
               </h1>
               {profile.descripcion && (
                 <p className="text-xl text-gray-600 leading-relaxed mb-6">{profile.descripcion}</p>
@@ -159,7 +168,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                     href={modelPath(item)}
                     className="block rounded-xl border border-gray-200 bg-white px-5 py-4 font-semibold text-primary-600 hover:border-primary-300"
                   >
-                    {item.brand} {item.nombre}
+                    {displayName(item.brand, item.nombre)}
                   </Link>
                 </li>
               ))}
@@ -176,7 +185,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
         <section className="py-16 bg-white" aria-labelledby="notas-modelo">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 id="notas-modelo" className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
-              Notas sobre el {model.brand} {model.nombre}
+              Notas sobre el {displayName(model.brand, model.nombre)}
             </h2>
             <ul className="space-y-3">
               {notes.map((post) => (

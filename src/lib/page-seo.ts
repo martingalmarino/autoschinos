@@ -2,6 +2,7 @@ import { brandEditorial } from '@/data/editorial/brands';
 import { modelEditorial } from '@/data/editorial/models';
 import type { CarModel } from '@/lib/catalog';
 import { brandSlug, modelPath } from '@/lib/catalog';
+import { displayName } from '@/lib/display-name';
 import { SITE_NAME } from '@/lib/site';
 import type { PublicProfile } from '@/lib/technical/editorial';
 
@@ -19,7 +20,7 @@ const TITLE_TAILS = [
 ];
 
 export function fichaTitle(brand: string, nombre: string): string {
-  const head = `${brand} ${nombre}`.replace(/\s+/g, ' ').trim();
+  const head = displayName(brand, nombre);
   const budget = FICHA_TITLE_LIMIT - TITLE_SUFFIX.length;
   for (const tail of TITLE_TAILS) {
     const title = `${head}${tail}`;
@@ -41,7 +42,7 @@ export function modelPageSeo(
   const title = custom?.title?.trim() || fichaTitle(model.brand, model.nombre);
   const description =
     custom?.description?.trim() ||
-    [`${model.brand} ${model.nombre}${year} en Argentina.`, profile.descripcion].filter(Boolean).join(' ');
+    [`${displayName(model.brand, model.nombre)}${year} en Argentina.`, profile.descripcion].filter(Boolean).join(' ');
   return { title, description };
 }
 

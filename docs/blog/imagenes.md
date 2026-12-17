@@ -11,6 +11,7 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | renault-geely-distribuidor-oficial-argentina | `/blog/renault-geely-distribuidor-oficial-argentina/portada.webp` | https://renault-mediaroom-prensa.s3.amazonaws.com/18730/Com-de-prensa.1.jpg |
 | precios-autos-chinos-argentina-diciembre-2026 | `/blog/precios-autos-chinos-argentina-diciembre-2026/portada.webp` | https://deepal.com.ar/s05/color-gris.jpg |
 | haval-jolion-hev-vs-chery-tiggo-4-pro | `/blog/haval-jolion-hev-vs-chery-tiggo-4-pro/portada.webp` | https://gwm.com.ar/jolionhev-gal4.webp |
+| garantia-autos-chinos-argentina-por-marca | `/blog/garantia-autos-chinos-argentina-por-marca/portada.webp` | https://gwm.com.ar/posventa-gwm.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -25,6 +26,8 @@ La foto del acuerdo Renault–Geely es la portada oficial del comunicado de Rena
 La foto del relevamiento de diciembre es el exterior oficial del Deepal S05 gris publicado en https://deepal.com.ar/s05. El archivo de origen ya medía 1920×1280. Se exportó a WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Deepal Argentina».
 
 La foto de la comparativa Jolion HEV vs Tiggo 4 Pro es el exterior oficial del Haval Jolion HEV publicado en https://gwm.com.ar/jolionhev-gal4.webp (www.gwm.com.ar no resuelve). El archivo de origen, del 17/12/2026, medía 3870×2580 y venía como JPEG de 1,8 MB con extensión .webp. Se exportó a WebP de 1920×1280, misma proporción 3:2, sin recorte. El crédito público es «Imagen: GWM Argentina».
+
+La foto de la nota de garantías es la imagen oficial de posventa de GWM Argentina publicada en https://gwm.com.ar/posventa-gwm.jpg. El archivo, del 17/12/2026, se publicó en WebP de 1344×768. El crédito público es «Imagen: GWM Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

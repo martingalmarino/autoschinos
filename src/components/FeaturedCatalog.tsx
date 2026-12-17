@@ -3,6 +3,7 @@ import type { CarModel } from '@/lib/catalog';
 import FilterableCatalog from '@/components/FilterableCatalog';
 import MonthlyPricesLink from '@/components/MonthlyPricesLink';
 import { getPosts, latestMonthlyPricesPost } from '@/lib/blog';
+import { toListingCards } from '@/lib/listing-card';
 
 interface FeaturedCatalogProps {
   models: CarModel[];
@@ -10,6 +11,7 @@ interface FeaturedCatalogProps {
 
 export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
   if (!models.length) return null;
+  const cards = toListingCards(models);
   const prices = latestMonthlyPricesPost(getPosts());
 
   return (
@@ -20,13 +22,13 @@ export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
             Autos chinos destacados en Argentina
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Explorá modelos de las {new Set(models.map((m) => m.brand)).size}{' '}
+            Explorá modelos de las {new Set(cards.map((card) => card.brand)).size}{' '}
             marcas disponibles en nuestro catálogo.
           </p>
         </div>
         {prices ? <MonthlyPricesLink post={prices} /> : null}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <FilterableCatalog models={models} />
+          <FilterableCatalog cards={cards} />
         </div>
       </div>
     </section>

@@ -14,6 +14,7 @@ import { getBrandDescription } from '@/lib/brand-info';
 import { getBrandLogo } from '@/lib/logo-utils';
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbJsonLd } from '@/lib/json-ld';
+import { toListingCards } from '@/lib/listing-card';
 
 interface PageProps {
   params: Promise<{ brand: string }>;
@@ -99,7 +100,7 @@ export default async function BrandPage({ params }: PageProps) {
 
           {models.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {models.map((model) => (
+              {toListingCards(models).map((model) => (
                 <ModelCard key={model.id} model={model} />
               ))}
             </div>

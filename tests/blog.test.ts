@@ -37,6 +37,7 @@ describe('blog', () => {
     );
     for (const file of files) {
       if (file.endsWith(`${path.sep}tests${path.sep}blog.test.ts`)) continue;
+      if (file.endsWith(`${path.sep}guide-redirects.ts`)) continue;
       const text = fs.readFileSync(file, 'utf8');
       for (const phrase of RETIRED) {
         assert.equal(text.includes(phrase), false, `${file} ${phrase}`);
@@ -65,7 +66,7 @@ describe('blog', () => {
     assert.equal(navigation.some((item) => item.href.includes('/guias')), false);
   });
 
-  it('redirige solo la sección y responde 410 en el detalle', () => {
+  it('redirige la sección a /blog y no manda el detalle por next.config', () => {
     assert.deepEqual(
       legacyRedirects.find((item) => item.source === '/guias'),
       { source: '/guias', destination: '/blog', permanent: true }
@@ -102,6 +103,10 @@ describe('blog', () => {
     );
     assert.equal(
       urls.filter((url) => url.endsWith('/blog/renault-geely-distribuidor-oficial-argentina')).length,
+      1
+    );
+    assert.equal(
+      urls.filter((url) => url.endsWith('/blog/precios-autos-chinos-argentina-diciembre-2026')).length,
       1
     );
   });
@@ -426,6 +431,7 @@ describe('blog', () => {
       '/marcas/mg',
       '/marcas/mg/new-mg-3',
       '/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio',
+      '/blog/precios-autos-chinos-argentina-diciembre-2026',
     ]);
 
     const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
@@ -526,9 +532,136 @@ describe('blog', () => {
     assert.match(list, /Novedades/);
   });
 
+  it('publica el relevamiento de diciembre con portada, tablas y enlaces reales', async () => {
+    const slug = 'precios-autos-chinos-argentina-diciembre-2026';
+    const post = getPostBySlug(slug);
+    assert.ok(post);
+    assert.equal(post.date, '2026-12-17');
+    assert.equal(post.category, 'Precios');
+    assert.equal(post.image.width, 1920);
+    assert.equal(post.image.height, 1280);
+    assert.equal(post.image.credit, 'Imagen: Deepal Argentina');
+    assert.equal(
+      post.image.alt,
+      'Deepal S05 gris, visto de frente, junto a una pileta frente al mar'
+    );
+    assert.equal(fs.existsSync(publishedImagePath(post.image.src)), true);
+
+    const routes = new Map(getAllModels().map((model) => [modelPath(model), model.id]));
+    for (const brand of getAllModels().map((model) => model.brand)) {
+      routes.set(brandPath(brand), brand);
+    }
+    const blogPaths = new Set(getPosts().map((item) => `/blog/${item.slug}`));
+    blogPaths.add('/blog');
+    blogPaths.add('/catalogo');
+
+    const texts: string[] = [];
+    let tables = 0;
+    for (const section of post.sections) {
+      assert.deepEqual(section.paragraphs, [], section.heading);
+      assert.ok(section.blocks.length > 0, section.heading);
+      for (const block of section.blocks) {
+        if (block.type === 'paragraph' || block.type === 'subheading') {
+          texts.push(block.text);
+        } else if (block.type === 'list') {
+          texts.push(...block.items);
+        } else {
+          tables += 1;
+          if (block.caption) texts.push(block.caption);
+          texts.push(...block.headers);
+          for (const row of block.rows) {
+            assert.equal(row.length, block.headers.length, block.caption || section.heading);
+            texts.push(...row);
+          }
+          if (block.note) texts.push(block.note);
+        }
+      }
+    }
+    assert.equal(tables, 15);
+
+    const baic = post.sections.find((section) => section.heading === 'BAIC');
+    const baicTable = baic?.blocks.find((block) => block.type === 'table');
+    assert.ok(baicTable && baicTable.type === 'table');
+    assert.deepEqual(
+      baicTable.rows.filter((row) => row[0] === 'X55 II'),
+      [
+        ['X55 II', 'Luxury', '36.900', 'Lista'],
+        ['X55 II', 'HEV', '36.900', 'Lista'],
+      ]
+    );
+
+    const links: string[] = [];
+    for (const text of texts) {
+      for (const part of linkifyParagraph(text)) {
+        if (part.kind === 'text') {
+          assert.doesNotMatch(part.value, /https?:\/\//);
+          continue;
+        }
+        assert.equal(/^https?:\/\//.test(part.label), false, part.label);
+        if (part.kind === 'internal') {
+          assert.equal(routes.has(part.href) || blogPaths.has(part.href), true, part.href);
+        } else {
+          assert.equal(part.kind, 'external');
+          assert.match(part.href, /^https:\/\/www\.autocosmos\.com\.ar\//);
+        }
+        links.push(`${part.kind}:${part.href}`);
+      }
+    }
+    assert.equal(
+      links.filter((link) => link.startsWith('internal:')).includes(
+        'internal:/blog/precios-autos-chinos-argentina-noviembre-2026'
+      ),
+      true
+    );
+    assert.equal(links.includes('internal:/catalogo'), true);
+    assert.equal(
+      links.filter((link) => link.startsWith('external:')).length,
+      1
+    );
+
+    const noviembre = getPostBySlug('precios-autos-chinos-argentina-noviembre-2026');
+    assert.ok(noviembre);
+    const cierre = noviembre.sections.at(-1)?.blocks.at(-1);
+    assert.ok(cierre && cierre.type === 'paragraph');
+    assert.equal(
+      cierre.text,
+      'La actualización siguiente está en el relevamiento de [precios de autos chinos en diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026).'
+    );
+
+    const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+    const body = html.split('>Fuentes<')[0] || '';
+    assert.doesNotMatch(body, />https?:\/\//);
+    assert.doesNotMatch(html, /noindex/i);
+    assert.equal((html.match(/overflow-x-auto/g) || []).length, tables);
+    assert.match(
+      html,
+      /<img[^>]+alt="Deepal S05 gris, visto de frente, junto a una pileta frente al mar"/
+    );
+    assert.match(html, /width="1920"/);
+    assert.match(html, /height="1280"/);
+    assert.match(html, /Imagen: Deepal Argentina/);
+    assert.match(html, /href="\/marcas\/baic\/x55-ii"/);
+    assert.match(html, /<td[^>]*>36\.900<\/td>/);
+    assert.doesNotMatch(html, /color-gris\.jpg/);
+    assert.doesNotMatch(
+      html,
+      /extracto|relevamiento interno|sin confirmar|no se publica|ficha hist|código interno|pendiente de confirmar/i
+    );
+
+    const meta = await postMetadata({ params: Promise.resolve({ slug }) });
+    assert.equal(meta.title, post.title);
+    assert.equal(meta.description, post.description);
+    assert.equal(meta.robots, undefined);
+    assert.equal(
+      meta.alternates && 'canonical' in meta.alternates ? meta.alternates.canonical : '',
+      `https://www.autoschinos.ar/blog/${slug}`
+    );
+  });
+
   it('acepta anclas, tablas y listas, y deja las notas anteriores en párrafos', () => {
     const blockPosts = new Set([
       'precios-autos-chinos-argentina-noviembre-2026',
+      'precios-autos-chinos-argentina-diciembre-2026',
       'renault-geely-distribuidor-oficial-argentina',
     ]);
     for (const published of getPosts()) {

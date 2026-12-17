@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import ModelCard from '../src/components/ModelCard';
+import { toListingCard } from '../src/lib/listing-card';
 import TechnicalSheet from '../src/components/TechnicalSheet';
 import { getAllSheets, getSheet } from '../src/data/technical';
 import sitemap from '../src/app/sitemap';
@@ -587,7 +588,7 @@ describe('fuentes, precios y datos pendientes', () => {
       const html = renderToStaticMarkup(
         createElement(TechnicalSheet, { model, sheet })
       );
-      const card = renderToStaticMarkup(createElement(ModelCard, { model }));
+      const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(model) }));
       const json = JSON.stringify(vehicleJsonLd(model, modelPath(model)));
       const surface = [html, card, json, publicSurfaceText(model, sheet)].join('\n');
       for (const pattern of banned) {
@@ -607,7 +608,7 @@ describe('fuentes, precios y datos pendientes', () => {
     const gsHtml = renderToStaticMarkup(
       createElement(TechnicalSheet, { model: gs, sheet: getSheet(gs.id)! })
     );
-    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: gs }));
+    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(gs) }));
     assert.match(gsHtml, /2 airbags y sin ESP/);
     assert.match(gsHtml, /6 airbags, ESP/);
     assert.doesNotMatch(`${gsHtml} ${gsCard}`, /El ESP no corresponde/);
@@ -677,6 +678,11 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.doesNotMatch(ficha(byId('omoda-o5-2026')), /174|224|346|208|USD/);
     assert.match(ficha(byId('omoda-o5-2026')), /Super Hybrid/);
     assert.equal(byId('omoda-e5-2026').combustible, '');
+    for (const id of ['soueast-s06-2026', 'omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+      assert.equal(publicPrices(getSheet(id)).length, 0, id);
+      assert.equal(byId(id).precio, '', id);
+      assert.doesNotMatch(ficha(byId(id)), /a confirmar|USD|u\$s/i, id);
+    }
     assert.match(getBrandDescription('omoda', 'Omoda'), /Jaecoo/);
     assert.doesNotMatch(getBrandDescription('omoda', 'Omoda'), /\/marcas\/jaecoo|sin confirmar|pendiente/i);
     for (const model of getAllModels()) {

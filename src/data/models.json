@@ -1748,5 +1748,248 @@
         ]
       }
     ]
+  },
+  "Soueast": {
+    "marca": "Soueast",
+    "modelos": [
+      {
+        "id": "soueast-s06-2026",
+        "nombre": "S06",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "Automática 1-DHT",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV híbrido enchufable de cinco plazas, con 265 CV combinados.",
+        "especificaciones": {
+          "motor": "1.5 turbo y motor eléctrico",
+          "potencia": "265 CV combinados",
+          "traccion": "Delantera",
+          "capacidad_tanque": "Por especificar",
+          "peso": "1.512 kg"
+        },
+        "caracteristicas": ["Batería LFP de 19,5 kWh", "120 km eléctricos NEDC"]
+      }
+    ]
+  },
+  "Omoda": {
+    "marca": "Omoda",
+    "modelos": [
+      {
+        "id": "omoda-o5-2026",
+        "nombre": "O5",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Sin confirmar",
+        "transmision": "Sin confirmar",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV de la línea Omoda, presentado con Super Hybrid System.",
+        "especificaciones": {
+          "motor": "Por especificar",
+          "potencia": "Por especificar",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "Por especificar",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["Línea local junto con el E5 y el O7"]
+      },
+      {
+        "id": "omoda-e5-2026",
+        "nombre": "E5",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Sin confirmar",
+        "transmision": "Sin confirmar",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV de la línea Omoda.",
+        "especificaciones": {
+          "motor": "Por especificar",
+          "potencia": "Por especificar",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "Por especificar",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["Nombrado junto con el O5 y el O7"]
+      },
+      {
+        "id": "omoda-o7-2026",
+        "nombre": "O7",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Sin confirmar",
+        "transmision": "Sin confirmar",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV de la línea Omoda.",
+        "especificaciones": {
+          "motor": "Por especificar",
+          "potencia": "Por especificar",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "Por especificar",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["Nombrado junto con el O5 y el E5"]
+      }
+    ]
+  },
+  "Jetour": {
+    "marca": "Jetour",
+    "modelos": [
+      {
+        "id": "jetour-x50-2025",
+        "nombre": "X50",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "DCT de 6 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV con motor 1.5 turbo de 156 CV y tracción delantera.",
+        "especificaciones": {
+          "motor": "1.5 turbo",
+          "potencia": "156 CV",
+          "traccion": "Delantera",
+          "capacidad_tanque": "45 L",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["6 airbags", "Pantalla de 10,25 pulgadas"]
+      },
+      {
+        "id": "jetour-x70-fl-2026",
+        "nombre": "X70 FL",
+        "año": "2026",
+        "categoria": "SUV grande",
+        "combustible": "Nafta",
+        "transmision": "DCT de 6 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV de siete plazas con motor 1.5 turbo de 156 CV.",
+        "especificaciones": {
+          "motor": "1.5 turbo",
+          "potencia": "156 CV",
+          "traccion": "Delantera",
+          "capacidad_tanque": "57 L",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["7 plazas", "6 airbags"]
+      },
+      {
+        "id": "jetour-x70-plus-2025",
+        "nombre": "X70 Plus",
+        "año": "2026",
+        "categoria": "SUV grande",
+        "combustible": "Nafta",
+        "transmision": "DCT de 7 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV de siete plazas con motor 1.6 turbo de 197 CV.",
+        "especificaciones": {
+          "motor": "1.6 turbo",
+          "potencia": "197 CV",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "57 L",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["7 plazas", "6 airbags"]
+      },
+      {
+        "id": "jetour-dashing-2026",
+        "nombre": "Dashing",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "DCT de 6 o de 7 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV de cinco plazas con versiones 1.5 turbo y 1.6 turbo.",
+        "especificaciones": {
+          "motor": "1.5 turbo o 1.6 turbo",
+          "potencia": "147 CV o 197 CV",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "57 L",
+          "peso": "1.616 a 1.655 kg"
+        },
+        "caracteristicas": ["Versiones 1.5T, 1.5T+ y 1.6T"]
+      },
+      {
+        "id": "jetour-t1-2025",
+        "nombre": "T1",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Nafta",
+        "transmision": "Automática de 8 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV con motor 2.0 turbo de 254 CV y tracción integral.",
+        "especificaciones": {
+          "motor": "2.0 turbo",
+          "potencia": "254 CV",
+          "traccion": "Integral",
+          "capacidad_tanque": "70 L",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["Despeje de 190 mm", "6 airbags"]
+      },
+      {
+        "id": "jetour-t1-hibrido-2026",
+        "nombre": "T1 Híbrido",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "DHT de 1 marcha",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV híbrido enchufable con naftero de 140 CV y motor eléctrico de 150 kW.",
+        "especificaciones": {
+          "motor": "1.5 turbo y motor eléctrico",
+          "potencia": "140 CV y 150 kW",
+          "traccion": "Delantera",
+          "capacidad_tanque": "70 L",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["Batería de 26,7 kWh"]
+      },
+      {
+        "id": "jetour-t2-2025",
+        "nombre": "T2",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Nafta",
+        "transmision": "DCT de 7 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV con motor 2.0 turbo de 254 CV y tracción integral.",
+        "especificaciones": {
+          "motor": "2.0 turbo",
+          "potencia": "254 CV",
+          "traccion": "Integral",
+          "capacidad_tanque": "70 L",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": ["Despeje de 220 mm"]
+      },
+      {
+        "id": "jetour-t2-hibrido-2026",
+        "nombre": "T2 Híbrido",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "DHT",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/placeholder.svg",
+        "descripcion": "SUV híbrido enchufable con versión delantera y versión 4WD.",
+        "especificaciones": {
+          "motor": "1.5 turbo y motores eléctricos",
+          "potencia": "156 CV o 600 CV combinados",
+          "traccion": "Delantera o integral",
+          "capacidad_tanque": "70 L",
+          "peso": "2.362 kg en 4WD"
+        },
+        "caracteristicas": ["4WD con 600 CV combinados", "Batería de 43,24 kWh en 4WD"]
+      }
+    ]
   }
 }

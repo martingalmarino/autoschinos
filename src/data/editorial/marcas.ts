@@ -25,10 +25,13 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Lifan', grupo: 'Lifan' },
   { brand: 'MG', grupo: 'MG Motor Argentina' },
   { brand: 'ORA', grupo: 'Great Wall Motors (GWM)' },
+  { brand: 'Jetour', grupo: 'Lifcar S.A.' },
+  { brand: 'Omoda', grupo: 'Chery Omoda&Jaecoo Argentina S.A.U.' },
+  { brand: 'Soueast', grupo: 'Grupo Antelo' },
 ];
 
 export function marcasIntro(brandCount: number, modelCount: number): string {
-  return `En Argentina hay ${brandCount} marcas de autos chinos con ficha en Autoschinos, que suman ${modelCount} modelos entre SUV, sedanes, pick-ups, utilitarios, camiones, eléctricos e híbridos. Otras marcas chinas, como Kaiyi, Jetour, Soueast y Omoda & Jaecoo, también tienen representación oficial en el país. Acá vas a encontrar la lista completa, con el logo de cada marca, sus modelos y el grupo al que pertenece.`;
+  return `En Argentina hay ${brandCount} marcas de autos chinos con ficha en Autoschinos, que suman ${modelCount} modelos entre SUV, sedanes, pick-ups, utilitarios, camiones, eléctricos e híbridos. Entre esas fichas están Jetour, Omoda y Soueast. Otras marcas chinas, como Kaiyi y Jaecoo, también tienen representación oficial y no tienen página propia en este sitio. Acá vas a encontrar la lista completa, con el logo de cada marca, sus modelos y el grupo al que pertenece.`;
 }
 
 export function marcasSections(): ContentSection[] {
@@ -71,9 +74,7 @@ export function marcasSections(): ContentSection[] {
           type: 'list',
           items: [
             '**Kaiyi**, de la mano del Grupo Empresario Prieto, con los SUV X3, X3 Pro, X7 Pro y X7 Hybrid.',
-            '**Jetour**, con SUV como el X50, el X70, el Dashing, el T1 y el T2.',
-            '**Soueast**, con el S06.',
-            '**Omoda & Jaecoo**, con el Omoda 5.',
+            '**Jaecoo** comparte empresa y red con Omoda. El sitio oficial no publica un modelo Jaecoo, y este catálogo no le abre una página.',
           ],
         },
         {

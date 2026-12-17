@@ -8,7 +8,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { brandPath, getAllModels, getBrandNames, modelPath } from '../src/lib/models';
+import { brandPath, getAllModels, getPublishedBrandNames, modelPath } from '../src/lib/models';
 
 const root = process.cwd();
 
@@ -72,7 +72,7 @@ for (const [route, files] of Object.entries(staticRoutes)) {
 }
 
 const models = getAllModels();
-for (const brand of getBrandNames()) {
+for (const brand of getPublishedBrandNames()) {
   const ofBrand = models.filter((model) => model.brand === brand);
   const date = latest(ofBrand.map((model) => fileForModel(model.id)));
   if (date) routes[brandPath(brand)] = date;

@@ -9,6 +9,15 @@
     "rangeKm": 416,
     "source": "Folleto BAIC EU5: CATL 49,6 kWh y 416 km NEDC. Consulta 2026-11-08. El kWh/100 km es una cuenta, no un consumo certificado."
   },
+  "soueast-s06-2026": {
+    "batteryKwh": 19.5,
+    "lPer100kmHybrid": 4.9,
+    "source": "Ficha oficial Soueast S06: batería LFP 19,5 kWh y consumo combinado 4,9 L/100 km. Consulta 2026-12-17. No hay kWh/100 km certificado."
+  },
+  "jetour-t1-hibrido-2026": {
+    "batteryKwh": 26.7,
+    "source": "Ficha Jetour T1 híbrido: batería de 26,7 kWh. Consulta 2026-12-17. No publica consumo cada 100 km."
+  },
   "mg-cyberster-2025": {
     "batteryKwh": 77,
     "rangeKm": 446,

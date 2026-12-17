@@ -55,8 +55,23 @@ export function getBrandNames(): string[] {
   return Object.keys(data).sort((a, b) => a.localeCompare(b, 'es'));
 }
 
+export function brandNamesWithModels(
+  brands: { name: string; modelCount: number }[]
+): string[] {
+  return brands.filter((brand) => brand.modelCount > 0).map((brand) => brand.name);
+}
+
+export function getPublishedBrandNames(): string[] {
+  return brandNamesWithModels(
+    getBrandNames().map((name) => ({
+      name,
+      modelCount: data[name].modelos.length,
+    }))
+  );
+}
+
 export function getBrands(): BrandInfo[] {
-  return getBrandNames().map((name) => ({
+  return getPublishedBrandNames().map((name) => ({
     name,
     slug: brandSlug(name),
     modelCount: data[name].modelos.length,
@@ -90,5 +105,5 @@ export function getTotalModelCount(): number {
 }
 
 export function getTotalBrandCount(): number {
-  return getBrandNames().length;
+  return getPublishedBrandNames().length;
 }

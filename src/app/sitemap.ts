@@ -4,7 +4,7 @@ import { editorialDateTime, getPosts, postModifiedDate } from '@/lib/blog';
 import {
   brandSlug,
   getAllModels,
-  getBrandNames,
+  getPublishedBrandNames,
   modelSlug,
 } from '@/lib/models';
 import { paginatedBlogPaths } from '@/lib/blog-proposal';
@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  const brandRoutes: MetadataRoute.Sitemap = getBrandNames().map((brand) => {
+  const brandRoutes: MetadataRoute.Sitemap = getPublishedBrandNames().map((brand) => {
     const pathname = `/marcas/${brandSlug(brand)}`;
     return {
       url: `${SITE_URL}${pathname}`,

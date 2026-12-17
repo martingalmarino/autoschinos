@@ -7,8 +7,8 @@ import JsonLd from '@/components/JsonLd';
 import {
   brandSlug,
   getBrandBySlug,
-  getBrandNames,
   getModelsByBrand,
+  getPublishedBrandNames,
 } from '@/lib/models';
 import ContentSections from '@/components/ContentSections';
 import { brandEditorial } from '@/data/editorial/brands';
@@ -24,7 +24,7 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return getBrandNames().map((name) => ({ brand: brandSlug(name) }));
+  return getPublishedBrandNames().map((name) => ({ brand: brandSlug(name) }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -50,6 +50,7 @@ export default async function BrandPage({ params }: PageProps) {
   if (!brandName) notFound();
 
   const models = getModelsByBrand(brandName);
+  if (models.length === 0) notFound();
   const description = getBrandDescription(brand, brandName);
   const logo = getBrandLogo(brandName);
   const seo = brandPageSeo(brand, brandName);

@@ -7,10 +7,11 @@ import { metadata as marcasMetadata } from '../src/app/marcas/page';
 import { generateMetadata as brandMetadata } from '../src/app/marcas/[brand]/page';
 import { generateMetadata as modelMetadata } from '../src/app/marcas/[brand]/[model]/page';
 import BlogTeaser from '../src/components/BlogTeaser';
+import FeaturedCatalog from '../src/components/FeaturedCatalog';
 import ContentSections from '../src/components/ContentSections';
 import ModelDetail from '../src/components/ModelDetail';
 import { brandEditorial } from '../src/data/editorial/brands';
-import { HOME_DESCRIPTION, HOME_TITLE } from '../src/data/editorial/home';
+import { homeDescription, HOME_TITLE } from '../src/data/editorial/home';
 import { marcasIntro, marcasSections } from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getPosts } from '../src/lib/blog';
@@ -18,16 +19,14 @@ import { linkifyParagraph } from '../src/lib/blog-links';
 import { brandPath, modelPath } from '../src/lib/catalog';
 import { contentStrings } from '../src/lib/content-blocks';
 import { getBrandDescription } from '../src/lib/brand-info';
-import { getAllModels, getBrandNames, getModelBySlugs } from '../src/lib/models';
+import { getAllModels, getBrandNames, getModelBySlugs, getTotalBrandCount, getTotalModelCount } from '../src/lib/models';
 import { pageTitle } from '../src/lib/site';
 import { getSheet } from '../src/data/technical';
 import { publicProfile } from '../src/lib/technical/editorial';
 
 const BANNED_PATHS = [
   '/marcas/kaiyi',
-  '/marcas/jetour',
-  '/marcas/soueast',
-  '/marcas/omoda',
+  '/marcas/jaecoo',
   '/blog/precios-autos-chinos-argentina-diciembre-2026',
 ];
 
@@ -125,7 +124,12 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(songHtml, />https?:\/\//);
 
     const havalText = contentStrings(brandEditorial.haval.sections ?? []).join('\n');
-    const marcasText = [marcasIntro(16, 66), ...contentStrings(marcasSections())].join('\n');
+    const marcasText = [
+      marcasIntro(getTotalBrandCount(), getTotalModelCount()),
+      ...contentStrings(marcasSections()),
+    ].join('\n');
+    assert.match(marcasText, /19 marcas/);
+    assert.match(marcasText, /78 modelos/);
     assert.doesNotMatch(havalText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.doesNotMatch(marcasText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(havalText, /\/marcas\/haval\/jolion/);
@@ -141,8 +145,11 @@ describe('textos de fichas, marcas y home', () => {
     const html = renderToStaticMarkup(createElement(ContentSections, { sections: marcasSections() }));
     assert.match(html, /Marcas con ficha en Autoschinos/);
     assert.match(html, /href="\/marcas\/great-wall"/);
+    assert.match(html, /href="\/marcas\/jetour"/);
+    assert.match(html, /href="\/marcas\/soueast"/);
+    assert.match(html, /href="\/marcas\/omoda"/);
     assert.match(html, /href="\/catalogo"/);
-    assert.doesNotMatch(html, /href="\/marcas\/(kaiyi|jetour|soueast|omoda)"/);
+    assert.doesNotMatch(html, /href="\/marcas\/(kaiyi|jaecoo)"/);
 
     const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });
     assert.equal(haval.title, 'Haval en Argentina: modelos, precios y fichas');
@@ -158,11 +165,26 @@ describe('textos de fichas, marcas y home', () => {
     assert.deepEqual(homeMetadata.title, {
       absolute: pageTitle(HOME_TITLE),
     });
-    assert.equal(homeMetadata.description, HOME_DESCRIPTION);
+    assert.equal(homeMetadata.description, homeDescription());
     assert.equal(pageTitle(HOME_TITLE), 'Autos chinos en Argentina 2026: marcas y precios | autoschinos.ar');
-    assert.doesNotMatch(HOME_DESCRIPTION, /US\$|\d{2}\.\d{3}/);
+    assert.doesNotMatch(homeDescription(), /US\$|\d{2}\.\d{3}/);
     const teaser = renderToStaticMarkup(createElement(BlogTeaser, { posts: getPosts() }));
     assert.doesNotMatch(teaser, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(teaser, /diciembre 2026/);
+  });
+
+  it('la home y /marcas muestran el mismo conteo de marcas publicadas', () => {
+    const count = getTotalBrandCount();
+    const home = renderToStaticMarkup(
+      createElement(FeaturedCatalog, { models: getAllModels() })
+    );
+    const intro = marcasIntro(count, getTotalModelCount());
+    assert.match(home, new RegExp(`Explorá modelos de las ${count} marcas`));
+    assert.match(intro, new RegExp(`hay ${count} marcas`));
+    assert.match(String(homeMetadata.description), new RegExp(`: ${count} marcas`));
+    assert.equal(homeMetadata.description, homeDescription(count));
+    assert.equal(count, 19);
+    assert.doesNotMatch(home, /16 marcas/);
+    assert.doesNotMatch(intro, /16 marcas/);
   });
 });

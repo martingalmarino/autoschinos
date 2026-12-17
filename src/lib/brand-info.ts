@@ -5,7 +5,7 @@ export const brandDescriptions: Record<string, string> = {
   geely:
     'Geely es una de las marcas chinas más innovadoras en Argentina, reconocida por su compromiso con la tecnología y el diseño moderno. Ofrece SUV que combinan elegancia, confort y tecnología de vanguardia.',
   haval:
-    'Haval es una marca china de vanguardia en Argentina, especializada en SUV con tecnología híbrida y eléctrica. Combina diseño moderno, innovación y eficiencia energética.',
+    'Haval es la marca de SUV de Great Wall Motors (GWM) en Argentina. Su gama incluye el H6, el H6 GT, el H6 PRO HEV, el H7 y el H7 HEV, además de los híbridos Jolion HEV y Jolion PRO HEV.',
   dfsk: 'DFSK es una marca china especializada en vehículos comerciales y SUV en Argentina, ofreciendo soluciones versátiles para el trabajo y la familia a precios accesibles.',
   baic: 'BAIC es una de las marcas chinas más prestigiosas en Argentina, reconocida por su innovación tecnológica y diseño. Ofrece SUV familiares y sedanes a precios competitivos.',
   foton:

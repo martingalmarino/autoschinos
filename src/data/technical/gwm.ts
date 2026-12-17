@@ -257,7 +257,7 @@ export const gwmSheets = [
     precios: [],
     public: basePublic({
       descripcion:
-        'Jolion naftero en versiones Deluxe y Supreme: 1.5 turbo de 141 HP y DCT de 7 marchas. Es distinto del Jolion PRO HEV.',
+        'El Haval Jolion es el SUV compacto naftero de Haval en versiones Deluxe y Supreme, con motor 1.5 turbo de 141 HP, caja automática DCT de 7 marchas y tracción delantera. Es distinto del Jolion HEV y del Jolion PRO HEV, los híbridos de la familia Jolion que GWM ofrece hoy en Argentina.',
       combustible: 'Nafta',
       transmision: 'DCT 7',
       precio: 'Consultar precio. No hay lista oficial actual de esta variante naftera.',

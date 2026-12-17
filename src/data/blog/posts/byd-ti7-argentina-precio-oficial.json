@@ -1,8 +1,8 @@
 {
   "slug": "byd-ti7-argentina-precio-oficial",
-  "title": "BYD Ti7 en Argentina: versiones, precios de lanzamiento y mecánica oficial",
+  "title": "BYD Ti7 en Argentina: precio y versiones 2026",
   "date": "2026-11-13",
-  "description": "BYD comercializa el Ti7 en Argentina en dos versiones súper híbridas DM-p. Repasamos los precios de lanzamiento del 16 de octubre y lo que dice la ficha oficial.",
+  "description": "BYD Ti7 DM-p: SUV súper híbrido enchufable con tracción integral. En el configurador oficial de BYD figura a US$ 62.990 (16 de diciembre de 2026).",
   "category": "Precios",
   "image": {
     "src": "/blog/byd-ti7-argentina-precio-oficial/portada.webp",
@@ -14,10 +14,12 @@
   "sources": [
     {"title": "BYD Argentina — Comunicado de lanzamiento del Ti7 (16/10/2026)", "url": "https://www.byd.com/ar/news-list/byd-lanzo-Ti7-en-la-argentina"},
     {"title": "BYD Argentina — Ti7 DM-p", "url": "https://www.byd.com/ar/byd-ti7"},
-    {"title": "Ficha técnica BYD Ti 7 DM-p ARG (PDF)", "url": "https://www.byd.com/material/__CN/byd-site/ar/ti7/BYD%20Ti%207%20DM-p%20ARG.pdf"}
+    {"title": "Ficha técnica BYD Ti 7 DM-p ARG (PDF)", "url": "https://www.byd.com/material/__CN/byd-site/ar/ti7/BYD%20Ti%207%20DM-p%20ARG.pdf"},
+    {"title": "BYD Argentina — Configurador del Ti7 DM-p", "url": "https://www.byd.com/ar/order-byd-ti7"}
   ],
   "sections": [
     {"heading": "El Ti7 en la oferta de BYD Argentina", "paragraphs": [
+      "El BYD Ti7 DM-p figura a US$ 62.990 en el configurador oficial de BYD Argentina, consultado el 16 de diciembre de 2026. Es un SUV súper híbrido enchufable con tracción integral, 354 CV combinados y hasta 1.015 km de autonomía combinada.",
       "BYD comercializa en Argentina el Ti7, un SUV híbrido enchufable del segmento D. Según el comunicado oficial del 16 de octubre de 2026, es el primer modelo de la gama local con tecnología Super Hybrid DM-p y tracción integral inteligente, y la marca lo presenta como su ingreso al segmento de los SUV premium en el país.",
       "El mismo comunicado indica que se ofrece en dos versiones, que comparten la arquitectura DM-p, la tracción integral AWD y una batería de 26,6 kWh."
     ]},
@@ -27,10 +29,19 @@
       "Las medidas oficiales son 5.016 mm de largo, 1.995 mm de ancho, 1.865 mm de alto y 2.920 mm de distancia entre ejes. La ficha declara un despeje de 190 mm a carga completa, ángulos de entrada y de salida de 24° y 25°, capacidad para superar pendientes de hasta el 60%, baúl de 890 litros (1.813 litros con los asientos rebatidos), tanque de 60 litros y cinco plazas. La suspensión es de doble horquilla adelante y multibrazo atrás, ambas con el sistema de amortiguación inteligente DiSus-C."
     ]},
     {"heading": "Precios de lanzamiento y las dos versiones", "paragraphs": [
-      "Según el comunicado oficial de BYD Argentina del 16 de octubre de 2026, el Ti7 inicia su comercialización, tras la etapa de preventa, con un precio de lanzamiento desde US$ 59.990 hasta US$ 62.990, o su equivalente en pesos argentinos, a través de la red oficial de la marca. Esos importes corresponden a esa comunicación de lanzamiento; conviene contrastarlos en el concesionario al momento de la compra.",
+      "En el lanzamiento del 16 de octubre de 2026, BYD anunció el Ti7 desde US$ 59.990 hasta US$ 62.990. Hoy, el configurador oficial de BYD Argentina muestra el Ti7 DM-p a US$ 62.990.",
       "La versión de entrada, siempre según ese comunicado, suma llantas de 19 pulgadas, tapizados de ecocuero, regulación eléctrica del asiento del conductor en seis posiciones y del acompañante en cuatro, e iluminación ambiental de un color.",
       "La versión de mayor equipamiento incorpora llantas de 20 pulgadas, tapizados de cuero genuino, Head-Up Display, grabador DVR, más regulación, calefacción, memoria y masaje en los asientos delanteros, ventilación y regulación eléctrica en las plazas traseras, iluminación ambiental multicolor, compartimento refrigerado en la consola central, cinturones delanteros con doble pretensor y el sistema de control de estabilidad ante la rotura de un neumático a alta velocidad.",
       "El comunicado también indica que el modelo incluye de serie un cable VTOL, para alimentar dispositivos externos, y un cargador de pared para uso domiciliario, sin costo adicional."
+    ], "blocks": [
+      {
+        "type": "table",
+        "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+        "rows": [
+          ["Ti7", "DM-p", "62.990", "Precio de compra publicado"]
+        ],
+        "note": "Configurador oficial de BYD Argentina, consultado el 16 de diciembre de 2026. Precios en dólares, sujetos a cambios según BYD. Sin fecha de vigencia publicada."
+      }
     ]},
     {"heading": "Equipamiento destacado", "paragraphs": [
       "BYD publica para ambas versiones pantallas de 10,25 y 15,6 pulgadas, cargador inalámbrico de 50 W, sistema de audio de 14 parlantes y el paquete de asistencias DiPilot 5. La ficha técnica suma techo panorámico con apertura eléctrica, climatización automática de tres zonas, Apple CarPlay y Android Auto inalámbricos, actualización remota OTA y siete airbags, incluidos los frontales, laterales, de cortina y el central delantero.",
@@ -38,7 +49,7 @@
     ]},
     {"heading": "Cómo encaja con el resto de la oferta BYD", "paragraphs": [
       "El Ti7 amplía la oferta de BYD en Argentina hacia un SUV híbrido enchufable de mayor tamaño, con tracción integral y la arquitectura DM-p. En autoschinos.ar ya están las fichas de otros modelos de la marca, entre ellos el Song Pro DM-i, otro híbrido enchufable de la gama local.",
-      "Más información de la marca: https://www.autoschinos.ar/marcas/byd. Ficha del Song Pro DM-i: https://www.autoschinos.ar/marcas/byd/song-pro-dm-i. Sitio oficial del Ti7: https://www.byd.com/ar/byd-ti7."
+      "Mirá todos los modelos de [BYD](/marcas/byd), la ficha del [BYD Song Pro DM-i](/marcas/byd/song-pro-dm-i) y el [sitio oficial del BYD Ti7](https://www.byd.com/ar/byd-ti7)."
     ]}
   ]
 }

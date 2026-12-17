@@ -722,6 +722,7 @@ describe('blog', () => {
       'precios-autos-chinos-argentina-noviembre-2026',
       'precios-autos-chinos-argentina-diciembre-2026',
       'renault-geely-distribuidor-oficial-argentina',
+      'haval-jolion-hev-vs-chery-tiggo-4-pro',
     ]);
     const refreshedPosts = new Set([
       'baic-x55-ii-hybrid-argentina-lanzamiento-precio',

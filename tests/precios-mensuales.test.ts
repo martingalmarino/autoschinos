@@ -103,9 +103,9 @@ describe('enlace al relevamiento mensual de precios', () => {
     const december = posts.find((post) => post.slug === DECEMBER_SLUG);
     assert.ok(december);
     assert.equal(december.date, '2026-12-16');
-    assert.equal(december.updated, undefined);
+    assert.equal(december.updated, '2026-12-17');
     assert.equal(editorialDateTime(december.date), '2026-12-16T12:00:00-03:00');
-    assert.equal(editorialDateTime(postModifiedDate(december)), '2026-12-16T12:00:00-03:00');
+    assert.equal(editorialDateTime(postModifiedDate(december)), '2026-12-17T12:00:00-03:00');
     assert.equal(latestMonthlyPricesPost(posts)?.slug, DECEMBER_SLUG);
     assert.equal(
       monthlyPricesLinkText(december),
@@ -119,6 +119,26 @@ describe('enlace al relevamiento mensual de precios', () => {
       assert.equal(post.series, undefined);
       assert.notEqual(latestMonthlyPricesPost(posts)?.slug, slug);
     }
+  });
+
+  it('lista el Jolion HEV Supreme a US$ 28.990 y no dice que salió del sitio', () => {
+    const december = getPosts().find((post) => post.slug === DECEMBER_SLUG);
+    assert.ok(december);
+    const text = JSON.stringify(december);
+    assert.equal(text.includes('ya no aparece'), false);
+
+    const gwm = december.sections.find((section) => section.heading.startsWith('GWM'));
+    const table = gwm?.blocks.find((block) => block.type === 'table');
+    assert.ok(table && table.type === 'table');
+    assert.ok(
+      table.rows.some(
+        (row) => row[0] === 'Haval Jolion HEV' && row[1] === 'Supreme' && row[2] === '28.990'
+      )
+    );
+    assert.equal(
+      december.sources.some((source) => source.url === 'https://gwm.com.ar/modelos/jolion-hev'),
+      true
+    );
   });
 
   it('rechaza una serie mal formada', () => {

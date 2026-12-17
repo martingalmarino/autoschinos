@@ -4,7 +4,7 @@ import { brandSlug, getModelsByBrand } from '@/lib/models';
 export const MARCAS_TITLE = 'Marcas de autos chinos en Argentina: lista y logos';
 
 export const MARCAS_DESCRIPTION =
-  'Lista de marcas de autos chinos en Argentina: qué modelos tiene cada una, su logo y a qué grupo pertenece. SUV, pick-ups, eléctricos e híbridos.';
+  'Marcas de autos chinos en Argentina: qué modelos vende cada una, a qué grupo pertenece y quién la representa. SUV, pick-ups, eléctricos e híbridos.';
 
 export const MARCAS_H1 = 'Marcas de autos chinos en Argentina: lista, logos y modelos';
 
@@ -31,8 +31,14 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Kaiyi', grupo: 'Grupo Empresario Prieto' },
 ];
 
-export function marcasIntro(brandCount: number, modelCount: number): string {
-  return `En Argentina hay ${brandCount} marcas de autos chinos con ficha en Autoschinos, que suman ${modelCount} modelos entre SUV, sedanes, pick-ups, utilitarios, camiones, eléctricos e híbridos. Entre esas fichas están Jetour, Omoda, Soueast y Kaiyi. Jaecoo tiene representación oficial y no tiene página propia en este sitio. Acá vas a encontrar la lista completa, con el logo de cada marca, sus modelos y el grupo al que pertenece.`;
+export function marcasIntroParagraphs(): string[] {
+  return [
+    'Las marcas chinas ya representan uno de cada diez 0 km que se patentan en Argentina: entre enero y octubre de 2026 sumaron 45.360 autos y utilitarios livianos, el 10,1 % del mercado, según datos de ACARA recogidos por [AutodataAR](https://www.autodataar.com/nota/autos-chinos-en-argentina). En noviembre de 2026, BYD fue la marca china con más patentamientos (1.245 unidades), seguida por Chery (615) y BAIC (449).',
+    'Varios grupos reúnen más de una marca. [GWM (Great Wall Motors)](https://gwm.com.ar/modelos) comercializa los SUV de [Haval](/marcas/haval), los eléctricos de [ORA](/marcas/ora), las pick-ups Poer de [Great Wall](/marcas/great-wall) y el Tank 300. Omoda y Jaecoo dependen de una misma empresa, Chery Omoda&Jaecoo Argentina S.A.U., según los [legales de OMODA & JAECOO Argentina](https://www.omodajaecoo.com.ar/legal/legales); la gama de [Omoda](/marcas/omoda) incluye el O5, el E5 y el O7.',
+    'El Grupo Antelo representa a [Changan](https://changan.com.ar/acerca-de) en Argentina y es importador y distribuidor exclusivo de [Soueast](https://autoblog.com.ar/lanzamiento-soueast-s06-2026/), que volvió al país con el S06. [Deepal, la marca de nuevas energías de Changan](https://deepal.com.ar/acerca-de), vende el SUV S05. En noviembre de 2026, Renault Group y Geely anunciaron que Renault Argentina será el distribuidor oficial de los vehículos de nuevas energías de [Geely](/blog/renault-geely-distribuidor-oficial-argentina).',
+    'Otras marcas llegan de la mano de importadores locales: [BAIC, a través de Adachi Motors S.A.](https://baic.com.ar/); [Foton, representada por Grupo Corven](https://foton.com.ar/); [Jetour, importada por Lifcar S.A.](https://jetour.com.ar/legales-modelos/), y [Kaiyi](/marcas/kaiyi), que se expande a través del [Grupo Empresario Prieto](https://www.kaiyiauto.com.ar/).',
+    'La oferta va de los SUV compactos y medianos a los sedanes, las pick-ups, los utilitarios y los camiones livianos, con versiones nafteras, diésel, híbridas, híbridas enchufables y 100 % eléctricas.',
+  ];
 }
 
 export function marcasSections(): ContentSection[] {
@@ -46,21 +52,12 @@ export function marcasSections(): ContentSection[] {
 
   return [
     {
-      heading: 'Marcas con ficha en Autoschinos',
+      heading: 'Marcas de autos chinos en Argentina',
       blocks: [
         {
           type: 'table',
           headers: ['Marca', 'Modelos en el catálogo', 'Grupo o representación en Argentina'],
           rows,
-        },
-      ],
-    },
-    {
-      heading: 'Logos de marcas de autos chinos',
-      blocks: [
-        {
-          type: 'paragraph',
-          text: 'Cada marca tiene su propio logo, que aparece junto a su nombre en la grilla de arriba y en su página. Desde cada logo se llega a los modelos de esa marca. KYC y ORA se identifican con la inicial de la marca.',
         },
       ],
     },

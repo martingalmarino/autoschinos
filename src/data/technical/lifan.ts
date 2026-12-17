@@ -58,7 +58,7 @@ export const lifanSheets = [
       caracteristicas: [
         'Fuente histórica del 5/7/2018',
         '2 airbags, ESP, ABS, EBD, TPMS e ISOFIX',
-        'Garantía de esa comunicación: 3 años o 100.000 km',
+        'Garantía: 3 años o 100.000 km',
       ],
       anioNota: anioDe('comunicación del 5/7/2018'),
       avisoCorto: 'Dato de 2018. No se confirman airbags laterales.',
@@ -169,7 +169,6 @@ export const lifanSheets = [
         peso: PEND,
       },
       caracteristicas: [
-        'Marca KYC, fuente del 5/11/2019',
         'Cabina simple dual 1.800 kg; doble 1.300 kg; box 1.700 kg',
         'ABS, aire acondicionado, radio y vidrios eléctricos',
       ],

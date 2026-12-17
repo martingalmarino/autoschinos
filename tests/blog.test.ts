@@ -305,7 +305,9 @@ describe('blog', () => {
     assert.match(html, /Imagen: Kaiyi Argentina/);
     assert.match(html, /sitio oficial del Kaiyi X3 Pro/);
     assert.match(html, /href="https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html"/);
-    assert.match(html, /href="\/blog\/precios-autos-chinos-argentina-noviembre-2026"/);
+    assert.match(html, /href="\/blog\/precios-autos-chinos-argentina-diciembre-2026"/);
+    assert.match(html, /href="\/marcas\/kaiyi"/);
+    assert.match(html, /href="\/marcas\/kaiyi\/x3-pro"/);
     assert.doesNotMatch(html, />https:\/\/www\.kaiyiauto\.com\.ar\/x3pro\.html</);
     assert.doesNotMatch(html, /x3_7\.jpg/);
     assert.doesNotMatch(
@@ -484,7 +486,7 @@ describe('blog', () => {
     assert.match(html, /Imagen: GWM Argentina/);
     assert.match(html, /href="\/marcas\/haval\/h6"/);
     assert.match(html, /href="\/marcas\/haval\/jolion-pro-hev"/);
-    assert.match(html, /href="\/blog"[^>]*>blog de Autoschinos<\/a>/);
+    assert.match(html, /href="\/blog"[^>]*>blog de autos chinos<\/a>/);
     assert.match(html, /<td[^>]*>Gama<\/td>/);
     assert.match(html, /<li[^>]*>Hay precios de lista, sugeridos, de lanzamiento/);
     assert.doesNotMatch(html, /h6-gal1/);

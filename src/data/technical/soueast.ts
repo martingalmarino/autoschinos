@@ -17,7 +17,7 @@ const web = fuente(
   'Página Soueast S06',
   'https://soueast.com.ar/modelos/s06',
   'primaria',
-  '17/12/2026',
+  '16/12/2026',
   'Coincide en 147 CV, 201 CV y 265 CV combinados. No aporta una lista de precios.',
   dic
 );

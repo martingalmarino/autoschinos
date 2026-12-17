@@ -1,3 +1,4 @@
+import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion, SIN_TANQUE } from './helpers';
 
 const dolphin = fuente(
@@ -23,6 +24,15 @@ const song = fuente(
   'primaria',
   'Archivo 20250903',
   'No sumar potencias. El PDF advierte variación regional.'
+);
+const songConfig = fuente(
+  'byd-song-config',
+  'Configurador Song Pro',
+  'https://www.byd.com/ar/order/order-song-pro',
+  'primaria',
+  'Consultado el 16/12/2026',
+  'GL (71 km) USD 35.490 en todas las combinaciones. GS (100 km): USD 36.990 con interior Gravel Beige y USD 37.490 con interior Black.',
+  CONSULTA_FECHA_DIC
 );
 const yuan = fuente(
   'byd-yuan',
@@ -128,7 +138,7 @@ export const bydSheets = [
     cobertura: 'integrada',
     correspondencia:
       'PHEV. Térmico 1.5 de 78 kW/130 Nm y eléctrico de 145 kW/300 Nm. No se suman. GL y GS tienen baterías Blade, autonomías y ADAS distintos. Tanque 52 L. El precio de octubre 2025 es histórico.',
-    fuentes: [song, precios, fin],
+    fuentes: [song, songConfig, precios, fin],
     secciones: [
       seccion('motor', 'Motores', [
         hecho('Nafta', '1.5, 78 kW y 130 Nm', 'byd-song'),
@@ -174,6 +184,33 @@ export const bydSheets = [
     precios: [
       precio({ version: 'Song Pro GL', lista: 34990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico' }),
       precio({ version: 'Song Pro GS', lista: 36990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico' }),
+      precio({
+        version: 'Song Pro GL',
+        lista: 35490,
+        fechaLista: 'no explicitada',
+        vigencia: 'Configurador oficial, consultado el 16/12/2026. El GL de 71 km sale igual en todas las combinaciones. No hay fecha de fin.',
+        exclusiones: 'BYD indica que el precio está sujeto a cambios y remite al distribuidor.',
+        fuenteId: 'byd-song-config',
+        estado: 'observado-sin-vencimiento',
+      }),
+      precio({
+        version: 'Song Pro GS, interior Gravel Beige',
+        lista: 36990,
+        fechaLista: 'no explicitada',
+        vigencia: 'Configurador oficial, consultado el 16/12/2026. GS de 100 km con el interior Gravel Beige. No hay fecha de fin.',
+        exclusiones: 'BYD indica que el precio está sujeto a cambios y remite al distribuidor.',
+        fuenteId: 'byd-song-config',
+        estado: 'observado-sin-vencimiento',
+      }),
+      precio({
+        version: 'Song Pro GS, interior Black',
+        lista: 37490,
+        fechaLista: 'no explicitada',
+        vigencia: 'Configurador oficial, consultado el 16/12/2026. GS de 100 km con el interior Black. No hay fecha de fin.',
+        exclusiones: 'BYD indica que el precio está sujeto a cambios y remite al distribuidor.',
+        fuenteId: 'byd-song-config',
+        estado: 'observado-sin-vencimiento',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -181,7 +218,8 @@ export const bydSheets = [
       combustible: 'Híbrido enchufable (Nafta + Eléctrico)',
       transmision: 'Sin confirmar',
       precio:
-        'Comunicado del 8/10/2025, sin vigencia 2026 probada: GL USD 34.990 y GS USD 36.990.',
+        'Configurador del 16/12/2026: GL USD 35.490; GS interior Gravel Beige USD 36.990; GS interior Black USD 37.490. Sin fecha de fin.',
+      precioOrden: { moneda: 'USD', monto: 35490 },
       especificaciones: {
         motor: '1.5 nafta 78 kW + eléctrico 145 kW',
         potencia: 'Sin cifra única',

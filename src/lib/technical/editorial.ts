@@ -200,6 +200,8 @@ export interface PublicPrice {
   actualizado?: string;
   fuente?: string;
   listaFechada?: boolean;
+  /** AAAA-MM-DD. Solo si la cotización trae un fin de vigencia fechado. */
+  validoHasta?: string;
 }
 
 function money(moneda: PriceQuote['moneda'], value: number): string {
@@ -274,6 +276,7 @@ export function publicPrices(sheet: ModelSheet | undefined): PublicPrice[] {
         actualizado,
         fuente: fuente && !isAuditCopy(fuente) ? fuente : undefined,
         listaFechada: quote.estado === 'lista-fechada',
+        validoHasta: /^\d{4}-\d{2}-\d{2}$/.test(quote.validoHasta ?? '') ? quote.validoHasta : undefined,
       },
     ];
   });

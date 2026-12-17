@@ -133,9 +133,9 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   if (profile.transmision) data.vehicleTransmission = profile.transmision;
 
   const offers = profile.precios.flatMap((price) => {
-    const listed = offerFromAmount(price.amount, price.version);
+    const listed = offerFromAmount(price.amount, price.version, price.validoHasta);
     const discounted = price.bonificado
-      ? offerFromAmount(price.bonificado, `${price.version} con bonificación`)
+      ? offerFromAmount(price.bonificado, `${price.version} con bonificación`, price.validoHasta)
       : undefined;
     return [listed, discounted].filter((offer): offer is VehicleOffer => Boolean(offer));
   });
@@ -150,9 +150,10 @@ interface VehicleOffer {
   name: string;
   price: string;
   priceCurrency: string;
+  priceValidUntil?: string;
 }
 
-function offerFromAmount(amount: string, name: string): VehicleOffer | undefined {
+function offerFromAmount(amount: string, name: string, validUntil?: string): VehicleOffer | undefined {
   const match = amount.match(/^(USD|ARS)\s+([\d.]+)$/);
   if (!match) return undefined;
   const price = match[2].replace(/\./g, '');
@@ -162,6 +163,7 @@ function offerFromAmount(amount: string, name: string): VehicleOffer | undefined
     name,
     price,
     priceCurrency: match[1],
+    ...(validUntil ? { priceValidUntil: validUntil } : {}),
   };
 }
 

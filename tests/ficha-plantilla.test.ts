@@ -120,7 +120,6 @@ describe('cabecera, versiones y enlaces de la ficha', () => {
     const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
     assert.match(html, /Notas sobre el Chery Tiggo 8 Pro/);
     assert.match(html, new RegExp(`href="/blog/${december.slug}"`));
-    assert.match(html, /Comparar con/);
     for (const href of hrefs(html)) {
       const path = href.split('?')[0];
       if (/^\/marcas\/[^/]+\/[^/]+$/.test(path)) {

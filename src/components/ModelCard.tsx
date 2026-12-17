@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { modelImageSize } from '@/data/model-image-sizes';
 import { modelPhotoAlt } from '@/data/model-images';
 import type { ListingCard } from '@/lib/listing-card';
 
@@ -9,6 +10,7 @@ interface ModelCardProps {
 
 export default function ModelCard({ model }: ModelCardProps) {
   const ficha = model.label;
+  const photoSize = modelImageSize(model.imagen);
 
   return (
     <article className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
@@ -27,6 +29,8 @@ export default function ModelCard({ model }: ModelCardProps) {
         <img
           src={model.imagen}
           alt={modelPhotoAlt(model)}
+          width={photoSize?.width}
+          height={photoSize?.height}
           className="model-image-card"
         />
       </div>

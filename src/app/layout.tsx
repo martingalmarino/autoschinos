@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import { HOME_DESCRIPTION, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, pageTitle, SITE_NAME, SITE_URL } from '@/lib/site';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/json-ld';
 import JsonLd from '@/components/JsonLd';
@@ -12,19 +13,19 @@ const GTM_ID = 'GTM-NWTX76KX';
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
+  adjustFontFallback: true,
+  preload: true,
   variable: '--font-inter',
+  fallback: ['Arial', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: pageTitle(
-      'Autos Chinos Argentina 2026: Marcas, Precios y Modelos'
-    ),
+    default: pageTitle(HOME_TITLE),
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'Autos chinos en Argentina 2026: marcas, precios de referencia, modelos y fichas técnicas actualizadas.',
+  description: HOME_DESCRIPTION,
   verification: {
     google: 'lbDenuhkDKb6-ShFhLocZ1qHqo-gP94tEZuM5Clgh-4',
   },
@@ -53,17 +54,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={inter.variable}>
       <head>
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6771833588582297"
-          crossOrigin="anonymous"
-        />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${inter.className} font-sans antialiased`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -75,13 +71,19 @@ export default function RootLayout({
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         {/* Google Tag Manager */}
-        <Script id="google-tag-manager" strategy="afterInteractive">
+        <Script id="google-tag-manager" strategy="lazyOnload">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
+        <Script
+          id="google-adsense"
+          strategy="lazyOnload"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6771833588582297"
+          crossOrigin="anonymous"
+        />
         {/* End Google Tag Manager */}
         {children}
         <CookieNotice />

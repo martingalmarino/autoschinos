@@ -11,10 +11,14 @@ import {
   getModelsByBrand,
   modelPath,
 } from '@/lib/models';
+import ContentSections from '@/components/ContentSections';
+import { brandEditorial } from '@/data/editorial/brands';
 import { getBrandDescription } from '@/lib/brand-info';
 import { getBrandLogo } from '@/lib/logo-utils';
+import { brandPageSeo } from '@/lib/page-seo';
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbJsonLd, itemListJsonLd } from '@/lib/json-ld';
+import { toListingCards } from '@/lib/listing-card';
 
 interface PageProps {
   params: Promise<{ brand: string }>;
@@ -28,13 +32,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { brand } = await params;
   const brandName = getBrandBySlug(brand);
   if (!brandName) return { title: 'Marca no encontrada' };
+  const seo = brandPageSeo(brand, brandName);
 
   return {
-    title: `${brandName} Argentina: Modelos, Precios y Ficha Técnica`,
-    description: `Modelos ${brandName} en Argentina: precios de referencia, fichas técnicas, SUV, sedanes y pick-ups.`,
+    title: seo.title,
+    description: seo.description,
     alternates: { canonical: absoluteUrl(`/marcas/${brand}`) },
     openGraph: {
-      title: `${brandName} Argentina: Modelos, Precios y Ficha Técnica | autoschinos.ar`,
+      title: `${seo.title} | autoschinos.ar`,
       url: absoluteUrl(`/marcas/${brand}`),
     },
   };
@@ -48,6 +53,7 @@ export default async function BrandPage({ params }: PageProps) {
   const models = getModelsByBrand(brandName);
   const description = getBrandDescription(brand, brandName);
   const logo = getBrandLogo(brandName);
+  const seo = brandPageSeo(brand, brandName);
 
   return (
     <SiteShell
@@ -88,7 +94,7 @@ export default async function BrandPage({ params }: PageProps) {
             />
           </div>
           <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
-            Modelos {brandName}
+            {seo.h1}
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto">
             {description}
@@ -110,7 +116,7 @@ export default async function BrandPage({ params }: PageProps) {
 
           {models.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {models.map((model) => (
+              {toListingCards(models).map((model) => (
                 <ModelCard key={model.id} model={model} />
               ))}
             </div>
@@ -129,6 +135,8 @@ export default async function BrandPage({ params }: PageProps) {
           )}
         </div>
       </section>
+
+      <ContentSections sections={brandEditorial[brand]?.sections ?? []} />
     </SiteShell>
   );
 }

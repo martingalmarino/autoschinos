@@ -47,7 +47,8 @@ describe('title de la ficha', () => {
       assert.match(title, / /);
       assert.ok(title.length + suffix.length <= FICHA_TITLE_LIMIT, `${model.id}: ${title}${suffix}`);
       const seo = modelPageSeo(model, publicProfile(model, getSheet(model.id)));
-      assert.equal(seo.title, title, model.id);
+      const custom = modelEditorial[model.id]?.title?.trim();
+      assert.equal(seo.title, custom || title, model.id);
     }
 
     const h6 = fichaTitle('Haval', 'H6');
@@ -56,13 +57,15 @@ describe('title de la ficha', () => {
     assert.match(h6, /ficha técnica/);
 
     const jolion = byId('haval-jolion-2025');
+    const previous = modelEditorial[jolion.id];
     modelEditorial[jolion.id] = { title: 'Título propio de la ficha', description: 'Descripción propia.' };
     try {
       const seo = modelPageSeo(jolion, publicProfile(jolion, getSheet(jolion.id)));
       assert.equal(seo.title, 'Título propio de la ficha');
       assert.equal(seo.description, 'Descripción propia.');
     } finally {
-      delete modelEditorial[jolion.id];
+      if (previous) modelEditorial[jolion.id] = previous;
+      else delete modelEditorial[jolion.id];
     }
   });
 });
@@ -101,7 +104,7 @@ describe('cabecera, versiones y enlaces de la ficha', () => {
     assert.match(jolion, new RegExp(`href="/blog/${post.slug}"`));
     assert.match(jolion, new RegExp(monthlyPricesLinkText(post)));
     assert.doesNotMatch(jolion, /USD\s[\d.]+/);
-    assert.doesNotMatch(jolion, /<table/);
+    assert.doesNotMatch(jolion, /id="versiones"/);
     assert.match(jolion, /Notas sobre el Haval Jolion/);
   });
 

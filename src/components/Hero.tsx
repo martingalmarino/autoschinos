@@ -1,11 +1,18 @@
+import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Hero() {
   return (
     <section className="relative min-h-[500px] sm:min-h-[600px] flex items-center justify-center overflow-hidden pt-20 pb-8">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('/images/hero-bg.jpg')` }}
+      <Image
+        src="/images/hero-bg.jpg"
+        alt=""
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="object-cover object-center"
       />
       <div className="absolute inset-0 bg-black/40" />
       <div className="relative z-10 text-center sm:text-left text-white px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">

@@ -12,7 +12,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-      {posts.map((post) => (
+      {posts.map((post, index) => (
         <Link
           key={post.slug}
           href={`/blog/${post.slug}`}
@@ -26,6 +26,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               src={post.image.src}
               alt={post.image.alt}
               fill
+              priority={index === 0}
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-contain"
             />

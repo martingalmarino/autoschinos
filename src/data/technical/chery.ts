@@ -143,7 +143,7 @@ export const cherySheets = [
     cobertura: 'integrada',
     correspondencia:
       'La ficha oficial actual es 1.5T CVT Luxury y corresponde a un lanzamiento de 2026. No se atribuye automáticamente a la etiqueta 2025 del catálogo. El ADAS de la lista de precios se muestra aparte de la ficha técnica.',
-    fuentes: [pdf4, lista],
+    fuentes: [pdf4, lista, lista16],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.498 cm³, turbo', 'chery-tiggo4'),
@@ -183,11 +183,11 @@ export const cherySheets = [
     precios: [
       precio({
         version: 'Tiggo 4 PRO Luxury FL CVT',
-        lista: 28700,
-        fechaLista: '6/10/2026',
-        vigencia: 'Desde el 6/10/2026 hasta el reemplazo de la lista.',
+        lista: 29200,
+        fechaLista: '4/12/2026',
+        vigencia: 'Desde el 4/12/2026 hasta el reemplazo de la lista.',
         exclusiones,
-        fuenteId: 'chery-lista-20261006',
+        fuenteId: 'chery-lista-20261204',
         estado: 'lista-fechada',
       }),
     ],
@@ -197,8 +197,8 @@ export const cherySheets = [
       combustible: 'Nafta',
       transmision: 'CVT',
       precio:
-        'USD 28.700 — Tiggo 4 PRO Luxury FL CVT, lista Chery 6/10/2026 hasta su reemplazo.',
-      precioOrden: { moneda: 'USD', monto: 28700 },
+        'USD 29.200 — Tiggo 4 PRO Luxury FL CVT, lista Chery 4/12/2026 hasta su reemplazo.',
+      precioOrden: { moneda: 'USD', monto: 29200 },
       especificaciones: {
         motor: '1.498 cm³ turbo',
         potencia: '147 CV / 108 kW',

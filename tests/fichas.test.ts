@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import ModelCard from '../src/components/ModelCard';
+import { toListingCard } from '../src/lib/listing-card';
 import TechnicalSheet from '../src/components/TechnicalSheet';
 import { getAllSheets, getSheet } from '../src/data/technical';
 import sitemap from '../src/app/sitemap';
@@ -261,7 +262,7 @@ describe('correcciones críticas', () => {
     assert.match(tiggo2.precio, /25\.500/);
     assert.match(tiggo2.precio, /PRO MAX/);
     assert.doesNotMatch(tiggo2.precio, /29\.500\.000/);
-    assert.match(ficha(byId('chery-tiggo-4-pro-2025')), /28\.700/);
+    assert.match(ficha(byId('chery-tiggo-4-pro-2025')), /29\.200/);
     assert.match(getSheet('chery-tiggo-4-pro-2025')?.public.anioNota || '', /2026/);
     assert.match(ficha(byId('chery-tiggo-8-pro-2023')), /42\.800/);
     assert.doesNotMatch(ficha(byId('chery-tiggo-8-pro-2023')), /41\.800/);
@@ -337,7 +338,7 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.match(byId('haval-h6gt-2025').precio, /44\.400/);
     assert.match(byId('haval-h6gt-2025').precio, /41\.990/);
     assert.match(byId('ora-3-2025').precio, /31\.000/);
-    assert.match(byId('ora-3-2025').precio, /29\.900/);
+    assert.match(byId('ora-3-2025').precio, /29\.000/);
     assert.match(byId('greatwall-poer-luxury-2025').precio, /41\.990/);
     assert.match(byId('greatwall-poer-elite-2025').precio, /28\.730/);
     assert.match(byId('greatwall-poer-elite-2025').precio, /32\.697/);
@@ -372,12 +373,30 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(resolveEfficiency(byId('byd-song-pro-dmi-2025')).batteryKwh, undefined);
   });
 
-  it('el schema no ofrece precios y la ficha no renderiza bloques vacíos', () => {
+  it('el schema ofrece el precio solo cuando la ficha lo muestra', () => {
     for (const model of getAllModels()) {
       const json = JSON.stringify(vehicleJsonLd(model, modelPath(model)));
-      assert.equal(json.includes('Offer'), false);
-      assert.equal(json.includes('"price"'), false);
+      const visible = publicPrices(getSheet(model.id));
+      if (visible.length === 0) {
+        assert.equal(json.includes('Offer'), false, model.id);
+        assert.equal(json.includes('"price"'), false, model.id);
+        continue;
+      }
+      assert.equal(json.includes('Offer'), true, model.id);
+      for (const price of visible) {
+        const digits = price.amount.replace(/[^\d]/g, '');
+        assert.match(json, new RegExp(`"price":"${digits}"`), `${model.id} ${price.amount}`);
+        assert.match(json, new RegExp(`"priceCurrency":"${price.amount.slice(0, 3)}"`), model.id);
+      }
     }
+    const tiggo = JSON.stringify(
+      vehicleJsonLd(byId('chery-tiggo-2-pro-2025'), modelPath(byId('chery-tiggo-2-pro-2025')))
+    );
+    assert.match(tiggo, /"price":"23000"/);
+    const mini = JSON.stringify(
+      vehicleJsonLd(byId('byd-dolphin-mini-2025'), modelPath(byId('byd-dolphin-mini-2025')))
+    );
+    assert.equal(mini.includes('Offer'), false);
     const eu5Json = JSON.stringify(vehicleJsonLd(byId('baic-eu5-2025'), '/marcas/baic/eu5'));
     assert.doesNotMatch(eu5Json, /60 kWh/);
     const oraJson = JSON.stringify(vehicleJsonLd(byId('ora-3-2025'), '/marcas/ora/ora-3-good-cat'));
@@ -540,7 +559,7 @@ describe('fuentes, precios y datos pendientes', () => {
       const html = renderToStaticMarkup(
         createElement(TechnicalSheet, { model, sheet })
       );
-      const card = renderToStaticMarkup(createElement(ModelCard, { model }));
+      const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(model) }));
       const json = JSON.stringify(vehicleJsonLd(model, modelPath(model)));
       const surface = [html, card, json, publicSurfaceText(model, sheet)].join('\n');
       for (const pattern of banned) {
@@ -560,7 +579,7 @@ describe('fuentes, precios y datos pendientes', () => {
     const gsHtml = renderToStaticMarkup(
       createElement(TechnicalSheet, { model: gs, sheet: getSheet(gs.id)! })
     );
-    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: gs }));
+    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(gs) }));
     assert.match(gsHtml, /2 airbags y sin ESP/);
     assert.match(gsHtml, /6 airbags, ESP/);
     assert.doesNotMatch(`${gsHtml} ${gsCard}`, /El ESP no corresponde/);
@@ -587,7 +606,7 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(byId('baic-x55-ii-2025').especificaciones.potencia, '');
     assert.equal(
       byId('byd-song-pro-dmi-2025').descripcion,
-      'SUV híbrido enchufable. Motor naftero de 78 kW y motor eléctrico de 145 kW. GL y GS tienen batería y asistencias distintas.'
+      'El BYD Song Pro DM-i es un SUV híbrido enchufable de cinco plazas que se vende en Argentina en dos versiones, GL y GS. Combina un motor naftero 1.5 de 78 kW con uno eléctrico de 145 kW y mide 4.738 mm de largo, 1.860 mm de ancho y 1.710 mm de alto.'
     );
     const x200 = getSheet('jac-x200-2025');
     assert.match(

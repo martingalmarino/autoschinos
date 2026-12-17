@@ -5,6 +5,7 @@ import { linkifyParagraph } from '@/lib/blog-links';
 import { formatPostDate, type BlogBlock, type BlogPost } from '@/lib/blog';
 import { modelsInPost } from '@/lib/model-links';
 import { modelPath } from '@/lib/models';
+import { EDITOR_NAME, EDITOR_PATH } from '@/lib/site';
 
 function linkClass(label: string): string {
   const base = 'text-primary-600 underline';
@@ -119,7 +120,16 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
             {post.category}
             <span className="text-gray-400"> · </span>
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            <span className="text-gray-400"> · </span>
+            <Link href={EDITOR_PATH} className="underline">
+              {EDITOR_NAME}
+            </Link>
           </p>
+          {post.updated && post.updated !== post.date ? (
+            <p className="text-sm text-gray-500 mb-3">
+              Actualizado el <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+            </p>
+          ) : null}
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{post.title}</h1>
           <figure className="mb-8">
             <Image

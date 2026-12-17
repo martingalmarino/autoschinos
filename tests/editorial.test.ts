@@ -1,0 +1,168 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { metadata as homeMetadata } from '../src/app/page';
+import { metadata as marcasMetadata } from '../src/app/marcas/page';
+import { generateMetadata as brandMetadata } from '../src/app/marcas/[brand]/page';
+import { generateMetadata as modelMetadata } from '../src/app/marcas/[brand]/[model]/page';
+import BlogTeaser from '../src/components/BlogTeaser';
+import ContentSections from '../src/components/ContentSections';
+import ModelDetail from '../src/components/ModelDetail';
+import { brandEditorial } from '../src/data/editorial/brands';
+import { HOME_DESCRIPTION, HOME_TITLE } from '../src/data/editorial/home';
+import { marcasIntro, marcasSections } from '../src/data/editorial/marcas';
+import { modelEditorial } from '../src/data/editorial/models';
+import { getPosts } from '../src/lib/blog';
+import { linkifyParagraph } from '../src/lib/blog-links';
+import { brandPath, modelPath } from '../src/lib/catalog';
+import { contentStrings } from '../src/lib/content-blocks';
+import { getBrandDescription } from '../src/lib/brand-info';
+import { getAllModels, getBrandNames, getModelBySlugs } from '../src/lib/models';
+import { pageTitle } from '../src/lib/site';
+import { getSheet } from '../src/data/technical';
+import { publicProfile } from '../src/lib/technical/editorial';
+
+const BANNED_PATHS = [
+  '/marcas/kaiyi',
+  '/marcas/jetour',
+  '/marcas/soueast',
+  '/marcas/omoda',
+  '/blog/precios-autos-chinos-argentina-diciembre-2026',
+];
+
+const DRAFT_IDS = [
+  'foton-v9-2025',
+  'foton-view-cs2-2025',
+  'greatwall-wingle-7-2025',
+  'mg-4-2025',
+  'dongfeng-captain-d-2025',
+];
+
+function knownPaths(): Set<string> {
+  const paths = new Set<string>(['/marcas', '/catalogo', '/calculadora-ahorro', '/blog']);
+  for (const model of getAllModels()) paths.add(modelPath(model));
+  for (const brand of getBrandNames()) paths.add(brandPath(brand));
+  for (const post of getPosts()) paths.add(`/blog/${post.slug}`);
+  return paths;
+}
+
+function assertCopy(texts: string[], routes: Set<string>) {
+  const joined = texts.join('\n');
+  assert.doesNotMatch(joined, /sin confirmar|pendiente|borrador/i);
+  for (const banned of BANNED_PATHS) assert.equal(joined.includes(banned), false, banned);
+  for (const text of texts) {
+    for (const part of linkifyParagraph(text)) {
+      if (part.kind === 'text') {
+        assert.doesNotMatch(part.value, /https?:\/\//);
+        continue;
+      }
+      assert.equal(/^https?:\/\//.test(part.label), false, part.label);
+      if (part.kind === 'internal') {
+        assert.equal(routes.has(part.href), true, part.href);
+      }
+    }
+  }
+}
+
+describe('textos de fichas, marcas y home', () => {
+  const routes = knownPaths();
+
+  it('usa title y description propios en Jolion y Song Pro, y la plantilla en el resto', async () => {
+    const jolion = getModelBySlugs('haval', 'jolion');
+    const song = getModelBySlugs('byd', 'song-pro-dm-i');
+    const tiggo = getModelBySlugs('chery', 'tiggo-2-pro');
+    assert.ok(jolion && song && tiggo);
+
+    const jolionMeta = await modelMetadata({ params: Promise.resolve({ brand: 'haval', model: 'jolion' }) });
+    assert.equal(jolionMeta.title, 'Haval Jolion: versiones, ficha técnica y precio');
+    assert.equal(
+      jolionMeta.description,
+      'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas, medidas y diferencias con el Jolion HEV y el Jolion PRO HEV.'
+    );
+
+    const songMeta = await modelMetadata({
+      params: Promise.resolve({ brand: 'byd', model: 'song-pro-dm-i' }),
+    });
+    assert.equal(songMeta.title, 'BYD Song Pro DM-i: versiones, medidas y precio');
+    assert.match(String(songMeta.description), /GL y GS/);
+
+    const tiggoMeta = await modelMetadata({
+      params: Promise.resolve({ brand: 'chery', model: 'tiggo-2-pro' }),
+    });
+    assert.equal(tiggoMeta.title, 'Chery Tiggo 2 Pro: precio y ficha técnica');
+    assert.equal(modelEditorial[tiggo.id], undefined);
+
+    assert.equal(
+      publicProfile(jolion, getSheet(jolion.id)).descripcion,
+      'El Haval Jolion es el SUV compacto naftero de Haval en versiones Deluxe y Supreme, con motor 1.5 turbo de 141 HP, caja automática DCT de 7 marchas y tracción delantera. Es distinto del Jolion HEV y del Jolion PRO HEV, los híbridos de la familia Jolion que GWM ofrece hoy en Argentina.'
+    );
+    assert.doesNotMatch(jolion.descripcion, /32\.990|28\.990/);
+  });
+
+  it('muestra precios solo en la ficha y no publica el archivo 07', () => {
+    for (const id of DRAFT_IDS) assert.equal(modelEditorial[id], undefined, id);
+
+    const jolion = getModelBySlugs('haval', 'jolion');
+    const song = getModelBySlugs('byd', 'song-pro-dm-i');
+    assert.ok(jolion && song);
+
+    const jolionHtml = renderToStaticMarkup(createElement(ModelDetail, { model: jolion }));
+    assert.match(jolionHtml, /Versiones del Haval Jolion/);
+    assert.match(jolionHtml, /28\.990/);
+    assert.match(jolionHtml, /32\.990/);
+    assert.match(jolionHtml, /30\.990/);
+    assert.match(jolionHtml, /href="\/marcas\/haval\/jolion-pro-hev"/);
+    assert.match(jolionHtml, /Modelos parecidos/);
+    assert.doesNotMatch(jolionHtml, />https?:\/\//);
+    assert.doesNotMatch(jolionHtml, /Jolion Deluxe[\s\S]{0,80}28\.990/);
+
+    const songHtml = renderToStaticMarkup(createElement(ModelDetail, { model: song }));
+    assert.match(songHtml, /35\.490/);
+    assert.match(songHtml, /37\.490/);
+    assert.match(songHtml, /href="\/calculadora-ahorro"/);
+    assert.doesNotMatch(songHtml, /34\.990|36\.990|51\.900\.000/);
+    assert.doesNotMatch(songHtml, />https?:\/\//);
+
+    const havalText = contentStrings(brandEditorial.haval.sections ?? []).join('\n');
+    const marcasText = [marcasIntro(16, 66), ...contentStrings(marcasSections())].join('\n');
+    assert.doesNotMatch(havalText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
+    assert.doesNotMatch(marcasText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
+    assert.match(havalText, /\/marcas\/haval\/jolion/);
+    assert.equal(getBrandDescription('haval', 'Haval').includes('US$'), false);
+  });
+
+  it('arma /marcas y Haval con enlaces internos que existen', async () => {
+    const sections = [...(brandEditorial.haval.sections ?? []), ...marcasSections()];
+    assertCopy(contentStrings(sections), routes);
+    assertCopy(contentStrings(modelEditorial['haval-jolion-2025'].sections ?? []), routes);
+    assertCopy(contentStrings(modelEditorial['byd-song-pro-dmi-2025'].sections ?? []), routes);
+
+    const html = renderToStaticMarkup(createElement(ContentSections, { sections: marcasSections() }));
+    assert.match(html, /Marcas con ficha en Autoschinos/);
+    assert.match(html, /href="\/marcas\/great-wall"/);
+    assert.match(html, /href="\/catalogo"/);
+    assert.doesNotMatch(html, /href="\/marcas\/(kaiyi|jetour|soueast|omoda)"/);
+
+    const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });
+    assert.equal(haval.title, 'Haval en Argentina: modelos, precios y fichas');
+    assert.equal(haval.description?.toString().includes('US$'), false);
+    const chery = await brandMetadata({ params: Promise.resolve({ brand: 'chery' }) });
+    assert.equal(chery.title, 'Chery Argentina: Modelos, Precios y Ficha Técnica');
+
+    assert.equal(marcasMetadata.title, 'Marcas de autos chinos en Argentina: lista y logos');
+    assert.equal(marcasMetadata.description, 'Lista de marcas de autos chinos en Argentina: qué modelos tiene cada una, su logo y a qué grupo pertenece. SUV, pick-ups, eléctricos e híbridos.');
+  });
+
+  it('actualiza title y description de la home', () => {
+    assert.deepEqual(homeMetadata.title, {
+      absolute: pageTitle(HOME_TITLE),
+    });
+    assert.equal(homeMetadata.description, HOME_DESCRIPTION);
+    assert.equal(pageTitle(HOME_TITLE), 'Autos chinos en Argentina 2026: marcas y precios | autoschinos.ar');
+    assert.doesNotMatch(HOME_DESCRIPTION, /US\$|\d{2}\.\d{3}/);
+    const teaser = renderToStaticMarkup(createElement(BlogTeaser, { posts: getPosts() }));
+    assert.doesNotMatch(teaser, /US\$|\bUSD\b|\d{2}\.\d{3}/);
+    assert.match(teaser, /diciembre 2026/);
+  });
+});

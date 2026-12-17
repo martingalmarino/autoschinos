@@ -32,7 +32,7 @@ El nombre del archivo tiene que ser el mismo que `slug`. Sin archivos JSON, el b
 }
 ```
 
-`date` es `YYYY-MM-DD`. `sources` puede ser `[]`. `url`, si está, empieza con `http://` o `https://`. Hace falta al menos una sección. No hace falta otro CMS: el build lee estos JSON y arma `/blog` y `/blog/{slug}`.
+`date` es `YYYY-MM-DD`. `updated` es opcional, también `YYYY-MM-DD`, y solo se completa cuando el contenido de la nota cambia: esa fecha es el `dateModified` del schema y se muestra en la nota. Si no está, la fecha de modificación es `date`. `sources` puede ser `[]`. `url`, si está, empieza con `http://` o `https://`. Hace falta al menos una sección. No hace falta otro CMS: el build lee estos JSON y arma `/blog` y `/blog/{slug}`.
 
 Cada sección tiene `heading` y, además, `paragraphs`, `blocks`, o los dos. `paragraphs` sigue siendo válido: las notas ya publicadas no cambian. Una nota nueva puede usar solo `blocks`. Si están los dos, primero se muestran los párrafos y después los bloques.
 

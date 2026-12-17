@@ -1,9 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
+import ContentSections from '@/components/ContentSections';
 import JsonLd from '@/components/JsonLd';
 import MonthlyPricesLink from '@/components/MonthlyPricesLink';
 import RelatedModels from '@/components/RelatedModels';
 import TechnicalSheet from '@/components/TechnicalSheet';
+import { modelEditorial } from '@/data/editorial/models';
 import { getSheet } from '@/data/technical';
 import { latestMonthlyPricesPost, getPosts } from '@/lib/blog';
 import { faqJsonLd } from '@/lib/json-ld';
@@ -166,7 +168,9 @@ export default function ModelDetail({ model }: ModelDetailProps) {
         </section>
       )}
 
-      <RelatedModels models={related} />
+      <ContentSections sections={modelEditorial[model.id]?.sections ?? []} />
+
+      <RelatedModels current={model} models={related} />
 
       {notes.length > 0 && (
         <section className="py-16 bg-white" aria-labelledby="notas-modelo">

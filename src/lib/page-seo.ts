@@ -1,3 +1,4 @@
+import { brandEditorial } from '@/data/editorial/brands';
 import { modelEditorial } from '@/data/editorial/models';
 import type { CarModel } from '@/lib/catalog';
 import { brandSlug, modelPath } from '@/lib/catalog';
@@ -52,4 +53,18 @@ export function modelCrumbs(model: CarModel): { name: string; path: string }[] {
     { name: model.brand, path: `/marcas/${brand}` },
     { name: model.nombre, path: modelPath(model) },
   ];
+}
+
+export function brandPageSeo(
+  slug: string,
+  brandName: string
+): { title: string; description: string; h1: string } {
+  const custom = brandEditorial[slug];
+  return {
+    title: custom?.title ?? `${brandName} Argentina: Modelos, Precios y Ficha Técnica`,
+    description:
+      custom?.description ??
+      `Modelos ${brandName} en Argentina: precios de referencia, fichas técnicas, SUV, sedanes y pick-ups.`,
+    h1: custom?.h1 ?? `Modelos ${brandName}`,
+  };
 }

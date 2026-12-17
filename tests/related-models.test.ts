@@ -14,6 +14,7 @@ import {
   modelPath,
   type CarModel,
 } from '../src/lib/models';
+import { toListingCard, toListingCards } from '../src/lib/listing-card';
 import { RELATED_LIMIT, relatedModels, segmentFamily } from '../src/lib/related-models';
 
 function byId(id: string): CarModel {
@@ -26,10 +27,35 @@ function hrefs(html: string): string[] {
   return [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 }
 
+function textContent(html: string): string {
+  return html.replace(/<[^>]+>/g, '');
+}
+
+function fake(partial: {
+  id: string;
+  brand: string;
+  nombre: string;
+  categoria: string;
+  combustible: string;
+  precioOrden: CarModel['precioOrden'];
+}): CarModel {
+  return {
+    año: '2025',
+    transmision: '',
+    precio: '',
+    imagen: '/images/x.jpg',
+    descripcion: '',
+    especificaciones: { motor: '', potencia: '', traccion: '', capacidad_tanque: '', peso: '' },
+    caracteristicas: [],
+    preciosPublicos: [],
+    ...partial,
+  };
+}
+
 describe('tarjetas sin precio', () => {
   it('la tarjeta no muestra importe ni fecha de lista en home, catálogo ni marcas', () => {
     const tiggo = byId('chery-tiggo-2-pro-2025');
-    const card = renderToStaticMarkup(createElement(ModelCard, { model: tiggo }));
+    const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(tiggo) }));
     const home = renderToStaticMarkup(
       createElement(FeaturedCatalog, { models: getAllModels() })
     );
@@ -37,7 +63,9 @@ describe('tarjetas sin precio', () => {
       createElement(
         'div',
         null,
-        getModelsByBrand('Chery').map((model) => createElement(ModelCard, { key: model.id, model }))
+        toListingCards(getModelsByBrand('Chery')).map((model) =>
+          createElement(ModelCard, { key: model.id, model })
+        )
       )
     );
     const priced = getAllModels().filter((model) => model.preciosPublicos.length > 0);
@@ -45,7 +73,7 @@ describe('tarjetas sin precio', () => {
       createElement(
         'div',
         null,
-        priced.map((model) => createElement(ModelCard, { key: model.id, model }))
+        toListingCards(priced).map((model) => createElement(ModelCard, { key: model.id, model }))
       )
     );
 
@@ -53,7 +81,8 @@ describe('tarjetas sin precio', () => {
     assert.match(card, /Chery/);
     assert.match(card, /SUV compacto/);
     assert.match(card, /alt="Chery Tiggo 2 Pro"/);
-    assert.match(card, />Tiggo 2 Pro</);
+    assert.match(card, />Chery Tiggo 2 Pro</);
+    assert.match(card, /aria-label="Ver ficha del Chery Tiggo 2 Pro"/);
     assert.match(card, /Ver ficha/);
     assert.match(card, new RegExp(`href="${modelPath(tiggo)}"`));
 
@@ -89,24 +118,10 @@ describe('modelos parecidos', () => {
           family !== 'otro' &&
           segmentFamily(item.categoria) === family
       );
-      const lead = related.slice(0, Math.min(sameBrandSame.length, related.length));
+      const lead = related.slice(0, Math.min(sameBrandSame.length, 2, related.length));
       for (const item of lead) {
         assert.equal(item.brand, model.brand, model.id);
         assert.equal(segmentFamily(item.categoria), family, model.id);
-      }
-
-      const otherSame = catalog.filter(
-        (item) =>
-          item.id !== model.id &&
-          item.brand !== model.brand &&
-          family !== 'otro' &&
-          segmentFamily(item.categoria) === family
-      );
-      const from = lead.length;
-      const next = related.slice(from, from + otherSame.length);
-      for (const item of next) {
-        assert.notEqual(item.brand, model.brand, model.id);
-        assert.equal(segmentFamily(item.categoria), family, `${model.id} -> ${item.id}`);
       }
 
       for (const item of related) {
@@ -151,14 +166,16 @@ describe('modelos parecidos', () => {
       assert.doesNotMatch(html, /Consultar/);
       assert.doesNotMatch(html, /wa\.me/);
       assert.doesNotMatch(html, /¿Te interesa este vehículo/);
-      assert.match(html, /Modelos parecidos/);
+      assert.match(html, new RegExp(`Modelos parecidos al ${model.brand} ${model.nombre}`));
       assert.match(html, /De la misma marca o de un segmento parecido\./);
+      const h1 = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? '';
+      assert.equal(textContent(h1), `${model.brand} ${model.nombre}`);
       assert.match(html, new RegExp(`alt="${model.brand} ${model.nombre}"`));
 
       for (const item of related) {
         const path = modelPath(item);
         assert.ok(links.includes(path), `${id} missing ${path}`);
-        const card = renderToStaticMarkup(createElement(ModelCard, { model: item }));
+        const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(item) }));
         assert.doesNotMatch(card, /USD|ARS|Lista del/);
       }
     }
@@ -169,13 +186,133 @@ describe('modelos parecidos', () => {
     assert.match(tiggo, /USD 23\.000/);
     assert.match(tiggo, /Lista del 6 de octubre de 2026/);
 
+    const tiggo8 = byId('chery-tiggo-8-pro-2023');
     const block = renderToStaticMarkup(
       createElement(RelatedModels, {
-        models: relatedModels(byId('chery-tiggo-8-pro-2023'), getAllModels()),
+        current: tiggo8,
+        models: relatedModels(tiggo8, getAllModels()),
       })
     );
     assert.doesNotMatch(block, /USD|Lista del|Consultar/);
-    const modelLinks = hrefs(block).filter((href) => /^\/marcas\/[^/]+\/[^/]+$/.test(href));
-    assert.deepEqual(modelLinks, relatedModels(byId('chery-tiggo-8-pro-2023'), getAllModels()).map(modelPath));
+    assert.match(block, /Modelos parecidos al Chery Tiggo 8 Pro/);
+    const modelLinks = [
+      ...new Set(hrefs(block).filter((href) => /^\/marcas\/[^/]+\/[^/]+$/.test(href))),
+    ];
+    assert.deepEqual(modelLinks, relatedModels(tiggo8, getAllModels()).map(modelPath));
+  });
+
+  it('el texto del H1 y de las anclas separa marca y modelo', () => {
+    const model = byId('chery-tiggo-2-pro-2025');
+    const detail = renderToStaticMarkup(createElement(ModelDetail, { model }));
+    const h1 = detail.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0] ?? '';
+    assert.equal(textContent(h1), 'Chery Tiggo 2 Pro');
+    assert.match(h1, /Chery<\/span> <span/);
+
+    const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(model) }));
+    const anchors = [...card.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((match) =>
+      textContent(match[1])
+    );
+    assert.ok(anchors.includes('Chery Tiggo 2 Pro'));
+    assert.match(card, /aria-label="Ver ficha del Chery Tiggo 2 Pro"/);
+
+    const block = renderToStaticMarkup(
+      createElement(RelatedModels, {
+        current: model,
+        models: relatedModels(model, getAllModels()),
+      })
+    );
+    const relatedAnchors = [...block.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)]
+      .map((match) => textContent(match[1]))
+      .filter((label) => label !== 'Ver ficha');
+    assert.ok(relatedAnchors.length >= 4);
+    for (const label of relatedAnchors) {
+      assert.match(label, / /);
+      assert.equal(label.includes('  '), false);
+    }
+    assert.equal(textContent(block.match(/<h2[^>]*>[\s\S]*?<\/h2>/)?.[0] ?? ''), 'Modelos parecidos al Chery Tiggo 2 Pro');
+  });
+
+  it('el encabezado de la tarjeta separa la marca del segmento', () => {
+    const hev = byId('haval-h6-hev-2025');
+    const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(hev) }));
+    const header = card.match(/<div class="flex justify-between[\s\S]*?<\/div>/)?.[0] ?? '';
+    assert.equal(textContent(header), 'Haval SUV híbrido mediano');
+    assert.equal(header.includes('HavalSUV'), false);
+    assert.match(header, /Haval<\/span> /);
+
+    const h6 = renderToStaticMarkup(
+      createElement(ModelDetail, { model: byId('haval-h6-2025') })
+    );
+    assert.match(textContent(h6), /Haval SUV/);
+    assert.equal(h6.includes('HavalSUV'), false);
+  });
+
+  it('prioriza la misma energía y un precio cercano sin salirse del segmento', () => {
+    const current = fake({
+      id: 'actual',
+      brand: 'Chery',
+      nombre: 'Actual',
+      categoria: 'SUV compacto',
+      combustible: 'Nafta',
+      precioOrden: { moneda: 'USD', monto: 20000 },
+    });
+    const catalog = [
+      current,
+      fake({
+        id: 'nafta-cerca',
+        brand: 'Geely',
+        nombre: 'Nafta cerca',
+        categoria: 'SUV compacto',
+        combustible: 'Nafta',
+        precioOrden: { moneda: 'USD', monto: 21000 },
+      }),
+      fake({
+        id: 'nafta-lejos',
+        brand: 'Haval',
+        nombre: 'Nafta lejos',
+        categoria: 'SUV compacto',
+        combustible: 'Nafta',
+        precioOrden: { moneda: 'USD', monto: 50000 },
+      }),
+      fake({
+        id: 'electrico',
+        brand: 'BYD',
+        nombre: 'Eléctrico',
+        categoria: 'SUV compacto',
+        combustible: '100% eléctrico',
+        precioOrden: { moneda: 'USD', monto: 19000 },
+      }),
+    ];
+
+    assert.deepEqual(
+      relatedModels(current, catalog).map((model) => model.id),
+      ['nafta-cerca', 'nafta-lejos', 'electrico']
+    );
+  });
+
+  it('cada ficha recibe enlaces y las marcas de un solo modelo completan el bloque', () => {
+    const catalog = getAllModels();
+    const inbound = new Map(catalog.map((model) => [model.id, 0]));
+
+    for (const model of catalog) {
+      const related = relatedModels(model, catalog);
+      assert.equal(related.length, RELATED_LIMIT, model.id);
+      for (const item of related) {
+        inbound.set(item.id, (inbound.get(item.id) ?? 0) + 1);
+      }
+    }
+
+    for (const model of catalog) {
+      const count = inbound.get(model.id) ?? 0;
+      assert.ok(count >= 2, `${model.id} recibe ${count} enlaces`);
+    }
+
+    for (const id of ['ora-3-2025', 'lifan-mamut-2025']) {
+      const model = byId(id);
+      const related = relatedModels(model, catalog);
+      assert.equal(related.length, RELATED_LIMIT, id);
+      assert.equal(related.some((item) => item.id === model.id), false);
+      assert.ok(related.some((item) => item.brand !== model.brand), id);
+    }
   });
 });

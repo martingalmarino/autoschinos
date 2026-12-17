@@ -15,6 +15,11 @@ import {
 import { getAllModels } from '../src/lib/models';
 
 const NOVEMBER_SLUG = 'precios-autos-chinos-argentina-noviembre-2026';
+const DECEMBER_SLUG = 'precios-autos-chinos-argentina-diciembre-2026';
+const SINGLE_MODEL_SLUGS = [
+  'kaiyi-x3-pro-argentina-precio-oficial',
+  'byd-ti7-argentina-precio-oficial',
+];
 
 function draft(partial: Pick<BlogPost, 'slug' | 'date' | 'category'> & { series?: BlogSeries }): BlogPost {
   return {
@@ -33,11 +38,17 @@ describe('enlace al relevamiento mensual de precios', () => {
     const november = posts.find((post) => post.slug === NOVEMBER_SLUG);
     assert.ok(november);
     assert.equal(november.series, MONTHLY_PRICES_SERIES);
+    const decemberPost = posts.find((post) => post.slug === DECEMBER_SLUG);
+    assert.ok(decemberPost);
+    assert.equal(decemberPost.series, MONTHLY_PRICES_SERIES);
     assert.equal(
-      posts.filter((post) => post.series === MONTHLY_PRICES_SERIES).map((post) => post.slug).join(','),
-      NOVEMBER_SLUG
+      posts
+        .filter((post) => post.series === MONTHLY_PRICES_SERIES)
+        .map((post) => post.slug)
+        .join(','),
+      `${DECEMBER_SLUG},${NOVEMBER_SLUG}`
     );
-    assert.equal(latestMonthlyPricesPost(posts)?.slug, NOVEMBER_SLUG);
+    assert.equal(latestMonthlyPricesPost(posts)?.slug, DECEMBER_SLUG);
     assert.equal(
       monthlyPricesLinkText(november),
       'Precios de autos chinos en Argentina: lista actualizada de noviembre 2026'
@@ -77,12 +88,34 @@ describe('enlace al relevamiento mensual de precios', () => {
     const home = renderToStaticMarkup(
       createElement(FeaturedCatalog, { models: getAllModels() })
     );
-    const label = 'Precios de autos chinos en Argentina: lista actualizada de noviembre 2026';
+    const label = 'Precios de autos chinos en Argentina: lista actualizada de diciembre 2026';
     assert.equal(home.includes(label), true);
-    assert.match(home, new RegExp(`href="/blog/${NOVEMBER_SLUG}"`));
-    assert.match(home, /Actualizado el 16 de noviembre de 2026/);
+    assert.match(home, new RegExp(`href="/blog/${DECEMBER_SLUG}"`));
+    assert.match(home, /Actualizado el 17 de diciembre de 2026/);
     assert.doesNotMatch(home, /https?:\/\//);
     assert.doesNotMatch(home, /USD|Lista del/);
+  });
+
+  it('publica el relevamiento del día siguiente en Córdoba si el blog ya lo lista', () => {
+    const cordobaDay = '2026-12-16';
+    const posts = getPosts();
+    const december = posts.find((post) => post.slug === DECEMBER_SLUG);
+    assert.ok(december);
+    assert.equal(december.date, '2026-12-17');
+    assert.ok(december.date > cordobaDay);
+    assert.equal(latestMonthlyPricesPost(posts)?.slug, DECEMBER_SLUG);
+    assert.equal(
+      monthlyPricesLinkText(december),
+      'Precios de autos chinos en Argentina: lista actualizada de diciembre 2026'
+    );
+
+    for (const slug of SINGLE_MODEL_SLUGS) {
+      const post = posts.find((item) => item.slug === slug);
+      assert.ok(post, slug);
+      assert.equal(post.category, 'Precios');
+      assert.equal(post.series, undefined);
+      assert.notEqual(latestMonthlyPricesPost(posts)?.slug, slug);
+    }
   });
 
   it('rechaza una serie mal formada', () => {

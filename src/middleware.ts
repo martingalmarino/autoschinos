@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { isRemovedGuidePath } from '@/lib/removed-guides';
+import { guideHttpResult } from '@/lib/guide-redirects';
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -16,7 +16,15 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  if (isRemovedGuidePath(pathname)) {
+  const guide = guideHttpResult(pathname);
+  if (guide?.status === 301) {
+    const url = request.nextUrl.clone();
+    const destination = new URL(guide.destination, request.url);
+    url.pathname = destination.pathname;
+    url.search = destination.search;
+    return NextResponse.redirect(url, 301);
+  }
+  if (guide?.status === 410) {
     return new NextResponse('Esta página fue retirada.', {
       status: 410,
       headers: {

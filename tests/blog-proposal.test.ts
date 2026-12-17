@@ -105,6 +105,8 @@ describe('propuesta de blog', () => {
       if (published.slug === 'precios-autos-chinos-argentina-noviembre-2026') {
         assert.equal(published.series, 'precios-mensuales');
         assert.equal(published.relatedModels?.length, 6);
+      } else if (published.slug === 'precios-autos-chinos-argentina-diciembre-2026') {
+        assert.equal(published.series, 'precios-mensuales');
       } else {
         assert.equal(published.series, undefined);
       }
@@ -181,7 +183,7 @@ describe('propuesta de blog', () => {
     const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view: home }));
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
     assert.match(html, /Tres notas por semana/);
-    assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de noviembre 2026/);
+    assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de diciembre 2026/);
     assert.match(html, /href="\/blog\/page\/2"/);
     assert.match(html, /Precios del mes/);
     assert.match(html, /Radar de novedades/);
@@ -258,8 +260,8 @@ describe('propuesta de blog', () => {
 
     const schema = proposalArticleSchema(post, blogPath({ slug }), article.author);
     assert.equal(schema['@type'], 'BlogPosting');
-    assert.equal(schema.datePublished, '2026-11-16T00:00:00-03:00');
-    assert.equal(schema.dateModified, '2026-11-16T00:00:00-03:00');
+    assert.equal(schema.datePublished, '2026-11-16T12:00:00-03:00');
+    assert.equal(schema.dateModified, '2026-11-16T12:00:00-03:00');
     assert.equal(schema.author['@type'], 'Organization');
     assert.equal(schema.author.name, 'Autoschinos');
     assert.equal(schema.author.url, 'https://www.autoschinos.ar');

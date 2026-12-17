@@ -5,7 +5,7 @@ import path from 'node:path';
  * Artículos del blog. Cada nota es un JSON en src/data/blog/posts/{slug}.json.
  * Sin archivos, el blog queda vacío. No hay notas de ejemplo.
  *
- * Campos: slug, title, date (YYYY-MM-DD), description, category,
+ * Campos: slug, title, date (YYYY-MM-DD), updated opcional (YYYY-MM-DD), description, category,
  * series? (precios-mensuales marca el relevamiento mensual; la home
  * enlaza siempre el de fecha más nueva),
  * image { src, alt, credit, width, height },
@@ -112,6 +112,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  /** Fecha editorial de un cambio de contenido. Si no está, no hubo actualización. */
+  updated?: string;
   description: string;
   category: string;
   image: BlogImage;
@@ -119,8 +121,29 @@ export interface BlogPost {
   sections: BlogSection[];
   author?: string;
   series?: BlogSeries;
-  updated?: string;
   relatedModels?: string[];
+}
+
+/** Mediodía en Argentina, para que el día calendario no cambie al pasar a UTC. */
+export function editorialDateTime(date: string): string {
+  return `${date}T12:00:00-03:00`;
+}
+
+export function postModifiedDate(post: Pick<BlogPost, 'date' | 'updated'>): string {
+  return post.updated ?? post.date;
+}
+
+function parseIsoDate(value: unknown, field: string, file: string): string {
+  const date = requiredString(value, field, file);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
+    throw new Error(`${file}: ${field} tiene que ser YYYY-MM-DD`);
+  }
+  const [year, month, day] = date.split('-').map(Number);
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  if (utc.toISOString().slice(0, 10) !== date) {
+    throw new Error(`${file}: ${field} no es un día válido`);
+  }
+  return date;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -318,8 +341,11 @@ export function parsePost(raw: unknown, file: string): BlogPost {
     throw new Error(`${file}: slug inválido`);
   }
 
-  const date = parseDate(raw.date, 'date', file);
-  const updated = raw.updated == null ? undefined : parseDate(raw.updated, 'updated', file);
+  const date = parseIsoDate(raw.date, 'date', file);
+  const updated = raw.updated == null ? undefined : parseIsoDate(raw.updated, 'updated', file);
+  if (updated && updated < date) {
+    throw new Error(`${file}: updated no puede ser anterior a date`);
+  }
   const author = optionalString(raw.author, 'author', file);
   const seriesValue = optionalString(raw.series, 'series', file);
   if (seriesValue && !BLOG_SERIES.includes(seriesValue as BlogSeries)) {
@@ -346,6 +372,7 @@ export function parsePost(raw: unknown, file: string): BlogPost {
     slug,
     title: requiredString(raw.title, 'title', file),
     date,
+    updated,
     description: requiredString(raw.description, 'description', file),
     category: requiredString(raw.category, 'category', file),
     image: parseImage(raw.image, file, slug),
@@ -353,22 +380,8 @@ export function parsePost(raw: unknown, file: string): BlogPost {
     sections,
     author,
     series,
-    updated,
     relatedModels,
   };
-}
-
-function parseDate(value: unknown, field: string, file: string): string {
-  const date = requiredString(value, field, file);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
-    throw new Error(`${file}: ${field} tiene que ser YYYY-MM-DD`);
-  }
-  const [year, month, day] = date.split('-').map(Number);
-  const utc = new Date(Date.UTC(year, month - 1, day));
-  if (utc.toISOString().slice(0, 10) !== date) {
-    throw new Error(`${file}: ${field} no es un día válido`);
-  }
-  return date;
 }
 
 export function getPosts(): BlogPost[] {

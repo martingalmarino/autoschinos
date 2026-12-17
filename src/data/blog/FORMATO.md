@@ -36,7 +36,7 @@ La plantilla de `/blog`, del índice y de cada `/blog/{slug}` es Revista. La fir
 }
 ```
 
-`date` es `YYYY-MM-DD`. `sources` puede ser `[]`. Hace falta al menos una sección, con `paragraphs`, `blocks` o los dos. Si están los dos, primero van los párrafos y después los bloques.
+`date` es `YYYY-MM-DD`. `updated` es opcional, también `YYYY-MM-DD`, y solo se completa cuando el contenido de la nota cambia: esa fecha es el `dateModified` del schema y se muestra en la nota. Si no está, la fecha de modificación es `date`. `updated` no puede ser anterior a `date`. `sources` puede ser `[]`. `url`, si está, empieza con `http://` o `https://`. Hace falta al menos una sección, con `paragraphs`, `blocks` o los dos. Si están los dos, primero van los párrafos y después los bloques.
 
 `image` es obligatorio y el archivo tiene que estar en `public`. Extensiones: `.webp`, `.jpg`, `.jpeg`. `alt` en español. `credit` corto, por ejemplo `Imagen: BAIC Argentina`. `width` y `height` son los píxeles reales. La portada mide al menos 1200 px de ancho: el schema publica esa URL absoluta como `ImageObject`.
 

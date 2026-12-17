@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import ModelCard from '../src/components/ModelCard';
+import { toListingCard } from '../src/lib/listing-card';
 import TechnicalSheet from '../src/components/TechnicalSheet';
 import { getAllSheets, getSheet } from '../src/data/technical';
 import sitemap from '../src/app/sitemap';
@@ -371,12 +372,30 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(resolveEfficiency(byId('byd-song-pro-dmi-2025')).batteryKwh, undefined);
   });
 
-  it('el schema no ofrece precios y la ficha no renderiza bloques vacíos', () => {
+  it('el schema ofrece el precio solo cuando la ficha lo muestra', () => {
     for (const model of getAllModels()) {
       const json = JSON.stringify(vehicleJsonLd(model, modelPath(model)));
-      assert.equal(json.includes('Offer'), false);
-      assert.equal(json.includes('"price"'), false);
+      const visible = publicPrices(getSheet(model.id));
+      if (visible.length === 0) {
+        assert.equal(json.includes('Offer'), false, model.id);
+        assert.equal(json.includes('"price"'), false, model.id);
+        continue;
+      }
+      assert.equal(json.includes('Offer'), true, model.id);
+      for (const price of visible) {
+        const digits = price.amount.replace(/[^\d]/g, '');
+        assert.match(json, new RegExp(`"price":"${digits}"`), `${model.id} ${price.amount}`);
+        assert.match(json, new RegExp(`"priceCurrency":"${price.amount.slice(0, 3)}"`), model.id);
+      }
     }
+    const tiggo = JSON.stringify(
+      vehicleJsonLd(byId('chery-tiggo-2-pro-2025'), modelPath(byId('chery-tiggo-2-pro-2025')))
+    );
+    assert.match(tiggo, /"price":"23000"/);
+    const mini = JSON.stringify(
+      vehicleJsonLd(byId('byd-dolphin-mini-2025'), modelPath(byId('byd-dolphin-mini-2025')))
+    );
+    assert.equal(mini.includes('Offer'), false);
     const eu5Json = JSON.stringify(vehicleJsonLd(byId('baic-eu5-2025'), '/marcas/baic/eu5'));
     assert.doesNotMatch(eu5Json, /60 kWh/);
     const oraJson = JSON.stringify(vehicleJsonLd(byId('ora-3-2025'), '/marcas/ora/ora-3-good-cat'));
@@ -539,7 +558,7 @@ describe('fuentes, precios y datos pendientes', () => {
       const html = renderToStaticMarkup(
         createElement(TechnicalSheet, { model, sheet })
       );
-      const card = renderToStaticMarkup(createElement(ModelCard, { model }));
+      const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(model) }));
       const json = JSON.stringify(vehicleJsonLd(model, modelPath(model)));
       const surface = [html, card, json, publicSurfaceText(model, sheet)].join('\n');
       for (const pattern of banned) {
@@ -559,7 +578,7 @@ describe('fuentes, precios y datos pendientes', () => {
     const gsHtml = renderToStaticMarkup(
       createElement(TechnicalSheet, { model: gs, sheet: getSheet(gs.id)! })
     );
-    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: gs }));
+    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(gs) }));
     assert.match(gsHtml, /2 airbags y sin ESP/);
     assert.match(gsHtml, /6 airbags, ESP/);
     assert.doesNotMatch(`${gsHtml} ${gsCard}`, /El ESP no corresponde/);

@@ -1,17 +1,25 @@
 import { getSheet } from '@/data/technical';
-import { AUTHOR_ORG, type BlogPost } from '@/lib/blog';
-import { absoluteUrl, SITE_NAME, SITE_URL, CONTACT_EMAIL } from '@/lib/site';
+import { AUTHOR_ORG, editorialDateTime, postModifiedDate, type BlogPost } from '@/lib/blog';
+import { absoluteUrl, CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/lib/site';
 import type { CarModel } from '@/lib/models';
 import { publicProfile } from '@/lib/technical/editorial';
+
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
-    logo: absoluteUrl('/icon-192.svg'),
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/icon-192.svg'),
+      width: 192,
+      height: 192,
+    },
     description:
       'Portal de información sobre autos chinos en Argentina: marcas, modelos y fichas técnicas.',
   };
@@ -67,8 +75,8 @@ export function blogPostingJsonLd(post: BlogPost, path = `/blog/${post.slug}`) {
       height: post.image.height,
       caption: post.image.credit,
     },
-    datePublished: schemaDate(post.date),
-    dateModified: schemaDate(post.updated ?? post.date),
+    datePublished: editorialDateTime(post.date),
+    dateModified: editorialDateTime(postModifiedDate(post)),
     articleSection: post.category,
     inLanguage: 'es-AR',
     mainEntityOfPage: {
@@ -82,7 +90,7 @@ export function blogPostingJsonLd(post: BlogPost, path = `/blog/${post.slug}`) {
     },
     publisher: {
       '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
+      '@id': ORGANIZATION_ID,
       name: SITE_NAME,
       url: SITE_URL,
       logo: {
@@ -123,7 +131,37 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   if (profile.combustible) data.fuelType = profile.combustible;
   if (profile.transmision) data.vehicleTransmission = profile.transmision;
 
+  const offers = profile.precios.flatMap((price) => {
+    const listed = offerFromAmount(price.amount, price.version);
+    const discounted = price.bonificado
+      ? offerFromAmount(price.bonificado, `${price.version} con bonificación`)
+      : undefined;
+    return [listed, discounted].filter((offer): offer is VehicleOffer => Boolean(offer));
+  });
+  if (offers.length === 1) data.offers = offers[0];
+  else if (offers.length > 1) data.offers = offers;
+
   return data;
+}
+
+interface VehicleOffer {
+  '@type': 'Offer';
+  name: string;
+  price: string;
+  priceCurrency: string;
+}
+
+function offerFromAmount(amount: string, name: string): VehicleOffer | undefined {
+  const match = amount.match(/^(USD|ARS)\s+([\d.]+)$/);
+  if (!match) return undefined;
+  const price = match[2].replace(/\./g, '');
+  if (!/^\d+$/.test(price)) return undefined;
+  return {
+    '@type': 'Offer',
+    name,
+    price,
+    priceCurrency: match[1],
+  };
 }
 
 export function faqJsonLd(

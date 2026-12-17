@@ -18,7 +18,10 @@ export default function ModelCard({ model }: ModelCardProps) {
       <div className="flex justify-between items-center p-3 bg-gray-50 border-b border-gray-200">
         <span className="text-sm font-bold text-gray-800">{model.brand}</span>
         {categoria && (
-          <span className="text-xs font-medium text-gray-500">{categoria}</span>
+          <>
+            {' '}
+            <span className="text-xs font-medium text-gray-500">{categoria}</span>
+          </>
         )}
       </div>
 

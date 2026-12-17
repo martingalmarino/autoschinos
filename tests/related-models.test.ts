@@ -229,6 +229,21 @@ describe('modelos parecidos', () => {
     assert.equal(textContent(block.match(/<h2[^>]*>[\s\S]*?<\/h2>/)?.[0] ?? ''), 'Modelos parecidos al Chery Tiggo 2 Pro');
   });
 
+  it('el encabezado de la tarjeta separa la marca del segmento', () => {
+    const hev = byId('haval-h6-hev-2025');
+    const card = renderToStaticMarkup(createElement(ModelCard, { model: hev }));
+    const header = card.match(/<div class="flex justify-between[\s\S]*?<\/div>/)?.[0] ?? '';
+    assert.equal(textContent(header), 'Haval SUV híbrido mediano');
+    assert.equal(header.includes('HavalSUV'), false);
+    assert.match(header, /Haval<\/span> /);
+
+    const h6 = renderToStaticMarkup(
+      createElement(ModelDetail, { model: byId('haval-h6-2025') })
+    );
+    assert.match(textContent(h6), /Haval SUV/);
+    assert.equal(h6.includes('HavalSUV'), false);
+  });
+
   it('prioriza la misma energía y un precio cercano sin salirse del segmento', () => {
     const current = fake({
       id: 'actual',

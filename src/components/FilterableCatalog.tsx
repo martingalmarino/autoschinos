@@ -1,15 +1,16 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CarModel } from '@/lib/catalog';
 import ModelCard from '@/components/ModelCard';
 
 interface FilterableCatalogProps {
   models: CarModel[];
+  showPrice?: boolean;
 }
 
-export default function FilterableCatalog({ models }: FilterableCatalogProps) {
+export default function FilterableCatalog({ models, showPrice = true }: FilterableCatalogProps) {
   const [activeBrand, setActiveBrand] = useState<string>('Todas');
 
   const brands = useMemo(
@@ -46,7 +47,7 @@ export default function FilterableCatalog({ models }: FilterableCatalogProps) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {featured.map((model) => (
-          <ModelCard key={model.id} model={model} />
+          <ModelCard key={model.id} model={model} showPrice={showPrice} />
         ))}
       </div>
 

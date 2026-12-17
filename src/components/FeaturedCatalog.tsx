@@ -1,3 +1,4 @@
+import React from 'react';
 import type { CarModel } from '@/lib/catalog';
 import FilterableCatalog from '@/components/FilterableCatalog';
 
@@ -21,7 +22,7 @@ export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
           </p>
         </div>
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <FilterableCatalog models={models} />
+          <FilterableCatalog models={models} showPrice={false} />
         </div>
       </div>
     </section>

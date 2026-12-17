@@ -84,6 +84,15 @@ const autocosmos = fuente(
   CONSULTA_FECHA_DIC
 );
 
+const x55Lanzamiento = fuente(
+  'baic-x55-hybrid-lanzamiento',
+  'AUTO X Arg — Presentación BAIC X55 Hybrid (4/11/2026)',
+  'https://autoxarg.com.ar/2026/11/04/la-baic-x55-hybrid-rehev-se-lanzo-oficialmente-en-argentina-la-concesionaria-mb-autos-realizo-un-evento-de-presentacion-del-nuevo-suv/',
+  'prensa',
+  '4/11/2026',
+  'Lista difundida en la presentación del 4 de noviembre de 2026.'
+);
+
 function listaBaic(version: string, monto: number, desde = false): PriceQuote {
   return precio({
     version,
@@ -104,7 +113,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El folleto es X55 II Luxury 1.5T. La potencia no se unifica: el texto comercial dice 183 HP y la tabla 138 kW a 5.500 rpm. No se “corrige” a 188 HP. Los airbags también contradicen 6 y 8.',
-    fuentes: [x55, centro, autocosmos],
+    fuentes: [x55, centro, x55Lanzamiento, autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Código y cilindrada', 'A156T2H, 1.498 cm³', 'baic-x55'),
@@ -139,14 +148,25 @@ export const baicSheets = [
       'Peso no confirmado en el extracto (se retira el valor aproximado de 1.580 kg).',
       'Garantía específica de esta variante, sin copiar una fórmula institucional única.',
     ],
-    precios: [listaBaic('Luxury', 36900), listaBaic('HEV', 36900)],
+    precios: [
+      listaBaic('Luxury', 36900),
+      precio({
+        version: 'HEV',
+        lista: 34500,
+        fechaLista: '4/11/2026',
+        vigencia: 'Lista difundida en la presentación del 4 de noviembre de 2026.',
+        exclusiones: 'Lista difundida en la presentación del 4 de noviembre de 2026.',
+        fuenteId: 'baic-x55-hybrid-lanzamiento',
+        estado: 'lista-fechada',
+      }),
+    ],
     public: basePublic({
       descripcion:
         'SUV 1.5 turbo con DCT de 7 marchas y tracción delantera.',
       combustible: 'Nafta',
       transmision: 'DCT 7',
       precio:
-        'USD 36.900 — Luxury y HEV, precio de lista del catálogo de Autocosmos consultado el 16/12/2026.',
+        'USD 34.500 — HEV, lista de la presentación del 4/11/2026. USD 36.900 — Luxury, precio de lista del catálogo de Autocosmos consultado el 16/12/2026.',
       especificaciones: {
         motor: '1.498 cm³ A156T2H',
         potencia: 'Sin cifra única',

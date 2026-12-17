@@ -30,7 +30,8 @@ import {
 } from '../src/lib/models';
 import { compareVersions, listedPrices, priceMismatches } from '../src/lib/price-agreement';
 import { relatedModels, segmentFamily } from '../src/lib/related-models';
-import { publicPrices } from '../src/lib/technical/editorial';
+import { modelPageSeo } from '../src/lib/page-seo';
+import { publicPrices, publicProfile } from '../src/lib/technical/editorial';
 import { CONSULTA_FECHA_DIC } from '../src/lib/technical/types';
 
 function byId(id: string): CarModel {
@@ -186,6 +187,52 @@ describe('precios de Poer Elite y Song Pro', () => {
       }
     }
     assert.deepEqual(ownEditorialAmounts(byId('byd-song-pro-dmi-2025')), [35490, 36990, 37490]);
+  });
+});
+
+describe('BAIC X55 II HEV', () => {
+  it('publica el lanzamiento a US$ 34.500 y deja la Luxury en Autocosmos', () => {
+    const model = byId('baic-x55-ii-2025');
+    const prices = publicPrices(getSheet(model.id));
+    assert.deepEqual(
+      prices.map((price) => [price.version, price.amount, price.note]),
+      [
+        ['Luxury', 'USD 36.900', 'Consultado el 16 de diciembre de 2026'],
+        ['HEV', 'USD 34.500', 'Lista del 4 de noviembre de 2026'],
+      ]
+    );
+    assert.match(prices[1]?.condiciones || '', /presentación del 4 de noviembre de 2026/);
+    assert.equal(prices[1]?.fuente, 'AUTO X Arg — Presentación BAIC X55 Hybrid (4/11/2026)');
+
+    const seo = modelPageSeo(model, publicProfile(model, getSheet(model.id)));
+    assert.equal(seo.title, 'BAIC X55 II: desde US$ 34.500 y ficha técnica');
+
+    const faqs = modelFaqs(model, getSheet(model.id));
+    const sale = faqs.find((item) => item.question.startsWith('¿Cuánto sale'));
+    assert.match(sale?.answer || '', /HEV: USD 34\.500/);
+    assert.match(sale?.answer || '', /Luxury: USD 36\.900/);
+
+    const offers = vehicleJsonLd(model, modelPath(model)).offers;
+    const list = Array.isArray(offers) ? offers : [offers];
+    const numbers = list.map((offer) => Number((offer as { price?: string }).price));
+    assert.deepEqual(numbers, [36900, 34500]);
+    assert.equal(Math.min(...numbers), 34500);
+
+    const html = htmlOf(model.id);
+    assert.match(html, /href="https:\/\/autoxarg\.com\.ar\/2026\/11\/04\//);
+    assert.match(html, /rel="[^"]*nofollow/);
+    assert.match(html, /href="https:\/\/www\.autocosmos\.com\.ar\/catalogo\/vigente\/baic"/);
+    assert.doesNotMatch(html, /desacuerdo|relevamiento|Autocosmos publica|36\.900 — HEV|HEV: USD 36\.900/);
+
+    const post = latestMonthlyPricesPost(getPosts());
+    assert.ok(post);
+    const rows = listedPrices(post).filter((row) => fold(row.model) === 'x55 ii');
+    const raw = compareVersions(model.id, prices, rows);
+    assert.deepEqual(
+      raw.map((item) => [item.version, item.fichaAmount, item.postAmount]),
+      [['HEV', 34500, 36900]]
+    );
+    assert.deepEqual(priceMismatches(getAllModels(), post), []);
   });
 });
 

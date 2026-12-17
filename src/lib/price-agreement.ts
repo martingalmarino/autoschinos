@@ -173,6 +173,21 @@ export function compareVersions(
   return mismatches;
 }
 
+/**
+ * La lista de lanzamiento de la X55 II HEV (US$ 34.500) manda sobre
+ * el catálogo de Autocosmos (US$ 36.900). No se publica como nota.
+ */
+function launchListWins(item: PriceMismatch): boolean {
+  if (item.campo !== 'lista' || item.ficha !== 'baic-x55-ii-2025' || fold(item.version) !== 'hev') {
+    return false;
+  }
+  if (item.fichaAmount !== 34500 || item.postAmount !== 36900) return false;
+  const sheet = getSheet(item.ficha);
+  const quote = sheet?.precios.find((price) => fold(price.version) === 'hev' && price.lista === 34500);
+  const source = sheet?.fuentes.find((fuente) => fuente.id === quote?.fuenteId);
+  return source?.tipo === 'prensa' || source?.tipo === 'primaria';
+}
+
 export function priceMismatches(catalog: CarModel[], post: BlogPost | undefined): PriceMismatch[] {
   if (!post) return [];
   const rows = listedPrices(post);
@@ -182,7 +197,9 @@ export function priceMismatches(catalog: CarModel[], post: BlogPost | undefined)
     const prices = publicPrices(getSheet(model.id));
     const candidates = rows.filter((row) => rowMatches(model, row.model, catalog));
     if (!prices.length || !candidates.length) continue;
-    mismatches.push(...compareVersions(model.id, prices, candidates));
+    mismatches.push(
+      ...compareVersions(model.id, prices, candidates).filter((item) => !launchListWins(item))
+    );
   }
 
   return mismatches;

@@ -1,4 +1,4 @@
-import { getPosts, type BlogPost } from '@/lib/blog';
+import { getPosts, latestMonthlyPricesPost, MONTHLY_PRICES_SERIES, monthlyPricesLinkText, type BlogPost } from '@/lib/blog';
 import { slugify } from '@/lib/catalog';
 
 export const CATEGORY_INDEX_MIN = 3;
@@ -10,21 +10,6 @@ export const BLOG_INDEX_H1 = 'Blog de autos chinos en Argentina';
 
 export const BLOG_INDEX_INTRO =
   'Lanzamientos, precios y novedades de las marcas que se venden en el país. Tres notas por semana: lunes, miércoles y viernes.';
-
-const MONTHS = [
-  'enero',
-  'febrero',
-  'marzo',
-  'abril',
-  'mayo',
-  'junio',
-  'julio',
-  'agosto',
-  'septiembre',
-  'octubre',
-  'noviembre',
-  'diciembre',
-];
 
 export interface BlogCategory {
   slug: string;
@@ -57,23 +42,20 @@ export function categoryIsIndexable(count: number): boolean {
 }
 
 export function priceAnchor(post: BlogPost): string {
-  const month = MONTHS[Number(post.date.slice(5, 7)) - 1] ?? '';
-  return `precios de autos chinos en Argentina ${month} ${post.date.slice(0, 4)}`;
+  return monthlyPricesLinkText(post);
 }
 
 export function currentPricePost(posts: BlogPost[] = getPosts()): BlogPost | undefined {
-  return posts
-    .filter((post) => post.series === 'precios-mensual')
-    .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug))[0];
+  return latestMonthlyPricesPost(posts);
 }
 
 export function priceMonthLinks(
   post: BlogPost,
   posts: BlogPost[]
 ): { previous?: BlogPost; next?: BlogPost } | null {
-  if (post.series !== 'precios-mensual') return null;
+  if (post.series !== MONTHLY_PRICES_SERIES) return null;
   const ordered = posts
-    .filter((item) => item.series === 'precios-mensual')
+    .filter((item) => item.series === MONTHLY_PRICES_SERIES)
     .sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug));
   const index = ordered.findIndex((item) => item.slug === post.slug);
   if (index < 0) return null;

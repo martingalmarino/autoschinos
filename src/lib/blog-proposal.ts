@@ -35,7 +35,7 @@ export { BLOG_INDEX_H1, BLOG_INDEX_INTRO, BLOG_INDEX_TITLE, categoryIsIndexable 
 export const PROPOSAL_ROBOTS = { index: false, follow: false } as const;
 
 export const SERIES_LABEL: Record<BlogSeries, string> = {
-  'precios-mensual': 'Precios del mes',
+  'precios-mensuales': 'Precios del mes',
   radar: 'Radar de novedades',
   'balance-anual': 'Balance anual',
 };
@@ -45,7 +45,7 @@ export const SERIES_LABEL: Record<BlogSeries, string> = {
  * El preview se lo asigna para mostrar el chip del formato, sin tocar /blog.
  */
 const SERIES_PREVIEW: Record<string, BlogSeries> = {
-  'precios-autos-chinos-argentina-noviembre-2026': 'precios-mensual',
+  'precios-autos-chinos-argentina-noviembre-2026': 'precios-mensuales',
 };
 
 const LEAD_PREVIEW: Record<string, { keyfacts?: BlogKeyFactsBlock; callout?: BlogCalloutBlock }> = {
@@ -495,7 +495,7 @@ export function proposalPostMetadata(variant: string, slug: string): Metadata {
 
 export const FORMAT_SLOTS: Array<{ id: BlogSeries; title: string; text: string }> = [
   {
-    id: 'precios-mensual',
+    id: 'precios-mensuales',
     title: 'Precios del mes',
     text: 'La lista que publica cada marca, reunida una vez por mes.',
   },

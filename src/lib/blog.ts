@@ -6,16 +6,21 @@ import path from 'node:path';
  * Sin archivos, el blog queda vacío. No hay notas de ejemplo.
  *
  * Campos: slug, title, date (YYYY-MM-DD), description, category,
+ * series? (precios-mensuales marca el relevamiento mensual; la home
+ * enlaza siempre el de fecha más nueva),
  * image { src, alt, credit, width, height },
  * sources[{ title, url? }],
  * sections[{ heading, paragraphs[]?, blocks[]? }].
  * Un bloque es paragraph, subheading, list, table, keyfacts, callout o models.
  * paragraphs sigue siendo válido. Una sección nueva puede usar solo blocks.
- * author, series (precios-mensual | radar | balance-anual) y updated son opcionales.
+ * author, series (precios-mensuales | radar | balance-anual) y updated son opcionales.
  * image.src es local, bajo /public/blog/{slug}/, y el archivo tiene que existir.
  * El nombre del archivo tiene que coincidir con el slug.
  */
 const POSTS_DIR = path.join(process.cwd(), 'src/data/blog/posts');
+
+/** Serie del relevamiento mensual de precios. Un post de un solo modelo no entra. */
+export const MONTHLY_PRICES_SERIES = 'precios-mensuales';
 
 export interface BlogSource {
   title: string;
@@ -82,7 +87,7 @@ export type BlogBlock =
   | BlogCalloutBlock
   | BlogModelsBlock;
 
-export const BLOG_SERIES = ['precios-mensual', 'radar', 'balance-anual'] as const;
+export const BLOG_SERIES = [MONTHLY_PRICES_SERIES, 'radar', 'balance-anual'] as const;
 export type BlogSeries = (typeof BLOG_SERIES)[number];
 
 export interface BlogSection {
@@ -109,6 +114,7 @@ export interface BlogPost {
   date: string;
   description: string;
   category: string;
+  series?: string;
   image: BlogImage;
   sources: BlogSource[];
   sections: BlogSection[];
@@ -394,6 +400,22 @@ export function getPosts(): BlogPost[] {
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return getPosts().find((post) => post.slug === slug);
+}
+
+/** El relevamiento mensual más nuevo. La categoría Precios también cubre notas de un solo modelo. */
+export function latestMonthlyPricesPost(posts: BlogPost[]): BlogPost | undefined {
+  return [...posts]
+    .filter((post) => post.series === MONTHLY_PRICES_SERIES)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, 'es'))[0];
+}
+
+export function monthlyPricesLinkText(post: BlogPost): string {
+  const [year, month] = post.date.split('-').map(Number);
+  const monthName = new Intl.DateTimeFormat('es-AR', {
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, 1)));
+  return `Precios de autos chinos en Argentina: lista actualizada de ${monthName} ${year}`;
 }
 
 export function formatPostDate(date: string): string {

@@ -4,7 +4,7 @@
   "date": "2026-11-16",
   "description": "Relevamiento de los precios públicos sugeridos que las marcas chinas publican en sus sitios oficiales en Argentina, consultados el 16 de noviembre de 2026.",
   "category": "Precios",
-  "series": "precios-mensual",
+  "series": "precios-mensuales",
   "relatedModels": [
     "chery-tiggo-4-pro-2025",
     "haval-h6-2025",

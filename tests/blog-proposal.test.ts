@@ -105,7 +105,7 @@ describe('propuesta de blog', () => {
 
     for (const published of getPosts()) {
       if (published.slug === 'precios-autos-chinos-argentina-noviembre-2026') {
-        assert.equal(published.series, 'precios-mensual');
+        assert.equal(published.series, 'precios-mensuales');
         assert.equal(published.relatedModels?.length, 6);
       } else {
         assert.equal(published.series, undefined);
@@ -175,7 +175,7 @@ describe('propuesta de blog', () => {
     const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view: home }));
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
     assert.match(html, /Tres notas por semana/);
-    assert.match(html, /precios de autos chinos en Argentina noviembre 2026/);
+    assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de noviembre 2026/);
     assert.match(html, /href="\/propuesta-blog\/revista\/page\/2"/);
     assert.match(html, /Precios del mes/);
     assert.match(html, /Radar de novedades/);
@@ -202,7 +202,7 @@ describe('propuesta de blog', () => {
     const post = getPostBySlug(slug);
     assert.ok(post);
     const article = presentArticle(post);
-    assert.equal(article.series?.id, 'precios-mensual');
+    assert.equal(article.series?.id, 'precios-mensuales');
     assert.equal(article.leadKeyfacts?.items[0].value, '16 de noviembre de 2026');
     assert.ok(article.sectionIds.includes('byd'));
     assert.ok(article.railModels.length >= 6);
@@ -288,7 +288,7 @@ describe('propuesta de blog', () => {
       {
         ...base,
         slug: 'precios-noviembre',
-        series: 'precios-mensual',
+        series: 'precios-mensuales',
         date: '2026-11-16',
         image: { ...base.image, src: '/blog/precios-noviembre/portada.webp' },
       },
@@ -298,7 +298,7 @@ describe('propuesta de blog', () => {
       {
         ...base,
         slug: 'precios-diciembre',
-        series: 'precios-mensual',
+        series: 'precios-mensuales',
         date: '2026-12-16',
         image: { ...base.image, src: '/blog/precios-diciembre/portada.webp' },
       },
@@ -308,7 +308,10 @@ describe('propuesta de blog', () => {
     assert.equal(links?.previous?.slug, 'precios-noviembre');
     assert.equal(links?.next, undefined);
     assert.equal(priceMonthLinks(november, [november, december])?.next?.slug, 'precios-diciembre');
-    assert.equal(priceAnchor(november), 'precios de autos chinos en Argentina noviembre 2026');
+    assert.equal(
+      priceAnchor(november),
+      'Precios de autos chinos en Argentina: lista actualizada de noviembre 2026'
+    );
 
     const h6 = getModelBySlugs('haval', 'h6');
     assert.ok(h6);

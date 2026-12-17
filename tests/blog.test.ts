@@ -476,7 +476,7 @@ describe('blog', () => {
     ]);
 
     const html = articleHtml(post);
-    const body = html.split('>Fuentes<')[0] || '';
+    const body = html.split('Fuentes (')[0] || '';
     assert.doesNotMatch(body, />https?:\/\//);
     assert.equal((html.match(/data-block="table"/g) || []).length, tables);
     assert.match(html, /<img[^>]+alt="Haval H6 beige, de tres cuartos delanteros, sobre un paseo junto a un puente"/);
@@ -547,7 +547,7 @@ describe('blog', () => {
     );
 
     const html = articleHtml(post);
-    const body = html.split('>Fuentes<')[0] || '';
+    const body = html.split('Fuentes (')[0] || '';
     assert.doesNotMatch(body, />https?:\/\//);
     assert.doesNotMatch(html, /noindex/i);
     assert.match(html, /<img[^>]+alt="Logos de Renault Group y Geely sobre un fondo degradé, imagen del comunicado del acuerdo en Argentina"/);
@@ -673,7 +673,7 @@ describe('blog', () => {
 
     const html = articleHtml(post);
     assert.match(html, /<time dateTime="2026-12-16">16 de diciembre de 2026<\/time>/);
-    const body = html.split('>Fuentes<')[0] || '';
+    const body = html.split('Fuentes (')[0] || '';
     assert.doesNotMatch(body, />https?:\/\//);
     assert.doesNotMatch(html, /noindex/i);
     assert.equal((html.match(/data-block="table"/g) || []).length, tables);

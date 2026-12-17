@@ -18,6 +18,7 @@ import PostCard from '@/components/blog-proposal/PostCard';
 import ShareBar from '@/components/blog-proposal/ShareBar';
 import { BlockView, Callout, KeyFacts, ModelCards } from '@/components/blog-proposal/Blocks';
 import RichText from '@/components/blog-proposal/RichText';
+import SourceList from '@/components/SourceList';
 
 function monogram(name: string): string {
   const parts = name.split(/\s+/).filter(Boolean);
@@ -126,20 +127,21 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
 
             {post.sources.length > 0 ? (
               <section className="mt-12 border-t border-gray-200 pt-6">
-                <h2 className="font-serif text-xl text-gray-900">Fuentes</h2>
-                <ul className="mt-3 space-y-2 text-sm leading-6">
-                  {post.sources.map((source) => (
-                    <li key={`${source.title}-${source.url ?? ''}`}>
-                      {source.url ? (
-                        <a href={source.url} className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2" target="_blank" rel="noopener noreferrer">
-                          {source.title}
-                        </a>
-                      ) : (
-                        source.title
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                <SourceList count={post.sources.length}>
+                  <ul className="space-y-2 text-sm leading-6">
+                    {post.sources.map((source) => (
+                      <li key={`${source.title}-${source.url ?? ''}`}>
+                        {source.url ? (
+                          <a href={source.url} className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2" target="_blank" rel="noopener noreferrer">
+                            {source.title}
+                          </a>
+                        ) : (
+                          source.title
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </SourceList>
               </section>
             ) : null}
 

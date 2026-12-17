@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
 import JsonLd from '@/components/JsonLd';
@@ -103,13 +103,11 @@ export default function FAQ({ modelCount }: { modelCount: number }) {
                   )}
                 </div>
               </button>
-              {openItems.includes(item.id) && (
-                <div className="px-6 pb-4">
-                  <div className="border-t border-gray-200 pt-4">
-                    <p className="text-gray-600 leading-relaxed">{item.answer}</p>
-                  </div>
+              <div className={openItems.includes(item.id) ? 'px-6 pb-4' : 'hidden'} hidden={!openItems.includes(item.id)}>
+                <div className="border-t border-gray-200 pt-4">
+                  <p className="text-gray-600 leading-relaxed">{item.answer}</p>
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </div>

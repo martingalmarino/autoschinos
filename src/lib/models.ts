@@ -96,6 +96,11 @@ export function indexableModels<T extends Pick<CarModel, 'noindex'>>(models: T[]
   return models.filter(isIndexableModel);
 }
 
+/** Los modelos que muestra el catálogo: fichas publicadas, sin las que quedan en noindex. */
+export function publishedModels(): CarModel[] {
+  return indexableModels(getAllModels());
+}
+
 export function getModelBySlugs(
   brandSlugParam: string,
   modelSlugParam: string
@@ -107,10 +112,6 @@ export function getModelBySlugs(
       (model) => modelSlug(model.nombre) === modelSlugParam
     ) ?? null
   );
-}
-
-export function getTotalModelCount(): number {
-  return getAllModels().length;
 }
 
 export function getTotalBrandCount(): number {

@@ -70,9 +70,9 @@ const handwrittenDescriptions: Record<string, string> = {
   'omoda-o5-2026':
     'Omoda O5 en Argentina: SUV de la línea Omoda equipado con Super Hybrid System. Versiones, medidas y ficha técnica del modelo.',
   'omoda-e5-2026':
-    'Omoda E5 en Argentina: SUV de Omoda, de Chery Omoda&Jaecoo Argentina S.A.U. Versiones, medidas y ficha técnica del modelo.',
+    'Omoda E5 en Argentina: SUV de la marca Omoda. Conocé sus versiones, medidas y ficha técnica, y comparalo con otros SUV chinos del catálogo.',
   'omoda-o7-2026':
-    'Omoda O7 en Argentina: SUV de Omoda, de Chery Omoda&Jaecoo Argentina S.A.U. Versiones, medidas y ficha técnica del modelo.',
+    'Omoda O7 en Argentina: SUV de la marca Omoda. Conocé sus versiones, medidas y ficha técnica, y comparalo con otros SUV chinos del catálogo.',
   'byd-dolphin-mini-2025':
     'BYD Dolphin Mini en Argentina: hatchback eléctrico. GL y GS tienen 65 kW; la GL, 280 km NEDC con 30,08 kWh, y la GS, 380 km NEDC con 43,2 kWh.',
   'dongfeng-captain-c815-2025':

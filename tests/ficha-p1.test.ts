@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateMetadata } from '../src/app/marcas/[brand]/[model]/page';
+import FAQ, { faqItems } from '../src/components/FAQ';
 import FeaturedCatalog from '../src/components/FeaturedCatalog';
 import ModelDetail from '../src/components/ModelDetail';
 import { getSheet } from '../src/data/technical';
@@ -13,7 +16,7 @@ import { brandEditorial } from '../src/data/editorial/brands';
 import { contentStrings } from '../src/lib/content-blocks';
 import { getBrandDescription } from '../src/lib/brand-info';
 import { getBrandLogoCredit } from '../src/lib/logo-utils';
-import { brandSlug, getAllModels, getPublishedBrandNames, indexableModels, modelPath, modelSlug } from '../src/lib/models';
+import { brandSlug, getAllModels, getPublishedBrandNames, indexableModels, modelPath, modelSlug, publishedModels } from '../src/lib/models';
 import { brandPageSeo, modelPageSeo } from '../src/lib/page-seo';
 import { priceIntro, publicPrices, publicProfile, publicSections } from '../src/lib/technical/editorial';
 import type { CarModel } from '../src/lib/models';
@@ -103,6 +106,33 @@ describe('P1 de fichas: descriptions, leyendas, H2 y nombres', () => {
       const times = description.split(name).length - 1;
       assert.ok(times < 2, `${model.id} repite «${name}»: ${description}`);
     }
+  });
+
+  it('la FAQ de la home usa el mismo conteo de modelos que el catálogo', () => {
+    const published = publishedModels().length;
+    assert.equal(published, indexableModels(getAllModels()).length);
+    const answer = faqItems(published).find((item) => item.question === '¿Cuántos modelos hay en el catálogo?');
+    assert.ok(answer);
+    assert.equal(answer.answer.match(/incluye (\d+) modelos/)?.[1], String(published));
+
+    const faqHtml = renderToStaticMarkup(createElement(FAQ, { modelCount: published }));
+    assert.match(faqHtml, new RegExp(`>${answer.answer}<`));
+    const faqLd = faqHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(faqLd);
+    const faqPage = JSON.parse(faqLd[1]) as {
+      '@type': string;
+      mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>;
+    };
+    assert.equal(faqPage['@type'], 'FAQPage');
+    const fromLd = faqPage.mainEntity.find((item) => item.name === answer.question);
+    assert.equal(fromLd?.acceptedAnswer.text, answer.answer);
+
+    const home = fs.readFileSync(path.join(process.cwd(), 'src/app/page.tsx'), 'utf8');
+    const catalog = fs.readFileSync(path.join(process.cwd(), 'src/app/catalogo/page.tsx'), 'utf8');
+    assert.match(home, /const models = publishedModels\(\)/);
+    assert.match(home, /<FAQ modelCount=\{models\.length\} \/>/);
+    assert.match(catalog, /const models = publishedModels\(\)/);
+    assert.match(catalog, /\{models\.length\} modelos/);
   });
 
   it('rechaza texto visible autorreferencial en fichas y marcas', () => {

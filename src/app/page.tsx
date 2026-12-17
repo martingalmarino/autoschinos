@@ -10,7 +10,7 @@ import { getPosts } from '@/lib/blog';
 import { syncPublishClock } from '@/lib/publish-clock';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { toSearchChoices } from '@/lib/listing-card';
-import { getAllModels, getTotalModelCount, indexableModels } from '@/lib/models';
+import { publishedModels } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, pageTitle } from '@/lib/site';
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   await syncPublishClock();
-  const models = indexableModels(getAllModels());
+  const models = publishedModels();
 
   return (
     <SiteShell>
@@ -40,7 +40,7 @@ export default async function HomePage() {
       <CalculatorTeaser />
       <BlogTeaser posts={getPosts()} />
       <BrandPills />
-      <FAQ modelCount={getTotalModelCount()} />
+      <FAQ modelCount={models.length} />
     </SiteShell>
   );
 }

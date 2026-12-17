@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
 import JsonLd from '@/components/JsonLd';
@@ -46,7 +46,7 @@ export function faqItems(modelCount: number) {
     id: 5,
     question: '¿Los precios son oficiales?',
     answer:
-      'Cuando una ficha muestra un precio, indica la versión y la fecha de la lista, o aclara que el valor está publicado en el sitio oficial. Conviene confirmar el importe con el concesionario antes de comprar.',
+      'Cuando una ficha muestra un precio, indica la versión y la fecha de la lista, o aclara que el valor lo publicó la marca. Conviene confirmar el importe con el concesionario antes de comprar.',
   },
   {
     id: 6,
@@ -103,13 +103,11 @@ export default function FAQ({ modelCount }: { modelCount: number }) {
                   )}
                 </div>
               </button>
-              {openItems.includes(item.id) && (
-                <div className="px-6 pb-4">
-                  <div className="border-t border-gray-200 pt-4">
-                    <p className="text-gray-600 leading-relaxed">{item.answer}</p>
-                  </div>
+              <div className={openItems.includes(item.id) ? 'px-6 pb-4' : 'hidden'} hidden={!openItems.includes(item.id)}>
+                <div className="border-t border-gray-200 pt-4">
+                  <p className="text-gray-600 leading-relaxed">{item.answer}</p>
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </div>

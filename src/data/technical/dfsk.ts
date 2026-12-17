@@ -247,7 +247,7 @@ export const dfskSheets = [
     ],
     public: basePublic({
       descripcion:
-        'Furgón 1.5 de 101 CV, con 5,1 m³ y 1.000 kg de carga.',
+        'El DFSK C35 (Cargo Van) es un furgón 1.5 de 101 CV, con 5,1 m³ y 1.000 kg de carga.',
       combustible: 'Nafta',
       transmision: 'Manual 5 velocidades',
       precio:

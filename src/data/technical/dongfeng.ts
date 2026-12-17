@@ -166,7 +166,7 @@ export const dongfengSheets = [
     pendientes: ['Airbags, ADAS, suspensión y cantidad de marchas.'],
     precios: [],
     public: basePublic({
-      descripcion: 'Camión mediano con el mismo Nissan 3.0 de 148 HP. Carga de 4.550 kg y peso bruto de 8.000 kg.',
+      descripcion: 'Camión mediano con motor Nissan 3.0 diésel de 148 HP. Carga de 4.550 kg y peso bruto de 8.000 kg.',
       combustible: 'Diésel',
       transmision: 'Manual',
       precio: consultar,
@@ -342,7 +342,7 @@ export const dongfengSheets = [
     pendientes: ['Cantidad de airbags.'],
     precios: [],
     public: basePublic({
-      descripcion: 'Furgón 312L con el mismo 1.6 de 120 HP, 6,5 m³ y 1.190 kg de carga.',
+      descripcion: 'Furgón 312L con motor 1.6 de 120 HP, 6,5 m³ y 1.190 kg de carga.',
       combustible: 'Nafta',
       transmision: 'Manual',
       precio: consultar,

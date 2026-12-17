@@ -162,7 +162,7 @@ export const baicSheets = [
     ],
     public: basePublic({
       descripcion:
-        'SUV 1.5 turbo con DCT de 7 marchas y tracción delantera.',
+        'El BAIC X55 II, el X55 de BAIC, es un SUV 1.5 turbo con DCT de 7 marchas y tracción delantera.',
       combustible: 'Nafta',
       transmision: 'DCT 7',
       precio:

@@ -270,8 +270,8 @@ describe('fechas de consulta y comparar con', () => {
         assert.equal(segmentFamily(rival.categoria), family, `${model.id} -> ${rival.id}`);
       }
       const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
-      if (rivals.length < 2) assert.equal(html.includes('Comparar con'), false, model.id);
-      else assert.match(html, /Comparar con/);
+      if (rivals.length < 2) assert.equal(html.includes('id="comparar-con"'), false, model.id);
+      else assert.match(html, /Comparar el /);
       for (const href of [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1])) {
         assert.equal(knownInternal(href), true, `${model.id} ${href}`);
       }

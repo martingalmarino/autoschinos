@@ -5,11 +5,110 @@ const JOLION_HEV = 'https://gwm.com.ar/modelos/jolion-hev';
 const JOLION_PRO = 'https://gwm.com.ar/modelos/jolion-pro-hev';
 const JOLION_PRO_PDF = 'https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf';
 
+/** Descriptions escritas a mano. La plantilla automática cortaba la frase o se hablaba a sí misma. */
+const handwrittenDescriptions: Record<string, string> = {
+  'chery-tiggo-2-pro-2025':
+    'Precio del Chery Tiggo 2 Pro en Argentina: desde US$ 23.000 (Comfort MT), precio de lista. Tiene 1.499 cm³ y 116 CV, con caja manual o CVT.',
+  'geely-emgrand-gs-2025':
+    'Geely Emgrand GS en Argentina: crossover 1.8 de 140 HP en versiones GS, GL y GSP. La GSP tiene ESP; las GS y GL no. Versiones, medidas y ficha técnica.',
+  'dfsk-c35-2025':
+    'DFSK C35 Cargo Van en Argentina: furgón 1.5 de 101 CV, con 5,1 m³, 1.000 kg de carga y caja manual de 5 marchas. Medidas y ficha técnica.',
+  'jac-s2-2025':
+    'Precio del JAC S2 en Argentina: US$ 23.900, precio oficial. SUV 1.5 con versiones Intelligent manual y Luxury CVT. Versiones y ficha técnica.',
+  'jac-t8-2024':
+    'Precio del JAC T8 en Argentina: US$ 37.900, precio oficial. Pick-up 4x4 con motor 2.0 diésel de 136 CV y caja manual de 6 marchas. Versiones y ficha técnica.',
+  'jac-x200-2025':
+    'Precio del JAC X200 en Argentina: US$ 31.900, precio oficial. Utilitario con diésel 2.0 de 136 CV o nafta 2.0 de 150 CV, y 1.500 kg de carga.',
+  'haval-h6-2025':
+    'Precio del Haval H6 en Argentina: US$ 39.900 (4WD), precio oficial. SUV mediano con motor 2.0 turbo de 235 CV y caja 9DCT. Versiones y ficha técnica.',
+  'haval-h6-hev-2025':
+    'Haval H6 HEV en Argentina: SUV híbrido, distinto del H6 PRO HEV, con térmico 1.5 turbo de 147 HP y eléctrico de 174 HP. Versiones, medidas y ficha técnica.',
+  'haval-h6gt-2025':
+    'Precio del Haval H6GT en Argentina: US$ 44.400, precio oficial. SUV coupé con motor 2.0 turbo de 201 HP, DCT de 7 marchas y tracción 4WD.',
+  'haval-jolion-pro-hev-2025':
+    'Precio del Haval Jolion PRO HEV en Argentina: US$ 32.990 (Supreme), precio oficial. Es 1.5 atmosférico: 94 HP térmicos, 154 HP eléctricos y 188 HP combinados.',
+  'baic-x55-ii-2025':
+    'Precio del BAIC X55 II en Argentina: desde US$ 34.500 (HEV), lista del lanzamiento, y US$ 36.900 (Luxury). La Luxury es 1.5 turbo con DCT de 7 marchas.',
+  'baic-bj30-2025':
+    'Precio del BAIC BJ30 en Argentina: desde US$ 35.800 (4x2) y US$ 42.499 (4x4), precio de lista. El 4x4 es híbrido, con caja DHT y tracción integral.',
+  'baic-bj40-2025':
+    'Precio del BAIC BJ40 en Argentina: desde US$ 54.500 (Pro) y US$ 63.900 (2.0T Plus), precio de lista. El PLUS tiene un 2.0 turbo de 221 HP.',
+  'baic-eu5-2025':
+    'Precio del BAIC EU5 en Argentina: US$ 28.900, precio de lista. Sedán eléctrico de 163 HP, con batería de 49,6 kWh y 416 km NEDC. Versiones y ficha técnica.',
+  'foton-gratour-t3-cd-2025':
+    'Foton Gratour T3 Cabina Doble en Argentina: mini truck de 86 CV, con cinco plazas, caja de 2,10 m y 1.320 kg de carga. Medidas y ficha técnica.',
+  'foton-wonder-cd-2025':
+    'Foton Wonder Cabina Doble en Argentina: mini truck con motor de 1.597 cm³ y 120 HP, caja de 2,14 m y tara de 1.335 kg. Medidas y ficha técnica.',
+  'changan-md201-cargo-box-2025':
+    'Changan MD201 Cargo Box en Argentina: furgón de caja cerrada, con motor de 1.243 cm³ y 92 HP y 855 kg de carga. Medidas y ficha técnica.',
+  'changan-md201-cargo-van-2025':
+    'Changan M201 Cargo Van en Argentina: furgón con motor de 1.243 cm³ y 92 HP, caja manual de 5 marchas y 650 kg de carga. Medidas y ficha técnica.',
+  'changan-md201-pickup-2025':
+    'Changan MD201 Pickup en Argentina: mini truck de 92 HP y manual de 5 marchas, con caja de carga de 2,75 m y 950 kg. Medidas y ficha técnica.',
+  'mg-3-2025':
+    'Precio del MG 3 (New MG 3) en Argentina: US$ 21.900, precio oficial. Hatchback naftero Luxury de 1.498 cm³, 114 HP y caja CVT. Versiones y ficha técnica.',
+  'mg-zs-2025':
+    'Precio del MG ZS (New MG ZS) en Argentina: US$ 24.900, precio oficial. SUV naftero en versiones Comfort de 114 CV y Luxury 1.5 turbo de 168 CV.',
+  'mg-cyberster-2025':
+    'Precio del MG Cyberster en Argentina: US$ 130.000, precio oficial. Roadster eléctrico de tracción integral, con 375 kW, 77 kWh y 446 km WLTP.',
+  'faw-actis-box-2025':
+    'FAW Actis Box en Argentina: furgón con motor 1.5 de 102 CV, volumen de 6,44 m³ y 650 kg de carga. Medidas y ficha técnica.',
+  'faw-t33-2025':
+    'FAW T33 en Argentina: SUV con motor 1.2 turbo de 143 CV, de 4 cilindros y caja DCT de 7 marchas. Versiones, medidas y ficha técnica.',
+  'dongfeng-captain-w310-2025':
+    'Dongfeng Captain W 310 en Argentina: camión liviano con motor Wuling 1.3 nafta de 90 HP y carga de 1.180 kg. Medidas y ficha técnica.',
+  'dongfeng-captain-c1016-2025':
+    'Dongfeng Captain C 1016 en Argentina: camión con motor Cummins 3.8 de 154 HP y 500 Nm, y carga de 6.005 kg. Medidas y ficha técnica.',
+  'dongfeng-van-312l-cargo-2025':
+    'Dongfeng Van 312L Cargo en Argentina: furgón con motor 1.6 de 120 HP, volumen de 6,5 m³ y 1.190 kg de carga. Medidas y ficha técnica.',
+  'dongfeng-van-312l-bus-2025':
+    'Dongfeng Van 312L Bus en Argentina: minibús con motor 1.6 de 120 HP, 10+1 plazas y frenos ABS, EBD y ESC. Medidas y ficha técnica.',
+  'dongfeng-uvan-414-bus-2025':
+    'Dongfeng U-Van 414 Bus en Argentina: minibús con motor Renault 2.3 diésel de 136 HP y 14+1 plazas. Medidas y ficha técnica.',
+  'lifan-mamut-2025':
+    'KYC Mamut en Argentina: utilitario con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera. Medidas y ficha técnica.',
+  'omoda-o5-2026':
+    'Omoda O5 en Argentina: SUV de la línea Omoda equipado con Super Hybrid System. Versiones, medidas y ficha técnica del modelo.',
+  'omoda-e5-2026':
+    'Omoda E5 en Argentina: SUV de la marca Omoda. Conocé sus versiones, medidas y ficha técnica, y comparalo con otros SUV chinos del catálogo.',
+  'omoda-o7-2026':
+    'Omoda O7 en Argentina: SUV de la marca Omoda. Conocé sus versiones, medidas y ficha técnica, y comparalo con otros SUV chinos del catálogo.',
+  'byd-dolphin-mini-2025':
+    'BYD Dolphin Mini en Argentina: hatchback eléctrico. GL y GS tienen 65 kW; la GL, 280 km NEDC con 30,08 kWh, y la GS, 380 km NEDC con 43,2 kWh.',
+  'dongfeng-captain-c815-2025':
+    'Dongfeng Captain C 815 en Argentina: camión mediano con motor Nissan 3.0 diésel de 148 HP, carga de 4.550 kg y peso bruto de 8.000 kg.',
+  'greatwall-poer-luxury-2025':
+    'Precio del Great Wall Poer Luxury en Argentina: US$ 41.990 (Super Luxury 8AT), precio oficial. Pick-up diésel 4WD con motor 2.0 de 163 CV y 400 Nm.',
+  'jetour-x50-2025':
+    'Precio del Jetour X50 en Argentina: US$ 26.900, precio oficial. SUV con motor 1.5 turbo de 156 CV, doble embrague de 6 marchas y tracción delantera.',
+  'jetour-x70-fl-2026':
+    'Precio del Jetour X70 FL en Argentina: US$ 31.900, precio oficial. SUV de siete plazas con motor 1.5 turbo de 156 CV y doble embrague de 6 marchas.',
+  'jetour-x70-plus-2025':
+    'Precio del Jetour X70 Plus en Argentina: US$ 37.900, precio oficial. SUV de siete plazas con motor 1.6 turbo de 197 CV y doble embrague de 7 marchas.',
+  'jetour-dashing-2026':
+    'Precio del Jetour Dashing en Argentina: desde US$ 29.900 (1.5T), precio oficial. Las versiones 1.5 turbo rinden 147 CV y la 1.6 turbo, 197 CV.',
+  'jetour-t1-2025':
+    'Precio del Jetour T1 en Argentina: US$ 47.900, precio oficial. SUV con motor 2.0 turbo de 254 CV, caja automática de 8 marchas y tracción integral.',
+  'jetour-t1-hibrido-2026':
+    'Precio del Jetour T1 Híbrido en Argentina: US$ 35.800, precio oficial. SUV híbrido enchufable, con naftero 1.5 turbo de 140 CV y eléctrico de 150 kW.',
+  'jetour-t2-2025':
+    'Precio del Jetour T2 en Argentina: US$ 56.500, precio oficial. SUV con motor 2.0 turbo de 254 CV, doble embrague de 7 marchas y tracción integral.',
+  'jetour-t2-hibrido-2026':
+    'Precio del Jetour T2 Híbrido en Argentina: US$ 66.500, precio oficial. SUV híbrido enchufable, con versión delantera de 156 CV y 4WD de 600 CV combinados.',
+};
+
 export const modelEditorial: Record<string, EditorialEntry> = {
+  ...Object.fromEntries(
+    Object.entries(handwrittenDescriptions).map(([id, description]) => [id, { description }])
+  ),
+  'foton-view-cs2-2025': {
+    description:
+      'Foton View CS2 en Argentina: van de la gama de utilitarios Foton. Comparte catálogo con las pickups Tunland y los Aumark.',
+  },
   'haval-jolion-2025': {
     title: 'Haval Jolion: ficha técnica, versiones y medidas',
     description:
-      'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas, medidas y diferencias con el Jolion HEV y el Jolion PRO HEV.',
+      'El Haval Jolion naftero en Argentina ofrece versiones Deluxe y Supreme, con motor 1.5 turbo de 141 HP, caja DCT de 7 marchas y tanque de 55 L.',
     sections: [
       {
         heading: 'Versiones del Haval Jolion',
@@ -50,7 +149,7 @@ export const modelEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Motor y consumo',
+        heading: 'Motor y consumo del Haval Jolion',
         blocks: [
           {
             type: 'paragraph',
@@ -107,8 +206,23 @@ export const modelEditorial: Record<string, EditorialEntry> = {
   'byd-song-pro-dmi-2025': {
     title: 'BYD Song Pro DM-i: desde US$ 35.490 y ficha técnica',
     description:
-      'BYD Song Pro DM-i en Argentina: versiones GL y GS, medidas, autonomía eléctrica, diferencias de equipamiento y precio oficial en dólares.',
+      'Precio del BYD Song Pro DM-i en Argentina: desde US$ 35.490 (GL), precio oficial. SUV híbrido enchufable, versiones GL y GS y ficha técnica.',
     sections: [
+      {
+        heading: 'Precio del BYD Song Pro DM-i',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Versión', 'Precio (US$)', 'Tipo de precio'],
+            rows: [
+              ['Song Pro DM-i', 'GL', '35.490', 'Precio de compra publicado'],
+              ['Song Pro DM-i', 'GS, interior Gravel Beige', '36.990', 'Precio de compra publicado'],
+              ['Song Pro DM-i', 'GS, interior Black', '37.490', 'Precio de compra publicado'],
+            ],
+            note: 'Fuente: [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-song-pro), consultado el 16/12/2026. El GL (71 km) sale igual en todas las combinaciones. El GS (100 km) cambia según el interior, con los nombres que usa el configurador. BYD indica que los precios están sujetos a cambios y remite al distribuidor. No hay fecha de vigencia publicada.',
+          },
+        ],
+      },
       {
         heading: 'Versiones del BYD Song Pro DM-i: GL y GS',
         blocks: [
@@ -148,21 +262,6 @@ export const modelEditorial: Record<string, EditorialEntry> = {
               ['Neumáticos', '225/60 R18'],
             ],
             note: 'Fuente: [ficha técnica Song Pro de BYD Argentina](https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-SONG-PRO-20250903.pdf).',
-          },
-        ],
-      },
-      {
-        heading: 'Precio del BYD Song Pro DM-i',
-        blocks: [
-          {
-            type: 'table',
-            headers: ['Modelo', 'Versión', 'Precio (US$)', 'Tipo de precio'],
-            rows: [
-              ['Song Pro DM-i', 'GL', '35.490', 'Precio de compra publicado'],
-              ['Song Pro DM-i', 'GS, interior Gravel Beige', '36.990', 'Precio de compra publicado'],
-              ['Song Pro DM-i', 'GS, interior Black', '37.490', 'Precio de compra publicado'],
-            ],
-            note: 'Fuente: [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-song-pro), consultado el 16/12/2026. El GL (71 km) sale igual en todas las combinaciones. El GS (100 km) cambia según el interior, con los nombres que usa el configurador. BYD indica que los precios están sujetos a cambios y remite al distribuidor. No hay fecha de vigencia publicada.',
           },
         ],
       },

@@ -39,6 +39,11 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   const faqs = modelFaqs(model, sheet);
   const monthly = latestMonthlyPricesPost(posts);
   const intro = priceIntro(profile.precios);
+  const name = displayName(model.brand, model.nombre);
+  const editorialSections = modelEditorial[model.id]?.sections ?? [];
+  const leadSections = editorialSections.filter((section) => /^(precio|versiones)\b/i.test(section.heading));
+  const restSections = editorialSections.filter((section) => !leadSections.includes(section));
+  const editorialVersions = leadSections.some((section) => /^versiones\b/i.test(section.heading));
   const photoCredit = modelPhotoCredit(model.id);
   const facts = [
     profile.anio ? { label: 'Año', value: profile.anio } : null,
@@ -69,7 +74,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
             </figure>
             <div>
               <h1 className="mt-2 mb-4">
-                {displayName(model.brand, model.nombre) === `${model.brand} ${model.nombre}` ? (
+                {name === `${model.brand} ${model.nombre}` ? (
                   <>
                     <span className="block text-lg font-medium text-primary-500">{model.brand}</span>
                     {' '}
@@ -77,7 +82,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                   </>
                 ) : (
                   <span className="block text-4xl md:text-5xl font-bold text-gray-900">
-                    {displayName(model.brand, model.nombre)}
+                    {name}
                   </span>
                 )}
               </h1>
@@ -125,11 +130,13 @@ export default function ModelDetail({ model }: ModelDetailProps) {
         </div>
       </section>
 
-      {versions.length > 0 && (
+      <ContentSections sections={leadSections} />
+
+      {versions.length > 0 && !editorialVersions && (
         <section className="py-16 bg-white" aria-labelledby="versiones">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 id="versiones" className="text-3xl font-bold text-gray-900 mb-6">
-              Versiones
+              {versions.length > 1 ? `Versiones del ${name}` : `Versión del ${name}`}
             </h2>
             <div className="overflow-x-auto rounded-lg border border-gray-200">
               <table className="min-w-full text-left text-sm">
@@ -166,11 +173,13 @@ export default function ModelDetail({ model }: ModelDetailProps) {
 
       {sheet ? <TechnicalSheet model={model} sheet={sheet} /> : null}
 
+      <ContentSections sections={restSections} />
+
       {rivals.length >= 2 && (
         <section className="py-16 bg-gray-50" aria-labelledby="comparar-con">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 id="comparar-con" className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
-              Comparar con
+              Comparar el {name} con otros modelos
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {rivals.map((item) => (
@@ -188,17 +197,12 @@ export default function ModelDetail({ model }: ModelDetailProps) {
         </section>
       )}
 
-      <ContentSections sections={modelEditorial[model.id]?.sections ?? []} />
-      <ModelNotes model={model} />
-
-      <RelatedModels current={model} models={related} />
-
       {faqs.length > 0 && (
         <section className="py-16 bg-gray-50" aria-labelledby="preguntas-ficha">
           <JsonLd data={faqJsonLd(faqs)} />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 id="preguntas-ficha" className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
-              Preguntas frecuentes
+              Preguntas frecuentes sobre el {name}
             </h2>
             <div className="space-y-6">
               {faqs.map((item) => (
@@ -212,9 +216,13 @@ export default function ModelDetail({ model }: ModelDetailProps) {
         </section>
       )}
 
+      <ModelNotes model={model} />
+
+      <RelatedModels current={model} models={related} />
+
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8">¿Te interesa este modelo?</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">¿Te interesa el {name}?</h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href={`/marcas/${brand}`}

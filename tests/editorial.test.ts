@@ -83,7 +83,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.equal(jolionMeta.title, 'Haval Jolion: ficha técnica, versiones y medidas');
     assert.equal(
       jolionMeta.description,
-      'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas, medidas y diferencias con el Jolion HEV y el Jolion PRO HEV.'
+      'El Haval Jolion naftero en Argentina ofrece versiones Deluxe y Supreme, con motor 1.5 turbo de 141 HP, caja DCT de 7 marchas y tanque de 55 L.'
     );
 
     const songMeta = await modelMetadata({
@@ -96,7 +96,9 @@ describe('textos de fichas, marcas y home', () => {
       params: Promise.resolve({ brand: 'chery', model: 'tiggo-2-pro' }),
     });
     assert.equal(tiggoMeta.title, 'Chery Tiggo 2 Pro: desde US$ 23.000 y ficha técnica');
-    assert.equal(modelEditorial[tiggo.id], undefined);
+    const plantilla = getModelBySlugs('chery', 'tiggo-4-pro');
+    assert.ok(plantilla);
+    assert.equal(modelEditorial[plantilla.id], undefined);
 
     assert.equal(
       publicProfile(jolion, getSheet(jolion.id)).descripcion,
@@ -106,7 +108,15 @@ describe('textos de fichas, marcas y home', () => {
   });
 
   it('muestra precios solo en la ficha y no publica el archivo 07', () => {
-    for (const id of DRAFT_IDS) assert.equal(modelEditorial[id], undefined, id);
+    for (const id of DRAFT_IDS) {
+      const entry = modelEditorial[id];
+      if (id === 'foton-view-cs2-2025') {
+        assert.equal(entry?.sections, undefined, id);
+        assert.match(entry?.description ?? '', /Foton View CS2/);
+        continue;
+      }
+      assert.equal(entry, undefined, id);
+    }
 
     const jolion = getModelBySlugs('haval', 'jolion');
     const song = getModelBySlugs('byd', 'song-pro-dm-i');

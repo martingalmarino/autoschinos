@@ -143,7 +143,7 @@ export function displayFactLabel(etiqueta: string): string {
   if (/históric|lanzamiento|de esa comunicación|comunicado/i.test(etiqueta)) return 'Plazo';
   if (/^adas del pdf$/i.test(etiqueta)) return 'ADAS';
   if (/^ventana del pdf$/i.test(etiqueta)) return 'Carga DC';
-  if (/^ventana de la web$/i.test(etiqueta)) return 'Carga DC, sitio oficial';
+  if (/^ventana de la web$/i.test(etiqueta)) return 'Carga DC';
   if (/^web$/i.test(etiqueta)) return 'Carga';
   return etiqueta;
 }
@@ -267,7 +267,7 @@ export function publicPrices(sheet: ModelSheet | undefined): PublicPrice[] {
         ? `Consultado el ${date}`
         : quote.estado === 'lista-fechada' && date
           ? `Lista del ${date}`
-          : 'Precio publicado en el sitio oficial';
+          : 'Precio publicado por la marca';
     const condiciones = quote.exclusiones && !isAuditCopy(quote.exclusiones) ? quote.exclusiones : undefined;
     const fuente = source ? sourceLabel(source) : undefined;
     const actualizado =

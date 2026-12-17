@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { BlogBlock, BlogKeyFactsBlock, BlogCalloutBlock, BlogTableBlock } from '@/lib/blog';
 import { catalogHref } from '@/lib/blog-proposal';
 import { getModelBySlugs } from '@/lib/models';
+import { displayName } from '@/lib/display-name';
 import { publicCategory, publicFuel, publicTransmission } from '@/lib/technical/editorial';
 import type { CarModel } from '@/lib/catalog';
 import RichText from '@/components/blog-proposal/RichText';
@@ -115,7 +116,7 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
                 <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-gray-100">
                   <Image
                     src={model.imagen}
-                    alt={`${model.brand} ${model.nombre}`}
+                    alt={displayName(model.brand, model.nombre)}
                     fill
                     sizes="128px"
                     className="object-cover"
@@ -126,7 +127,7 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
                   <span className="text-base font-semibold text-gray-900">{model.nombre}</span>
                   {meta.length > 0 ? <span className="mt-1 text-sm text-gray-600">{meta.join(' · ')}</span> : null}
                   <span className="mt-auto pt-2 text-sm font-semibold text-primary-700">
-                    Ver ficha del {model.brand} {model.nombre}
+                    Ver ficha del {displayName(model.brand, model.nombre)}
                   </span>
                 </span>
               </Link>

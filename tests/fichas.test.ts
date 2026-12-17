@@ -305,9 +305,10 @@ describe('correcciones críticas', () => {
     assert.match(tiggo2.precio, /25\.500/);
     assert.match(tiggo2.precio, /PRO MAX/);
     assert.doesNotMatch(tiggo2.precio, /29\.500\.000/);
-    assert.match(ficha(byId('chery-tiggo-4-pro-2025')), /28\.700/);
+    assert.match(ficha(byId('chery-tiggo-4-pro-2025')), /29\.200/);
     assert.match(getSheet('chery-tiggo-4-pro-2025')?.public.anioNota || '', /2026/);
-    assert.match(ficha(byId('chery-tiggo-8-pro-2023')), /41\.800/);
+    assert.match(ficha(byId('chery-tiggo-8-pro-2023')), /42\.800/);
+    assert.doesNotMatch(ficha(byId('chery-tiggo-8-pro-2023')), /41\.800/);
     assert.doesNotMatch(ficha(byId('chery-tiggo-8-pro-2023')), /54\.056|54056|32\.000\.000/);
 
     const bj40 = ficha(byId('baic-bj40-2025'));
@@ -385,7 +386,7 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.match(byId('haval-h6gt-2025').precio, /44\.400/);
     assert.match(byId('haval-h6gt-2025').precio, /41\.990/);
     assert.match(byId('ora-3-2025').precio, /31\.000/);
-    assert.match(byId('ora-3-2025').precio, /29\.900/);
+    assert.match(byId('ora-3-2025').precio, /29\.000/);
     assert.match(byId('greatwall-poer-luxury-2025').precio, /41\.990/);
     assert.match(byId('greatwall-poer-elite-2025').precio, /28\.730/);
     assert.match(byId('greatwall-poer-elite-2025').precio, /32\.697/);

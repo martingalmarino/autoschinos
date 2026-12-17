@@ -195,6 +195,11 @@ export interface PublicPrice {
   bonificado?: string;
   note: string;
   condiciones?: string;
+  /** No va al payload de los listados: present.ts se queda con los campos de arriba. */
+  moneda?: PriceQuote['moneda'];
+  actualizado?: string;
+  fuente?: string;
+  listaFechada?: boolean;
 }
 
 function money(moneda: PriceQuote['moneda'], value: number): string {
@@ -207,6 +212,36 @@ function listDate(fecha: string): string | undefined {
   const month = MONTHS[Number(match[2]) - 1];
   if (!month) return undefined;
   return `${Number(match[1])} de ${month} de ${match[3]}`;
+}
+
+function monthYearFrom(fecha: string): string | undefined {
+  const pretty = listDate(fecha);
+  const match = pretty?.match(/de ([a-záéíóú]+) de (\d{4})$/);
+  return match ? `${match[1]} ${match[2]}` : undefined;
+}
+
+function monthYearIn(text: string): string | undefined {
+  const slash = text.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (slash) return monthYearFrom(`${slash[1]}/${slash[2]}/${slash[3]}`);
+  const named = text.match(
+    /(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+(\d{4})/i
+  );
+  return named ? `${named[1].toLowerCase()} ${named[2]}` : undefined;
+}
+
+/** Una sola frase para la cabecera cuando la moneda, el mes y la fuente coinciden. */
+export function priceIntro(prices: PublicPrice[]): string | undefined {
+  if (!prices.length) return undefined;
+  const monedas = [...new Set(prices.map((price) => price.moneda).filter(Boolean))];
+  const moneda = monedas.length === 1 ? monedas[0] : 'USD';
+  const kind = prices.every((price) => price.listaFechada)
+    ? 'Precio de lista oficial'
+    : 'Precio oficial';
+  const months = [...new Set(prices.map((price) => price.actualizado).filter(Boolean))];
+  const sources = [...new Set(prices.map((price) => price.fuente).filter(Boolean))];
+  const when = months.length === 1 ? `, actualizado en ${months[0]}` : '';
+  const source = sources.length === 1 ? `, fuente ${sources[0]}` : '';
+  return `${kind} en ${moneda}${when}${source}.`;
 }
 
 export function publicPrices(sheet: ModelSheet | undefined): PublicPrice[] {
@@ -222,6 +257,11 @@ export function publicPrices(sheet: ModelSheet | undefined): PublicPrice[] {
         ? `Lista del ${date}`
         : 'Precio publicado en el sitio oficial';
     const condiciones = quote.exclusiones && !isAuditCopy(quote.exclusiones) ? quote.exclusiones : undefined;
+    const source = sheet.fuentes.find((item) => item.id === quote.fuenteId);
+    const fuente = source ? sourceLabel(source) : undefined;
+    const actualizado =
+      (quote.estado === 'lista-fechada' ? monthYearFrom(quote.fechaLista) : undefined) ||
+      (source ? monthYearIn(source.edicion) : undefined);
     return [
       {
         version: quote.version,
@@ -230,6 +270,10 @@ export function publicPrices(sheet: ModelSheet | undefined): PublicPrice[] {
           quote.bonificado != null ? money(quote.moneda, quote.bonificado) : undefined,
         note,
         condiciones,
+        moneda: quote.moneda,
+        actualizado,
+        fuente: fuente && !isAuditCopy(fuente) ? fuente : undefined,
+        listaFechada: quote.estado === 'lista-fechada',
       },
     ];
   });
@@ -320,6 +364,8 @@ export function publicSurfaceText(model: CarModel, sheet?: ModelSheet): string {
       price.bonificado,
       price.note,
       price.condiciones,
+      price.actualizado,
+      price.fuente,
     ]),
     ...sections.flatMap((section) => [
       section.titulo,

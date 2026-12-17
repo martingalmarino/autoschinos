@@ -57,7 +57,7 @@ export function CatalogListing({
                 href={model.href}
                 className="text-sm text-primary-700 hover:text-primary-800 underline"
               >
-                {model.brand} {model.nombre}
+                {model.label}
               </a>
             </li>
           ))}

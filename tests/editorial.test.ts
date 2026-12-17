@@ -89,7 +89,7 @@ describe('textos de fichas, marcas y home', () => {
     const tiggoMeta = await modelMetadata({
       params: Promise.resolve({ brand: 'chery', model: 'tiggo-2-pro' }),
     });
-    assert.equal(tiggoMeta.title, 'Chery Tiggo 2 Pro: Precio y ficha técnica en Argentina');
+    assert.equal(tiggoMeta.title, 'Chery Tiggo 2 Pro: precio y ficha técnica');
     assert.equal(modelEditorial[tiggo.id], undefined);
 
     assert.equal(

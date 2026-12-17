@@ -81,27 +81,6 @@ export default function TechnicalSheet({ model, sheet }: TechnicalSheetProps) {
           </div>
         )}
 
-        {precios.length > 0 && (
-          <div className="mt-10">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Precios</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {precios.map((price) => (
-                <article key={`${price.version}-${price.amount}`} className="rounded-xl border border-gray-200 p-4">
-                  <h4 className="font-bold text-gray-900">{price.version}</h4>
-                  <p className="text-lg font-semibold text-gray-900 mt-2">{price.amount}</p>
-                  {price.bonificado && (
-                    <p className="text-sm text-gray-700 mt-1">Con bonificación: {price.bonificado}</p>
-                  )}
-                  <p className="text-sm text-gray-600 mt-2">{price.note}</p>
-                  {price.condiciones && (
-                    <p className="text-sm text-gray-600 mt-1">{price.condiciones}</p>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-
         {fuentes.length > 0 && (
           <div className="mt-10">
             <h3 className="text-xl font-bold text-gray-900 mb-3">Fuentes</h3>

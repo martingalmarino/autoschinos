@@ -9,7 +9,7 @@ const jolion = fuente('gwm-jolion', 'Ficha Jolion facelift', 'https://gwm.com.ar
 const jhev = fuente('gwm-jolion-hev', 'Ficha Jolion PRO HEV', 'https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf', 'primaria', 'Ficha Jolion PRO HEV', '1.5 atmosférico, no turbo.');
 const jhevweb = fuente('gwm-jolion-hev-web', 'Página Jolion PRO HEV', 'https://gwm.com.ar/modelos/jolion-pro-hev', 'primaria', 'Observada el 8/11/2026', 'Precios de Supreme. Sin vencimiento comprobado.');
 const ora = fuente('gwm-ora', 'Ficha ORA 03', 'https://gwm.com.ar/FT-ORA-03.pdf', 'primaria', 'PDF ORA 03', 'Marca ORA, grupo GWM. No es un modelo Haval.');
-const oraweb = fuente('gwm-ora-web', 'Página ORA', 'https://gwm.com.ar/modelos/ora', 'primaria', 'Observada el 8/11/2026', 'Redondea 170 HP y publica otra ventana de carga DC.');
+const oraweb = fuente('gwm-ora-web', 'Página ORA', 'https://gwm.com.ar/modelos/ora', 'primaria', 'Observada el 17/12/2026', 'Redondea 170 HP y publica otra ventana de carga DC.');
 const poerL = fuente('gwm-poer-l', 'Ficha Poer Luxury', 'https://gwm.com.ar/FT-Poer-Luxury.pdf', 'primaria', 'Documento 4WD Super Luxury 8AT', '163 CV, no 188 HP.');
 const poerLweb = fuente('gwm-poer-l-web', 'Página Poer Luxury', 'https://gwm.com.ar/modelos/poer-luxury', 'primaria', 'Observada el 8/11/2026', 'Super Luxury 8AT.');
 const poerE = fuente('gwm-poer-e', 'Ficha Poer Elite', 'https://gwm.com.ar/FT-Poer-Elite.pdf', 'primaria', 'Ficha Elite', 'PBV no trasladado: parece inconsistente con tara y carga.');
@@ -396,12 +396,11 @@ export const gwmSheets = [
       precio({
         version: 'ORA 03 Deluxe',
         lista: 31000,
-        bonificado: 29900,
+        bonificado: 29000,
         fechaLista: 'no explicitada',
-        vigencia: observado,
+        vigencia: 'Observado el 17/12/2026 en la web oficial. No hay vencimiento comprobado. Dólares según cotización oficial BNA.',
         fuenteId: 'gwm-ora-web',
         estado: 'observado-sin-vencimiento',
-        nota: 'No se funde con los USD 29.000 de una lista de octubre alojada en otro medio.',
       }),
     ],
     public: basePublic({
@@ -410,7 +409,7 @@ export const gwmSheets = [
       combustible: '100% Eléctrico',
       transmision: 'Delantera, relación del motor eléctrico',
       precio:
-        'Lista USD 31.000 / bonificado USD 29.900 — ORA 03 Deluxe, web GWM el 8/11/2026, sin vencimiento comprobado.',
+        'Lista USD 31.000 / bonificado USD 29.000 — ORA 03 Deluxe, web GWM el 17/12/2026, sin vencimiento comprobado.',
       precioOrden: { moneda: 'USD', monto: 31000 },
       especificaciones: {
         motor: 'Eléctrico',

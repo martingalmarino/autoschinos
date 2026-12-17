@@ -8,7 +8,7 @@ import type {
   SourceKind,
   TechSection,
 } from '@/lib/technical/types';
-import { CONSULTA_FECHA } from '@/lib/technical/types';
+import { CONSULTA_FECHA, type ConsultaFecha } from '@/lib/technical/types';
 
 export const PEND = 'Por especificar';
 export const SIN_TANQUE = 'No aplica (eléctrico)';
@@ -26,9 +26,10 @@ export function fuente(
   url: string,
   tipo: SourceKind,
   edicion: string,
-  nota?: string
+  nota?: string,
+  consulta: ConsultaFecha = CONSULTA_FECHA
 ): Source {
-  return { id, titulo, url, tipo, edicion, consulta: CONSULTA_FECHA, nota };
+  return { id, titulo, url, tipo, edicion, consulta, nota };
 }
 
 export function hecho(

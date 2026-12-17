@@ -1,7 +1,10 @@
 /** Tipos del relevamiento argentino. La fecha de consulta no es vigencia. */
 
 export const CONSULTA_FECHA = '2026-11-08' as const;
+/** Segunda consulta, para las fichas agregadas en diciembre. No refecha las anteriores. */
+export const CONSULTA_FECHA_DIC = '2026-12-17' as const;
 export const CONSULTA_ZONA = 'America/Argentina/Cordoba' as const;
+export type ConsultaFecha = typeof CONSULTA_FECHA | typeof CONSULTA_FECHA_DIC;
 
 export type SourceKind = 'primaria' | 'secundaria' | 'historica' | 'prensa';
 
@@ -20,7 +23,7 @@ export interface Source {
   tipo: SourceKind;
   /** Edición, fecha del documento o de la página, tal como consta. */
   edicion: string;
-  consulta: typeof CONSULTA_FECHA;
+  consulta: ConsultaFecha;
   nota?: string;
 }
 

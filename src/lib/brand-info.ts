@@ -23,6 +23,14 @@ export const brandDescriptions: Record<string, string> = {
   faw: 'FAW (First Automotive Works) es una de las marcas automotrices más grandes de China, con décadas de experiencia en manufactura y una amplia gama de vehículos.',
   ora: 'ORA es la marca eléctrica de GWM. En Argentina el ORA 03 no forma parte de la gama Haval.',
   kyc: 'KYC es la marca del utilitario Mamut documentado por el importador en Argentina. No es la pickup diésel que alguna vez figuró bajo Lifan.',
+  soueast:
+    'Soueast volvió a la Argentina con el Grupo Antelo como importador y distribuidor exclusivo. La gama publicada arranca con el S06, un SUV híbrido enchufable.',
+  omoda:
+    'Omoda es una de las dos marcas de Chery Omoda&Jaecoo Argentina S.A.U., filial directa del Grupo Chery. Comparte empresa y red con Jaecoo. En el sitio oficial la línea local nombra el O5, el E5 y el O7.',
+  jaecoo:
+    'Jaecoo es la otra marca de Chery Omoda&Jaecoo Argentina S.A.U. Comparte filial y red de concesionarios con Omoda y se presenta como la propuesta más exploradora. En el sitio oficial, la línea con modelos publicados es la de Omoda.',
+  jetour:
+    'Jetour se comercializa en Argentina por Lifcar S.A. La gama incluye SUV nafteros e híbridos enchufables, con precios sugeridos publicados por la marca.',
 };
 
 export function getBrandDescription(brandSlug: string, displayName: string): string {

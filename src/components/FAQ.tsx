@@ -22,7 +22,7 @@ export function faqItems(brandCount: number, modelCount: number) {
   {
     id: 1,
     question: '¿Qué marcas chinas de autos hay en Argentina?',
-    answer: `En este portal reunimos información de ${brandCount} marcas con datos de Argentina, entre ellas Chery, Geely, BYD, Haval, ORA, JAC, DFSK, Great Wall, Changan, MG, BAIC, Foton, FAW, Dongfeng, Lifan y KYC.`,
+    answer: `En este portal reunimos información de ${brandCount} marcas con datos de Argentina, entre ellas Chery, Geely, BYD, Haval, ORA, JAC, DFSK, Great Wall, Changan, MG, BAIC, Foton, FAW, Dongfeng, Lifan, KYC, Jetour, Soueast, Omoda y Jaecoo.`,
   },
   {
     id: 2,

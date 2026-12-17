@@ -28,11 +28,11 @@ export default function ShareBar({ title }: { title: string }) {
   }
 
   const button =
-    'inline-flex items-center rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-800 hover:border-stone-900';
+    'inline-flex items-center rounded-full border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-gray-900';
 
   return (
     <div className="flex flex-wrap items-center gap-2" data-section="share">
-      <span className="mr-1 text-sm font-semibold text-stone-700">Compartir</span>
+      <span className="mr-1 text-sm font-semibold text-gray-700">Compartir</span>
       <button type="button" className={button} onClick={() => open('whatsapp')}>
         WhatsApp
       </button>

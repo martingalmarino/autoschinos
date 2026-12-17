@@ -28,12 +28,12 @@ function monogram(name: string): string {
 function Toc({ view, className }: { view: ArticleView; className?: string }) {
   return (
     <nav aria-label="En esta nota" className={className}>
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-500">En esta nota</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">En esta nota</p>
       <ol className="mt-3 space-y-2 text-sm leading-5">
         {view.post.sections.map((section, index) => (
           <li key={view.sectionIds[index]}>
-            <a href={`#${view.sectionIds[index]}`} className="text-stone-700 hover:text-primary-700">
-              <span className="mr-2 tabular-nums text-stone-400">{index + 1}</span>
+            <a href={`#${view.sectionIds[index]}`} className="text-gray-700 hover:text-primary-700">
+              <span className="mr-2 tabular-nums text-gray-500">{index + 1}</span>
               {section.heading}
             </a>
           </li>
@@ -60,12 +60,12 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
               {post.category}
             </Link>
             {view.series ? (
-              <span className="rounded-full bg-stone-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
+              <span className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
             ) : null}
           </div>
-          <h1 className="mt-3 font-serif text-4xl leading-tight text-stone-950 md:text-5xl">{post.title}</h1>
-          <p className="mt-4 text-sm text-stone-600">
-            <span className="font-semibold text-stone-900">{view.author}</span>
+          <h1 className="mt-3 font-serif text-4xl leading-tight text-gray-900 md:text-5xl">{post.title}</h1>
+          <p className="mt-4 text-sm text-gray-600">
+            <span className="font-semibold text-gray-900">{view.author}</span>
             <span aria-hidden="true"> · </span>
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
             {post.updated && post.updated !== post.date ? (
@@ -82,7 +82,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
         </header>
 
         <figure className="mx-auto mt-6 max-w-5xl px-4 sm:px-6">
-          <div className={`overflow-hidden rounded-[1.5rem] ${fit === 'contain' ? 'bg-white' : 'bg-stone-200'}`}>
+          <div className={`overflow-hidden rounded-[1.5rem] ${fit === 'contain' ? 'bg-white' : 'bg-gray-200'}`}>
             <Image
               src={post.image.src}
               alt={post.image.alt}
@@ -93,14 +93,14 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
               className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
             />
           </div>
-          <figcaption className="mt-2 text-xs text-stone-500">{post.image.credit}</figcaption>
+          <figcaption className="mt-2 text-xs text-gray-500">{post.image.credit}</figcaption>
         </figure>
 
         <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-center lg:gap-12">
           <div className="mx-auto w-full max-w-[42rem]">
-            <p className="text-xl leading-8 text-stone-800">{post.description}</p>
+            <p className="text-xl leading-8 text-gray-800">{post.description}</p>
 
-            <details className="mt-6 rounded-2xl border border-stone-200 bg-white px-4 py-3 lg:hidden">
+            <details className="mt-6 rounded-2xl border border-gray-200 bg-white px-4 py-3 lg:hidden">
               <summary className="cursor-pointer text-sm font-semibold">En esta nota</summary>
               <Toc view={view} className="mt-3" />
             </details>
@@ -108,10 +108,10 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
             {view.leadKeyfacts ? <KeyFacts block={view.leadKeyfacts} /> : null}
             {view.leadCallout ? <Callout block={view.leadCallout} /> : null}
 
-            <div className="mt-8 space-y-10 text-[1.0625rem] leading-8 text-stone-800">
+            <div className="mt-8 space-y-10 text-[1.0625rem] leading-8 text-gray-800">
               {post.sections.map((section, index) => (
                 <section key={view.sectionIds[index]} id={view.sectionIds[index]} className="scroll-mt-32">
-                  <h2 className="mb-4 font-serif text-2xl text-stone-950">{section.heading}</h2>
+                  <h2 className="mb-4 font-serif text-2xl text-gray-900">{section.heading}</h2>
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="mb-4">
                       <RichText text={paragraph} />
@@ -125,8 +125,8 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
             </div>
 
             {post.sources.length > 0 ? (
-              <section className="mt-12 border-t border-stone-200 pt-6">
-                <h2 className="font-serif text-xl text-stone-950">Fuentes</h2>
+              <section className="mt-12 border-t border-gray-200 pt-6">
+                <h2 className="font-serif text-xl text-gray-900">Fuentes</h2>
                 <ul className="mt-3 space-y-2 text-sm leading-6">
                   {post.sources.map((source) => (
                     <li key={`${source.title}-${source.url ?? ''}`}>
@@ -147,13 +147,13 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
               <ShareBar title={post.title} />
             </div>
 
-            <div className="mt-8 flex gap-4 border-t border-stone-200 pt-6" data-section="author">
+            <div className="mt-8 flex gap-4 border-t border-gray-200 pt-6" data-section="author">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-600 text-sm font-semibold text-white" aria-hidden="true">
                 {monogram(view.author)}
               </div>
               <div>
-                <p className="font-semibold text-stone-950">{view.author}</p>
-                <p className="mt-1 text-sm leading-6 text-stone-600">
+                <p className="font-semibold text-gray-900">{view.author}</p>
+                <p className="mt-1 text-sm leading-6 text-gray-600">
                   Notas de autoschinos.ar sobre marcas, precios y lanzamientos en Argentina.
                 </p>
               </div>
@@ -161,7 +161,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
           </div>
 
           <aside className="hidden self-start lg:block">
-            <div className="sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-2xl border border-stone-200 bg-white/90 p-4">
+            <div className="sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-2xl border border-gray-200 bg-white p-4">
               <Toc view={view} />
             </div>
           </aside>
@@ -169,9 +169,9 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
 
         <div className="mx-auto mt-4 max-w-3xl px-4 sm:px-6">
           {view.months ? (
-            <nav aria-label="Listas mensuales de precios" className="rounded-2xl border border-stone-200 bg-white px-5 py-4">
-              <p className="font-semibold text-stone-900">Una nota por mes</p>
-              <p className="mt-1 text-sm leading-6 text-stone-600">
+            <nav aria-label="Listas mensuales de precios" className="rounded-2xl border border-gray-200 bg-white px-5 py-4">
+              <p className="font-semibold text-gray-900">Una nota por mes</p>
+              <p className="mt-1 text-sm leading-6 text-gray-600">
                 La lista de cada mes queda en su URL. No se reescribe la del mes anterior.
               </p>
               {view.months.previous || view.months.next ? (
@@ -195,7 +195,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
 
         {view.related.length > 0 ? (
           <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6" aria-label="Seguir leyendo">
-            <h2 className="font-serif text-2xl text-stone-950">Seguir leyendo</h2>
+            <h2 className="font-serif text-2xl text-gray-900">Seguir leyendo</h2>
             <div className="mt-5 grid gap-5 md:grid-cols-3">
               {view.related.map((item) => (
                 <PostCard key={item.slug} post={item} layout="grid" />
@@ -210,7 +210,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
 
 export default function ProposalArticle({ view, path }: { view: ArticleView; path: string }) {
   return (
-    <SiteShell className="min-h-screen bg-[#f6f1e8]" breadcrumbs={articleCrumbs(view.post, path)}>
+    <SiteShell className="min-h-screen bg-gray-50" breadcrumbs={articleCrumbs(view.post, path)}>
       <ProposalArticleBody view={view} path={path} />
     </SiteShell>
   );

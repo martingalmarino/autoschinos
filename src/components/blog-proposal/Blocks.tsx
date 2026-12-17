@@ -14,14 +14,14 @@ function isPriceColumn(header: string): boolean {
 
 export function KeyFacts({ block }: { block: BlogKeyFactsBlock }) {
   return (
-    <aside data-section="keyfacts" className="my-8 rounded-3xl bg-stone-900 px-5 py-5 text-white sm:px-6">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-400">
+    <aside data-section="keyfacts" className="my-8 rounded-3xl bg-gray-900 px-5 py-5 text-white sm:px-6">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-300">
         <RichText text={block.title || 'Datos clave'} />
       </p>
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         {block.items.map((item) => (
           <div key={item.label}>
-            <dt className="text-[11px] font-semibold uppercase tracking-wide text-stone-400">
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-gray-300">
               <RichText text={item.label} />
             </dt>
             <dd className="mt-1 text-lg font-semibold leading-snug">
@@ -36,7 +36,7 @@ export function KeyFacts({ block }: { block: BlogKeyFactsBlock }) {
 
 export function Callout({ block }: { block: BlogCalloutBlock }) {
   return (
-    <aside data-section="callout" className="my-6 rounded-2xl border border-primary-200 bg-primary-50 px-5 py-4 text-stone-800">
+    <aside data-section="callout" className="my-6 rounded-2xl border border-primary-200 bg-primary-50 px-5 py-4 text-gray-800">
       {block.title ? (
         <p className="font-semibold text-primary-900">
           <RichText text={block.title} />
@@ -53,11 +53,11 @@ export function DataTable({ block }: { block: BlogTableBlock }) {
   return (
     <figure className="my-6" data-block="table">
       {block.caption ? (
-        <figcaption className="mb-2 text-sm font-semibold text-stone-900">
+        <figcaption className="mb-2 text-sm font-semibold text-gray-900">
           <RichText text={block.caption} />
         </figcaption>
       ) : null}
-      <div className="md:overflow-hidden md:rounded-2xl md:border md:border-stone-200 md:bg-white">
+      <div className="md:overflow-hidden md:rounded-2xl md:border md:border-gray-200 md:bg-white">
         <table className="proposal-table">
           <thead>
             <tr>
@@ -89,7 +89,7 @@ export function DataTable({ block }: { block: BlogTableBlock }) {
         </table>
       </div>
       {block.note ? (
-        <p className="mt-2 text-sm leading-6 text-stone-600">
+        <p className="mt-2 text-sm leading-6 text-gray-600">
           <RichText text={block.note} />
         </p>
       ) : null}
@@ -101,8 +101,8 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
   if (models.length === 0) return null;
   return (
     <section data-section="models" aria-label={title} className="mt-12">
-      <h2 className="text-2xl font-semibold text-stone-900">{title}</h2>
-      <p className="mt-1 text-sm text-stone-600">Fichas del catálogo para seguir la lectura.</p>
+      <h2 className="text-2xl font-semibold text-gray-900">{title}</h2>
+      <p className="mt-1 text-sm text-gray-600">Fichas del catálogo para seguir la lectura.</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {models.map((model) => {
           const meta = [publicCategory(model), publicFuel(model), publicTransmission(model)].filter(Boolean);
@@ -110,9 +110,9 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
             <li key={model.id}>
               <Link
                 href={catalogHref(model)}
-                className="flex h-full gap-3 rounded-2xl border border-stone-200 bg-white p-3 hover:border-stone-400"
+                className="flex h-full gap-3 rounded-2xl border border-gray-200 bg-white p-3 hover:border-gray-400"
               >
-                <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-stone-100">
+                <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-gray-100">
                   <Image
                     src={model.imagen}
                     alt={`${model.brand} ${model.nombre}`}
@@ -122,9 +122,9 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
                   />
                 </div>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">{model.brand}</span>
-                  <span className="text-base font-semibold text-stone-900">{model.nombre}</span>
-                  {meta.length > 0 ? <span className="mt-1 text-sm text-stone-600">{meta.join(' · ')}</span> : null}
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{model.brand}</span>
+                  <span className="text-base font-semibold text-gray-900">{model.nombre}</span>
+                  {meta.length > 0 ? <span className="mt-1 text-sm text-gray-600">{meta.join(' · ')}</span> : null}
                   <span className="mt-auto pt-2 text-sm font-semibold text-primary-700">
                     Ver ficha del {model.brand} {model.nombre}
                   </span>
@@ -148,7 +148,7 @@ export function BlockView({ block }: { block: BlogBlock }) {
   }
   if (block.type === 'subheading') {
     return (
-      <h3 className="mb-3 mt-6 text-xl font-semibold text-stone-900">
+      <h3 className="mb-3 mt-6 text-xl font-semibold text-gray-900">
         <RichText text={block.text} />
       </h3>
     );

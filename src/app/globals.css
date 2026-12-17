@@ -83,4 +83,104 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  .proposal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .proposal-table th,
+  .proposal-table td {
+    padding: 0.75rem 0.9rem;
+    vertical-align: top;
+    border-bottom: 1px solid #e7e5e4;
+  }
+
+  .proposal-table th {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #57534e;
+    background: #fafaf9;
+    font-weight: 600;
+  }
+
+  .proposal-table.is-news th {
+    background: #1c1917;
+    color: #fafaf9;
+    letter-spacing: 0.04em;
+  }
+
+  .proposal-table td.is-price,
+  .proposal-table th.is-price {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .proposal-table td.is-price {
+    font-weight: 600;
+    color: #1c1917;
+    white-space: nowrap;
+  }
+
+  .proposal-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .proposal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .proposal-table,
+  .proposal-table tbody,
+  .proposal-table tr,
+  .proposal-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .proposal-table tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .proposal-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #f5f5f4;
+    white-space: normal;
+  }
+
+  .proposal-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .proposal-table td::before {
+    content: attr(data-label);
+    flex: 0 0 46%;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #78716c;
+  }
+
+  .proposal-table td.is-price {
+    white-space: normal;
+  }
 }

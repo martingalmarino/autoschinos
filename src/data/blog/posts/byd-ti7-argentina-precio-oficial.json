@@ -4,6 +4,8 @@
   "date": "2026-11-13",
   "description": "BYD comercializa el Ti7 en Argentina en dos versiones súper híbridas DM-p. Repasamos los precios de lanzamiento del 16 de octubre y lo que dice la ficha oficial.",
   "category": "Precios",
+  "updated": "2026-12-17",
+  "relatedModels": ["byd-song-pro-dmi-2025"],
   "image": {
     "src": "/blog/byd-ti7-argentina-precio-oficial/portada.webp",
     "alt": "BYD Ti7 verde, de tres cuartos delanteros, circulando por una calle urbana",
@@ -38,7 +40,7 @@
     ]},
     {"heading": "Cómo encaja con el resto de la oferta BYD", "paragraphs": [
       "El Ti7 amplía la oferta de BYD en Argentina hacia un SUV híbrido enchufable de mayor tamaño, con tracción integral y la arquitectura DM-p. En autoschinos.ar ya están las fichas de otros modelos de la marca, entre ellos el Song Pro DM-i, otro híbrido enchufable de la gama local.",
-      "Más información de la marca: https://www.autoschinos.ar/marcas/byd. Ficha del Song Pro DM-i: https://www.autoschinos.ar/marcas/byd/song-pro-dm-i. Sitio oficial del Ti7: https://www.byd.com/ar/byd-ti7."
+      "Más información en [BYD](https://www.autoschinos.ar/marcas/byd). Ficha del [BYD Song Pro DM-i](https://www.autoschinos.ar/marcas/byd/song-pro-dm-i). Sitio oficial del [BYD Ti7](https://www.byd.com/ar/byd-ti7)."
     ]}
   ]
 }

@@ -4,6 +4,8 @@
   "date": "2026-11-09",
   "description": "BAIC presentó formalmente la X55 II Hybrid en su red argentina. Es una híbrida REHEV no enchufable; repasamos qué dice la marca y el precio difundido el 4 de noviembre.",
   "category": "Lanzamientos",
+  "updated": "2026-12-17",
+  "relatedModels": ["baic-x55-ii-2025"],
   "image": {
     "src": "/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio/portada.webp",
     "alt": "BAIC X55 II Hybrid de perfil, en color gris claro",
@@ -35,7 +37,7 @@
     ]},
     {"heading": "Cómo encaja con el resto de la oferta BAIC", "paragraphs": [
       "La X55 II Hybrid se suma a la oferta electrificada y SUV de BAIC en Argentina. En autoschinos.ar ya está la ficha de la X55 II naftera y el listado de modelos de la marca, útiles para comparar versiones dentro de la misma familia.",
-      "Más información de la marca: https://www.autoschinos.ar/marcas/baic. Ficha de la X55 II naftera: https://www.autoschinos.ar/marcas/baic/x55-ii."
+      "Más información en [BAIC](https://www.autoschinos.ar/marcas/baic). Ficha del [BAIC X55 II](https://www.autoschinos.ar/marcas/baic/x55-ii)."
     ]}
   ]
 }

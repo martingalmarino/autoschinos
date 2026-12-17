@@ -104,6 +104,10 @@ describe('blog', () => {
       urls.filter((url) => url.endsWith('/blog/renault-geely-distribuidor-oficial-argentina')).length,
       1
     );
+    assert.equal(urls.filter((url) => url.endsWith('/blog/categoria/precios')).length, 1);
+    assert.equal(urls.some((url) => url.includes('/blog/categoria/novedades')), false);
+    assert.equal(urls.some((url) => url.includes('/blog/categoria/lanzamientos')), false);
+    assert.equal(urls.some((url) => url.includes('/propuesta-blog')), false);
   });
 
   it('acepta el formato de un artículo sin publicarlo', () => {
@@ -205,8 +209,9 @@ describe('blog', () => {
     assert.match(html, /US\$ 34\.500/);
     assert.match(html, /href="\/marcas\/baic"/);
     assert.match(html, /href="\/marcas\/baic\/x55-ii"/);
-    assert.match(html, /Más información de la marca: /);
-    assert.match(html, /Ficha de la X55 II naftera: /);
+    assert.match(html, />BAIC</);
+    assert.match(html, />BAIC X55 II</);
+    assert.doesNotMatch(html, />https:\/\/www\.autoschinos\.ar\/marcas\/baic</);
     assert.match(html, /BAIC Argentina — X55 Hybrid/);
     assert.match(html, /href="https:\/\/baic.com.ar\/baic-x55-hybrid\/"/);
     assert.match(html, /href="https:\/\/autoxarg.com.ar\/2026\/11\/04\//);
@@ -238,7 +243,16 @@ describe('blog', () => {
     const twitterImage = meta.twitter && 'images' in meta.twitter ? meta.twitter.images : undefined;
     const twitterFirst = Array.isArray(twitterImage) ? twitterImage[0] : twitterImage;
     assert.equal(typeof twitterFirst === 'string' ? twitterFirst : '', imageUrl);
-    assert.equal(blogPostingJsonLd(post).image, imageUrl);
+    const schema = blogPostingJsonLd(post);
+    assert.equal(schema.image.url, imageUrl);
+    assert.equal(schema.image.width >= 1200, true);
+    assert.equal(schema.author['@type'], 'Person');
+    assert.equal(schema.author.name, 'Martín Galmarino');
+    assert.equal(schema.author.url, 'https://www.autoschinos.ar/acerca-de');
+    assert.equal(schema.publisher.logo.url, 'https://www.autoschinos.ar/icon-192.svg');
+    assert.equal(schema.dateModified, '2026-12-17T00:00:00-03:00');
+    assert.equal(schema.articleSection, 'Lanzamientos');
+    assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar/blog/${slug}`);
   });
 
   it('publica la nota del Kaiyi X3 Pro con la foto oficial y el enlace externo prolijo', async () => {
@@ -307,8 +321,10 @@ describe('blog', () => {
     assert.match(html, /href="\/marcas\/byd\/song-pro-dm-i"/);
     assert.match(
       html,
-      /Sitio oficial del Ti7: <a href="https:\/\/www\.byd\.com\/ar\/byd-ti7"[^>]*target="_blank"[^>]*>https:\/\/www\.byd\.com\/ar\/byd-ti7<\/a>\./
+      /Sitio oficial del <a href="https:\/\/www\.byd\.com\/ar\/byd-ti7"[^>]*target="_blank"[^>]*>BYD Ti7<\/a>\./
     );
+    assert.match(html, />BYD Song Pro DM-i</);
+    assert.doesNotMatch(html, />https:\/\/www\.byd\.com\/ar\/byd-ti7</);
     assert.doesNotMatch(html, /imagen4\.jpeg/);
     assert.doesNotMatch(
       html,
@@ -328,6 +344,8 @@ describe('blog', () => {
     const list = renderToStaticMarkup(createElement(BlogList, { posts: getPosts() }));
     assert.match(list, new RegExp(`href="/blog/${slug}"`));
     assert.match(list, /BYD Ti7 verde, de tres cuartos delanteros, circulando por una calle urbana/);
+    const firstImage = list.match(/<img\b[^>]*>/)?.[0] ?? '';
+    assert.equal(firstImage.includes('loading="lazy"'), false);
   });
 
   it('publica el relevamiento de noviembre con foto oficial y enlaces internos', () => {
@@ -376,7 +394,7 @@ describe('blog', () => {
           texts.push(block.text);
         } else if (block.type === 'list') {
           texts.push(...block.items);
-        } else {
+        } else if (block.type === 'table') {
           tables += 1;
           if (block.caption) texts.push(block.caption);
           texts.push(...block.headers);
@@ -385,6 +403,8 @@ describe('blog', () => {
             texts.push(...row);
           }
           if (block.note) texts.push(block.note);
+        } else {
+          assert.fail(`${section.heading}: bloque inesperado ${block.type}`);
         }
       }
     }

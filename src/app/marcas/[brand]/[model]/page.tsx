@@ -14,6 +14,7 @@ import { absoluteUrl, WHATSAPP_NUMBER } from '@/lib/site';
 import { breadcrumbJsonLd, vehicleJsonLd } from '@/lib/json-ld';
 import { getSheet } from '@/data/technical';
 import TechnicalSheet from '@/components/TechnicalSheet';
+import ModelNotes from '@/components/ModelNotes';
 import { publicProfile } from '@/lib/technical/editorial';
 
 interface PageProps {
@@ -174,6 +175,8 @@ export default async function ModelPage({ params }: PageProps) {
       </section>
 
       {sheet ? <TechnicalSheet model={model} sheet={sheet} /> : null}
+
+      <ModelNotes model={model} />
 
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

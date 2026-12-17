@@ -4,7 +4,8 @@ import SiteShell from '@/components/SiteShell';
 import BlogArticle from '@/components/BlogArticle';
 import JsonLd from '@/components/JsonLd';
 import { getPostBySlug, getPosts } from '@/lib/blog';
-import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/json-ld';
+import { categoryGroups, categoryPath } from '@/lib/blog-seo';
+import { blogPostingJsonLd, breadcrumbJsonLd, schemaDate } from '@/lib/json-ld';
 import { absoluteUrl, SITE_NAME } from '@/lib/site';
 
 interface PageProps {
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${post.title} | ${SITE_NAME}`,
       description: post.description,
       url,
-      publishedTime: post.date,
+      publishedTime: schemaDate(post.date),
+      modifiedTime: schemaDate(post.updated ?? post.date),
       images: [{ url: image, width: post.image.width, height: post.image.height, alt: post.image.alt }],
     },
     twitter: {
@@ -49,22 +51,19 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const path = `/blog/${post.slug}`;
+  const category = categoryGroups().find((group) => group.name === post.category);
+  const categoryHref = category ? categoryPath(category.slug) : '/blog';
+  const crumbs = [
+    { name: 'Inicio', href: '/' },
+    { name: 'Blog', href: '/blog' },
+    { name: post.category, href: categoryHref },
+    { name: post.title, href: path },
+  ];
 
   return (
-    <SiteShell
-      className="min-h-screen bg-gray-50"
-      breadcrumbs={[
-        { name: 'Inicio', href: '/' },
-        { name: 'Blog', href: '/blog' },
-        { name: post.title, href: path },
-      ]}
-    >
+    <SiteShell className="min-h-screen bg-gray-50" breadcrumbs={crumbs}>
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: 'Inicio', path: '/' },
-          { name: 'Blog', path: '/blog' },
-          { name: post.title, path },
-        ])}
+        data={breadcrumbJsonLd(crumbs.map((item) => ({ name: item.name, path: item.href })))}
       />
       <JsonLd data={blogPostingJsonLd(post)} />
       <BlogArticle post={post} />

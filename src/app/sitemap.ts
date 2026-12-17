@@ -6,6 +6,7 @@ import {
   modelSlug,
 } from '@/lib/models';
 import { getPosts } from '@/lib/blog';
+import { categoryGroups, categoryIsIndexable, categoryPath } from '@/lib/blog-seo';
 import { SITE_URL } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -27,10 +28,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const postRoutes: MetadataRoute.Sitemap = getPosts().map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(`${post.date}T00:00:00Z`),
+    lastModified: new Date(`${post.updated ?? post.date}T00:00:00-03:00`),
     changeFrequency: 'monthly',
     priority: 0.75,
   }));
+
+  const categoryRoutes: MetadataRoute.Sitemap = categoryGroups()
+    .filter((group) => categoryIsIndexable(group.count))
+    .map((group) => ({
+      url: `${SITE_URL}${categoryPath(group.slug)}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }));
 
   const brandRoutes: MetadataRoute.Sitemap = getBrandNames().map((brand) => ({
     url: `${SITE_URL}/marcas/${brandSlug(brand)}`,
@@ -46,5 +56,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...postRoutes, ...brandRoutes, ...modelRoutes];
+  return [...staticRoutes, ...postRoutes, ...categoryRoutes, ...brandRoutes, ...modelRoutes];
 }

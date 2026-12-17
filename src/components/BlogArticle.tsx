@@ -2,7 +2,9 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { linkifyParagraph } from '@/lib/blog-links';
-import { formatPostDate, type BlogBlock, type BlogPost } from '@/lib/blog';
+import { AUTHOR_PATH, DEFAULT_AUTHOR, formatPostDate, type BlogBlock, type BlogPost } from '@/lib/blog';
+import { modelPath } from '@/lib/catalog';
+import { getModelBySlugs } from '@/lib/models';
 
 function linkClass(label: string): string {
   const base = 'text-primary-600 underline';
@@ -66,6 +68,64 @@ function BlockView({ block }: { block: BlogBlock }) {
       </ul>
     );
   }
+  if (block.type === 'keyfacts') {
+    return (
+      <aside className="mb-6 rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <h3 className="text-lg font-semibold text-gray-900 mb-3">
+          <RichText text={block.title || 'Datos clave'} />
+        </h3>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {block.items.map((item) => (
+            <div key={item.label}>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <RichText text={item.label} />
+              </dt>
+              <dd className="text-gray-800">
+                <RichText text={item.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    );
+  }
+  if (block.type === 'callout') {
+    return (
+      <aside className="mb-6 border-l-4 border-primary-500 bg-primary-50 px-4 py-3 text-gray-800">
+        {block.title ? (
+          <p className="font-semibold text-gray-900 mb-1">
+            <RichText text={block.title} />
+          </p>
+        ) : null}
+        <p>
+          <RichText text={block.text} />
+        </p>
+      </aside>
+    );
+  }
+  if (block.type === 'models') {
+    const models = block.items.flatMap((item) => {
+      const model = getModelBySlugs(item.brand, item.model);
+      return model ? [model] : [];
+    });
+    if (models.length === 0) return null;
+    return (
+      <aside className="mb-6">
+        <h3 className="text-lg font-semibold text-gray-900 mb-3">
+          <RichText text={block.title || 'Modelos en el catálogo'} />
+        </h3>
+        <ul className="space-y-2">
+          {models.map((model) => (
+            <li key={model.id}>
+              <Link href={modelPath(model)} className="text-primary-600 underline">
+                {model.brand} {model.nombre}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    );
+  }
   return (
     <figure className="mb-6">
       {block.caption ? (
@@ -111,11 +171,20 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
     <article className="py-12">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-lg shadow-lg p-8 md:p-10">
-          <p className="text-sm text-primary-600 font-medium mb-3">
-            {post.category}
+          <p className="text-sm text-gray-600 mb-2">
+            <Link href={AUTHOR_PATH} className="font-semibold text-gray-900">
+              {post.author || DEFAULT_AUTHOR}
+            </Link>
             <span className="text-gray-400"> · </span>
             <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            {post.updated && post.updated !== post.date ? (
+              <>
+                <span className="text-gray-400"> · </span>
+                Actualizada el <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+              </>
+            ) : null}
           </p>
+          <p className="text-sm text-primary-600 font-medium mb-3">{post.category}</p>
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{post.title}</h1>
           <figure className="mb-8">
             <Image

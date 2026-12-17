@@ -203,7 +203,7 @@ describe('blog, hero, indexnow y llms.txt', () => {
     assert.ok(view);
     const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view }));
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
-    assert.match(html, /lanzamientos, precios y novedades/i);
+    assert.match(html, /lanzamientos, precios por marca y versión y novedades/i);
     const meta = blogMetadata();
     assert.equal(
       meta.title && typeof meta.title === 'object' && 'absolute' in meta.title
@@ -211,7 +211,7 @@ describe('blog, hero, indexnow y llms.txt', () => {
         : meta.title,
       'Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades'
     );
-    assert.match(String(meta.description), /Lanzamientos, precios y novedades/);
+    assert.match(String(meta.description), /Lanzamientos, precios por marca y versión y novedades/);
 
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.ok(images.length >= 2);

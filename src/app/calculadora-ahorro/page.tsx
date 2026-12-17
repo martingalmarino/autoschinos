@@ -12,7 +12,7 @@ import { absoluteUrl } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Calculadora Ahorro Auto Eléctrico e Híbrido Argentina',
   description:
-    'Calculá cuánto podés ahorrar con autos chinos eléctricos e híbridos vs nafta o diésel. Multi-marca, parámetros editables y modelos reales del catálogo.',
+    'Calculá cuánto podés ahorrar con autos chinos eléctricos e híbridos frente a nafteros o diésel, comparando modelos de distintas marcas.',
   alternates: { canonical: absoluteUrl('/calculadora-ahorro') },
   openGraph: {
     title:
@@ -39,12 +39,10 @@ export default function CalculadoraAhorroPage() {
             Calculá tu ahorro energético
           </h1>
           <p className="text-lg text-gray-600 mb-3">
-            Compará el costo de uso de un auto chino eléctrico o híbrido del
-            catálogo frente a un naftero o diésel publicado en autoschinos.ar.
+            Compará el costo de uso de un auto chino eléctrico o híbrido frente a uno naftero o diésel.
           </p>
           <p className="text-sm text-gray-500">
-            Superior a las calculadoras de una sola marca: multi-marca, kWh
-            editable, desglose y proyección a varios años.
+            Elegí modelos de distintas marcas, ajustá el precio del kWh y mirá el desglose y la proyección a varios años.
           </p>
         </div>
       </section>

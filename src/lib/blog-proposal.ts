@@ -23,6 +23,7 @@ import {
   BLOG_INDEX_H1,
   BLOG_INDEX_INTRO,
   BLOG_INDEX_TITLE,
+  categoryIntro,
   categoryIsIndexable,
   priceMonthLinks,
 } from '@/lib/blog-seo';
@@ -448,9 +449,8 @@ export function proposalIndexMetadata(category?: string, pageRaw?: string): Meta
   const thin = Boolean(view?.category && !categoryIsIndexable(view.category.count));
   return {
     title: { absolute: title },
-    description: name
-      ? `Notas de ${name.toLowerCase()} sobre autos chinos en Argentina.`
-      : INDEX_DESCRIPTION,
+    description:
+      name && view?.category ? categoryIntro(view.category.slug, name) : INDEX_DESCRIPTION,
     robots: thin ? { index: false, follow: true } : { index: true, follow: true },
     alternates: { canonical: absoluteUrl(path) },
   };

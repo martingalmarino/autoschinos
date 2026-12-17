@@ -394,9 +394,7 @@ export default function SavingsCalculator({
             ajustar nafta, diésel y kWh a tu tarifa real.
           </p>
           <p>
-            No incluye patente, seguro, mantenimiento ni precio de compra: solo
-            costo de uso energético/combustible (comparable a la calculadora
-            BYD, pero multi-marca y con modelos reales del catálogo).
+            No incluye patente, seguro, mantenimiento ni precio de compra: solo el costo de uso en energía o combustible.
           </p>
         </div>
       </details>

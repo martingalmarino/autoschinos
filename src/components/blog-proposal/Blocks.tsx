@@ -104,7 +104,7 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
   return (
     <section data-section="models" aria-label={title} className="mt-12">
       <h2 className="text-2xl font-semibold text-gray-900">{title}</h2>
-      <p className="mt-1 text-sm text-gray-600">Fichas del catálogo para seguir la lectura.</p>
+      <p className="mt-1 text-sm text-gray-600">Fichas técnicas de los modelos mencionados.</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {models.map((model) => {
           const meta = [publicCategory(model), publicFuel(model), publicTransmission(model)].filter(Boolean);

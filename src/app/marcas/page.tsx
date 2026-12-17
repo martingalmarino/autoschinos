@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import BrandGrid from '@/components/BrandGrid';
-import ContentSections from '@/components/ContentSections';
+import ContentSections, { LinkedText } from '@/components/ContentSections';
 import {
   MARCAS_DESCRIPTION,
   MARCAS_H1,
   MARCAS_TITLE,
-  marcasIntro,
+  marcasIntroParagraphs,
   marcasSections,
 } from '@/data/editorial/marcas';
 import {
@@ -40,13 +40,17 @@ export default function MarcasPage() {
       ]}
     >
       <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
             {MARCAS_H1}
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto">
-            {marcasIntro(brandCount, modelCount)}
-          </p>
+          <div className="max-w-3xl mx-auto space-y-4 text-left">
+            {marcasIntroParagraphs().map((paragraph) => (
+              <p key={paragraph} className="text-lg md:text-xl leading-relaxed text-gray-600">
+                <LinkedText text={paragraph} />
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 

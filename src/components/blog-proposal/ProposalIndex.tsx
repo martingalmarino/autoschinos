@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import CategoryLink from '@/components/blog-proposal/CategoryLink';
 import PostCard from '@/components/blog-proposal/PostCard';
 import type { BlogPost } from '@/lib/blog';
-import { BLOG_INDEX_H1, BLOG_INDEX_INTRO, currentPricePost, priceAnchor } from '@/lib/blog-seo';
+import { BLOG_INDEX_H1, BLOG_INDEX_INTRO, categoryIntro, currentPricePost, priceAnchor } from '@/lib/blog-seo';
 import {
   FORMAT_SLOTS,
   blogPath,
@@ -147,7 +147,7 @@ export function ProposalIndexBody({ view }: { view: IndexView }) {
   const heading = view.category?.name ?? BLOG_INDEX_H1;
   const pricePost = view.category ? undefined : currentPricePost(view.posts);
   const intro = view.category
-    ? `Notas de ${view.category.name.toLowerCase()} sobre autos chinos en Argentina.`
+    ? categoryIntro(view.category.slug, view.category.name)
     : BLOG_INDEX_INTRO;
 
   return (

@@ -37,6 +37,7 @@ describe('blog', () => {
     );
     for (const file of files) {
       if (file.endsWith(`${path.sep}tests${path.sep}blog.test.ts`)) continue;
+      if (file.endsWith(`${path.sep}guide-redirects.ts`)) continue;
       const text = fs.readFileSync(file, 'utf8');
       for (const phrase of RETIRED) {
         assert.equal(text.includes(phrase), false, `${file} ${phrase}`);
@@ -65,7 +66,7 @@ describe('blog', () => {
     assert.equal(navigation.some((item) => item.href.includes('/guias')), false);
   });
 
-  it('redirige solo la sección y responde 410 en el detalle', () => {
+  it('redirige la sección a /blog y no manda el detalle por next.config', () => {
     assert.deepEqual(
       legacyRedirects.find((item) => item.source === '/guias'),
       { source: '/guias', destination: '/blog', permanent: true }

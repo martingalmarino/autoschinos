@@ -121,3 +121,65 @@ export function sortModels(models: CarModel[], sort: SortOption = 'marca-asc'): 
 }
 
 export const CARS_PER_PAGE = 9;
+
+export interface CatalogQuery {
+  marca: string;
+  search: string;
+  modelo: string;
+  combustible: string;
+  transmision: string;
+  segmento: string;
+  sort: Exclude<SortOption, 'precio'>;
+  page: number;
+}
+
+function queryValue(value: string | string[] | undefined): string {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return (raw || '').trim();
+}
+
+export function parseCatalogQuery(
+  params: Record<string, string | string[] | undefined>
+): CatalogQuery {
+  const parsed = Number(queryValue(params.page) || '1');
+  const page = Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1;
+  return {
+    marca: queryValue(params.marca),
+    search: queryValue(params.search),
+    modelo: queryValue(params.modelo),
+    combustible: queryValue(params.combustible),
+    transmision: queryValue(params.transmision),
+    segmento: queryValue(params.segmento),
+    sort: catalogSort(queryValue(params.sort)),
+    page,
+  };
+}
+
+export function catalogPageData(models: CarModel[], query: CatalogQuery) {
+  const filtered = sortModels(filterModels(models, query), query.sort);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / CARS_PER_PAGE));
+  const page = Math.min(query.page, totalPages);
+  const pageItems = filtered.slice((page - 1) * CARS_PER_PAGE, page * CARS_PER_PAGE);
+  const indexModels = sortModels(models, 'marca-asc');
+  return { filtered, totalPages, page, pageItems, indexModels };
+}
+
+/** URL rastreable del catálogo. La página 1 y el orden por marca no llevan query. */
+export function catalogHref(
+  query: Partial<CatalogQuery> & Pick<CatalogQuery, 'sort' | 'page'>
+): string {
+  const params = new URLSearchParams();
+  const set = (key: string, value: string | undefined) => {
+    if (value) params.set(key, value);
+  };
+  set('marca', query.marca);
+  set('search', query.search);
+  set('modelo', query.modelo);
+  set('combustible', query.combustible);
+  set('transmision', query.transmision);
+  set('segmento', query.segmento);
+  if (query.sort && query.sort !== 'marca-asc') params.set('sort', query.sort);
+  if (query.page > 1) params.set('page', String(query.page));
+  const qs = params.toString();
+  return qs ? `/catalogo?${qs}` : '/catalogo';
+}

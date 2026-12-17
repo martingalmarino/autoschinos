@@ -371,12 +371,30 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.equal(resolveEfficiency(byId('byd-song-pro-dmi-2025')).batteryKwh, undefined);
   });
 
-  it('el schema no ofrece precios y la ficha no renderiza bloques vacíos', () => {
+  it('el schema ofrece el precio solo cuando la ficha lo muestra', () => {
     for (const model of getAllModels()) {
       const json = JSON.stringify(vehicleJsonLd(model, modelPath(model)));
-      assert.equal(json.includes('Offer'), false);
-      assert.equal(json.includes('"price"'), false);
+      const visible = publicPrices(getSheet(model.id));
+      if (visible.length === 0) {
+        assert.equal(json.includes('Offer'), false, model.id);
+        assert.equal(json.includes('"price"'), false, model.id);
+        continue;
+      }
+      assert.equal(json.includes('Offer'), true, model.id);
+      for (const price of visible) {
+        const digits = price.amount.replace(/[^\d]/g, '');
+        assert.match(json, new RegExp(`"price":"${digits}"`), `${model.id} ${price.amount}`);
+        assert.match(json, new RegExp(`"priceCurrency":"${price.amount.slice(0, 3)}"`), model.id);
+      }
     }
+    const tiggo = JSON.stringify(
+      vehicleJsonLd(byId('chery-tiggo-2-pro-2025'), modelPath(byId('chery-tiggo-2-pro-2025')))
+    );
+    assert.match(tiggo, /"price":"23000"/);
+    const mini = JSON.stringify(
+      vehicleJsonLd(byId('byd-dolphin-mini-2025'), modelPath(byId('byd-dolphin-mini-2025')))
+    );
+    assert.equal(mini.includes('Offer'), false);
     const eu5Json = JSON.stringify(vehicleJsonLd(byId('baic-eu5-2025'), '/marcas/baic/eu5'));
     assert.doesNotMatch(eu5Json, /60 kWh/);
     const oraJson = JSON.stringify(vehicleJsonLd(byId('ora-3-2025'), '/marcas/ora/ora-3-good-cat'));

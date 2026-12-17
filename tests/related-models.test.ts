@@ -26,6 +26,27 @@ function hrefs(html: string): string[] {
   return [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
 }
 
+function fake(partial: {
+  id: string;
+  brand: string;
+  nombre: string;
+  categoria: string;
+  combustible: string;
+  precioOrden: CarModel['precioOrden'];
+}): CarModel {
+  return {
+    año: '2025',
+    transmision: '',
+    precio: '',
+    imagen: '/images/x.jpg',
+    descripcion: '',
+    especificaciones: { motor: '', potencia: '', traccion: '', capacidad_tanque: '', peso: '' },
+    caracteristicas: [],
+    preciosPublicos: [],
+    ...partial,
+  };
+}
+
 describe('tarjetas sin precio', () => {
   it('la tarjeta no muestra importe ni fecha de lista en home, catálogo ni marcas', () => {
     const tiggo = byId('chery-tiggo-2-pro-2025');
@@ -53,7 +74,8 @@ describe('tarjetas sin precio', () => {
     assert.match(card, /Chery/);
     assert.match(card, /SUV compacto/);
     assert.match(card, /alt="Chery Tiggo 2 Pro"/);
-    assert.match(card, />Tiggo 2 Pro</);
+    assert.match(card, />Chery Tiggo 2 Pro</);
+    assert.match(card, /aria-label="Ver ficha del Chery Tiggo 2 Pro"/);
     assert.match(card, /Ver ficha/);
     assert.match(card, new RegExp(`href="${modelPath(tiggo)}"`));
 
@@ -89,24 +111,10 @@ describe('modelos parecidos', () => {
           family !== 'otro' &&
           segmentFamily(item.categoria) === family
       );
-      const lead = related.slice(0, Math.min(sameBrandSame.length, related.length));
+      const lead = related.slice(0, Math.min(sameBrandSame.length, 2, related.length));
       for (const item of lead) {
         assert.equal(item.brand, model.brand, model.id);
         assert.equal(segmentFamily(item.categoria), family, model.id);
-      }
-
-      const otherSame = catalog.filter(
-        (item) =>
-          item.id !== model.id &&
-          item.brand !== model.brand &&
-          family !== 'otro' &&
-          segmentFamily(item.categoria) === family
-      );
-      const from = lead.length;
-      const next = related.slice(from, from + otherSame.length);
-      for (const item of next) {
-        assert.notEqual(item.brand, model.brand, model.id);
-        assert.equal(segmentFamily(item.categoria), family, `${model.id} -> ${item.id}`);
       }
 
       for (const item of related) {
@@ -151,8 +159,12 @@ describe('modelos parecidos', () => {
       assert.doesNotMatch(html, /Consultar/);
       assert.doesNotMatch(html, /wa\.me/);
       assert.doesNotMatch(html, /¿Te interesa este vehículo/);
-      assert.match(html, /Modelos parecidos/);
+      assert.match(html, new RegExp(`Modelos parecidos al ${model.brand} ${model.nombre}`));
       assert.match(html, /De la misma marca o de un segmento parecido\./);
+      assert.match(
+        html,
+        new RegExp(`<h1[\\s\\S]*${model.brand}[\\s\\S]*${model.nombre}[\\s\\S]*</h1>`)
+      );
       assert.match(html, new RegExp(`alt="${model.brand} ${model.nombre}"`));
 
       for (const item of related) {
@@ -169,13 +181,87 @@ describe('modelos parecidos', () => {
     assert.match(tiggo, /USD 23\.000/);
     assert.match(tiggo, /Lista del 6 de octubre de 2026/);
 
+    const tiggo8 = byId('chery-tiggo-8-pro-2023');
     const block = renderToStaticMarkup(
       createElement(RelatedModels, {
-        models: relatedModels(byId('chery-tiggo-8-pro-2023'), getAllModels()),
+        current: tiggo8,
+        models: relatedModels(tiggo8, getAllModels()),
       })
     );
     assert.doesNotMatch(block, /USD|Lista del|Consultar/);
-    const modelLinks = hrefs(block).filter((href) => /^\/marcas\/[^/]+\/[^/]+$/.test(href));
-    assert.deepEqual(modelLinks, relatedModels(byId('chery-tiggo-8-pro-2023'), getAllModels()).map(modelPath));
+    assert.match(block, /Modelos parecidos al Chery Tiggo 8 Pro/);
+    const modelLinks = [
+      ...new Set(hrefs(block).filter((href) => /^\/marcas\/[^/]+\/[^/]+$/.test(href))),
+    ];
+    assert.deepEqual(modelLinks, relatedModels(tiggo8, getAllModels()).map(modelPath));
+  });
+
+  it('prioriza la misma energía y un precio cercano sin salirse del segmento', () => {
+    const current = fake({
+      id: 'actual',
+      brand: 'Chery',
+      nombre: 'Actual',
+      categoria: 'SUV compacto',
+      combustible: 'Nafta',
+      precioOrden: { moneda: 'USD', monto: 20000 },
+    });
+    const catalog = [
+      current,
+      fake({
+        id: 'nafta-cerca',
+        brand: 'Geely',
+        nombre: 'Nafta cerca',
+        categoria: 'SUV compacto',
+        combustible: 'Nafta',
+        precioOrden: { moneda: 'USD', monto: 21000 },
+      }),
+      fake({
+        id: 'nafta-lejos',
+        brand: 'Haval',
+        nombre: 'Nafta lejos',
+        categoria: 'SUV compacto',
+        combustible: 'Nafta',
+        precioOrden: { moneda: 'USD', monto: 50000 },
+      }),
+      fake({
+        id: 'electrico',
+        brand: 'BYD',
+        nombre: 'Eléctrico',
+        categoria: 'SUV compacto',
+        combustible: '100% eléctrico',
+        precioOrden: { moneda: 'USD', monto: 19000 },
+      }),
+    ];
+
+    assert.deepEqual(
+      relatedModels(current, catalog).map((model) => model.id),
+      ['nafta-cerca', 'nafta-lejos', 'electrico']
+    );
+  });
+
+  it('cada ficha recibe enlaces y las marcas de un solo modelo completan el bloque', () => {
+    const catalog = getAllModels();
+    const inbound = new Map(catalog.map((model) => [model.id, 0]));
+
+    for (const model of catalog) {
+      const related = relatedModels(model, catalog);
+      assert.equal(related.length, RELATED_LIMIT, model.id);
+      for (const item of related) {
+        inbound.set(item.id, (inbound.get(item.id) ?? 0) + 1);
+      }
+    }
+
+    for (const model of catalog) {
+      const count = inbound.get(model.id) ?? 0;
+      assert.ok(count >= 2, `${model.id} recibe ${count} enlaces`);
+    }
+
+    for (const id of ['ora-3-2025', 'lifan-mamut-2025']) {
+      const model = byId(id);
+      const related = relatedModels(model, catalog);
+      assert.equal(related.length, RELATED_LIMIT, id);
+      assert.equal(related.some((item) => item.id === model.id), false);
+      assert.ok(related.some((item) => item.brand !== model.brand), id);
+    }
   });
 });

@@ -94,7 +94,37 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   if (profile.combustible) data.fuelType = profile.combustible;
   if (profile.transmision) data.vehicleTransmission = profile.transmision;
 
+  const offers = profile.precios.flatMap((price) => {
+    const listed = offerFromAmount(price.amount, price.version);
+    const discounted = price.bonificado
+      ? offerFromAmount(price.bonificado, `${price.version} con bonificación`)
+      : undefined;
+    return [listed, discounted].filter((offer): offer is VehicleOffer => Boolean(offer));
+  });
+  if (offers.length === 1) data.offers = offers[0];
+  else if (offers.length > 1) data.offers = offers;
+
   return data;
+}
+
+interface VehicleOffer {
+  '@type': 'Offer';
+  name: string;
+  price: string;
+  priceCurrency: string;
+}
+
+function offerFromAmount(amount: string, name: string): VehicleOffer | undefined {
+  const match = amount.match(/^(USD|ARS)\s+([\d.]+)$/);
+  if (!match) return undefined;
+  const price = match[2].replace(/\./g, '');
+  if (!/^\d+$/.test(price)) return undefined;
+  return {
+    '@type': 'Offer',
+    name,
+    price,
+    priceCurrency: match[1],
+  };
 }
 
 export function faqJsonLd(

@@ -11,6 +11,7 @@ interface ModelCardProps {
 export default function ModelCard({ model }: ModelCardProps) {
   const categoria = publicCategory(model);
   const meta = [publicFuel(model), model.transmision].filter(Boolean);
+  const ficha = `${model.brand} ${model.nombre}`;
 
   return (
     <article className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
@@ -32,13 +33,16 @@ export default function ModelCard({ model }: ModelCardProps) {
 
       <div className="p-4">
         <h3 className="text-lg font-bold text-gray-900 mb-1 uppercase">
-          {model.nombre}
+          <Link href={modelPath(model)} className="hover:text-primary-600">
+            {ficha}
+          </Link>
         </h3>
         {meta.length > 0 && (
           <p className="text-sm text-gray-600 mb-3">{meta.join(' · ')}</p>
         )}
         <Link
           href={modelPath(model)}
+          aria-label={`Ver ficha del ${ficha}`}
           className="inline-block bg-primary-500 hover:bg-primary-600 text-white font-bold py-2 px-4 rounded text-sm transition-colors"
         >
           Ver ficha

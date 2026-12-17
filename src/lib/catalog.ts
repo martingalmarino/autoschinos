@@ -87,6 +87,12 @@ export function filterModels(models: CarModel[], filters: ModelFilters): CarMode
 
 export type SortOption = 'precio' | 'recientes' | 'marca-asc' | 'marca-desc';
 
+/** El listado no muestra precios: un orden por precio quedaría sin el dato que lo explica. */
+export function catalogSort(value: string | null | undefined): Exclude<SortOption, 'precio'> {
+  if (value === 'recientes' || value === 'marca-asc' || value === 'marca-desc') return value;
+  return 'marca-asc';
+}
+
 export function sortModels(models: CarModel[], sort: SortOption = 'marca-asc'): CarModel[] {
   const copy = [...models];
   switch (sort) {

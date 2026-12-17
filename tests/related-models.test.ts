@@ -7,8 +7,10 @@ import ModelCard from '../src/components/ModelCard';
 import ModelDetail from '../src/components/ModelDetail';
 import RelatedModels from '../src/components/RelatedModels';
 import {
+  catalogSort,
   getAllModels,
   getModelBySlugs,
+  getModelsByBrand,
   modelPath,
   type CarModel,
 } from '../src/lib/models';
@@ -25,36 +27,46 @@ function hrefs(html: string): string[] {
 }
 
 describe('tarjetas sin precio', () => {
-  it('la home no muestra importe ni fecha de lista, y la variante con precio sí', () => {
+  it('la tarjeta no muestra importe ni fecha de lista en home, catálogo ni marcas', () => {
     const tiggo = byId('chery-tiggo-2-pro-2025');
-    const withPrice = renderToStaticMarkup(createElement(ModelCard, { model: tiggo }));
-    const withoutPrice = renderToStaticMarkup(
-      createElement(ModelCard, { model: tiggo, showPrice: false })
-    );
+    const card = renderToStaticMarkup(createElement(ModelCard, { model: tiggo }));
     const home = renderToStaticMarkup(
       createElement(FeaturedCatalog, { models: getAllModels() })
     );
+    const chery = renderToStaticMarkup(
+      createElement(
+        'div',
+        null,
+        getModelsByBrand('Chery').map((model) => createElement(ModelCard, { key: model.id, model }))
+      )
+    );
+    const priced = getAllModels().filter((model) => model.preciosPublicos.length > 0);
+    const listings = renderToStaticMarkup(
+      createElement(
+        'div',
+        null,
+        priced.map((model) => createElement(ModelCard, { key: model.id, model }))
+      )
+    );
 
-    assert.match(withPrice, /USD 23\.000/);
-    assert.match(withPrice, /Tiggo 2 PRO MAX Comfort MT/);
-    assert.match(withPrice, /Lista del 6 de octubre de 2026/);
-    assert.match(withPrice, /alt="Chery Tiggo 2 Pro"/);
-    assert.match(withPrice, /Ver ficha/);
+    assert.doesNotMatch(card, /USD|Lista del|Comfort MT/);
+    assert.match(card, /Chery/);
+    assert.match(card, /SUV compacto/);
+    assert.match(card, /alt="Chery Tiggo 2 Pro"/);
+    assert.match(card, />Tiggo 2 Pro</);
+    assert.match(card, /Ver ficha/);
+    assert.match(card, new RegExp(`href="${modelPath(tiggo)}"`));
 
-    assert.doesNotMatch(withoutPrice, /USD/);
-    assert.doesNotMatch(withoutPrice, /Lista del/);
-    assert.doesNotMatch(withoutPrice, /Comfort MT/);
-    assert.match(withoutPrice, /Chery/);
-    assert.match(withoutPrice, /SUV compacto/);
-    assert.match(withoutPrice, /alt="Chery Tiggo 2 Pro"/);
-    assert.match(withoutPrice, />Tiggo 2 Pro</);
-    assert.match(withoutPrice, /Ver ficha/);
-    assert.match(withoutPrice, new RegExp(`href="${modelPath(tiggo)}"`));
-
-    assert.doesNotMatch(home, /USD/);
-    assert.doesNotMatch(home, /Lista del/);
+    assert.doesNotMatch(home, /USD|Lista del/);
     assert.match(home, /Tiggo 2 Pro/);
     assert.match(home, /Ver ficha/);
+    assert.doesNotMatch(chery, /USD|Lista del/);
+    assert.doesNotMatch(listings, /USD|Lista del/);
+    assert.ok(priced.length > 0);
+
+    assert.equal(catalogSort('precio'), 'marca-asc');
+    assert.equal(catalogSort(null), 'marca-asc');
+    assert.equal(catalogSort('recientes'), 'recientes');
   });
 });
 
@@ -146,9 +158,7 @@ describe('modelos parecidos', () => {
       for (const item of related) {
         const path = modelPath(item);
         assert.ok(links.includes(path), `${id} missing ${path}`);
-        const card = renderToStaticMarkup(
-          createElement(ModelCard, { model: item, showPrice: false })
-        );
+        const card = renderToStaticMarkup(createElement(ModelCard, { model: item }));
         assert.doesNotMatch(card, /USD|ARS|Lista del/);
       }
     }

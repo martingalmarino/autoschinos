@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import type { CarModel, SortOption } from '@/lib/catalog';
-import { CARS_PER_PAGE, filterModels, sortModels } from '@/lib/catalog';
+import type { CarModel } from '@/lib/catalog';
+import { CARS_PER_PAGE, catalogSort, filterModels, sortModels } from '@/lib/catalog';
 import ModelCard from '@/components/ModelCard';
 import { isPublicValue, publicCategory, publicFuel, publicTransmission } from '@/lib/technical/editorial';
 import Pagination from '@/components/Pagination';
@@ -29,7 +29,7 @@ export default function CatalogClient({ models }: CatalogClientProps) {
     [searchParams]
   );
 
-  const sort = (searchParams.get('sort') as SortOption) || 'marca-asc';
+  const sort = catalogSort(searchParams.get('sort'));
   const currentPage = Math.max(1, Number(searchParams.get('page') || '1'));
 
   const updateParams = (updates: Record<string, string>) => {
@@ -163,7 +163,6 @@ export default function CatalogClient({ models }: CatalogClientProps) {
               updateParams({ sort: e.target.value, page: '' })
             }
           >
-            <option value="precio">Ordenar por precio</option>
             <option value="recientes">Más recientes</option>
             <option value="marca-asc">Marca A-Z</option>
             <option value="marca-desc">Marca Z-A</option>

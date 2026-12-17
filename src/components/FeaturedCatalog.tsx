@@ -22,7 +22,7 @@ export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
           </p>
         </div>
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-          <FilterableCatalog models={models} showPrice={false} />
+          <FilterableCatalog models={models} />
         </div>
       </div>
     </section>

@@ -18,7 +18,7 @@ export default function RelatedModels({ models }: RelatedModelsProps) {
         <p className="text-gray-600 mb-8">De la misma marca o de un segmento parecido.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {models.map((model) => (
-            <ModelCard key={model.id} model={model} showPrice={false} />
+            <ModelCard key={model.id} model={model} />
           ))}
         </div>
       </div>

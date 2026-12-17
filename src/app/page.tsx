@@ -8,6 +8,7 @@ import FAQ from '@/components/FAQ';
 import BlogTeaser from '@/components/BlogTeaser';
 import { getPosts } from '@/lib/blog';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
+import { toSearchChoices } from '@/lib/listing-card';
 import { getAllModels, getTotalBrandCount, getTotalModelCount } from '@/lib/models';
 import { absoluteUrl } from '@/lib/site';
 
@@ -33,7 +34,7 @@ export default function HomePage() {
   return (
     <SiteShell>
       <Hero />
-      <SearchBlock models={models} />
+      <SearchBlock choices={toSearchChoices(models)} />
       <FeaturedCatalog models={models} />
       <CalculatorTeaser />
       <BlogTeaser posts={getPosts()} />

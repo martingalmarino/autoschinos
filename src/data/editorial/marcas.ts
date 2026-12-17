@@ -1,12 +1,12 @@
 import type { ContentSection } from '@/lib/content-blocks';
 import { brandSlug, getModelsByBrand } from '@/lib/models';
 
-export const MARCAS_TITLE = 'Marcas de autos chinos en Argentina: lista y logos';
+export const MARCAS_TITLE = 'Marcas de autos chinos en Argentina: modelos y representantes';
 
 export const MARCAS_DESCRIPTION =
-  'Marcas de autos chinos en Argentina: qué modelos vende cada una, a qué grupo pertenece y quién la representa. SUV, pick-ups, eléctricos e híbridos.';
+  'Qué modelos vende cada marca china en Argentina, quién la representa y a qué grupo pertenece. SUV, pick-ups, utilitarios, híbridos y eléctricos.';
 
-export const MARCAS_H1 = 'Marcas de autos chinos en Argentina: lista, logos y modelos';
+export const MARCAS_H1 = MARCAS_TITLE;
 
 const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'BAIC', grupo: 'Adachi Motors S.A. (BAIC Argentina)' },
@@ -33,11 +33,7 @@ const GRUPOS: { brand: string; grupo: string }[] = [
 
 export function marcasIntroParagraphs(): string[] {
   return [
-    'Las marcas chinas ya representan uno de cada diez 0 km que se patentan en Argentina: entre enero y octubre de 2026 sumaron 45.360 autos y utilitarios livianos, el 10,1 % del mercado, según datos de ACARA recogidos por [AutodataAR](https://www.autodataar.com/nota/autos-chinos-en-argentina). En noviembre de 2026, BYD fue la marca china con más patentamientos (1.245 unidades), seguida por Chery (615) y BAIC (449).',
-    'Varios grupos reúnen más de una marca. [GWM (Great Wall Motors)](https://gwm.com.ar/modelos) comercializa los SUV de [Haval](/marcas/haval), los eléctricos de [ORA](/marcas/ora), las pick-ups Poer de [Great Wall](/marcas/great-wall) y el Tank 300. Omoda y Jaecoo dependen de una misma empresa, Chery Omoda&Jaecoo Argentina S.A.U., según los [legales de OMODA & JAECOO Argentina](https://www.omodajaecoo.com.ar/legal/legales); la gama de [Omoda](/marcas/omoda) incluye el O5, el E5 y el O7.',
-    'El Grupo Antelo representa a [Changan](https://changan.com.ar/acerca-de) en Argentina y es importador y distribuidor exclusivo de [Soueast](https://autoblog.com.ar/lanzamiento-soueast-s06-2026/), que volvió al país con el S06. [Deepal, la marca de nuevas energías de Changan](https://deepal.com.ar/acerca-de), vende el SUV S05. En noviembre de 2026, Renault Group y Geely anunciaron que Renault Argentina será el distribuidor oficial de los vehículos de nuevas energías de [Geely](/blog/renault-geely-distribuidor-oficial-argentina).',
-    'Otras marcas llegan de la mano de importadores locales: [BAIC, a través de Adachi Motors S.A.](https://baic.com.ar/); [Foton, representada por Grupo Corven](https://foton.com.ar/); [Jetour, importada por Lifcar S.A.](https://jetour.com.ar/legales-modelos/), y [Kaiyi](/marcas/kaiyi), que se expande a través del [Grupo Empresario Prieto](https://www.kaiyiauto.com.ar/).',
-    'La oferta va de los SUV compactos y medianos a los sedanes, las pick-ups, los utilitarios y los camiones livianos, con versiones nafteras, diésel, híbridas, híbridas enchufables y 100 % eléctricas.',
+    'Las marcas chinas representan uno de cada diez 0 km que se patentan en Argentina: entre enero y octubre de 2026 fueron el 10,1 % del mercado de autos y utilitarios livianos, según datos de ACARA recogidos por [AutodataAR](https://www.autodataar.com/nota/autos-chinos-en-argentina). La oferta incluye SUV, sedanes, pick-ups, utilitarios y camiones, con versiones nafteras, diésel, híbridas y 100 % eléctricas de marcas como [BYD](/marcas/byd), [BAIC](/marcas/baic), [Geely](/marcas/geely) y [ORA](/marcas/ora). Los [precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026) permiten comparar versiones antes de comprar.',
   ];
 }
 
@@ -66,7 +62,7 @@ export function marcasSections(): ContentSection[] {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Jaecoo comparte empresa y red con [Omoda](/marcas/omoda). El sitio de la filial no lista un modelo Jaecoo, así que este catálogo no le abre una página. Para comparar los modelos con ficha, entrá al [catálogo de autos chinos](/catalogo).',
+          text: 'Jaecoo comparte empresa y red con [Omoda](/marcas/omoda). El sitio de la filial no publica un modelo Jaecoo, así que este catálogo no le abre una página. Para comparar los modelos con ficha, entrá al [catálogo de autos chinos](/catalogo).',
         },
       ],
     },

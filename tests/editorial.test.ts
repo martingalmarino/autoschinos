@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -12,7 +14,13 @@ import ContentSections from '../src/components/ContentSections';
 import ModelDetail from '../src/components/ModelDetail';
 import { brandEditorial } from '../src/data/editorial/brands';
 import { homeDescription, HOME_TITLE } from '../src/data/editorial/home';
-import { marcasIntroParagraphs, marcasSections } from '../src/data/editorial/marcas';
+import {
+  MARCAS_DESCRIPTION,
+  MARCAS_H1,
+  MARCAS_TITLE,
+  marcasIntroParagraphs,
+  marcasSections,
+} from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getPosts } from '../src/lib/blog';
 import { linkifyParagraph } from '../src/lib/blog-links';
@@ -20,7 +28,7 @@ import { brandPath, modelPath } from '../src/lib/catalog';
 import { contentStrings } from '../src/lib/content-blocks';
 import { getBrandDescription } from '../src/lib/brand-info';
 import { getAllModels, getBrandNames, getModelBySlugs, getTotalBrandCount } from '../src/lib/models';
-import { pageTitle } from '../src/lib/site';
+import { pageTitle, SITE_NAME } from '../src/lib/site';
 import { getSheet } from '../src/data/technical';
 import { publicProfile } from '../src/lib/technical/editorial';
 
@@ -124,11 +132,22 @@ describe('textos de fichas, marcas y home', () => {
     const havalText = contentStrings(brandEditorial.haval.sections ?? []).join('\n');
     const introText = marcasIntroParagraphs().join('\n');
     const marcasSectionsText = contentStrings(marcasSections()).join('\n');
-    assert.match(introText, /45\.360/);
-    assert.match(introText, /\/marcas\/kaiyi/);
-    assert.doesNotMatch(introText, /19 marcas|20 marcas|78 modelos|82 modelos|\/blog\/precios-autos-chinos|\/marcas\/jaecoo/);
+    assert.equal(marcasIntroParagraphs().length, 1);
+    assert.match(introText, /10,1 %/);
+    assert.match(introText, /\[AutodataAR\]\(https:\/\/www\.autodataar\.com\/nota\/autos-chinos-en-argentina\)/);
+    assert.match(introText, /\[BYD\]\(\/marcas\/byd\)/);
+    assert.match(introText, /\[BAIC\]\(\/marcas\/baic\)/);
+    assert.match(introText, /\[Geely\]\(\/marcas\/geely\)/);
+    assert.match(introText, /\[ORA\]\(\/marcas\/ora\)/);
+    assert.match(
+      introText,
+      /\[precios de autos chinos de diciembre de 2026\]\(\/blog\/precios-autos-chinos-argentina-diciembre-2026\)/
+    );
+    assert.doesNotMatch(introText, /45\.360|1\.245|\/marcas\/kaiyi|\/marcas\/jaecoo|\/marcas\/deepal|\/guias\//);
+    assert.doesNotMatch(introText, /19 marcas|20 marcas|78 modelos|82 modelos/);
+    assert.doesNotMatch(introText, /Notas para|TODO|FIXME|borrador|pendiente/i);
     assert.doesNotMatch(havalText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
-    assert.doesNotMatch(introText, /US\$|\bUSD\b/);
+    assert.doesNotMatch(introText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.doesNotMatch(marcasSectionsText, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(havalText, /\/marcas\/haval\/jolion/);
     assert.equal(getBrandDescription('haval', 'Haval').includes('US$'), false);
@@ -157,11 +176,39 @@ describe('textos de fichas, marcas y home', () => {
     const chery = await brandMetadata({ params: Promise.resolve({ brand: 'chery' }) });
     assert.equal(chery.title, 'Chery Argentina: Modelos, Precios y Ficha Técnica');
 
-    assert.equal(marcasMetadata.title, 'Marcas de autos chinos en Argentina: lista y logos');
+    assert.equal(MARCAS_H1, 'Marcas de autos chinos en Argentina: modelos y representantes');
+    assert.equal(MARCAS_TITLE, MARCAS_H1);
+    assert.equal(marcasMetadata.title, MARCAS_TITLE);
+    assert.equal(typeof marcasMetadata.title, 'string');
+    assert.equal(String(marcasMetadata.title).includes('|'), false);
+    const renderedTitle = pageTitle(MARCAS_TITLE);
+    assert.equal(
+      renderedTitle,
+      'Marcas de autos chinos en Argentina: modelos y representantes | autoschinos.ar'
+    );
+    const layoutSource = fs.readFileSync(path.join(__dirname, '../src/app/layout.tsx'), 'utf8');
+    const titleTemplate = layoutSource.match(/template:\s*`([^`]+)`/)?.[1] ?? '';
+    assert.equal(titleTemplate, `%s | \${SITE_NAME}`);
+    assert.equal(`%s | ${SITE_NAME}`.replace('%s', String(marcasMetadata.title)), renderedTitle);
+    assert.equal(marcasMetadata.openGraph?.title, renderedTitle);
+    assert.equal(marcasMetadata.twitter?.title, renderedTitle);
+    assert.equal(marcasMetadata.description, MARCAS_DESCRIPTION);
     assert.equal(
       marcasMetadata.description,
-      'Marcas de autos chinos en Argentina: qué modelos vende cada una, a qué grupo pertenece y quién la representa. SUV, pick-ups, eléctricos e híbridos.'
+      'Qué modelos vende cada marca china en Argentina, quién la representa y a qué grupo pertenece. SUV, pick-ups, utilitarios, híbridos y eléctricos.'
     );
+    assert.equal(marcasMetadata.openGraph?.description, MARCAS_DESCRIPTION);
+    assert.equal(marcasMetadata.twitter?.description, MARCAS_DESCRIPTION);
+    const metaBlob = [
+      MARCAS_H1,
+      String(marcasMetadata.title),
+      String(marcasMetadata.description),
+      String(marcasMetadata.openGraph?.title),
+      String(marcasMetadata.openGraph?.description),
+      String(marcasMetadata.twitter?.title),
+      String(marcasMetadata.twitter?.description),
+    ].join('\n');
+    assert.doesNotMatch(metaBlob, /\blogos\b|\blista\b/i);
   });
 
   it('actualiza title y description de la home', () => {

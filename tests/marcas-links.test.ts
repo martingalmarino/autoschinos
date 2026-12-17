@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import fs from 'node:fs';
+import path from 'node:path';
 import ContentSections, { LinkedText } from '../src/components/ContentSections';
-import { marcasIntroParagraphs, marcasSections } from '../src/data/editorial/marcas';
+import { MARCAS_H1, marcasIntroParagraphs, marcasSections } from '../src/data/editorial/marcas';
 import { linkifyParagraph } from '../src/lib/blog-links';
 import { contentStrings } from '../src/lib/content-blocks';
 import { getAllModels, getBrands, modelPath } from '../src/lib/models';
@@ -58,6 +60,12 @@ describe('/marcas', () => {
     assert.ok(hrefs.includes('/marcas/omoda'));
     assert.ok(hrefs.includes('/marcas/kaiyi'));
     assert.equal(hrefs.includes('/marcas/jaecoo'), false);
+    assert.equal(hrefs.includes('/marcas/byd'), true);
+    assert.equal(hrefs.includes('/marcas/baic'), true);
+    assert.equal(hrefs.includes('/marcas/geely'), true);
+    assert.equal(hrefs.includes('/marcas/ora'), true);
+    assert.equal(hrefs.includes('/blog/precios-autos-chinos-argentina-diciembre-2026'), true);
+    assert.equal(hrefs.includes('/marcas/deepal'), false);
 
     for (const href of hrefs) {
       assert.equal(noindex.has(href), false, href);
@@ -69,5 +77,63 @@ describe('/marcas', () => {
         assert.equal(noindex.has(href), false, href);
       }
     }
+  });
+
+  it('el texto visible no dice lista ni logos, y no publica precios ni conteos fijos', () => {
+    const pageSource = fs.readFileSync(path.join(__dirname, '../src/app/marcas/page.tsx'), 'utf8');
+    assert.match(pageSource, /<h1[^>]*>\s*\{MARCAS_H1\}/);
+    assert.match(pageSource, /name: 'Marcas', href: '\/marcas'/);
+    assert.doesNotMatch(pageSource, /\blogos\b|\blista\b/i);
+
+    const html = renderToStaticMarkup(
+      createElement(
+        'div',
+        null,
+        createElement('h1', null, MARCAS_H1),
+        marcasIntroParagraphs().map((paragraph) =>
+          createElement('p', { key: paragraph }, createElement(LinkedText, { text: paragraph }))
+        ),
+        createElement(ContentSections, { sections: marcasSections() })
+      )
+    );
+    assert.match(html, new RegExp(`>${MARCAS_H1}<`));
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+
+    const visible = html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    assert.match(visible, new RegExp(MARCAS_H1));
+    assert.doesNotMatch(visible, /\blogos\b/i);
+    assert.doesNotMatch(visible, /\blista\b/i);
+
+    assert.doesNotMatch(html, /US\$|\bUSD\b|U\$S|preciosPublicos|precioOrden|\$\d/);
+    assert.doesNotMatch(html, /45\.360|1\.245/);
+    assert.doesNotMatch(html, /Notas para Desarrollo|TODO|FIXME/);
+    assert.doesNotMatch(html, /application\/ld\+json[^>]*>[^<]*(logos|lista)/i);
+
+    const introHtml = renderToStaticMarkup(
+      createElement(LinkedText, { text: marcasIntroParagraphs()[0] })
+    );
+    assert.match(introHtml, />AutodataAR</);
+    assert.match(introHtml, /rel="noopener noreferrer nofollow"/);
+    assert.match(introHtml, /href="https:\/\/www\.autodataar\.com\/nota\/autos-chinos-en-argentina"/);
+    for (const href of [
+      '/marcas/byd',
+      '/marcas/baic',
+      '/marcas/geely',
+      '/marcas/ora',
+      '/blog/precios-autos-chinos-argentina-diciembre-2026',
+    ]) {
+      const anchor = introHtml.match(new RegExp(`<a[^>]*href="${href}"[^>]*>`))?.[0];
+      assert.ok(anchor, href);
+      assert.equal(anchor.includes('nofollow'), false, href);
+    }
+    assert.match(introHtml, />BYD</);
+    assert.match(introHtml, />BAIC</);
+    assert.match(introHtml, />Geely</);
+    assert.match(introHtml, />ORA</);
+    assert.match(introHtml, />precios de autos chinos de diciembre de 2026</);
+    assert.equal((introHtml.match(/<p\b/g) || []).length, 0);
   });
 });

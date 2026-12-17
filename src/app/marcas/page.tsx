@@ -13,7 +13,7 @@ import {
   getTotalBrandCount,
   getTotalModelCount,
 } from '@/lib/models';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, pageTitle } from '@/lib/site';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -21,9 +21,13 @@ export const metadata: Metadata = {
   description: MARCAS_DESCRIPTION,
   alternates: { canonical: absoluteUrl('/marcas') },
   openGraph: {
-    title: `${MARCAS_TITLE} | autoschinos.ar`,
+    title: pageTitle(MARCAS_TITLE),
     description: MARCAS_DESCRIPTION,
     url: absoluteUrl('/marcas'),
+  },
+  twitter: {
+    title: pageTitle(MARCAS_TITLE),
+    description: MARCAS_DESCRIPTION,
   },
 };
 

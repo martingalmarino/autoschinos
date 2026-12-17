@@ -27,6 +27,10 @@ const NUEVAS = [
   ['omoda', 'o5', '/images/models/omoda/omoda-o5-2026.jpg'],
   ['omoda', 'e5', '/images/models/omoda/omoda-e5-2026.jpg'],
   ['omoda', 'o7', '/images/models/omoda/omoda-o7-2026.jpg'],
+  ['kaiyi', 'x3', '/images/models/kaiyi/kaiyi-x3-2026.jpg'],
+  ['kaiyi', 'x3-pro', '/images/models/kaiyi/kaiyi-x3-pro-2026.jpg'],
+  ['kaiyi', 'x7-pro', '/images/models/kaiyi/kaiyi-x7-pro-2026.jpg'],
+  ['kaiyi', 'x7-hybrid', '/images/models/kaiyi/kaiyi-x7-hybrid-2026.jpg'],
 ] as const;
 
 function escapeHtml(value: string): string {
@@ -74,7 +78,7 @@ describe('imágenes publicadas', () => {
       assertResolvableImage(logo, brand.slug);
     }
 
-    for (const slug of ['jetour', 'soueast', 'omoda']) {
+    for (const slug of ['jetour', 'soueast', 'omoda', 'kaiyi']) {
       const logo = `/images/brands/logos/${slug}-logo.png`;
       assert.equal(getBrandLogo(slug), logo);
       assert.equal(existsSync(localFile(logo)), true, logo);
@@ -93,8 +97,8 @@ describe('imágenes publicadas', () => {
     }
   });
 
-  it('las 12 fichas nuevas muestran la foto oficial, con alt y crédito', () => {
-    assert.equal(NUEVAS.length, 12);
+  it('las fichas nuevas muestran la foto oficial, con alt y crédito', () => {
+    assert.equal(NUEVAS.length, 16);
     for (const [brand, slug, src] of NUEVAS) {
       const model = getModelBySlugs(brand, slug);
       assert.ok(model, `${brand}/${slug}`);

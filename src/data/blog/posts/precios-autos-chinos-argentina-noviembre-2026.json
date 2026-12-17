@@ -5,6 +5,14 @@
   "description": "Relevamiento de los precios públicos sugeridos que las marcas chinas publican en sus sitios oficiales en Argentina, consultados el 16 de noviembre de 2026.",
   "category": "Precios",
   "series": "precios-mensuales",
+  "relatedModels": [
+    "chery-tiggo-4-pro-2025",
+    "haval-h6-2025",
+    "haval-jolion-pro-hev-2025",
+    "greatwall-poer-elite-2025",
+    "jac-s2-2025",
+    "mg-3-2025"
+  ],
   "image": {
     "src": "/blog/precios-autos-chinos-argentina-noviembre-2026/portada.webp",
     "alt": "Haval H6 beige, de tres cuartos delanteros, sobre un paseo junto a un puente",

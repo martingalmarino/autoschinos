@@ -11,8 +11,9 @@ import path from 'node:path';
  * image { src, alt, credit, width, height },
  * sources[{ title, url? }],
  * sections[{ heading, paragraphs[]?, blocks[]? }].
- * Un bloque es paragraph, subheading, list o table.
+ * Un bloque es paragraph, subheading, list, table, keyfacts, callout o models.
  * paragraphs sigue siendo válido. Una sección nueva puede usar solo blocks.
+ * author, series (precios-mensuales | radar | balance-anual) y updated son opcionales.
  * image.src es local, bajo /public/blog/{slug}/, y el archivo tiene que existir.
  * El nombre del archivo tiene que coincidir con el slug.
  */
@@ -49,7 +50,45 @@ export interface BlogTableBlock {
   note?: string;
 }
 
-export type BlogBlock = BlogParagraphBlock | BlogSubheadingBlock | BlogListBlock | BlogTableBlock;
+export interface BlogKeyFact {
+  label: string;
+  value: string;
+}
+
+export interface BlogKeyFactsBlock {
+  type: 'keyfacts';
+  title?: string;
+  items: BlogKeyFact[];
+}
+
+export interface BlogCalloutBlock {
+  type: 'callout';
+  title?: string;
+  text: string;
+}
+
+export interface BlogModelRef {
+  brand: string;
+  model: string;
+}
+
+export interface BlogModelsBlock {
+  type: 'models';
+  title?: string;
+  items: BlogModelRef[];
+}
+
+export type BlogBlock =
+  | BlogParagraphBlock
+  | BlogSubheadingBlock
+  | BlogListBlock
+  | BlogTableBlock
+  | BlogKeyFactsBlock
+  | BlogCalloutBlock
+  | BlogModelsBlock;
+
+export const BLOG_SERIES = [MONTHLY_PRICES_SERIES, 'radar', 'balance-anual'] as const;
+export type BlogSeries = (typeof BLOG_SERIES)[number];
 
 export interface BlogSection {
   heading: string;
@@ -65,6 +104,10 @@ export interface BlogImage {
   height: number;
 }
 
+export const DEFAULT_AUTHOR = 'Redacción Autoschinos';
+export const AUTHOR_ORG = 'Autoschinos';
+export const MIN_COVER_WIDTH = 1200;
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -73,10 +116,12 @@ export interface BlogPost {
   updated?: string;
   description: string;
   category: string;
-  series?: string;
   image: BlogImage;
   sources: BlogSource[];
   sections: BlogSection[];
+  author?: string;
+  series?: BlogSeries;
+  relatedModels?: string[];
 }
 
 /** Mediodía en Argentina, para que el día calendario no cambie al pasar a UTC. */
@@ -130,11 +175,15 @@ function parseImage(raw: unknown, file: string, slug: string): BlogImage {
   ) {
     throw new Error(`${file}: image.src tiene que estar en ${folder}`);
   }
+  const width = requiredPositiveInt(raw.width, 'image.width', file);
+  if (width < MIN_COVER_WIDTH) {
+    throw new Error(`${file}: image.width tiene que ser de al menos ${MIN_COVER_WIDTH} px`);
+  }
   return {
     src,
     alt: requiredString(raw.alt, 'image.alt', file),
     credit: requiredString(raw.credit, 'image.credit', file),
-    width: requiredPositiveInt(raw.width, 'image.width', file),
+    width,
     height: requiredPositiveInt(raw.height, 'image.height', file),
   };
 }
@@ -159,6 +208,64 @@ function parseStringList(value: unknown, file: string, field: string): string[] 
     throw new Error(`${file}: ${field} vacío`);
   }
   return value.map((item, index) => requiredString(item, `${field}[${index}]`, file));
+}
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function optionalString(value: unknown, field: string, file: string): string | undefined {
+  if (value == null) return undefined;
+  return requiredString(value, field, file);
+}
+
+function parseKeyFacts(raw: Record<string, unknown>, file: string, where: string): BlogKeyFactsBlock {
+  if (!Array.isArray(raw.items) || raw.items.length === 0) {
+    throw new Error(`${file}: ${where}.items vacío`);
+  }
+  const items = raw.items.map((item, index) => {
+    if (!isRecord(item)) throw new Error(`${file}: ${where}.items[${index}] inválido`);
+    return {
+      label: requiredString(item.label, `${where}.items[${index}].label`, file),
+      value: requiredString(item.value, `${where}.items[${index}].value`, file),
+    };
+  });
+  return {
+    type: 'keyfacts',
+    title: optionalString(raw.title, `${where}.title`, file),
+    items,
+  };
+}
+
+function parseModels(raw: Record<string, unknown>, file: string, where: string): BlogModelsBlock {
+  if (!Array.isArray(raw.items) || raw.items.length === 0) {
+    throw new Error(`${file}: ${where}.items vacío`);
+  }
+  const items = raw.items.map((item, index) => {
+    if (!isRecord(item)) throw new Error(`${file}: ${where}.items[${index}] inválido`);
+    const brand = requiredString(item.brand, `${where}.items[${index}].brand`, file);
+    const model = requiredString(item.model, `${where}.items[${index}].model`, file);
+    if (!SLUG.test(brand) || !SLUG.test(model)) {
+      throw new Error(`${file}: ${where}.items[${index}] tiene que usar el slug de la ficha`);
+    }
+    return { brand, model };
+  });
+  return {
+    type: 'models',
+    title: optionalString(raw.title, `${where}.title`, file),
+    items,
+  };
+}
+
+function parseRelatedModels(raw: unknown, file: string): string[] | undefined {
+  if (raw == null) return undefined;
+  if (!Array.isArray(raw)) throw new Error(`${file}: relatedModels inválido`);
+  const seen = new Set<string>();
+  return raw.map((item, index) => {
+    const id = requiredString(item, `relatedModels[${index}]`, file);
+    if (!SLUG.test(id)) throw new Error(`${file}: relatedModels[${index}] inválido`);
+    if (seen.has(id)) throw new Error(`${file}: relatedModels[${index}] repetido`);
+    seen.add(id);
+    return id;
+  });
 }
 
 function parseBlock(raw: unknown, file: string, where: string): BlogBlock {
@@ -191,6 +298,15 @@ function parseBlock(raw: unknown, file: string, where: string): BlogBlock {
       note: raw.note == null ? undefined : requiredString(raw.note, `${where}.note`, file),
     };
   }
+  if (type === 'keyfacts') return parseKeyFacts(raw, file, where);
+  if (type === 'callout') {
+    return {
+      type,
+      title: optionalString(raw.title, `${where}.title`, file),
+      text: requiredString(raw.text, `${where}.text`, file),
+    };
+  }
+  if (type === 'models') return parseModels(raw, file, where);
   throw new Error(`${file}: ${where}.type inválido`);
 }
 
@@ -230,6 +346,13 @@ export function parsePost(raw: unknown, file: string): BlogPost {
   if (updated && updated < date) {
     throw new Error(`${file}: updated no puede ser anterior a date`);
   }
+  const author = optionalString(raw.author, 'author', file);
+  const seriesValue = optionalString(raw.series, 'series', file);
+  if (seriesValue && !BLOG_SERIES.includes(seriesValue as BlogSeries)) {
+    throw new Error(`${file}: series inválida`);
+  }
+  const series = seriesValue as BlogSeries | undefined;
+  const relatedModels = parseRelatedModels(raw.relatedModels, file);
 
   if (!Array.isArray(raw.sources)) throw new Error(`${file}: falta sources`);
   const sources = raw.sources.map((source, index) => {
@@ -245,14 +368,6 @@ export function parsePost(raw: unknown, file: string): BlogPost {
   }
   const sections = raw.sections.map((section, index) => parseSection(section, file, index));
 
-  let series: string | undefined;
-  if (raw.series != null) {
-    series = requiredString(raw.series, 'series', file);
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(series)) {
-      throw new Error(`${file}: series inválida`);
-    }
-  }
-
   return {
     slug,
     title: requiredString(raw.title, 'title', file),
@@ -260,10 +375,12 @@ export function parsePost(raw: unknown, file: string): BlogPost {
     updated,
     description: requiredString(raw.description, 'description', file),
     category: requiredString(raw.category, 'category', file),
-    series,
     image: parseImage(raw.image, file, slug),
     sources,
     sections,
+    author,
+    series,
+    relatedModels,
   };
 }
 

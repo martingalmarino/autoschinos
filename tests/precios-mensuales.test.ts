@@ -12,6 +12,7 @@ import {
   parsePost,
   postModifiedDate,
   type BlogPost,
+  type BlogSeries,
 } from '../src/lib/blog';
 import { getAllModels } from '../src/lib/models';
 
@@ -22,7 +23,7 @@ const SINGLE_MODEL_SLUGS = [
   'byd-ti7-argentina-precio-oficial',
 ];
 
-function draft(partial: Pick<BlogPost, 'slug' | 'date' | 'category'> & { series?: string }): BlogPost {
+function draft(partial: Pick<BlogPost, 'slug' | 'date' | 'category'> & { series?: BlogSeries }): BlogPost {
   return {
     title: partial.slug,
     description: 'Resumen.',

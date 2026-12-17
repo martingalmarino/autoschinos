@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import ContentSections from '@/components/ContentSections';
 import JsonLd from '@/components/JsonLd';
+import ModelNotes from '@/components/ModelNotes';
 import MonthlyPricesLink from '@/components/MonthlyPricesLink';
 import RelatedModels from '@/components/RelatedModels';
 import TechnicalSheet from '@/components/TechnicalSheet';
@@ -11,7 +12,6 @@ import { latestMonthlyPricesPost, getPosts } from '@/lib/blog';
 import { displayName, startsWithBrand } from '@/lib/display-name';
 import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
-import { notesForModel } from '@/lib/model-links';
 import { brandSlug, getAllModels, modelPath, type CarModel } from '@/lib/models';
 import { relatedModels } from '@/lib/related-models';
 import { priceIntro, publicProfile } from '@/lib/technical/editorial';
@@ -31,7 +31,6 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   const versions = versionRows(model, sheet);
   const showMotor = versions.some((row) => row.motor);
   const posts = getPosts();
-  const notes = notesForModel(model, posts);
   const faqs = modelFaqs(model, sheet);
   const monthly = latestMonthlyPricesPost(posts);
   const intro = priceIntro(profile.precios);
@@ -178,27 +177,9 @@ export default function ModelDetail({ model }: ModelDetailProps) {
       )}
 
       <ContentSections sections={modelEditorial[model.id]?.sections ?? []} />
+      <ModelNotes model={model} />
 
       <RelatedModels current={model} models={related} />
-
-      {notes.length > 0 && (
-        <section className="py-16 bg-white" aria-labelledby="notas-modelo">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 id="notas-modelo" className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
-              Notas sobre el {displayName(model.brand, model.nombre)}
-            </h2>
-            <ul className="space-y-3">
-              {notes.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="text-primary-600 underline font-medium">
-                    {post.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       {faqs.length > 0 && (
         <section className="py-16 bg-gray-50" aria-labelledby="preguntas-ficha">

@@ -1,0 +1,347 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import sitemap from '../src/app/sitemap';
+import robots from '../src/app/robots';
+import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
+import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex';
+import { getPostBySlug, getPosts, parsePost } from '../src/lib/blog';
+import { brandSlug, modelPath, modelSlug } from '../src/lib/catalog';
+import { getModelBySlugs } from '../src/lib/models';
+import { categoryIsIndexable, priceAnchor, priceMonthLinks } from '../src/lib/blog-seo';
+import { crumbSchema } from '../src/lib/blog-proposal';
+import {
+  articleCrumbs,
+  blogPath,
+  loadIndex,
+  modelsInPost,
+  postsAboutModel,
+  presentArticle,
+  proposalArticleSchema,
+  proposalIndexMetadata,
+  proposalPostMetadata,
+} from '../src/lib/blog-proposal';
+const base = {
+  slug: 'nota',
+  title: 'Nota',
+  date: '2026-11-16',
+  description: 'Resumen.',
+  category: 'Novedades',
+  image: {
+    src: '/blog/nota/portada.webp',
+    alt: 'Auto de frente',
+    credit: 'Imagen: Marca',
+    width: 1600,
+    height: 900,
+  },
+  sources: [],
+  sections: [{ heading: 'Apartado', paragraphs: ['Párrafo.'] }],
+};
+
+function renderArticle(slug: string) {
+  const post = getPostBySlug(slug);
+  assert.ok(post);
+  const path = blogPath({ slug });
+  return renderToStaticMarkup(createElement(ProposalArticleBody, { view: presentArticle(post), path }));
+}
+
+describe('propuesta de blog', () => {
+  it('acepta los bloques nuevos y deja las notas publicadas como están', () => {
+    const post = parsePost(
+      {
+        ...base,
+        author: 'Redacción de autoschinos.ar',
+        series: 'radar',
+        updated: '2026-11-20',
+        sections: [
+          {
+            heading: 'Apartado',
+            blocks: [
+              {
+                type: 'keyfacts',
+                title: 'Datos clave',
+                items: [{ label: 'Fecha', value: '16 de noviembre de 2026' }],
+              },
+              { type: 'callout', title: 'Vigencia', text: 'El acuerdo sigue vigente.' },
+              { type: 'models', items: [{ brand: 'baic', model: 'x55-ii' }] },
+              {
+                type: 'table',
+                headers: ['Modelo', 'Precio (US$)'],
+                rows: [['X55 II', '34.500']],
+              },
+            ],
+          },
+        ],
+      },
+      'nota.json'
+    );
+    assert.equal(post.series, 'radar');
+    assert.equal(post.author, 'Redacción de autoschinos.ar');
+    assert.equal(post.updated, '2026-11-20');
+    assert.equal(post.sections[0].blocks[0].type, 'keyfacts');
+    assert.equal(post.relatedModels, undefined);
+    const withModels = parsePost({ ...base, relatedModels: ['haval-h6-2025', 'chery-tiggo-4-pro-2025'] }, 'nota.json');
+    assert.deepEqual(withModels.relatedModels, ['haval-h6-2025', 'chery-tiggo-4-pro-2025']);
+    assert.throws(() => parsePost({ ...base, series: 'semanal' }, 'nota.json'), /series inválida/);
+    assert.throws(() => parsePost({ ...base, relatedModels: ['Haval H6'] }, 'nota.json'), /relatedModels/);
+    assert.throws(
+      () => parsePost({ ...base, image: { ...base.image, width: 800 } }, 'nota.json'),
+      /1200/
+    );
+    assert.throws(
+      () =>
+        parsePost(
+          {
+            ...base,
+            sections: [{ heading: 'Apartado', blocks: [{ type: 'models', items: [{ brand: 'BAIC', model: 'X55' }] }] }],
+          },
+          'nota.json'
+        ),
+      /slug de la ficha/
+    );
+
+    for (const published of getPosts()) {
+      if (published.slug === 'precios-autos-chinos-argentina-noviembre-2026') {
+        assert.equal(published.series, 'precios-mensuales');
+        assert.equal(published.relatedModels?.length, 6);
+      } else if (published.slug === 'precios-autos-chinos-argentina-diciembre-2026') {
+        assert.equal(published.series, 'precios-mensuales');
+      } else {
+        assert.equal(published.series, undefined);
+      }
+      for (const section of published.sections) {
+        for (const block of section.blocks) {
+          assert.equal(['paragraph', 'subheading', 'list', 'table'].includes(block.type), true);
+        }
+      }
+    }
+  });
+
+  it('indexa el blog, pagina a sí mismo y deja noindex las categorías chicas', () => {
+    const urls = sitemap().map((item) => item.url);
+    assert.equal(urls.some((url) => url.includes('propuesta-blog')), false);
+    assert.equal(urls.filter((url) => url.endsWith('/blog')).length, 1);
+    assert.equal(urls.filter((url) => url.endsWith('/blog/page/2')).length, 1);
+    assert.equal(urls.filter((url) => url.endsWith('/blog/categoria/precios')).length, 1);
+    assert.equal(urls.some((url) => url.includes('/blog/categoria/novedades')), false);
+
+    const rules = robots().rules;
+    const rule = Array.isArray(rules) ? rules[0] : rules;
+    assert.equal(rule.allow, '/');
+    assert.equal(rule.disallow, undefined);
+
+    const index = proposalIndexMetadata();
+    const category = proposalIndexMetadata('precios');
+    const thin = proposalIndexMetadata('novedades');
+    const article = proposalPostMetadata('renault-geely-distribuidor-oficial-argentina');
+    assert.deepEqual(index.robots, { index: true, follow: true });
+    assert.deepEqual(index.title, {
+      absolute: 'Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades',
+    });
+    assert.equal(
+      index.description,
+      'Lanzamientos, precios y novedades de las marcas que se venden en el país.'
+    );
+    assert.doesNotMatch(String(index.description), /semana|lunes|viernes/i);
+    assert.equal(
+      index.alternates && 'canonical' in index.alternates ? index.alternates.canonical : '',
+      'https://www.autoschinos.ar/blog'
+    );
+    const page = proposalIndexMetadata(undefined, '2');
+    assert.equal(
+      page.alternates && 'canonical' in page.alternates ? page.alternates.canonical : '',
+      'https://www.autoschinos.ar/blog/page/2'
+    );
+    assert.deepEqual(category.robots, { index: true, follow: true });
+    assert.deepEqual(thin.robots, { index: false, follow: true });
+    assert.deepEqual(category.title, { absolute: 'Precios: notas de autos chinos en Argentina' });
+    assert.equal(article.robots, undefined);
+    assert.equal(article.title, 'Renault y Geely anuncian un acuerdo de distribución de vehículos de nuevas energías en Argentina');
+    assert.equal(categoryIsIndexable(3), true);
+    assert.equal(categoryIsIndexable(2), false);
+  });
+
+  it('arma el índice con destacado, filtros y página 2', () => {
+    const home = loadIndex();
+    assert.ok(home);
+    assert.equal(home.featured?.slug, 'precios-autos-chinos-argentina-diciembre-2026');
+    assert.equal(home.cards.length, 3);
+    assert.equal(home.totalPages, 2);
+    assert.deepEqual(
+      home.facets.map((facet) => facet.slug),
+      ['novedades', 'lanzamientos', 'precios']
+    );
+
+    const page = loadIndex(undefined, '2');
+    assert.ok(page);
+    assert.equal(page.featured, undefined);
+    assert.equal(page.cards.length, 2);
+    assert.equal(page.cards[0].slug, 'kaiyi-x3-pro-argentina-precio-oficial');
+    assert.equal(page.cards[1].slug, 'baic-x55-ii-hybrid-argentina-lanzamiento-precio');
+
+    const prices = loadIndex('precios');
+    assert.ok(prices);
+    assert.equal(prices.featured?.category, 'Precios');
+    assert.equal(prices.cards.every((post) => post.category === 'Precios'), true);
+
+    const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view: home }));
+    assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
+    assert.match(html, /Lanzamientos, precios y novedades de las marcas que se venden en el país\./);
+    assert.match(html, /La lista vigente:/);
+    assert.doesNotMatch(html, /Tres notas por semana|lunes, miércoles y viernes|por semana|cada semana/i);
+    assert.match(html, /Precios de autos chinos en Argentina: lista actualizada de diciembre 2026/);
+    assert.match(html, /href="\/blog\/page\/2"/);
+    assert.match(html, /Precios del mes/);
+    assert.match(html, /Radar de novedades/);
+    assert.match(html, /Balance anual/);
+    assert.match(html, new RegExp(`href="${blogPath({ slug: home.featured!.slug })}"`));
+    assert.match(html, /alt="Logos de Renault Group y Geely/);
+    assert.match(html, /Imagen: Renault Argentina/);
+    assert.match(html, /href="\/blog\/categoria\/precios"/);
+    assert.doesNotMatch(html, /lorem ipsum/i);
+
+    const second = renderToStaticMarkup(createElement(ProposalIndexBody, { view: page }));
+    assert.match(second, /Página 2 de 2/);
+    assert.match(second, /aria-current="page"/);
+    assert.match(second, /BAIC X55 II Hybrid/);
+    assert.doesNotMatch(second, /Renault y Geely anuncian un acuerdo/);
+
+    const news = renderToStaticMarkup(createElement(ProposalIndexBody, { view: loadIndex()! }));
+    assert.doesNotMatch(news, /Lunes · Miércoles · Viernes/);
+    assert.match(news, /aria-current="page"/);
+  });
+
+  it('maqueta la nota con hero, índice, datos, tabla, fichas y schema', () => {
+    const slug = 'precios-autos-chinos-argentina-noviembre-2026';
+    const post = getPostBySlug(slug);
+    assert.ok(post);
+    const article = presentArticle(post);
+    assert.equal(article.series?.id, 'precios-mensuales');
+    assert.equal(article.leadKeyfacts?.items[0].value, '16 de noviembre de 2026');
+    assert.ok(article.sectionIds.includes('byd'));
+    assert.ok(article.railModels.length >= 6);
+
+    for (const model of article.railModels) {
+      const found = getModelBySlugs(brandSlug(model.brand), modelSlug(model.nombre));
+      assert.equal(found?.id, model.id);
+      assert.equal(modelPath(model), `/marcas/${brandSlug(model.brand)}/${modelSlug(model.nombre)}`);
+    }
+    const paths = article.railModels.map((model) => modelPath(model));
+    for (const path of ['/marcas/haval/h6', '/marcas/chery/tiggo-4-pro', '/marcas/mg/new-mg-3']) {
+      assert.equal(paths.includes(path), true, path);
+    }
+
+    const html = renderArticle(slug);
+    assert.match(html, /<h1[^>]*>Los precios de los autos chinos en la Argentina en noviembre de 2026<\/h1>/);
+    assert.match(html, /alt="Haval H6 beige, de tres cuartos delanteros, sobre un paseo junto a un puente"/);
+    assert.match(html, /Imagen: GWM Argentina/);
+    assert.match(html, /href="#byd"/);
+    assert.match(html, /data-section="keyfacts"/);
+    assert.match(html, /data-block="table"/);
+    assert.match(html, /data-label="Precio \(US\$\)"/);
+    const crumbs = articleCrumbs(post, blogPath({ slug }));
+    assert.deepEqual(
+      crumbs.map((item) => item.name),
+      ['Inicio', 'Blog', 'Precios', post.title]
+    );
+    assert.equal(crumbs[1].href, '/blog');
+    assert.equal(crumbs[3].href, blogPath({ slug }));
+    assert.match(html, /data-section="share"/);
+    assert.match(html, /Copiar enlace/);
+    assert.doesNotMatch(html, /href="\/acerca-de"/);
+    assert.match(html, /Redacción Autoschinos/);
+    assert.doesNotMatch(html, /Martín Galmarino/);
+    assert.match(html, /Una nota por mes/);
+    assert.match(html, /BlogPosting/);
+    assert.match(html, /BreadcrumbList/);
+    assert.match(html, /Modelos mencionados/);
+    assert.doesNotMatch(html, /lorem ipsum/i);
+
+    const models = html.split('data-section="models"')[1]?.split('Seguir leyendo')[0] || '';
+    assert.match(models, /href="\/marcas\/haval\/h6"/);
+    assert.match(models, /Ver ficha del Haval H6/);
+    assert.match(models, /alt="Haval H6"/);
+    assert.doesNotMatch(models, /Consultar precio/);
+    assert.doesNotMatch(models, /US\$/);
+
+    const schema = proposalArticleSchema(post, blogPath({ slug }), article.author);
+    assert.equal(schema['@type'], 'BlogPosting');
+    assert.equal(schema.datePublished, '2026-11-16T12:00:00-03:00');
+    assert.equal(schema.dateModified, '2026-11-16T12:00:00-03:00');
+    assert.equal(schema.author['@type'], 'Organization');
+    assert.equal(schema.author.name, 'Autoschinos');
+    assert.equal(schema.author.url, 'https://www.autoschinos.ar');
+    assert.equal(schema.publisher['@id'], 'https://www.autoschinos.ar/#organization');
+    assert.equal(schema.publisher.logo['@type'], 'ImageObject');
+    assert.equal(schema.image.url.startsWith('https://www.autoschinos.ar/'), true);
+    assert.equal(schema.image.width >= 1200, true);
+    assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar${blogPath({ slug })}`);
+    assert.equal(schema.articleSection, 'Precios');
+    const schemaCrumbs = crumbSchema(crumbs);
+    assert.deepEqual(
+      schemaCrumbs.itemListElement.map((item) => item.name),
+      crumbs.map((item) => item.name)
+    );
+    assert.deepEqual(
+      schemaCrumbs.itemListElement.map((item) => item.item),
+      crumbs.map((item) => `https://www.autoschinos.ar${item.href}`)
+    );
+
+    const news = renderArticle('renault-geely-distribuidor-oficial-argentina');
+    assert.match(news, /<h1[^>]*>Renault y Geely anuncian/);
+    assert.match(news, /Dos comunicados, una marca/);
+    assert.match(news, /alt="Logos de Renault Group y Geely/);
+    assert.match(news, /Imagen: Renault Argentina/);
+    assert.match(news, /href="#el-anuncio-de-renault-y-geely"/);
+    assert.equal(news.includes('data-section="models"'), false);
+    assert.equal(modelsInPost(getPostBySlug('renault-geely-distribuidor-oficial-argentina')!).length, 0);
+    assert.match(news, /https:\/\/www\.autoschinos\.ar\/blog\/renault-geely-distribuidor-oficial-argentina/);
+    assert.doesNotMatch(news, /propuesta-blog/);
+  });
+
+  it('arma la serie mensual, el ancla de precios y las notas de una ficha', () => {
+    const november = parsePost(
+      {
+        ...base,
+        slug: 'precios-noviembre',
+        series: 'precios-mensuales',
+        date: '2026-11-16',
+        image: { ...base.image, src: '/blog/precios-noviembre/portada.webp' },
+      },
+      'noviembre.json'
+    );
+    const december = parsePost(
+      {
+        ...base,
+        slug: 'precios-diciembre',
+        series: 'precios-mensuales',
+        date: '2026-12-16',
+        image: { ...base.image, src: '/blog/precios-diciembre/portada.webp' },
+      },
+      'diciembre.json'
+    );
+    const links = priceMonthLinks(december, [november, december]);
+    assert.equal(links?.previous?.slug, 'precios-noviembre');
+    assert.equal(links?.next, undefined);
+    assert.equal(priceMonthLinks(november, [november, december])?.next?.slug, 'precios-diciembre');
+    assert.equal(
+      priceAnchor(november),
+      'Precios de autos chinos en Argentina: lista actualizada de noviembre 2026'
+    );
+
+    const h6 = getModelBySlugs('haval', 'h6');
+    assert.ok(h6);
+    const notes = postsAboutModel(h6);
+    assert.equal(
+      notes.some((post) => post.slug === 'precios-autos-chinos-argentina-noviembre-2026'),
+      true
+    );
+    const song = getModelBySlugs('byd', 'song-pro-dm-i');
+    assert.ok(song);
+    assert.equal(
+      postsAboutModel(song).some((post) => post.slug === 'byd-ti7-argentina-precio-oficial'),
+      true
+    );
+  });
+});

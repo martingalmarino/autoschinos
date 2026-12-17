@@ -1,0 +1,27 @@
+import { notFound } from 'next/navigation';
+import ProposalIndex from '@/components/blog-proposal/ProposalIndex';
+import { indexRoutes, loadIndex, proposalIndexMetadata } from '@/lib/blog-proposal';
+
+interface PageProps {
+  params: Promise<{ category: string }>;
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return indexRoutes()
+    .filter((route) => route.category && !route.page)
+    .map((route) => ({ category: route.category as string }));
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { category } = await params;
+  return proposalIndexMetadata(category);
+}
+
+export default async function BlogCategoryPage({ params }: PageProps) {
+  const { category } = await params;
+  const view = loadIndex(category);
+  if (!view) notFound();
+  return <ProposalIndex view={view} />;
+}

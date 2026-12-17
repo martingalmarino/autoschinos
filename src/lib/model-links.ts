@@ -7,6 +7,11 @@ const MODEL_PATH = /^\/marcas\/[^/]+\/[^/]+$/;
 function blockTexts(block: BlogBlock): string[] {
   if (block.type === 'paragraph' || block.type === 'subheading') return [block.text];
   if (block.type === 'list') return block.items;
+  if (block.type === 'callout') return block.title ? [block.title, block.text] : [block.text];
+  if (block.type === 'keyfacts') {
+    return [block.title ?? '', ...block.items.flatMap((item) => [item.label, item.value])];
+  }
+  if (block.type === 'models') return block.title ? [block.title] : [];
   return [block.caption ?? '', ...block.headers, ...block.rows.flat(), block.note ?? ''];
 }
 

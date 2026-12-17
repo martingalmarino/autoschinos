@@ -1,10 +1,14 @@
 # Artículos del blog
 
-Un archivo por artículo, en esta carpeta:
+Un archivo por artículo:
 
 `src/data/blog/posts/{slug}.json`
 
-El nombre del archivo tiene que ser el mismo que `slug`. Sin archivos JSON, el blog queda vacío y no se publica ninguna nota.
+El nombre del archivo es el `slug`. Sin archivos, el blog queda vacío.
+
+La plantilla de `/blog`, del índice y de cada `/blog/{slug}` es Revista. La firma visible es **Redacción Autoschinos**. El schema publica el autor como `Organization` (Autoschinos, `https://www.autoschinos.ar`), no como persona.
+
+## Nota
 
 ```json
 {
@@ -12,7 +16,7 @@ El nombre del archivo tiene que ser el mismo que `slug`. Sin archivos JSON, el b
   "title": "Título del artículo",
   "date": "2026-11-16",
   "description": "Resumen corto para la tarjeta, el meta description y Open Graph.",
-  "category": "Categoría libre",
+  "category": "Novedades",
   "image": {
     "src": "/blog/solo-minusculas-y-guiones/portada.webp",
     "alt": "Descripción de la foto, en español",
@@ -32,75 +36,139 @@ El nombre del archivo tiene que ser el mismo que `slug`. Sin archivos JSON, el b
 }
 ```
 
-`date` es `YYYY-MM-DD`. `updated` es opcional, también `YYYY-MM-DD`, y solo se completa cuando el contenido de la nota cambia: esa fecha es el `dateModified` del schema y se muestra en la nota. Si no está, la fecha de modificación es `date`. `sources` puede ser `[]`. `url`, si está, empieza con `http://` o `https://`. Hace falta al menos una sección. No hace falta otro CMS: el build lee estos JSON y arma `/blog` y `/blog/{slug}`.
+`date` es `YYYY-MM-DD`. `updated` es opcional, también `YYYY-MM-DD`, y solo se completa cuando el contenido de la nota cambia: esa fecha es el `dateModified` del schema y se muestra en la nota. Si no está, la fecha de modificación es `date`. `updated` no puede ser anterior a `date`. `sources` puede ser `[]`. `url`, si está, empieza con `http://` o `https://`. Hace falta al menos una sección, con `paragraphs`, `blocks` o los dos. Si están los dos, primero van los párrafos y después los bloques.
 
-Cada sección tiene `heading` y, además, `paragraphs`, `blocks`, o los dos. `paragraphs` sigue siendo válido: las notas ya publicadas no cambian. Una nota nueva puede usar solo `blocks`. Si están los dos, primero se muestran los párrafos y después los bloques.
+`image` es obligatorio y el archivo tiene que estar en `public`. Extensiones: `.webp`, `.jpg`, `.jpeg`. `alt` en español. `credit` corto, por ejemplo `Imagen: BAIC Argentina`. `width` y `height` son los píxeles reales. La portada mide al menos 1200 px de ancho: el schema publica esa URL absoluta como `ImageObject`.
 
-Un bloque es uno de estos:
+### Enlaces y redacción
 
-- `paragraph`: `{ "type": "paragraph", "text": "..." }`
-- `subheading`: `{ "type": "subheading", "text": "..." }`, se ve como título de nivel h3
-- `list`: `{ "type": "list", "items": ["...", "..."] }`
-- `table`: encabezados, filas, y si hace falta un `caption` y una `note` debajo
+Se escribe `[texto visible](url)`. El texto es un ancla. La URL no se muestra.
+
+- `https://www.autoschinos.ar/ruta`, `https://autoschinos.ar/ruta` y una ruta `/ruta` enlazan adentro.
+- Cualquier otra URL `http://` o `https://` enlaza afuera, en una pestaña nueva.
+- El punto o la coma queda fuera del enlace.
+- La ficha se enlaza con el ancla `{Marca} {Modelo}`, por ejemplo `[BAIC X55 II](/marcas/baic/x55-ii)`. Si el nombre del modelo ya empieza con la marca, el ancla es ese nombre, sin repetirla: `[ORA 3 (Good Cat)](/marcas/ora/ora-3-good-cat)`. La página de marca, con el nombre de la marca: `[BAIC](/marcas/baic)`. La URL no es el ancla.
+
+Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión`, `Precio (US$)` y `Tipo de precio`. La nota de la tabla dice la fuente, la fecha y qué no incluye el importe. En pantallas chicas cada fila se apila: el encabezado pasa a ser la etiqueta de la celda.
+
+## Campos opcionales
 
 ```json
 {
-  "heading": "Chery",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "text": "Chery publica la lista en su [sitio oficial](https://chery.com.ar/)."
-    },
-    { "type": "subheading", "text": "SUV" },
-    {
-      "type": "table",
-      "caption": "Precios sugeridos de Chery",
-      "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
-      "rows": [
-        ["Tiggo 4", "Pro 1.5T CVT Luxury FL", "28.700", "Público sugerido"],
-        ["Tiggo 7", "Pro Hybrid 1.5T PHEV Premium", "37.500", "Público sugerido"]
-      ],
-      "note": "Lista N°15, 4 de noviembre de 2026. No incluye patentamiento ni flete. La ficha del Tiggo 4 Pro está en el [catálogo](/marcas/chery/tiggo-4-pro)."
-    },
-    {
-      "type": "list",
-      "items": [
-        "Los importes incluyen impuestos.",
-        "Rigen hasta que la marca publique otra lista."
-      ]
-    }
+  "series": "precios-mensuales",
+  "updated": "2026-12-17",
+  "relatedModels": ["baic-x55-ii-2025", "haval-h6-2025"]
+}
+```
+
+- La firma visible es siempre «Redacción Autoschinos». No se pone un autor persona en el JSON. El schema usa `Organization` con nombre `Autoschinos` y `url` `https://www.autoschinos.ar`. Quien opera el sitio sigue nombrado en Acerca de, el aviso legal y la privacidad.
+- `series`: `precios-mensuales`, `radar` o `balance-anual`. Pone el chip del formato en la tarjeta y en la nota. No reemplaza a `category`. `precios-mensuales` es el relevamiento del mes: la home y `/blog` enlazan el de fecha más nueva.
+- `updated`: `YYYY-MM-DD`, solo si la nota se corrigió después de `date`. Pasa a `dateModified` en ISO 8601 con zona `-03:00`. Si falta, `dateModified` es `date` con la misma zona. La página muestra la fecha de publicación y, si hay `updated`, la de actualización.
+- `relatedModels`: ids del catálogo (`haval-h6-2025`, no el slug de la URL). Alimenta el bloque «Modelos mencionados» al pie. Si un id no tiene ficha, esa tarjeta no se muestra. Si el campo no está, las tarjetas salen de los enlaces `/marcas/{marca}/{modelo}` del texto.
+
+Categorías en uso: `Novedades`, `Lanzamientos`, `Precios`. Una nota puede ser `Precios` y, además, `precios-mensuales`.
+
+Cómo se reparte la semana:
+
+| Día | Qué suele salir | `series` | `category` |
+| --- | --- | --- | --- |
+| Lunes | Precios, ficha o lanzamiento con número | `precios-mensuales` solo en la nota mensual | `Precios` o `Lanzamientos` |
+| Miércoles | Radar de novedades | `radar` | `Novedades` |
+| Viernes | Lanzamiento, acuerdo o seguimiento | — | `Lanzamientos` o `Novedades` |
+| Diciembre | Balance del año | `balance-anual` | `Novedades` o `Precios` |
+
+La nota de noviembre de 2026 es `precios-mensuales`. Cada mes tiene su propia URL (`/blog/precios-autos-chinos-argentina-{mes}-{año}`). No se reescribe el mes anterior en la misma dirección. La nota enlaza el mes anterior y el siguiente cuando esas notas existen. El ancla de la lista vigente es `Precios de autos chinos en Argentina: lista actualizada de {mes} {año}`.
+
+La URL de una nota es `/blog/{slug}`. Si un slug cambia, la anterior responde 301.
+
+## Bloques
+
+Un bloque es un objeto con `type`. Sirven `paragraph`, `subheading`, `list`, `table`, `keyfacts`, `callout` y `models`. `paragraphs` en la sección sigue siendo válido.
+
+### `keyfacts`
+
+Caja de datos clave, arriba del cuerpo o dentro de una sección. Cuatro ítems alcanzan. El valor acepta enlaces.
+
+```json
+{
+  "type": "keyfacts",
+  "title": "Datos clave",
+  "items": [
+    { "label": "Consulta", "value": "16 de noviembre de 2026" },
+    { "label": "Moneda", "value": "Dólares, como informa cada marca" }
   ]
 }
 ```
 
-Cada fila tiene la misma cantidad de celdas que `headers`. La tabla se desplaza en horizontal en pantallas chicas. `caption` y `note` son opcionales. Los textos de párrafos, subtítulos, ítems, celdas, caption y nota aceptan enlaces.
+`title` es opcional. `items` no puede ir vacío. Cada ítem tiene `label` y `value`.
 
-`image` es obligatorio. Sin imagen el artículo no se publica.
+### `callout`
 
-- `src` es un archivo local bajo `/public/blog/{slug}/`, por ejemplo `/blog/{slug}/portada.webp`. El build rechaza la nota si ese archivo no está en `public`. Extensiones: `.webp`, `.jpg` o `.jpeg`.
-- `alt` describe la foto, en español.
-- `credit` es el crédito visible, corto, por ejemplo `Imagen: BAIC Argentina`.
-- `width` y `height` son los píxeles reales del archivo, para reservar el espacio y no mover el layout.
+Un párrafo que tiene que leerse antes que el resto: el conflicto entre dos comunicados, la vigencia de una lista, lo que el precio no incluye.
 
-## Enlaces
+```json
+{
+  "type": "callout",
+  "title": "Dos comunicados, una marca",
+  "text": "Renault Argentina anunció la distribución. Autos Sustentables del Sur respondió que su acuerdo sigue vigente."
+}
+```
 
-En el texto se escribe `[texto visible](url)`. El texto visible es un ancla descriptiva y natural. La URL no se muestra.
+`title` es opcional. `text` es obligatorio y acepta enlaces.
 
-- `https://www.autoschinos.ar/ruta`, `https://autoschinos.ar/ruta` y una ruta `/ruta` enlazan adentro del sitio.
-- Cualquier otra URL `http://` o `https://` enlaza afuera, en una pestaña nueva.
-- El punto, la coma u otro signo queda fuera del enlace: `[la ficha](/marcas/chery).`
+### `models`
 
-Una URL escrita suelta sigue funcionando, para no romper las notas ya publicadas. En una nota nueva no se usa: siempre va el ancla.
+Fichas del catálogo. No lleva precio: el precio queda en la tabla de la nota, con fuente y vigencia. Cada ítem es el slug de una ficha que responde 200.
 
-## Redacción
+```json
+{
+  "type": "models",
+  "title": "Modelos en el catálogo",
+  "items": [
+    { "brand": "haval", "model": "h6" },
+    { "brand": "baic", "model": "x55-ii" }
+  ]
+}
+```
 
-- Párrafos cortos.
-- Los precios van en una tabla, con columnas `Modelo`, `Versión`, `Precio (US$)` y `Tipo de precio`. No van en un párrafo corrido.
-- La nota de la tabla dice la fuente, la fecha y qué no incluye el importe.
+`brand` y `model` son los slugs de `/marcas/{brand}/{model}`. Si esa ficha no existe, no se muestra la tarjeta. No se inventa una ficha para un modelo que el catálogo no tiene.
+
+### `table`
+
+El JSON no cambia. La columna cuyo encabezado contiene «Precio» se numera en tabular figures.
+
+## Índice, categorías y paginación
+
+El índice `/blog` usa el title `Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades`, el H1 `Blog de autos chinos en Argentina` y un párrafo que nombra lanzamientos, precios y novedades. La primera imagen no lleva `loading="lazy"`.
+
+La home enlaza la nota `precios-mensuales` vigente desde el bloque de destacados. `/blog` usa el mismo ancla.
+
+La miga de una nota es `Inicio › Blog › {Categoría} › {Post}`. La categoría es un enlace. El `BreadcrumbList` usa los mismos nombres y las mismas URLs.
+
+`/blog/categoria/{categoria}` se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Hoy Precios llega a 3; Novedades y Lanzamientos, no.
+
+La paginación es `/blog/page/2` (y `/blog/categoria/{categoria}/page/2`) con `<a href>`. La página 1 es la URL limpia. Cada página se canoniciza a sí misma, no a `/blog`, y entra al sitemap. `Pagination.tsx` no se usa para el blog.
+
+## Schema de la nota
+
+`BlogPosting` publica:
+
+- `author` como `Organization`, con nombre `Autoschinos` y `url` del sitio.
+- `publisher` como `Organization`, con `@id` `https://www.autoschinos.ar/#organization` y `logo` en `ImageObject`.
+- `datePublished` y `dateModified` en ISO 8601 con `-03:00`.
+- `image` absoluta, de al menos 1200 px.
+- `mainEntityOfPage` con la URL canónica.
+- `articleSection` igual a la categoría.
+
+## Pie de la nota y fichas
+
+- «Modelos mencionados»: tarjetas desde `relatedModels`. El enlace dice `Ver ficha del {Marca} {Modelo}`, sin repetir la marca si el modelo ya la trae. Sin precio.
+- «Seguir leyendo»: 3 notas, primero de la misma categoría.
+- En la ficha, «Notas sobre el {Marca} {Modelo}» lista el relevamiento mensual vigente y las notas cuyo `relatedModels` incluye ese id, o que la enlazan en el texto. El enlace va a `/blog/{slug}`.
 
 ## Post comparativo
 
-Una nota que compara dos o tres modelos usa este mismo formato. El título nombra los modelos y el eje de la comparación: precio, motor, consumo o equipamiento. Cada modelo enlaza a su ficha con el ancla `{Marca} {Modelo}`, por ejemplo [Haval Jolion](/marcas/haval/jolion) y [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro).
+Una nota que compara dos o tres modelos usa este mismo formato. El título nombra los modelos y el eje de la comparación: precio, motor, consumo o equipamiento. Cada modelo enlaza a su ficha con el ancla `{Marca} {Modelo}`, por ejemplo [Haval Jolion](/marcas/haval/jolion) y [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro). Si el nombre del modelo ya empieza con la marca, el ancla no la repite.
 
 La comparación va en una tabla. Con dos modelos, la primera columna es el dato y las otras son un modelo cada una. Con tres, puede ser una fila por modelo. Solo entran cifras que ya publica la ficha o la fuente oficial, y la nota de la tabla dice la fecha.
 

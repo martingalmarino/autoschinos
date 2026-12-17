@@ -1,14 +1,7 @@
 import { getSheet } from '@/data/technical';
-import { editorialDateTime, postModifiedDate, type BlogPost } from '@/lib/blog';
-import {
-  absoluteUrl,
-  CONTACT_EMAIL,
-  EDITOR_NAME,
-  EDITOR_PATH,
-  SITE_NAME,
-  SITE_URL,
-} from '@/lib/site';
+import { AUTHOR_ORG, editorialDateTime, postModifiedDate, type BlogPost } from '@/lib/blog';
 import { displayName } from '@/lib/display-name';
+import { absoluteUrl, CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/lib/site';
 import type { CarModel } from '@/lib/models';
 import { publicProfile } from '@/lib/technical/editorial';
 
@@ -65,25 +58,36 @@ export function breadcrumbJsonLd(
   };
 }
 
-export function blogPostingJsonLd(post: BlogPost) {
-  const path = `/blog/${post.slug}`;
+/** Fecha de publicación en hora de Argentina, sin horario de verano. */
+export function schemaDate(date: string): string {
+  return `${date}T00:00:00-03:00`;
+}
+
+export function blogPostingJsonLd(post: BlogPost, path = `/blog/${post.slug}`) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
-    image: absoluteUrl(post.image.src),
+    image: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(post.image.src),
+      width: post.image.width,
+      height: post.image.height,
+      caption: post.image.credit,
+    },
     datePublished: editorialDateTime(post.date),
     dateModified: editorialDateTime(postModifiedDate(post)),
     articleSection: post.category,
+    inLanguage: 'es-AR',
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': absoluteUrl(path),
     },
     author: {
-      '@type': 'Person',
-      name: EDITOR_NAME,
-      url: absoluteUrl(EDITOR_PATH),
+      '@type': 'Organization',
+      name: AUTHOR_ORG,
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',

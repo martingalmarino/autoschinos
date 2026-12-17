@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import BlogArticle from '../src/components/BlogArticle';
+import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
 import ModelDetail from '../src/components/ModelDetail';
 import { modelEditorial } from '../src/data/editorial/models';
 import { getSheet } from '../src/data/technical';
@@ -11,6 +11,7 @@ import { itemListJsonLd } from '../src/lib/json-ld';
 import { getBrandDescription } from '../src/lib/brand-info';
 import { getBrandLogo } from '../src/lib/logo-utils';
 import { modelFaqs } from '../src/lib/model-faq';
+import { presentArticle } from '../src/lib/blog-proposal';
 import { modelsInPost, notesForModel } from '../src/lib/model-links';
 import {
   getAllModels,
@@ -131,10 +132,16 @@ describe('cabecera, versiones y enlaces de la ficha', () => {
       }
     }
 
-    const article = renderToStaticMarkup(createElement(BlogArticle, { post: december }));
-    assert.match(article, /Modelos de esta nota/);
+    const article = renderToStaticMarkup(
+      createElement(ProposalArticleBody, {
+        view: presentArticle(december),
+        path: `/blog/${december.slug}`,
+      })
+    );
+    assert.match(article, /Modelos mencionados/);
     assert.match(article, /href="\/marcas\/chery\/tiggo-8-pro"/);
-    assert.match(article, />Chery Tiggo 8 Pro</);
+    assert.match(article, /Chery Tiggo 8 Pro/);
+    assert.doesNotMatch(article, /ORA ORA|MG MG/);
     const linked = modelsInPost(december).map((item) => item.id);
     assert.ok(linked.includes(model.id));
   });

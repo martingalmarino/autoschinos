@@ -7,6 +7,8 @@ import {
   getPublishedBrandNames,
   modelSlug,
 } from '@/lib/models';
+import { paginatedBlogPaths } from '@/lib/blog-proposal';
+import { categoryGroups, categoryIsIndexable, categoryPath } from '@/lib/blog-seo';
 import { SITE_URL } from '@/lib/site';
 
 const dates = contentLastmod.routes as Record<string, string>;
@@ -41,6 +43,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  const blogDate = contentDate('/blog');
+  const pageRoutes: MetadataRoute.Sitemap = paginatedBlogPaths().map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: blogDate,
+    changeFrequency: 'weekly' as const,
+    priority: 0.5,
+  }));
+
+  const categoryRoutes: MetadataRoute.Sitemap = categoryGroups()
+    .filter((group) => categoryIsIndexable(group.count))
+    .map((group) => ({
+      url: `${SITE_URL}${categoryPath(group.slug)}`,
+      lastModified: blogDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }));
+
   const brandRoutes: MetadataRoute.Sitemap = getPublishedBrandNames().map((brand) => {
     const pathname = `/marcas/${brandSlug(brand)}`;
     return {
@@ -61,5 +80,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...postRoutes, ...brandRoutes, ...modelRoutes];
+  return [...staticRoutes, ...pageRoutes, ...postRoutes, ...categoryRoutes, ...brandRoutes, ...modelRoutes];
 }

@@ -56,7 +56,7 @@ const staticRoutes: Record<string, string[]> = {
   '/': ['src/app/page.tsx', 'src/components/Hero.tsx', 'src/app/layout.tsx'],
   '/catalogo': ['src/app/catalogo/page.tsx', 'src/components/CatalogResults.tsx'],
   '/marcas': ['src/app/marcas/page.tsx'],
-  '/blog': ['src/app/blog/page.tsx', 'src/components/BlogList.tsx'],
+  '/blog': ['src/app/blog/page.tsx', 'src/components/blog-proposal/ProposalIndex.tsx'],
   '/calculadora-ahorro': ['src/app/calculadora-ahorro/page.tsx'],
   '/acerca-de': ['src/app/acerca-de/page.tsx'],
   '/contacto': ['src/app/contacto/page.tsx'],

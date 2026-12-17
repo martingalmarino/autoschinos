@@ -4,12 +4,12 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import BlogList from '../src/components/BlogList';
 import { CatalogListing } from '../src/components/CatalogResults';
+import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex';
 import Hero from '../src/components/Hero';
 import sitemap from '../src/app/sitemap';
 import { generateMetadata as blogMetadata } from '../src/app/blog/page';
-import BlogIndexIntro from '../src/components/BlogIndexIntro';
+import { loadIndex } from '../src/lib/blog-proposal';
 import { editorialDateTime, getPosts, parsePost, postModifiedDate } from '../src/lib/blog';
 import {
   CARS_PER_PAGE,
@@ -150,15 +150,15 @@ describe('sitemap y schema', () => {
     );
   });
 
-  it('publica BlogPosting con autor persona, logo y dateModified real', () => {
+  it('publica BlogPosting con autor organización, logo y dateModified real', () => {
     const post = getPosts().find(
       (item) => item.slug === 'precios-autos-chinos-argentina-noviembre-2026'
     );
     assert.ok(post);
     const data = blogPostingJsonLd(post);
-    assert.equal(data.author['@type'], 'Person');
-    assert.equal(data.author.name, 'Martín Galmarino');
-    assert.equal(data.author.url, 'https://www.autoschinos.ar/acerca-de');
+    assert.equal(data.author['@type'], 'Organization');
+    assert.equal(data.author.name, 'Autoschinos');
+    assert.equal(data.author.url, 'https://www.autoschinos.ar');
     assert.equal(data.publisher['@type'], 'Organization');
     assert.equal(data.publisher.logo['@type'], 'ImageObject');
     assert.equal(data.publisher.logo.url, 'https://www.autoschinos.ar/icon-192.svg');
@@ -199,22 +199,24 @@ describe('sitemap y schema', () => {
 
 describe('blog, hero, indexnow y llms.txt', () => {
   it('describe el índice y no marca lazy la primera imagen', async () => {
-    const posts = getPosts();
-    const html = renderToStaticMarkup(createElement(BlogIndexIntro));
+    const view = loadIndex();
+    assert.ok(view);
+    const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view }));
     assert.match(html, /<h1[^>]*>Blog de autos chinos en Argentina<\/h1>/);
     assert.match(html, /lanzamientos, precios y novedades/i);
     const meta = blogMetadata();
     assert.equal(
-      meta.title,
+      meta.title && typeof meta.title === 'object' && 'absolute' in meta.title
+        ? meta.title.absolute
+        : meta.title,
       'Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades'
     );
     assert.match(String(meta.description), /Lanzamientos, precios y novedades/);
 
-    const list = renderToStaticMarkup(createElement(BlogList, { posts }));
-    const images = [...list.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+    const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.ok(images.length >= 2);
     assert.doesNotMatch(images[0], /loading="lazy"/);
-    assert.match(list, /rel="preload"[\s\S]*renault-geely-distribuidor-oficial-argentina/);
+    assert.match(html, /rel="preload"[\s\S]*precios-autos-chinos-argentina-diciembre-2026/);
     assert.match(images[1], /loading="lazy"/);
   });
 

@@ -34,6 +34,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'Arial', 'sans-serif'],
+        serif: ['var(--font-source-serif)', 'Georgia', 'serif'],
       },
     },
   },

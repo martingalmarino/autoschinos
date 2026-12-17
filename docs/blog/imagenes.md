@@ -12,6 +12,9 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | precios-autos-chinos-argentina-diciembre-2026 | `/blog/precios-autos-chinos-argentina-diciembre-2026/portada.webp` | https://deepal.com.ar/s05/color-gris.jpg |
 | haval-jolion-hev-vs-chery-tiggo-4-pro | `/blog/haval-jolion-hev-vs-chery-tiggo-4-pro/portada.webp` | https://gwm.com.ar/jolionhev-gal4.webp |
 | garantia-autos-chinos-argentina-por-marca | `/blog/garantia-autos-chinos-argentina-por-marca/portada.webp` | https://gwm.com.ar/posventa-gwm.jpg |
+| consumo-autos-chinos-hibridos-argentina | `/blog/consumo-autos-chinos-hibridos-argentina/portada.webp` | https://chery.com.ar/storage/uploads/version/1446b0dbc0ace3746.24611984.webp |
+| cuanto-cuesta-service-auto-chino | `/blog/cuanto-cuesta-service-auto-chino/portada.webp` | https://deepal.com.ar/s05/mantenimiento-s05.webp |
+| geely-icon-ex5-argentina | `/blog/geely-icon-ex5-argentina/portada.webp` | https://api.wbsuite.app/public/9b638ae47780949-compressed.webp |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -28,6 +31,12 @@ La foto del relevamiento de diciembre es el exterior oficial del Deepal S05 gris
 La foto de la comparativa Jolion HEV vs Tiggo 4 Pro es el exterior oficial del Haval Jolion HEV publicado en https://gwm.com.ar/jolionhev-gal4.webp (www.gwm.com.ar no resuelve). El archivo de origen, del 17/12/2026, medía 3870×2580 y venía como JPEG de 1,8 MB con extensión .webp. Se exportó a WebP de 1920×1280, misma proporción 3:2, sin recorte. El crédito público es «Imagen: GWM Argentina».
 
 La foto de la nota de garantías es la imagen oficial de posventa de GWM Argentina publicada en https://gwm.com.ar/posventa-gwm.jpg. El archivo, del 17/12/2026, se publicó en WebP de 1344×768. El crédito público es «Imagen: GWM Argentina».
+
+La foto del consumo de híbridos es el hero oficial del Chery Tiggo 4 Pro publicado en https://chery.com.ar/tiggo4pro. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Chery Argentina».
+
+La foto del service es la imagen de mantenimiento del Deepal S05 publicada en https://deepal.com.ar/s05/mantenimiento-s05.webp. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Deepal Argentina».
+
+La foto de Geely ICON y EX5 es la imagen oficial del ICON publicada en https://geelyargentina.com.ar/modelos/icon/. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Geely Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

@@ -1,0 +1,773 @@
+{
+  "slug": "cuanto-cuesta-service-auto-chino",
+  "title": "Cuánto cuesta el service de un auto chino: planes y precios oficiales por marca",
+  "date": "2026-12-18",
+  "publishAt": "2026-12-18T14:00:00-03:00",
+  "description": "Cada cuántos km se hace el service de un auto chino y cuánto cuesta: planes de mantenimiento y precios oficiales de GWM, Chery, JAC, Changan, Soueast y Deepal.",
+  "category": "Posventa",
+  "image": {
+    "src": "/blog/cuanto-cuesta-service-auto-chino/portada.webp",
+    "alt": "Deepal S05 plateado, visto de costado, sobre un fondo claro",
+    "credit": "Imagen: Deepal Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "GWM Argentina — Planes de mantenimiento oficial",
+      "url": "https://gwm.com.ar/postventa/mantenimiento"
+    },
+    {
+      "title": "Chery Argentina — Garantía y Servicio Oficial (calculadora de mantenimiento)",
+      "url": "https://chery.com.ar/posventa"
+    },
+    {
+      "title": "Chery Argentina — Ficha técnica Tiggo 4 CSH (PDF)",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo4csh"
+    },
+    {
+      "title": "JAC Motors Argentina — Posventa",
+      "url": "https://jacargentina.com.ar/posventa/"
+    },
+    {
+      "title": "JAC Motors Argentina — Mantenimientos programados, diciembre 2026 (PDF)",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2026/12/Servicios-Programados-DIC-2026.pdf"
+    },
+    {
+      "title": "Changan Argentina — Planes de mantenimiento oficial",
+      "url": "https://changan.com.ar/postventa/mantenimiento"
+    },
+    {
+      "title": "Soueast Argentina — Planes de mantenimiento",
+      "url": "https://soueast.com.ar/postventa/mantenimiento"
+    },
+    {
+      "title": "Deepal Argentina — Planes de mantenimiento",
+      "url": "https://deepal.com.ar/postventa/mantenimiento"
+    },
+    {
+      "title": "Geely Argentina — Posventa",
+      "url": "https://geelyargentina.com.ar/posventa/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Cuánto cuesta el service de un auto chino",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El service de un auto chino se hace, en marcas como GWM, Chery, Changan y Soueast, cada 10.000 km o 12 meses, lo que ocurra primero. Algunas marcas publican además el precio oficial de cada revisión: en GWM, por ejemplo, la primera revisión de la Haval Jolion HEV cuesta $ 355.000 y la segunda, $ 565.000, según los planes de mantenimiento oficial de GWM Argentina consultados el 17 de diciembre de 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "GWM, Chery, JAC, Changan, Soueast y Deepal publican los precios sugeridos de sus services en sus sitios oficiales. Los valores cambian según el modelo y el número de revisión, porque cada service incluye tareas distintas."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los datos salen de los planes de mantenimiento, las calculadoras y las listas oficiales de cada marca en Argentina, consultados el 17 de diciembre de 2026."
+        }
+      ]
+    },
+    {
+      "heading": "Cada cuántos kilómetros se hace el service",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El intervalo más común es de 10.000 km o 12 meses. Deepal y JAC suman una primera revisión anticipada, a los 5.000 km o 6 meses."
+        },
+        {
+          "type": "table",
+          "caption": "Intervalo de mantenimiento por marca",
+          "headers": [
+            "Marca",
+            "Intervalo de service"
+          ],
+          "rows": [
+            [
+              "GWM (Haval, Ora, Poer, Tank)",
+              "Cada 10.000 km o 12 meses"
+            ],
+            [
+              "Chery",
+              "Cada 10.000 km o 12 meses"
+            ],
+            [
+              "JAC",
+              "Revisiones programadas a los 5.000 km o 6 meses y luego cada 10.000 km o 12 meses"
+            ],
+            [
+              "Changan",
+              "Cada 10.000 km o 12 meses"
+            ],
+            [
+              "Soueast",
+              "Cada 10.000 km o 12 meses"
+            ],
+            [
+              "Deepal",
+              "Primera revisión a los 5.000 km o 6 meses; después cada 10.000 km o 12 meses"
+            ]
+          ],
+          "note": "Planes de mantenimiento oficial de GWM, Changan, Soueast y Deepal; ficha técnica del Tiggo 4 CSH de Chery; tabla de mantenimientos programados de JAC de diciembre de 2026. Consultados el 17/12/2026. En todos los casos rige lo que ocurra primero."
+        },
+        {
+          "type": "paragraph",
+          "text": "Geely recomienda seguir el plan de mantenimiento oficial en su red de talleres para mantener su vehículo en óptimas condiciones y preservar la garantía, según su página de posventa oficial."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las marcas pueden pedir intervalos más cortos o tareas adicionales en condiciones de uso severo, como indica GWM en los términos de sus planes de mantenimiento."
+        }
+      ]
+    },
+    {
+      "heading": "Qué incluye el precio del service",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "GWM, Changan, Soueast y Deepal usan condiciones similares para sus precios de mantenimiento. Según esos términos:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Los valores son precios sugeridos de venta al público, en pesos argentinos e IVA incluido.",
+            "Incluyen la mano de obra de la revisión y el reemplazo de los elementos que correspondan a cada service, como el aceite de motor, el filtro de aceite, el filtro de aire, el filtro de combustible y el filtro de habitáculo.",
+            "No incluyen otros elementos, como bujías, líquido de frenos, líquido refrigerante, aceite de caja, pastillas y discos de freno, neumáticos o alineación y balanceo, que se cotizan aparte.",
+            "Cada concesionario oficial fija libremente sus precios, por lo que el valor final puede diferir del publicado."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "En las revisiones de los 10.000, 30.000, 50.000 km y siguientes números impares, GWM reemplaza el aceite de motor, el filtro de aceite y la arandela del tapón de cárter. En las de los 20.000, 40.000 km y siguientes números pares, suma el filtro de aire y el filtro de habitáculo."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del service en GWM: Haval, Ora, Poer y Tank",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "GWM publica el precio de cada revisión, de los 10.000 a los 100.000 km, para sus modelos Haval, Ora, Poer y Tank. Los valores se repiten entre las revisiones impares y las pares."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service en GWM",
+          "headers": [
+            "Modelo",
+            "Revisiones impares: 10.000, 30.000 km… (en pesos)",
+            "Revisiones pares: 20.000, 40.000 km… (en pesos)",
+            "Tipo de precio"
+          ],
+          "rows": [
+            [
+              "Haval Jolion HEV",
+              "355.000",
+              "565.000",
+              "Sugerido"
+            ],
+            [
+              "Haval Jolion Pro HEV",
+              "355.000",
+              "565.000",
+              "Sugerido"
+            ],
+            [
+              "Haval H6",
+              "390.000",
+              "560.000",
+              "Sugerido"
+            ],
+            [
+              "Haval H6 GT",
+              "390.000",
+              "560.000",
+              "Sugerido"
+            ],
+            [
+              "Haval H6 Pro HEV",
+              "395.000",
+              "690.000",
+              "Sugerido"
+            ],
+            [
+              "Haval H7",
+              "395.000",
+              "575.000",
+              "Sugerido"
+            ],
+            [
+              "Haval H7 HEV",
+              "395.000",
+              "575.000",
+              "Sugerido"
+            ],
+            [
+              "GWM Ora 5 HEV",
+              "395.000",
+              "585.000",
+              "Sugerido"
+            ],
+            [
+              "GWM Ora 03",
+              "210.000",
+              "275.000",
+              "Sugerido"
+            ],
+            [
+              "GWM Poer Luxury",
+              "460.000",
+              "945.000",
+              "Sugerido"
+            ],
+            [
+              "GWM Poer Elite",
+              "460.000",
+              "945.000",
+              "Sugerido"
+            ],
+            [
+              "GWM Tank 300",
+              "690.000",
+              "530.000",
+              "Sugerido"
+            ]
+          ],
+          "note": "Planes de mantenimiento oficial de GWM Argentina, consultados el 17/12/2026. Precios sugeridos de venta al público en pesos argentinos, IVA incluido, vigentes al momento de recibir el vehículo en el taller. Incluyen la mano de obra y los elementos previstos para cada revisión."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Ora 03, que es eléctrico, tiene los services más económicos de la marca: $ 210.000 en las revisiones impares. En el Tank 300 pasa lo contrario que en el resto: las revisiones impares ($ 690.000) cuestan más que las pares ($ 530.000)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los modelos Haval están en la página de [Haval](https://www.autoschinos.ar/marcas/haval), y las pickups Poer, en la de [Great Wall](https://www.autoschinos.ar/marcas/great-wall)."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del service en Chery",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chery tiene una calculadora de mantenimiento en su página de posventa, que muestra el precio sugerido de cada revisión según el modelo y el kilometraje. Los valores están en dólares, con IVA incluido, y se pagan en pesos al tipo de cambio vendedor del Banco Nación vigente al momento del pago."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service en Chery, de 10.000 a 50.000 km (US$)",
+          "headers": [
+            "Modelo",
+            "10.000 km",
+            "20.000 km",
+            "30.000 km",
+            "40.000 km",
+            "50.000 km"
+          ],
+          "rows": [
+            [
+              "Tiggo 2 Pro Max",
+              "260",
+              "320",
+              "307",
+              "409",
+              "447"
+            ],
+            [
+              "Tiggo 4 Pro",
+              "268",
+              "375",
+              "292",
+              "712",
+              "464"
+            ],
+            [
+              "Tiggo 4 CSH",
+              "271",
+              "417",
+              "295",
+              "720",
+              "450"
+            ],
+            [
+              "Tiggo 7 Pro Hybrid",
+              "268",
+              "375",
+              "268",
+              "712",
+              "464"
+            ],
+            [
+              "Tiggo 7 CSH",
+              "304",
+              "411",
+              "327",
+              "714",
+              "555"
+            ],
+            [
+              "Tiggo 8 Pro",
+              "271",
+              "377",
+              "271",
+              "466",
+              "467"
+            ],
+            [
+              "Arrizo 8 CSH",
+              "286",
+              "393",
+              "309",
+              "696",
+              "537"
+            ],
+            [
+              "Himla MT",
+              "442",
+              "384",
+              "493",
+              "473",
+              "468"
+            ],
+            [
+              "Himla AT",
+              "365",
+              "384",
+              "417",
+              "473",
+              "414"
+            ]
+          ],
+          "note": "Calculadora de mantenimiento de Chery Argentina, consultada el 17/12/2026. Precio final sugerido en dólares estadounidenses, IVA incluido, pagadero en pesos al tipo de cambio vendedor del Banco Nación vigente al momento del pago."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service en Chery, de 60.000 a 100.000 km (US$)",
+          "headers": [
+            "Modelo",
+            "60.000 km",
+            "70.000 km",
+            "80.000 km",
+            "90.000 km",
+            "100.000 km"
+          ],
+          "rows": [
+            [
+              "Tiggo 2 Pro Max",
+              "445",
+              "260",
+              "409",
+              "307",
+              "490"
+            ],
+            [
+              "Tiggo 4 Pro",
+              "398",
+              "268",
+              "712",
+              "292",
+              "554"
+            ],
+            [
+              "Tiggo 4 CSH",
+              "440",
+              "271",
+              "720",
+              "295",
+              "595"
+            ],
+            [
+              "Tiggo 7 Pro Hybrid",
+              "375",
+              "268",
+              "712",
+              "268",
+              "554"
+            ],
+            [
+              "Tiggo 7 CSH",
+              "434",
+              "304",
+              "714",
+              "345",
+              "644"
+            ],
+            [
+              "Tiggo 8 Pro",
+              "933",
+              "271",
+              "466",
+              "271",
+              "556"
+            ],
+            [
+              "Arrizo 8 CSH",
+              "416",
+              "286",
+              "696",
+              "327",
+              "626"
+            ],
+            [
+              "Himla MT",
+              "427",
+              "442",
+              "473",
+              "493",
+              "416"
+            ],
+            [
+              "Himla AT",
+              "427",
+              "365",
+              "473",
+              "417",
+              "406"
+            ]
+          ],
+          "note": "Calculadora de mantenimiento de Chery Argentina, consultada el 17/12/2026. Precio final sugerido en dólares estadounidenses, IVA incluido, pagadero en pesos al tipo de cambio vendedor del Banco Nación vigente al momento del pago."
+        },
+        {
+          "type": "paragraph",
+          "text": "En varios modelos, los services de los 40.000 y 80.000 km son los más caros, porque incluyen el cambio del aceite y el filtro de transmisión, el líquido de frenos y el líquido refrigerante. En el [Chery Tiggo 8 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-8-pro), el valor más alto es el de los 60.000 km, US$ 933, que suma el aceite de transmisión."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del service en JAC",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JAC publica una tabla de mantenimientos programados con el precio de cada revisión, desde los 5.000 hasta los 100.000 km."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service en JAC, de 10.000 a 50.000 km (en pesos)",
+          "headers": [
+            "Modelo",
+            "10.000 km",
+            "20.000 km",
+            "30.000 km",
+            "40.000 km",
+            "50.000 km"
+          ],
+          "rows": [
+            [
+              "JAC S2 (MT y CVT)",
+              "258.418",
+              "374.481",
+              "322.124",
+              "479.837",
+              "279.653"
+            ],
+            [
+              "JAC JS4",
+              "292.903",
+              "388.881",
+              "356.610",
+              "494.237",
+              "314.139"
+            ],
+            [
+              "JAC JS6 PHEV",
+              "278.783",
+              "375.126",
+              "342.489",
+              "1.070.324",
+              "300.018"
+            ],
+            [
+              "JAC T6 4x2",
+              "567.538",
+              "668.396",
+              "567.538",
+              "702.834",
+              "567.538"
+            ],
+            [
+              "JAC T8 4x4",
+              "567.538",
+              "676.917",
+              "567.538",
+              "711.355",
+              "567.538"
+            ]
+          ],
+          "note": "JAC Motors Argentina, tabla de mantenimientos programados de diciembre de 2026, publicada en su página de posventa. Precios sugeridos al público en pesos argentinos, IVA incluido, vigentes desde el 1/12/2026 hasta nuevo aviso."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service en JAC, de 60.000 a 100.000 km (en pesos)",
+          "headers": [
+            "Modelo",
+            "60.000 km",
+            "70.000 km",
+            "80.000 km",
+            "90.000 km",
+            "100.000 km"
+          ],
+          "rows": [
+            [
+              "JAC S2 MT",
+              "758.677",
+              "258.418",
+              "566.601",
+              "322.124",
+              "470.525"
+            ],
+            [
+              "JAC S2 CVT",
+              "984.677",
+              "258.418",
+              "566.601",
+              "322.124",
+              "470.525"
+            ],
+            [
+              "JAC JS4",
+              "994.696",
+              "292.903",
+              "573.802",
+              "356.610",
+              "484.926"
+            ],
+            [
+              "JAC JS6 PHEV",
+              "948.147",
+              "278.783",
+              "1.049.088",
+              "342.489",
+              "375.126"
+            ],
+            [
+              "JAC T6 4x2",
+              "840.748",
+              "567.538",
+              "854.034",
+              "567.538",
+              "842.412"
+            ],
+            [
+              "JAC T8 4x4",
+              "913.048",
+              "567.538",
+              "854.034",
+              "567.538",
+              "842.412"
+            ]
+          ],
+          "note": "JAC Motors Argentina, tabla de mantenimientos programados de diciembre de 2026, publicada en su página de posventa. Precios sugeridos al público en pesos argentinos, IVA incluido, vigentes desde el 1/12/2026 hasta nuevo aviso. La tabla incluye además otros modelos de JAC."
+        },
+        {
+          "type": "paragraph",
+          "text": "En el JAC S2, el service de los 60.000 km cuesta $ 758.677 en la versión manual y $ 984.677 en la CVT. El [JAC X200](https://www.autoschinos.ar/marcas/jac/x200), el utilitario de la marca, también figura en la tabla de JAC."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del service en Changan, Soueast y Deepal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Changan, Soueast y Deepal publican el precio sugerido de cada revisión en sus planes de mantenimiento oficial."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service en Changan (en pesos)",
+          "headers": [
+            "Modelo",
+            "10.000 km",
+            "20.000 km",
+            "30.000 km",
+            "40.000 km",
+            "50.000 km",
+            "60.000 km",
+            "70.000 km",
+            "80.000 km",
+            "90.000 km",
+            "100.000 km"
+          ],
+          "rows": [
+            [
+              "CS55 Plus PHEV",
+              "425.000",
+              "565.000",
+              "485.000",
+              "565.000",
+              "425.000",
+              "620.000",
+              "425.000",
+              "565.000",
+              "485.000",
+              "565.000"
+            ],
+            [
+              "EADO Plus PHEV",
+              "425.000",
+              "565.000",
+              "535.000",
+              "565.000",
+              "425.000",
+              "675.000",
+              "425.000",
+              "565.000",
+              "535.000",
+              "565.000"
+            ]
+          ],
+          "note": "Planes de mantenimiento oficial de Changan Argentina, consultados el 17/12/2026. Precios sugeridos de venta al público en pesos argentinos, IVA incluido, vigentes al momento de recibir el vehículo en el taller."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service del Soueast S06 (en pesos)",
+          "headers": [
+            "Modelo",
+            "Revisiones impares: 10.000, 30.000 km… (en pesos)",
+            "Revisiones pares: 20.000, 40.000 km… (en pesos)",
+            "Tipo de precio"
+          ],
+          "rows": [
+            [
+              "Soueast S06 Comfort y Luxury",
+              "390.000",
+              "540.000",
+              "Sugerido"
+            ]
+          ],
+          "note": "Planes de mantenimiento de Soueast Argentina, consultados el 17/12/2026. Precio sugerido de venta al público con IVA incluido, vigente en noviembre de 2026, válido en toda la red oficial de talleres Soueast."
+        },
+        {
+          "type": "table",
+          "caption": "Precio sugerido del service del Deepal S05 (en pesos)",
+          "headers": [
+            "Revisión",
+            "Kilometraje",
+            "Precio (en pesos)"
+          ],
+          "rows": [
+            [
+              "1ª",
+              "5.000 km",
+              "385.000"
+            ],
+            [
+              "2ª",
+              "15.000 km",
+              "435.000"
+            ],
+            [
+              "3ª",
+              "25.000 km",
+              "480.000"
+            ],
+            [
+              "4ª",
+              "35.000 km",
+              "435.000"
+            ],
+            [
+              "5ª",
+              "45.000 km",
+              "480.000"
+            ],
+            [
+              "6ª",
+              "55.000 km",
+              "435.000"
+            ],
+            [
+              "7ª",
+              "65.000 km",
+              "480.000"
+            ],
+            [
+              "8ª",
+              "75.000 km",
+              "435.000"
+            ],
+            [
+              "9ª",
+              "85.000 km",
+              "480.000"
+            ],
+            [
+              "10ª",
+              "95.000 km",
+              "435.000"
+            ]
+          ],
+          "note": "Planes de mantenimiento de Deepal Argentina, consultados el 17/12/2026. Precio sugerido de venta al público con IVA incluido, en pesos argentinos, vigente en noviembre de 2026, válido en toda la red oficial de talleres Deepal."
+        },
+        {
+          "type": "paragraph",
+          "text": "El [Soueast S06](https://www.autoschinos.ar/marcas/soueast/s06) tiene el mismo precio en las versiones Comfort y Luxury. En el Deepal S05, la primera revisión se hace a los 5.000 km y cuesta $ 385.000."
+        }
+      ]
+    },
+    {
+      "heading": "Cómo comparar el costo del service entre marcas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Para comparar, conviene tener en cuenta algunos puntos:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "La moneda: Chery publica sus precios en dólares y el resto de las marcas, en pesos.",
+            "Las tareas incluidas: un service más caro puede incluir cambios de fluidos o filtros que otro no tiene.",
+            "El concesionario: los precios publicados son sugeridos, y cada concesionario puede cobrar un valor distinto.",
+            "El uso: en condiciones severas, el plan puede requerir services más frecuentes."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hacer el mantenimiento en la red oficial también importa para la garantía, cuyos plazos por marca están en la nota sobre la [garantía de los autos chinos en Argentina](https://www.autoschinos.ar/blog/garantia-autos-chinos-argentina-por-marca). Geely, por ejemplo, recomienda seguir el plan de mantenimiento oficial para preservar la garantía del vehículo."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cada cuántos kilómetros se hace el service de un auto chino?"
+        },
+        {
+          "type": "paragraph",
+          "text": "En GWM, Chery, Changan y Soueast, cada 10.000 km o 12 meses, lo que ocurra primero. En Deepal y JAC, la primera revisión se hace a los 5.000 km o 6 meses y después cada 10.000 km o 12 meses."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el service de un Haval?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Según los planes de mantenimiento oficial de GWM, la revisión de los 10.000 km cuesta $ 355.000 en la Haval Jolion HEV y la Jolion Pro HEV, $ 390.000 en el H6 y el H6 GT, y $ 395.000 en el H6 Pro HEV, el H7 y el H7 HEV. Son precios sugeridos en pesos, IVA incluido."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el service de un Chery?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depende del modelo y del kilometraje. Por ejemplo, el service de los 10.000 km cuesta US$ 260 en el Tiggo 2 Pro Max y US$ 268 en el Tiggo 4 Pro, según la calculadora de mantenimiento de Chery. Los valores están en dólares, IVA incluido, y se pagan en pesos."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el service de una JAC S2?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Según la tabla de mantenimientos programados de JAC de diciembre de 2026, el service de los 10.000 km de la JAC S2 cuesta $ 258.418, y el de los 60.000 km, $ 758.677 en la versión manual y $ 984.677 en la CVT. Son precios sugeridos en pesos, IVA incluido."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El precio publicado del service es el que se paga en el concesionario?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No necesariamente. Las marcas indican que los valores publicados son sugeridos y que cada concesionario oficial fija libremente sus precios, por lo que el valor final puede ser distinto."
+        }
+      ]
+    }
+  ]
+}

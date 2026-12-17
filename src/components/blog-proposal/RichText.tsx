@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import ExternalLink from '@/components/ExternalLink';
+import { blogPostHrefIsLive } from '@/lib/blog';
 import { linkifyParagraph } from '@/lib/blog-links';
 
 function linkClass(label: string): string {
@@ -15,6 +16,9 @@ export default function RichText({ text }: { text: string }) {
       {parts.map((part, index) => {
         if (part.kind === 'text') return <React.Fragment key={index}>{part.value}</React.Fragment>;
         if (part.kind === 'internal') {
+          if (!blogPostHrefIsLive(part.href)) {
+            return <React.Fragment key={index}>{part.label}</React.Fragment>;
+          }
           return (
             <Link key={index} href={part.href} className={linkClass(part.label)}>
               {part.label}

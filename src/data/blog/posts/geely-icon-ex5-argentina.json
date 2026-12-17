@@ -1,0 +1,362 @@
+{
+  "slug": "geely-icon-ex5-argentina",
+  "title": "Geely ICON y EX5 en Argentina: US$ 30.800 y US$ 34.800, potencia y autonomía",
+  "date": "2026-12-18",
+  "publishAt": "2026-12-18T18:00:00-03:00",
+  "description": "Geely ICON y EX5 en Argentina: versiones, precios oficiales de US$ 30.800 y US$ 34.800, potencia, consumo, autonomía y dónde se venden.",
+  "category": "Novedades",
+  "image": {
+    "src": "/blog/geely-icon-ex5-argentina/portada.webp",
+    "alt": "Geely ICON plateado en vista frontal de tres cuartos, en un estudio blanco",
+    "credit": "Imagen: Geely Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "Geely Argentina — Geely ICON",
+      "url": "https://geelyargentina.com.ar/modelos/icon/"
+    },
+    {
+      "title": "Geely Argentina — Sitio comercial del Geely ICON",
+      "url": "https://icon.geelyargentina.com.ar/"
+    },
+    {
+      "title": "Geely Argentina — Geely EX5",
+      "url": "https://geelyargentina.com.ar/modelos/ex5/"
+    },
+    {
+      "title": "Geely Argentina — Sitio comercial del Geely EX5",
+      "url": "https://ex5.geelyargentina.com.ar/"
+    },
+    {
+      "title": "Geely Argentina — Sala de prensa",
+      "url": "https://geelyargentina.com.ar/prensa/"
+    },
+    {
+      "title": "Geely Argentina — Nuestra red",
+      "url": "https://geelyargentina.com.ar/nuestra-red/"
+    },
+    {
+      "title": "Geely Argentina — Posventa",
+      "url": "https://geelyargentina.com.ar/posventa/"
+    },
+    {
+      "title": "Autocosmos — Geely Icon: precios y versiones",
+      "url": "https://www.autocosmos.com.ar/catalogo/vigente/geely/icon"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Geely ICON y EX5 en Argentina",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Geely vende en Argentina dos SUV: el ICON, un SUV compacto naftero con motor turbo de 181 CV, a US$ 30.800, y el EX5 Pro, un SUV 100% eléctrico con 430 km de autonomía, a US$ 34.800. Los precios figuran en los sitios comerciales oficiales de cada modelo, consultados el 17 de diciembre de 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "El EX5 llegó al país en octubre de 2025, cuando Geely relanzó la marca en Argentina, según la sala de prensa de Geely Argentina. En mayo de 2026, Geely anunció el prelanzamiento del ICON y presentó a Argentina como el primer mercado internacional en comercializarlo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos modelos se venden a través de la red de concesionarios oficiales de Geely, que según su página de red oficial suma 16 concesionarios en el país."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del Geely ICON y el Geely EX5",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios oficiales del Geely ICON y el Geely EX5 en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Motorización",
+            "Precio (US$)",
+            "Tipo de precio",
+            "Vigencia"
+          ],
+          "rows": [
+            [
+              "Geely ICON",
+              "Versión única",
+              "Naftero 1.5 turbo",
+              "30.800",
+              "Precio publicado por Geely",
+              "Consultado el 17/12/2026"
+            ],
+            [
+              "Geely EX5",
+              "Pro",
+              "100% eléctrico",
+              "34.800",
+              "Precio publicado por Geely",
+              "Consultado el 17/12/2026"
+            ]
+          ],
+          "note": "Sitios comerciales oficiales del Geely ICON y del Geely EX5 de Geely Argentina, consultados el 17/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "El ICON se ofrece en una sola versión, con equipamiento completo de serie, según las preguntas frecuentes de su sitio oficial. El EX5 se comercializa en la versión Pro."
+        }
+      ]
+    },
+    {
+      "heading": "Geely ICON: motor, consumo y equipamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El ICON monta un motor 1.5TD Ingenium de 1.499 cc y cuatro cilindros, con 181 CV (133 kW) y 290 Nm de torque, asociado a una caja de doble embrague húmedo de 7 velocidades (7-DCT) con modos ECO, Confort y Sport."
+        },
+        {
+          "type": "paragraph",
+          "text": "Geely declara un consumo de 6,3 L/100 km según el ciclo WLTC. El tanque de combustible es de 51 litros."
+        },
+        {
+          "type": "table",
+          "caption": "Ficha técnica del Geely ICON",
+          "headers": [
+            "Dato",
+            "Geely ICON"
+          ],
+          "rows": [
+            [
+              "Motor",
+              "1.5TD Ingenium, 1.499 cc, 4 cilindros"
+            ],
+            [
+              "Potencia",
+              "181 CV (133 kW)"
+            ],
+            [
+              "Torque",
+              "290 Nm"
+            ],
+            [
+              "Transmisión",
+              "7-DCT, doble embrague húmedo, 7 velocidades"
+            ],
+            [
+              "Consumo (WLTC)",
+              "6,3 L/100 km"
+            ],
+            [
+              "Tanque de combustible",
+              "51 litros"
+            ],
+            [
+              "Largo / ancho / alto",
+              "4.350 / 1.815 / 1.620 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "2.640 mm"
+            ],
+            [
+              "Peso en vacío",
+              "1.415 kg"
+            ]
+          ],
+          "note": "Página oficial del Geely ICON y sitio comercial oficial del ICON de Geely Argentina, consultados el 17/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "En equipamiento, el ICON trae de serie:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pantalla central HD de 14,6 pulgadas y cuadro digital de 8,8 pulgadas, con el sistema Flyme Auto y asistente de voz con IA.",
+            "Cámara panorámica de 540° con vista de chasis transparente.",
+            "Asistencias a la conducción de nivel 2, como control de crucero adaptativo, mantenimiento de carril y frenado autónomo de emergencia.",
+            "Cuatro airbags: dos frontales y dos laterales delanteros.",
+            "Techo panorámico, asientos delanteros calefaccionados y audio de 6 parlantes."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Se ofrece en blanco, plata, azul y rosa, según su sitio oficial."
+        }
+      ]
+    },
+    {
+      "heading": "Geely EX5: autonomía, batería y seguridad",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El EX5 Pro es un SUV 100% eléctrico. Geely declara una autonomía combinada de 430 km según el ciclo WLTP, con una batería Short Blade de 60,2 kWh."
+        },
+        {
+          "type": "paragraph",
+          "text": "Su motor eléctrico entrega 214 HP (160 kW) y 320 Nm, y acelera de 0 a 100 km/h en 6,9 segundos. En carga rápida, Geely indica que recupera 135 km de autonomía en 15 minutos, según el ciclo CLTC."
+        },
+        {
+          "type": "table",
+          "caption": "Ficha técnica del Geely EX5 Pro",
+          "headers": [
+            "Dato",
+            "Geely EX5 Pro"
+          ],
+          "rows": [
+            [
+              "Motorización",
+              "100% eléctrica"
+            ],
+            [
+              "Potencia",
+              "214 HP (160 kW)"
+            ],
+            [
+              "Torque",
+              "320 Nm"
+            ],
+            [
+              "Aceleración 0-100 km/h",
+              "6,9 segundos"
+            ],
+            [
+              "Batería",
+              "Short Blade, 60,2 kWh"
+            ],
+            [
+              "Autonomía combinada (WLTP)",
+              "430 km"
+            ],
+            [
+              "Carga rápida",
+              "135 km en 15 minutos (CLTC)"
+            ],
+            [
+              "Airbags",
+              "6"
+            ],
+            [
+              "Seguridad",
+              "5 estrellas en Euro NCAP y ANCAP"
+            ]
+          ],
+          "note": "Página oficial del Geely EX5 de Geely Argentina, consultada el 17/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "En el interior, el EX5 suma una pantalla táctil de 15,4 pulgadas, un cuadro digital de 10,2 pulgadas, una pantalla de visualización frontal (HUD) de 13,8 pulgadas y un sistema de audio de 16 parlantes."
+        }
+      ]
+    },
+    {
+      "heading": "ICON y EX5 frente a frente",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Comparación entre el Geely ICON y el Geely EX5 Pro",
+          "headers": [
+            "Dato",
+            "Geely ICON",
+            "Geely EX5 Pro"
+          ],
+          "rows": [
+            [
+              "Motorización",
+              "Naftero 1.5 turbo",
+              "100% eléctrica"
+            ],
+            [
+              "Potencia",
+              "181 CV (133 kW)",
+              "214 HP (160 kW)"
+            ],
+            [
+              "Torque",
+              "290 Nm",
+              "320 Nm"
+            ],
+            [
+              "Precio (US$)",
+              "30.800",
+              "34.800"
+            ]
+          ],
+          "note": "Páginas oficiales del ICON y del EX5 y sitios comerciales oficiales de cada modelo de Geely Argentina, consultados el 17/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "La diferencia de precio entre los dos modelos es de US$ 4.000. El ICON es la opción naftera, y el EX5, la eléctrica, con una autonomía de 430 km por carga."
+        }
+      ]
+    },
+    {
+      "heading": "Dónde se venden el Geely ICON y el EX5",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Geely comercializa sus modelos en la red de concesionarios oficiales de la marca, presente en CABA, la provincia de Buenos Aires, Córdoba, Entre Ríos y Chaco, entre otras zonas. El service también se hace en esa red, según el sitio oficial del ICON."
+        },
+        {
+          "type": "paragraph",
+          "text": "El 17 de noviembre de 2026, Renault Group y Geely Auto anunciaron que Renault Argentina será el distribuidor oficial de los vehículos de nuevas energías de Geely en el país, como cuenta la nota sobre el [acuerdo entre Renault y Geely](https://www.autoschinos.ar/blog/renault-geely-distribuidor-oficial-argentina)."
+        },
+        {
+          "type": "paragraph",
+          "text": "La garantía de fábrica de Geely es de 5 años o 100.000 km, lo que ocurra primero, según la página de posventa de Geely Argentina."
+        }
+      ]
+    },
+    {
+      "heading": "Otros autos eléctricos chinos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Entre los autos eléctricos de otras marcas chinas que se venden en Argentina están el [BYD Yuan Pro](https://www.autoschinos.ar/marcas/byd/yuan-pro), el [BYD Dolphin Mini](https://www.autoschinos.ar/marcas/byd/dolphin-mini) y el [ORA 3 (Good Cat)](https://www.autoschinos.ar/marcas/ora/ora-3-good-cat). Los modelos de Geely están en la página de [Geely](https://www.autoschinos.ar/marcas/geely)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el Geely ICON en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Geely ICON cuesta US$ 30.800, según el sitio comercial oficial del modelo, consultado el 17 de diciembre de 2026. Se vende en una sola versión."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el Geely EX5 en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Geely EX5 Pro cuesta US$ 34.800, según el sitio comercial oficial del modelo, consultado el 17 de diciembre de 2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía tiene el Geely EX5?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Geely declara una autonomía combinada de 430 km según el ciclo WLTP, con una batería de 60,2 kWh."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto consume el Geely ICON?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Geely declara un consumo de 6,3 L/100 km según el ciclo WLTC para su motor 1.5 turbo de 181 CV."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tienen los Geely en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La garantía de fábrica de Geely es de 5 años o 100.000 km, lo que ocurra primero, según la página de posventa de Geely Argentina."
+        }
+      ]
+    }
+  ]
+}

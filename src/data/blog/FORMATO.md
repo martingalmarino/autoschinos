@@ -47,6 +47,7 @@ La plantilla de `/blog`, del índice y de cada `/blog/{slug}` es Revista. La fir
 Se escribe `[texto visible](url)`. El texto es un ancla. La URL no se muestra.
 
 - `https://www.autoschinos.ar/ruta`, `https://autoschinos.ar/ruta` y una ruta `/ruta` enlazan adentro.
+- Un enlace a `/blog/{slug}` se muestra como enlace solo si esa nota ya está publicada. Si no existe o todavía no llegó su hora, queda el texto del ancla, sin enlace.
 - Cualquier otra URL `http://` o `https://` enlaza afuera, en una pestaña nueva.
 - El punto o la coma queda fuera del enlace.
 - La ficha se enlaza con el ancla `{Marca} {Modelo}`, por ejemplo `[BAIC X55 II](/marcas/baic/x55-ii)`. Si el nombre del modelo ya empieza con la marca, el ancla es ese nombre, sin repetirla: `[ORA 3 (Good Cat)](/marcas/ora/ora-3-good-cat)`. La página de marca, con el nombre de la marca: `[BAIC](/marcas/baic)`. La URL no es el ancla.
@@ -68,7 +69,7 @@ Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión
 - `updated`: `YYYY-MM-DD`, solo si la nota se corrigió después de `date`. Pasa a `dateModified` en ISO 8601 con zona `-03:00`. Si falta, `dateModified` es `date` con la misma zona. La página muestra la fecha de publicación y, si hay `updated`, la de actualización.
 - `relatedModels`: ids del catálogo (`haval-h6-2025`, no el slug de la URL). Alimenta el bloque «Modelos mencionados» al pie. Si un id no tiene ficha, esa tarjeta no se muestra. Si el campo no está, las tarjetas salen de los enlaces `/marcas/{marca}/{modelo}` del texto.
 
-Categorías en uso: `Novedades`, `Lanzamientos`, `Precios`, `Comparativas`, `Posventa`. Una nota puede ser `Precios` y, además, `precios-mensuales`. `Posventa` reúne garantía, service y mantenimiento.
+Categorías en uso: `Novedades`, `Lanzamientos`, `Precios`, `Comparativas`, `Posventa`, `Consumo`. Una nota puede ser `Precios` y, además, `precios-mensuales`. `Posventa` reúne garantía, service y mantenimiento. `Consumo` reúne comparaciones de consumo declarado.
 
 Formatos:
 
@@ -147,7 +148,7 @@ La home enlaza la nota `precios-mensuales` vigente desde el bloque de destacados
 
 La miga de una nota es `Inicio › Blog › {Categoría} › {Post}`. La categoría es un enlace. El `BreadcrumbList` usa los mismos nombres y las mismas URLs.
 
-`/blog/categoria/{categoria}` responde 200 cuando hay al menos una nota ya publicada, sin `publishAt` futuro. El breadcrumb, la etiqueta de categoría y el listado enlazan esa URL solo en ese caso. Si no hay nota publicada, el nombre queda como texto y el BreadcrumbList no incluye la URL. La página se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Hoy Precios llega a 3; Novedades, Lanzamientos, Comparativas y Posventa, no.
+`/blog/categoria/{categoria}` responde 200 cuando hay al menos una nota ya publicada, sin `publishAt` futuro. El breadcrumb, la etiqueta de categoría y el listado enlazan esa URL solo en ese caso. Si no hay nota publicada, el nombre queda como texto y el BreadcrumbList no incluye la URL. La página se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Hoy Precios llega a 3; Novedades, Lanzamientos, Comparativas, Posventa y Consumo, no.
 
 La paginación es `/blog/page/2` (y `/blog/categoria/{categoria}/page/2`) con `<a href>`. La página 1 es la URL limpia. Cada página se canoniciza a sí misma, no a `/blog`, y entra al sitemap. `Pagination.tsx` no se usa para el blog.
 

@@ -58,7 +58,7 @@ function omoda(id: string, nombre: string, descripcion: string, hechoValor: stri
         peso: PEND,
       },
       caracteristicas: [hechoValor],
-      anioNota: anioDe('sitio oficial del 16/12/2026'),
+      anioNota: anioDe('consulta del 16/12/2026'),
     }),
   });
 }
@@ -67,19 +67,19 @@ export const omodaSheets = [
   omoda(
     'omoda-o5-2026',
     'O5',
-    'SUV de la línea Omoda. El sitio oficial argentino lo presenta con Super Hybrid System, junto con el E5 y el O7.',
-    'El sitio lo presenta con Super Hybrid System.'
+    'SUV de la línea Omoda, equipado con Super Hybrid System.',
+    'Equipado con Super Hybrid System.'
   ),
   omoda(
     'omoda-e5-2026',
     'E5',
-    'SUV de la línea Omoda. El sitio oficial argentino lo nombra junto con el O5 y el O7.',
-    'El sitio lo nombra en la línea local, junto con el O5 y el O7.'
+    'SUV de la línea Omoda.',
+    'SUV de la línea Omoda.'
   ),
   omoda(
     'omoda-o7-2026',
     'O7',
-    'SUV de la línea Omoda. El sitio oficial argentino lo nombra junto con el O5 y el E5.',
-    'El sitio lo nombra en la línea local, junto con el O5 y el E5.'
+    'SUV de la línea Omoda.',
+    'SUV de la línea Omoda.'
   ),
 ];

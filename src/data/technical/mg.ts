@@ -89,7 +89,7 @@ export const mgSheets = [
         estado: 'prensa-sin-condiciones',
       }),
       precio({
-        version: 'Versión de entrada',
+        version: 'MG 3',
         lista: 21900,
         fechaLista: 'no explicitada',
         vigencia: mgDesde,
@@ -104,7 +104,7 @@ export const mgSheets = [
       combustible: 'Nafta',
       transmision: 'CVT',
       precio:
-        'USD 21.900 desde, sitio oficial de MG Motor Argentina consultado el 16/12/2026.',
+        'USD 21.900 desde, MG Motor Argentina, consultado el 16/12/2026.',
       especificaciones: {
         motor: '1.498 cm³ (Luxury ICE 2026)',
         potencia: '114 HP',
@@ -156,7 +156,7 @@ export const mgSheets = [
         estado: 'prensa-sin-condiciones',
       }),
       precio({
-        version: 'Versión de entrada',
+        version: 'MG ZS',
         lista: 24900,
         fechaLista: 'no explicitada',
         vigencia: mgDesde,
@@ -171,7 +171,7 @@ export const mgSheets = [
       combustible: 'Nafta',
       transmision: 'Sin confirmar',
       precio:
-        'USD 24.900 desde, sitio oficial de MG Motor Argentina consultado el 16/12/2026.',
+        'USD 24.900 desde, MG Motor Argentina, consultado el 16/12/2026.',
       especificaciones: {
         motor: 'Comfort 1.5 o Luxury 1.5T, según versión',
         potencia: '114 CV Comfort / 168 CV Luxury',
@@ -260,7 +260,7 @@ export const mgSheets = [
     pendientes: ['Potencia de carga y tiempos. El sitio del importador no pudo usarse (403).'],
     precios: [
       precio({
-        version: 'Versión de entrada',
+        version: 'MG Cyberster',
         lista: 130000,
         fechaLista: 'no explicitada',
         vigencia: mgDesde,
@@ -275,7 +275,7 @@ export const mgSheets = [
       combustible: '100% Eléctrico',
       transmision: 'AWD',
       precio:
-        'USD 130.000 desde, sitio oficial de MG Motor Argentina consultado el 16/12/2026.',
+        'USD 130.000 desde, MG Motor Argentina, consultado el 16/12/2026.',
       especificaciones: {
         motor: 'Eléctrico, GT AWD',
         potencia: '375 kW',

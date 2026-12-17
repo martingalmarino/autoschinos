@@ -46,7 +46,7 @@ export function faqItems(modelCount: number) {
     id: 5,
     question: '¿Los precios son oficiales?',
     answer:
-      'Cuando una ficha muestra un precio, indica la versión y la fecha de la lista, o aclara que el valor está publicado en el sitio oficial. Conviene confirmar el importe con el concesionario antes de comprar.',
+      'Cuando una ficha muestra un precio, indica la versión y la fecha de la lista, o aclara que el valor lo publicó la marca. Conviene confirmar el importe con el concesionario antes de comprar.',
   },
   {
     id: 6,

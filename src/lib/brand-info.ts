@@ -26,7 +26,7 @@ export const brandDescriptions: Record<string, string> = {
   soueast:
     'Soueast volvió a la Argentina con el Grupo Antelo como importador y distribuidor exclusivo. La gama publicada arranca con el S06, un SUV híbrido enchufable.',
   omoda:
-    'Omoda es una de las dos marcas de Chery Omoda&Jaecoo Argentina S.A.U., filial directa del Grupo Chery. Comparte empresa y red con Jaecoo. En el sitio oficial, la línea con modelos es la de Omoda: el O5, el E5 y el O7.',
+    'Omoda es una de las dos marcas de Chery Omoda&Jaecoo Argentina S.A.U., filial directa del Grupo Chery. Comparte empresa y red con Jaecoo. La línea Omoda en Argentina reúne el O5, el E5 y el O7.',
   jetour:
     'Jetour se comercializa en Argentina por Lifcar S.A. La gama incluye SUV nafteros e híbridos enchufables, con precios sugeridos publicados por la marca.',
   kaiyi:

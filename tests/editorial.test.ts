@@ -83,7 +83,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.equal(jolionMeta.title, 'Haval Jolion: ficha técnica, versiones y medidas');
     assert.equal(
       jolionMeta.description,
-      'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas y diferencias con el Jolion HEV y el Jolion PRO HEV.'
+      'El Haval Jolion naftero en Argentina ofrece versiones Deluxe y Supreme, con motor 1.5 turbo de 141 HP, caja DCT de 7 marchas y tanque de 55 L.'
     );
 
     const songMeta = await modelMetadata({

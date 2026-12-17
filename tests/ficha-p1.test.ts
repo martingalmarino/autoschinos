@@ -9,6 +9,10 @@ import { getSheet } from '../src/data/technical';
 import { latestMonthlyPricesPost, getPosts } from '../src/lib/blog';
 import { toListingCards, toSearchChoices } from '../src/lib/listing-card';
 import { displayName } from '../src/lib/display-name';
+import { brandEditorial } from '../src/data/editorial/brands';
+import { contentStrings } from '../src/lib/content-blocks';
+import { getBrandDescription } from '../src/lib/brand-info';
+import { getBrandLogoCredit } from '../src/lib/logo-utils';
 import { brandSlug, getAllModels, getPublishedBrandNames, indexableModels, modelPath, modelSlug } from '../src/lib/models';
 import { brandPageSeo, modelPageSeo } from '../src/lib/page-seo';
 import { priceIntro, publicPrices, publicProfile, publicSections } from '../src/lib/technical/editorial';
@@ -92,10 +96,36 @@ describe('P1 de fichas: descriptions, leyendas, H2 y nombres', () => {
       assert.doesNotMatch(description, /con fuentes/i, model.id);
       assert.doesNotMatch(description, /sitio oficial/i, model.id);
       assert.doesNotMatch(description, /Versión de entrada/, model.id);
+      assert.doesNotMatch(description, /\bel mismo\b/i, `${model.id}: ${description}`);
+      assert.doesNotMatch(description, /NEDC\.\s*$/, `${model.id}: ${description}`);
       assert.doesNotMatch(description, midSentenceCapital, `${model.id}: ${description}`);
       const name = displayName(model.brand, model.nombre);
       const times = description.split(name).length - 1;
       assert.ok(times < 2, `${model.id} repite «${name}»: ${description}`);
+    }
+  });
+
+  it('rechaza texto visible autorreferencial en fichas y marcas', () => {
+    const forbidden = [/sitio oficial/i, /el sitio lo/i, /con fuentes/i, /Versión de entrada/];
+    const visible = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    for (const model of getAllModels()) {
+      const html = visible(renderToStaticMarkup(createElement(ModelDetail, { model })));
+      for (const pattern of forbidden) assert.doesNotMatch(html, pattern, model.id);
+    }
+    for (const brand of getPublishedBrandNames()) {
+      const slug = brandSlug(brand);
+      const editorial = brandEditorial[slug];
+      const text = [
+        getBrandDescription(slug, brand),
+        editorial?.title,
+        editorial?.description,
+        editorial?.h1,
+        ...contentStrings(editorial?.sections ?? []),
+        getBrandLogoCredit(brand),
+      ]
+        .filter(Boolean)
+        .join('\n');
+      for (const pattern of forbidden) assert.doesNotMatch(text, pattern, brand);
     }
   });
 

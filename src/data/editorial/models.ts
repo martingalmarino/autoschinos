@@ -70,9 +70,13 @@ const handwrittenDescriptions: Record<string, string> = {
   'omoda-o5-2026':
     'Omoda O5 en Argentina: SUV de la línea Omoda equipado con Super Hybrid System. Versiones, medidas y ficha técnica del modelo.',
   'omoda-e5-2026':
-    'Omoda E5 en Argentina: SUV de la línea Omoda, de la misma gama que el O5 y el O7. Versiones, medidas y ficha técnica del modelo.',
+    'Omoda E5 en Argentina: SUV de Omoda, de Chery Omoda&Jaecoo Argentina S.A.U. Versiones, medidas y ficha técnica del modelo.',
   'omoda-o7-2026':
-    'Omoda O7 en Argentina: SUV de la línea Omoda, de la misma gama que el O5 y el E5. Versiones, medidas y ficha técnica del modelo.',
+    'Omoda O7 en Argentina: SUV de Omoda, de Chery Omoda&Jaecoo Argentina S.A.U. Versiones, medidas y ficha técnica del modelo.',
+  'byd-dolphin-mini-2025':
+    'BYD Dolphin Mini en Argentina: hatchback eléctrico. GL y GS tienen 65 kW; la GL, 280 km NEDC con 30,08 kWh, y la GS, 380 km NEDC con 43,2 kWh.',
+  'dongfeng-captain-c815-2025':
+    'Dongfeng Captain C 815 en Argentina: camión mediano con motor Nissan 3.0 diésel de 148 HP, carga de 4.550 kg y peso bruto de 8.000 kg.',
   'greatwall-poer-luxury-2025':
     'Precio del Great Wall Poer Luxury en Argentina: US$ 41.990 (Super Luxury 8AT), precio oficial. Pick-up diésel 4WD con motor 2.0 de 163 CV y 400 Nm.',
   'jetour-x50-2025':
@@ -104,7 +108,7 @@ export const modelEditorial: Record<string, EditorialEntry> = {
   'haval-jolion-2025': {
     title: 'Haval Jolion: ficha técnica, versiones y medidas',
     description:
-      'Haval Jolion en Argentina: versiones Deluxe y Supreme, motor 1.5 turbo de 141 HP, caja DCT de 7 marchas y diferencias con el Jolion HEV y el Jolion PRO HEV.',
+      'El Haval Jolion naftero en Argentina ofrece versiones Deluxe y Supreme, con motor 1.5 turbo de 141 HP, caja DCT de 7 marchas y tanque de 55 L.',
     sections: [
       {
         heading: 'Versiones del Haval Jolion',

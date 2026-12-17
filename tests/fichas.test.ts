@@ -701,7 +701,7 @@ describe('fuentes, precios y datos pendientes', () => {
 
     const dashing = publicPrices(getSheet('jetour-dashing-2026'));
     assert.ok(dashing.some((price) => price.amount === 'USD 29.900'));
-    assert.ok(dashing.every((price) => price.note === 'Precio publicado en el sitio oficial'));
+    assert.ok(dashing.every((price) => price.note === 'Precio publicado por la marca'));
     assert.ok(dashing.every((price) => price.condiciones?.includes('31/12/2026')));
     assert.match(ficha(byId('jetour-t2-hibrido-2026')), /600 CV/);
     assert.match(ficha(byId('jetour-t2-hibrido-2026')), /43,24 kWh/);

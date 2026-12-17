@@ -47,7 +47,7 @@ export default function AvisoLegalPage() {
           Los precios y especificaciones pueden variar según tipo de cambio,
           versión, equipamiento, impuestos y disponibilidad. Verificá siempre
           con concesionarios o fuentes oficiales antes de una decisión de
-          compra. Algunos datos pueden figurar como pendientes de confirmar.
+          compra. Cada ficha indica la fuente y la vigencia del dato que muestra.
         </p>
       </section>
 

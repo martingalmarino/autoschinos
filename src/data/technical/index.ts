@@ -9,8 +9,11 @@ import { fotonSheets } from './foton';
 import { geelySheets } from './geely';
 import { gwmSheets } from './gwm';
 import { jacSheets } from './jac';
+import { jetourSheets } from './jetour';
 import { lifanSheets } from './lifan';
 import { mgSheets } from './mg';
+import { omodaSheets } from './omoda';
+import { soueastSheets } from './soueast';
 import type { ModelSheet } from '@/lib/technical/types';
 
 export const technicalSheets: ModelSheet[] = [
@@ -27,6 +30,9 @@ export const technicalSheets: ModelSheet[] = [
   ...dongfengSheets,
   ...bydSheets,
   ...lifanSheets,
+  ...soueastSheets,
+  ...omodaSheets,
+  ...jetourSheets,
 ];
 
 const byId = new Map(technicalSheets.map((sheet) => [sheet.id, sheet]));

@@ -7,19 +7,25 @@ import { toListingCard } from '../src/lib/listing-card';
 import TechnicalSheet from '../src/components/TechnicalSheet';
 import { getAllSheets, getSheet } from '../src/data/technical';
 import sitemap from '../src/app/sitemap';
+import { generateStaticParams } from '../src/app/marcas/[brand]/page';
 import { resolveEfficiency } from '../src/lib/efficiency';
 import { isCombustion, isElectrified } from '../src/lib/efficiency';
 import { accreditedVehicleModelDate, vehicleJsonLd } from '../src/lib/json-ld';
 import {
   brandSlug,
   filterModels,
+  brandNamesWithModels,
   getAllModels,
   getBrandNames,
+  getBrands,
+  getModelsByBrand,
   getModelBySlugs,
+  getPublishedBrandNames,
   modelPath,
   modelSlug,
   sortModels,
 } from '../src/lib/models';
+import { getBrandDescription } from '../src/lib/brand-info';
 import { publicPrices, publicSurfaceText, publicTransmission } from '../src/lib/technical/editorial';
 import { legacyRedirects } from '../src/lib/technical/redirects';
 import { coverageCounts } from '../src/lib/technical/coverage';
@@ -92,6 +98,18 @@ const INVENTARIO = [
   'lifan/x70',
   'lifan/myway',
   'kyc/mamut',
+  'soueast/s06',
+  'omoda/o5',
+  'omoda/e5',
+  'omoda/o7',
+  'jetour/x50',
+  'jetour/x70-fl',
+  'jetour/x70-plus',
+  'jetour/dashing',
+  'jetour/t1',
+  'jetour/t1-hibrido',
+  'jetour/t2',
+  'jetour/t2-hibrido',
 ];
 
 function byId(id: string): CarModel {
@@ -115,12 +133,20 @@ function ficha(model: CarModel): string {
 }
 
 describe('catálogo y rutas', () => {
-  it('conserva 66 modelos y las rutas, con redirects de marca o nombre', () => {
+  it('conserva 78 modelos y las rutas, con redirects de marca o nombre', () => {
     const models = getAllModels();
-    assert.equal(models.length, 66);
-    assert.equal(new Set(models.map((model) => model.id)).size, 66);
+    assert.equal(models.length, 78);
+    assert.equal(new Set(models.map((model) => model.id)).size, 78);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
-    assert.equal(getBrandNames().length, 16);
+    assert.equal(getBrandNames().length, 19);
+    assert.equal(getPublishedBrandNames().length, 19);
+    assert.equal(getBrandNames().includes('Jaecoo'), false);
+    assert.ok(getModelBySlugs('soueast', 's06'));
+    assert.ok(getModelBySlugs('omoda', 'o5'));
+    assert.ok(getModelBySlugs('omoda', 'e5'));
+    assert.ok(getModelBySlugs('omoda', 'o7'));
+    assert.ok(getModelBySlugs('jetour', 'dashing'));
+    assert.ok(getModelBySlugs('jetour', 't2-hibrido'));
     const paths = models.map((model) => modelPath(model).replace('/marcas/', '')).sort();
     assert.deepEqual(paths, [...INVENTARIO].sort());
     assert.equal(getModelBySlugs('haval', 'ora-3-good-cat'), null);
@@ -144,7 +170,24 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/changan/m201-cargo-van')));
     assert.equal(urls.some((url) => url.includes('/marcas/haval/ora-3-good-cat')), false);
     assert.equal(urls.some((url) => url.includes('/marcas/lifan/mamut')), false);
-    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 66);
+    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 78);
+    assert.ok(urls.some((url) => url.endsWith('/marcas/soueast')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/soueast/s06')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/e5')));
+    assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o7')));
+    assert.equal(urls.some((url) => url.includes('/marcas/jaecoo')), false);
+    assert.ok(urls.some((url) => url.endsWith('/marcas/jetour/t2-hibrido')));
+    const published = new Set(getPublishedBrandNames().map((name) => brandSlug(name)));
+    for (const url of urls.filter((item) => /\/marcas\/[^/]+$/.test(item))) {
+      const slug = url.split('/').at(-1)!;
+      assert.equal(published.has(slug), true, url);
+    }
+    assert.ok(getBrands().every((brand) => brand.modelCount > 0));
+    assert.deepEqual(
+      generateStaticParams().map((item) => item.brand).sort(),
+      [...published].sort()
+    );
 
     const sorted = sortModels(models, 'precio');
     const priced = sorted.filter((model) => model.precioOrden);
@@ -305,14 +348,14 @@ describe('correcciones críticas', () => {
 
 describe('fuentes, precios y datos pendientes', () => {
   it('fecha cada fuente con la consulta y no la usa como vigencia', () => {
-    assert.equal(getAllSheets().length, 66);
+    assert.equal(getAllSheets().length, 78);
     const ids = new Set(getAllModels().map((model) => model.id));
     for (const sheet of getAllSheets()) {
       assert.ok(ids.has(sheet.id), sheet.id);
       const fuentes = new Set(sheet.fuentes.map((fuente) => fuente.id));
       assert.equal(fuentes.size, sheet.fuentes.length);
       for (const fuente of sheet.fuentes) {
-        assert.equal(fuente.consulta, '2026-11-08');
+        assert.ok(fuente.consulta === '2026-11-08' || fuente.consulta === '2026-12-17');
         assert.ok(fuente.url.startsWith('http'));
         assert.doesNotMatch(fuente.edicion, /vigente en noviembre/i);
       }
@@ -327,7 +370,12 @@ describe('fuentes, precios y datos pendientes', () => {
       }
     }
     const counts = coverageCounts();
-    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 66);
+    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 78);
+    for (const sheet of getAllSheets()) {
+      if (/^(soueast|omoda|jetour)-/.test(sheet.id)) {
+        assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-17'), sheet.id);
+      }
+    }
     assert.equal(counts.retiro, 2);
     assert.ok(counts.pendiente >= 3);
     assert.ok(counts.historica >= 8);
@@ -631,5 +679,49 @@ describe('fuentes, precios y datos pendientes', () => {
 
     assert.equal(publicTransmission(byId('byd-dolphin-mini-2025')), undefined);
     assert.equal(publicTransmission(byId('baic-bj40-2025')), '2WD/4WD seleccionable');
+
+    const s06 = ficha(byId('soueast-s06-2026'));
+    assert.match(s06, /265 CV/);
+    assert.match(s06, /147 CV/);
+    assert.match(s06, /19,5 kWh/);
+    assert.doesNotMatch(s06, /184 CV|3\.000/);
+    assert.equal(byId('soueast-s06-2026').precio, '');
+    assert.equal(publicPrices(getSheet('soueast-s06-2026')).length, 0);
+
+    const dashing = publicPrices(getSheet('jetour-dashing-2026'));
+    assert.ok(dashing.some((price) => price.amount === 'USD 29.900'));
+    assert.ok(dashing.every((price) => price.note === 'Precio publicado en el sitio oficial'));
+    assert.ok(dashing.every((price) => price.condiciones?.includes('31/12/2026')));
+    assert.match(ficha(byId('jetour-t2-hibrido-2026')), /600 CV/);
+    assert.match(ficha(byId('jetour-t2-hibrido-2026')), /43,24 kWh/);
+    assert.doesNotMatch(ficha(byId('omoda-o5-2026')), /174|224|346|208|USD/);
+    assert.match(ficha(byId('omoda-o5-2026')), /Super Hybrid/);
+    assert.equal(byId('omoda-e5-2026').combustible, '');
+    for (const id of ['soueast-s06-2026', 'omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+      assert.equal(publicPrices(getSheet(id)).length, 0, id);
+      assert.equal(byId(id).precio, '', id);
+      assert.doesNotMatch(ficha(byId(id)), /a confirmar|USD|u\$s/i, id);
+    }
+    assert.match(getBrandDescription('omoda', 'Omoda'), /Jaecoo/);
+    assert.doesNotMatch(getBrandDescription('omoda', 'Omoda'), /\/marcas\/jaecoo|sin confirmar|pendiente/i);
+    for (const model of getAllModels()) {
+      const text = ficha(model);
+      assert.doesNotMatch(text, /sin confirmar/i, model.id);
+      assert.doesNotMatch(text, /(?<!en )pendiente/i, model.id);
+    }
+  });
+
+  it('no publica una marca sin modelos', () => {
+    assert.deepEqual(
+      brandNamesWithModels([
+        { name: 'Omoda', modelCount: 3 },
+        { name: 'Jaecoo', modelCount: 0 },
+      ]),
+      ['Omoda']
+    );
+    assert.equal(
+      getPublishedBrandNames().every((name) => getModelsByBrand(name).length > 0),
+      true
+    );
   });
 });

@@ -2,28 +2,28 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import type { CarModel } from '@/lib/catalog';
+import type { ListingCard } from '@/lib/listing-card';
 import ModelCard from '@/components/ModelCard';
 
 interface FilterableCatalogProps {
-  models: CarModel[];
+  cards: ListingCard[];
 }
 
-export default function FilterableCatalog({ models }: FilterableCatalogProps) {
+export default function FilterableCatalog({ cards }: FilterableCatalogProps) {
   const [activeBrand, setActiveBrand] = useState<string>('Todas');
 
   const brands = useMemo(
-    () => ['Todas', ...[...new Set(models.map((m) => m.brand))].sort((a, b) => a.localeCompare(b, 'es'))],
-    [models]
+    () => ['Todas', ...[...new Set(cards.map((card) => card.brand))].sort((a, b) => a.localeCompare(b, 'es'))],
+    [cards]
   );
 
   const featured = useMemo(() => {
     const filtered =
       activeBrand === 'Todas'
-        ? models
-        : models.filter((m) => m.brand === activeBrand);
+        ? cards
+        : cards.filter((card) => card.brand === activeBrand);
     return filtered.slice(0, 12);
-  }, [models, activeBrand]);
+  }, [cards, activeBrand]);
 
   return (
     <div>
@@ -45,8 +45,8 @@ export default function FilterableCatalog({ models }: FilterableCatalogProps) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featured.map((model) => (
-          <ModelCard key={model.id} model={model} />
+        {featured.map((card) => (
+          <ModelCard key={card.id} model={card} />
         ))}
       </div>
 

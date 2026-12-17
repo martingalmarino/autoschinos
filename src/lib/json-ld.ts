@@ -1,17 +1,32 @@
 import { getSheet } from '@/data/technical';
-import type { BlogPost } from '@/lib/blog';
-import { absoluteUrl, SITE_NAME, SITE_URL, CONTACT_EMAIL } from '@/lib/site';
+import { editorialDateTime, postModifiedDate, type BlogPost } from '@/lib/blog';
+import {
+  absoluteUrl,
+  CONTACT_EMAIL,
+  EDITOR_NAME,
+  EDITOR_PATH,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 import type { CarModel } from '@/lib/models';
 import { publicProfile } from '@/lib/technical/editorial';
+
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
     email: CONTACT_EMAIL,
-    logo: absoluteUrl('/icon-192.svg'),
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/icon-192.svg'),
+      width: 192,
+      height: 192,
+    },
     description:
       'Portal de información sobre autos chinos en Argentina: marcas, modelos y fichas técnicas.',
   };
@@ -57,12 +72,30 @@ export function blogPostingJsonLd(post: BlogPost) {
     headline: post.title,
     description: post.description,
     image: absoluteUrl(post.image.src),
-    datePublished: post.date,
-    dateModified: post.date,
+    datePublished: editorialDateTime(post.date),
+    dateModified: editorialDateTime(postModifiedDate(post)),
     articleSection: post.category,
-    mainEntityOfPage: absoluteUrl(path),
-    author: { '@type': 'Organization', name: SITE_NAME },
-    publisher: { '@type': 'Organization', name: SITE_NAME },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': absoluteUrl(path),
+    },
+    author: {
+      '@type': 'Person',
+      name: EDITOR_NAME,
+      url: absoluteUrl(EDITOR_PATH),
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: absoluteUrl('/icon-192.svg'),
+        width: 192,
+        height: 192,
+      },
+    },
   };
 }
 

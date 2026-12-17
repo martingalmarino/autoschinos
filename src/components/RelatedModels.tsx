@@ -1,6 +1,7 @@
 import React from 'react';
 import ModelCard from '@/components/ModelCard';
 import type { CarModel } from '@/lib/catalog';
+import { toListingCards } from '@/lib/listing-card';
 
 interface RelatedModelsProps {
   current: CarModel;
@@ -18,7 +19,7 @@ export default function RelatedModels({ current, models }: RelatedModelsProps) {
         </h2>
         <p className="text-gray-600 mb-8">De la misma marca o de un segmento parecido.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {models.map((model) => (
+          {toListingCards(models).map((model) => (
             <ModelCard key={model.id} model={model} />
           ))}
         </div>

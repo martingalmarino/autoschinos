@@ -4,6 +4,10 @@ export const SITE_URL =
 
 export const SITE_NAME = 'autoschinos.ar';
 
+/** Operador editorial nombrado en /acerca-de. */
+export const EDITOR_NAME = 'Martín Galmarino';
+export const EDITOR_PATH = '/acerca-de';
+
 export const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'contacto@autoschinos.ar';
 

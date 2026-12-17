@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import ModelCard from '../src/components/ModelCard';
+import { toListingCard } from '../src/lib/listing-card';
 import TechnicalSheet from '../src/components/TechnicalSheet';
 import { getAllSheets, getSheet } from '../src/data/technical';
 import sitemap from '../src/app/sitemap';
@@ -557,7 +558,7 @@ describe('fuentes, precios y datos pendientes', () => {
       const html = renderToStaticMarkup(
         createElement(TechnicalSheet, { model, sheet })
       );
-      const card = renderToStaticMarkup(createElement(ModelCard, { model }));
+      const card = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(model) }));
       const json = JSON.stringify(vehicleJsonLd(model, modelPath(model)));
       const surface = [html, card, json, publicSurfaceText(model, sheet)].join('\n');
       for (const pattern of banned) {
@@ -577,7 +578,7 @@ describe('fuentes, precios y datos pendientes', () => {
     const gsHtml = renderToStaticMarkup(
       createElement(TechnicalSheet, { model: gs, sheet: getSheet(gs.id)! })
     );
-    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: gs }));
+    const gsCard = renderToStaticMarkup(createElement(ModelCard, { model: toListingCard(gs) }));
     assert.match(gsHtml, /2 airbags y sin ESP/);
     assert.match(gsHtml, /6 airbags, ESP/);
     assert.doesNotMatch(`${gsHtml} ${gsCard}`, /El ESP no corresponde/);

@@ -19,9 +19,9 @@ export default function CatalogFilters({ query, options }: CatalogFiltersProps) 
   };
 
   return (
-    <aside className="lg:w-1/4">
-      <div className="bg-white rounded-xl shadow-lg p-6 h-fit">
-        <div className="flex justify-between items-center mb-6">
+    <aside className="lg:w-1/4 min-w-0">
+      <div className="bg-gray-50 rounded-xl p-4 md:p-6 h-fit grid grid-cols-2 lg:block gap-x-3">
+        <div className="col-span-2 flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-gray-900">Filtros</h2>
           <a href="/catalogo" className="text-sm text-primary-500 hover:text-primary-600 font-medium">
             Limpiar todo
@@ -29,7 +29,7 @@ export default function CatalogFilters({ query, options }: CatalogFiltersProps) 
         </div>
 
         {(query.search || query.modelo) && (
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div className="col-span-2 mb-4 flex flex-wrap gap-2">
             {query.search && (
               <span className="text-xs bg-primary-50 text-primary-700 px-2 py-1 rounded-full">
                 Búsqueda: {query.search}
@@ -90,12 +90,12 @@ function FilterSelect({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="mb-6">
+    <div className="mb-3 min-w-0">
       <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+        className="w-full px-3 min-h-11 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
         aria-label={`Seleccionar ${label.toLowerCase()}`}
       >
         <option value="">{emptyLabel}</option>

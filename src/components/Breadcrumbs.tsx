@@ -16,11 +16,11 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
 
   return (
     <nav
-      className="bg-white border-b border-gray-200 shadow-sm pt-[7rem]"
+      className="bg-white border-b border-gray-200"
       aria-label="Breadcrumb"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ol className="flex flex-wrap items-center gap-1 py-6">
+        <ol className="flex flex-wrap items-center gap-1 py-3">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             const label = (
@@ -30,7 +30,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
               </>
             );
             return (
-              <li key={`${item.name}-${index}`} className="flex items-center">
+              <li key={`${item.name}-${index}`} className="flex min-w-0 items-center">
                 {index > 0 && (
                   <ChevronRightIcon className="h-4 w-4 text-gray-400 mx-2" />
                 )}

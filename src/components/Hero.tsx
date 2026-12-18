@@ -1,39 +1,46 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ListingCard } from '@/lib/listing-card';
 
-export default function Hero() {
+export default function Hero({ slides = [] }: { slides?: ListingCard[] }) {
+  const [index, setIndex] = useState(0);
+  const active = slides[index];
+  const move = (step: number) => setIndex((i) => (i + step + slides.length) % slides.length);
+
   return (
-    <section className="relative min-h-[500px] sm:min-h-[600px] flex items-center justify-center overflow-hidden pt-20 pb-8">
-      <Image
-        src="/images/hero-bg.jpg"
-        alt=""
-        fill
-        priority
-        fetchPriority="high"
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-black/40" />
-      <div className="relative z-10 text-center sm:text-left text-white px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="max-w-2xl mx-auto sm:mx-0 py-8 sm:py-12">
-          <p className="text-sm sm:text-base font-semibold tracking-wide uppercase mb-3 text-white/90">
-            autoschinos.ar
-          </p>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6 leading-tight uppercase">
-            Descubrí el auto chino ideal para vos
+    <section className="bg-gradient-to-br from-gray-50 to-slate-200 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 items-center">
+        <div className="pt-7 md:py-14">
+          <p className="ac-kicker">Guía de compra</p>
+          <h1 className="text-4xl lg:text-6xl font-extrabold mt-3 mb-4 leading-tight">
+            Autos chinos en Argentina<span className="text-primary-600">.</span>
           </h1>
-          <p className="text-base sm:text-lg text-white/90 mb-6 sm:mb-8 max-w-xl">
-            Marcas, modelos y fichas técnicas de autos chinos en Argentina.
+          <p className="text-gray-700 md:text-lg max-w-md">
+            Explorá modelos, consultá precios y compará versiones.
           </p>
-          <div className="flex justify-center sm:justify-start">
-            <Link
-              href="/catalogo"
-              className="bg-primary-500 hover:bg-primary-600 text-white font-bold py-3 px-6 sm:py-4 sm:px-8 rounded-lg text-base sm:text-lg transition-colors duration-200 w-full sm:w-auto max-w-xs sm:max-w-none text-center"
-            >
-              Ver catálogo
-            </Link>
+          <Link href="/catalogo" className="hidden md:inline-block mt-6 font-semibold text-primary-700">Ver catálogo →</Link>
+        </div>
+        <div className="min-w-0 pb-3">
+          <div className="relative h-52 md:h-72 lg:h-80 mix-blend-multiply">
+            <Image src={active?.imagen || '/images/hero-bg.jpg'} alt={active?.label || ''}
+              fill priority fetchPriority="high" sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
           </div>
+          {active && (
+            <div className="flex items-center gap-2 md:justify-end">
+              {slides.length > 1 && (
+                <>
+                  <button type="button" className="ac-round" aria-label="Modelo anterior" onClick={() => move(-1)}>←</button>
+                  <button type="button" className="ac-round" aria-label="Modelo siguiente" onClick={() => move(1)}>→</button>
+                </>
+              )}
+              <span aria-live="polite">
+                <Link className="text-sm font-semibold hover:text-primary-700" href={active.href}>{active.label} · Ver ficha →</Link>
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </section>

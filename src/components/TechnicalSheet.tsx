@@ -52,10 +52,10 @@ function FactList({
 }) {
   if (!sections.length) return null;
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3 items-start">
       {sections.map((section) => (
-        <article key={section.id} className="rounded-xl border border-gray-200 p-5">
-          <h3 className="text-lg font-bold text-gray-900 mb-2">{section.titulo}</h3>
+        <details key={section.id} open className="min-w-0 border-t border-gray-200 py-3">
+          <summary className="cursor-pointer text-lg font-bold py-2">{section.titulo}</summary>
           {section.intro && <p className="text-sm text-gray-600 mb-3">{section.intro}</p>}
           <dl className="divide-y divide-gray-100">
             {section.hechos.map((fact) => {
@@ -68,13 +68,13 @@ function FactList({
                   <dt className="text-sm font-medium text-gray-600">{fact.etiqueta}</dt>
                   <dd className="text-sm text-gray-900">
                     <span className="font-semibold">{fact.valor}</span>
-                    {line && <span className="block text-xs text-gray-400 mt-1">{line}</span>}
+                    {line && <span className="block text-xs text-gray-600 mt-1">{line}</span>}
                   </dd>
                 </div>
               );
             })}
           </dl>
-        </article>
+        </details>
       ))}
     </div>
   );
@@ -107,14 +107,14 @@ export default function TechnicalSheet({ model, sheet }: TechnicalSheetProps) {
   return (
     <>
       {(main.length > 0 || highlights.length > 0 || fuentes.length > 0) && (
-        <section className="py-16 bg-white">
+        <section className="py-9 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8">Ficha técnica del {name}</h2>
+            <h2 className="ac-title mb-6">Ficha técnica del {name}</h2>
             {highlights.length > 0 && (
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-10">
                 {highlights.map((item) => (
                   <li key={item} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg text-gray-700">
-                    <span className="text-green-600 mt-0.5" aria-hidden>
+                    <span className="text-primary-700 mt-0.5" aria-hidden>
                       ✓
                     </span>
                     <span>{item}</span>
@@ -150,18 +150,18 @@ export default function TechnicalSheet({ model, sheet }: TechnicalSheetProps) {
       )}
 
       {consumption.length > 0 && (
-        <section className="py-16 bg-white border-t border-gray-100">
+        <section className="py-9 bg-white border-t border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8">Motor y consumo del {name}</h2>
+            <h2 className="ac-title mb-6">Motor y consumo del {name}</h2>
             <FactList sections={consumption} sources={sources} />
           </div>
         </section>
       )}
 
       {measures.length > 0 && (
-        <section className="py-16 bg-white border-t border-gray-100">
+        <section className="py-9 bg-white border-t border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8">{measureHeading}</h2>
+            <h2 className="ac-title mb-6">{measureHeading}</h2>
             <FactList sections={measures} sources={sources} />
           </div>
         </section>

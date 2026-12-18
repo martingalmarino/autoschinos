@@ -13,8 +13,8 @@ export default function ModelCard({ model }: ModelCardProps) {
   const photoSize = modelImageSize(model.imagen);
 
   return (
-    <article className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-      <div className="flex justify-between items-center p-3 bg-gray-50 border-b border-gray-200">
+    <article className="relative group min-w-0">
+      <div className="flex justify-between items-center py-2">
         <span className="text-sm font-bold text-gray-800">{model.brand}</span>
         {model.categoria && (
           <>
@@ -24,33 +24,27 @@ export default function ModelCard({ model }: ModelCardProps) {
         )}
       </div>
 
-      <div className="image-container-card">
+      <div className="image-container-card rounded-lg bg-gray-50">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={model.imagen}
           alt={modelPhotoAlt(model)}
           width={photoSize?.width}
           height={photoSize?.height}
-          className="model-image-card"
+          loading="lazy" className="model-image-card mix-blend-multiply motion-safe:transition-transform group-hover:scale-[1.04]"
         />
       </div>
 
-      <div className="p-4">
-        <h3 className="text-lg font-bold text-gray-900 mb-1 uppercase">
-          <Link href={model.href} className="hover:text-primary-600">
+      <div className="pt-4">
+        <h3 className="text-xl font-bold text-gray-900 mb-1 group-hover:text-primary-700">
+          <Link href={model.href} aria-label={`Ver ficha del ${ficha}`} className="after:absolute after:inset-0 after:z-10">
             {ficha}
           </Link>
         </h3>
         {model.detalle && (
           <p className="text-sm text-gray-600 mb-3">{model.detalle}</p>
         )}
-        <Link
-          href={model.href}
-          aria-label={`Ver ficha del ${ficha}`}
-          className="inline-block bg-primary-500 hover:bg-primary-600 text-white font-bold py-2 px-4 rounded text-sm transition-colors"
-        >
-          Ver ficha
-        </Link>
+        <span className="font-semibold text-primary-700 text-sm">Ver ficha →</span>
       </div>
     </article>
   );

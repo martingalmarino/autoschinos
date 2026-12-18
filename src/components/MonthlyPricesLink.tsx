@@ -9,13 +9,13 @@ interface MonthlyPricesLinkProps {
 /** CTA de la home. Solo texto, en el HTML inicial, para no sumar imagen ni un corrimiento. */
 export default function MonthlyPricesLink({ post }: MonthlyPricesLinkProps) {
   return (
-    <div className="mb-10 rounded-2xl border border-primary-200 bg-white px-6 py-5 text-center shadow-sm">
+    <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-l-4 border-primary-600 bg-gray-50 px-4 py-3">
       <p className="text-sm font-medium text-gray-500 mb-1">
         Actualizado el {formatPostDate(post.date)}
       </p>
       <Link
         href={`/blog/${post.slug}`}
-        className="text-lg md:text-xl font-bold text-primary-600 hover:text-primary-700"
+        className="text-base font-bold text-primary-600 hover:text-primary-700"
       >
         {monthlyPricesLinkText(post)}
       </Link>

@@ -1,7 +1,7 @@
-import { CONSULTA_FECHA_18 } from '@/lib/technical/types';
+import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
-const C = CONSULTA_FECHA_18;
+const C = CONSULTA_FECHA_DIC;
 
 const exclusionesChery =
   'Excluye administrativos, patentamiento, seguro de transporte y flete. Pesos según tipo de cambio acordado al cierre.';

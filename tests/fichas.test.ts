@@ -374,11 +374,7 @@ describe('fuentes, precios y datos pendientes', () => {
       const fuentes = new Set(sheet.fuentes.map((fuente) => fuente.id));
       assert.equal(fuentes.size, sheet.fuentes.length);
       for (const fuente of sheet.fuentes) {
-        assert.ok(
-          fuente.consulta === '2026-11-08' ||
-            fuente.consulta === '2026-12-16' ||
-            fuente.consulta === '2026-12-18'
-        );
+        assert.ok(fuente.consulta === '2026-11-08' || fuente.consulta === '2026-12-16');
         assert.ok(fuente.url.startsWith('http'));
         assert.doesNotMatch(fuente.edicion, /vigente en noviembre/i);
       }

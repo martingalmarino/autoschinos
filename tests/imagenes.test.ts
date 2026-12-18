@@ -31,6 +31,16 @@ const NUEVAS = [
   ['kaiyi', 'x3-pro', '/images/models/kaiyi/kaiyi-x3-pro-2026.jpg'],
   ['kaiyi', 'x7-pro', '/images/models/kaiyi/kaiyi-x7-pro-2026.jpg'],
   ['kaiyi', 'x7-hybrid', '/images/models/kaiyi/kaiyi-x7-hybrid-2026.jpg'],
+  ['chery', 'himla', '/images/models/chery/chery-himla-2026.jpg'],
+  ['chery', 'tiggo-7-pro', '/images/models/chery/chery-tiggo-7-pro-2026.jpg'],
+  ['jac', 't9', '/images/models/jac/jac-t9-2026.jpg'],
+  ['jac', 'js6-phev', '/images/models/jac/jac-js6-phev-2026.jpg'],
+  ['byd', 'shark', '/images/models/byd/byd-shark-2026.jpg'],
+  ['byd', 'atto-2-dm-i', '/images/models/byd/byd-atto-2-dm-i-2026.jpg'],
+  ['byd', 'seal-5-dm-i', '/images/models/byd/byd-seal-5-dm-i-2026.jpg'],
+  ['byd', 'seal-u-dm-i', '/images/models/byd/byd-seal-u-dm-i-2026.jpg'],
+  ['changan', 'cs55-plus', '/images/models/changan/changan-cs55-plus-2026.jpg'],
+  ['changan', 'eado-plus', '/images/models/changan/changan-eado-plus-2026.jpg'],
 ] as const;
 
 function escapeHtml(value: string): string {
@@ -98,7 +108,7 @@ describe('imágenes publicadas', () => {
   });
 
   it('las fichas nuevas muestran la foto oficial, con alt y crédito', () => {
-    assert.equal(NUEVAS.length, 16);
+    assert.equal(NUEVAS.length, 26);
     for (const [brand, slug, src] of NUEVAS) {
       const model = getModelBySlugs(brand, slug);
       assert.ok(model, `${brand}/${slug}`);

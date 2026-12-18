@@ -77,6 +77,54 @@
           "Techo panorámico",
           "Sistemas ADAS: frenado autónomo, detector de punto ciego, alerta de cambio involuntario de carril"
         ]
+      },
+      {
+        "id": "chery-himla-2026",
+        "nombre": "Himla",
+        "año": "2026",
+        "categoria": "Pick-up mediana",
+        "combustible": "Diésel",
+        "transmision": "MT6 4x2 o AT8 4x4, según versión",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/chery/chery-himla-2026.jpg",
+        "descripcion": "Pick-up doble cabina diésel 2.3 de 161 CV y 420 Nm, con caja manual de 6 marchas o automática de 8.",
+        "especificaciones": {
+          "motor": "2.298 cm³ turbodiésel",
+          "potencia": "161 CV y 420 Nm",
+          "traccion": "4x2 o 4x4, según versión",
+          "capacidad_tanque": "80 L",
+          "peso": "2.020 kg (Comfort) y 2.160 kg (Luxury)"
+        },
+        "caracteristicas": [
+          "7 airbags, ABS, ESP y control de tracción",
+          "Carga de 1.000 kg y remolque de 3.000 kg",
+          "Comfort con multimedia de 12,3 pulgadas; Luxury con multimedia de 15,6 y cámara 360°",
+          "Garantía de 7 años o 150.000 km"
+        ]
+      },
+      {
+        "id": "chery-tiggo-7-pro-2026",
+        "nombre": "Tiggo 7 Pro",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido (MHEV / PHEV)",
+        "transmision": "CVT en el MHEV o DHT en el PHEV",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/chery/chery-tiggo-7-pro-2026.jpg",
+        "descripcion": "SUV híbrido en dos versiones: MHEV 1.5T de 147 CV con CVT, y PHEV 1.5T de 278 CV combinados con DHT.",
+        "especificaciones": {
+          "motor": "1.5T MHEV de 147 CV o 1.5T PHEV de 278 CV combinados",
+          "potencia": "147 CV (MHEV) y 278 CV combinados (PHEV)",
+          "traccion": "Delantera",
+          "capacidad_tanque": "51 L (MHEV) y 60 L (PHEV)",
+          "peso": "1.605 kg (MHEV) y 1.865 kg (PHEV)"
+        },
+        "caracteristicas": [
+          "MHEV 48 V de 147 CV. PHEV de 278 CV combinados y batería de 18,4 kWh",
+          "93 km eléctricos NEDC en el PHEV",
+          "6 airbags en el MHEV y 7 en el PHEV",
+          "Garantía de 7 años o 150.000 km"
+        ]
       }
     ]
   },
@@ -336,6 +384,54 @@
           "Bluetooth, aire acondicionado",
           "Caja de carga robusta / chasis reforzado",
           "Normas de emisión Euro V / VI según país"
+        ]
+      },
+      {
+        "id": "jac-t9-2026",
+        "nombre": "T9",
+        "año": "2026",
+        "categoria": "Pick-up mediana",
+        "combustible": "Diésel",
+        "transmision": "Automática de 8 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/jac/jac-t9-2026.jpg",
+        "descripcion": "Pick-up doble cabina con diésel 2.0 de 170 CV, caja automática de 8 marchas y tracción 4x2 o 4x4.",
+        "especificaciones": {
+          "motor": "2.0 CTI diésel, 1.999 cm³",
+          "potencia": "170 CV y 410 Nm",
+          "traccion": "4x2 o 4x4",
+          "capacidad_tanque": "76 L",
+          "peso": "2.055 kg"
+        },
+        "caracteristicas": [
+          "170 CV y 410 Nm, con caja automática de 8 marchas",
+          "Carga de 1.000 kg y remolque de 3.500 kg",
+          "Airbags frontales, laterales y de cortina",
+          "Garantía de 5 años o 150.000 km"
+        ]
+      },
+      {
+        "id": "jac-js6-phev-2026",
+        "nombre": "JS6 PHEV",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "DHT",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/jac/jac-js6-phev-2026.jpg",
+        "descripcion": "SUV híbrido enchufable con batería de 21,62 kWh, hasta 120 km eléctricos NEDC y hasta 1.150 km combinados NEDC.",
+        "especificaciones": {
+          "motor": "1.5 Atkinson más eléctrico de 150 kW",
+          "potencia": "110 CV térmicos y 204 CV eléctricos",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "54 L",
+          "peso": "1.765 kg"
+        },
+        "caracteristicas": [
+          "Batería NCM de 21,62 kWh",
+          "Hasta 120 km eléctricos y 1.150 km combinados, ciclo NEDC",
+          "Pantalla de 12,3 pulgadas con CarPlay y Android Auto",
+          "Garantía de 5 años o 100.000 km, y 8 años o 150.000 km para la batería"
         ]
       }
     ]
@@ -1068,6 +1164,54 @@
           "Capacidad de carga ≈ 900-1.000 kg",
           "Dirección asistida"
         ]
+      },
+      {
+        "id": "changan-cs55-plus-2026",
+        "nombre": "CS55 Plus",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "DHT",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/changan/changan-cs55-plus-2026.jpg",
+        "descripcion": "SUV híbrido enchufable con motor eléctrico de 212 HP, térmico de 109 HP y hasta 1.215 km combinados CLTC.",
+        "especificaciones": {
+          "motor": "PHEV, eléctrico de 212 HP y térmico de 109 HP",
+          "potencia": "212 HP eléctricos y 109 HP térmicos",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "Por especificar",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": [
+          "Hasta 1.215 km combinados CLTC",
+          "6 airbags",
+          "Pantalla de 12,3 pulgadas con CarPlay y Android Auto",
+          "Garantía de 5 años o 150.000 km, y 8 años o 150.000 km para la batería"
+        ]
+      },
+      {
+        "id": "changan-eado-plus-2026",
+        "nombre": "EADO Plus",
+        "año": "2026",
+        "categoria": "Sedán",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "Triple embrague electrificada",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/changan/changan-eado-plus-2026.jpg",
+        "descripcion": "Sedán híbrido enchufable con batería LFP de 18,4 kWh, 132 km eléctricos NEDC y motor eléctrico de 212 HP.",
+        "especificaciones": {
+          "motor": "1,5 litros más eléctrico de 212 HP",
+          "potencia": "101 HP térmicos y 212 HP eléctricos",
+          "traccion": "Delantera",
+          "capacidad_tanque": "Por especificar",
+          "peso": "1.555 kg"
+        },
+        "caracteristicas": [
+          "Batería LFP de 18,4 kWh y 132 km eléctricos NEDC",
+          "6 airbags, frenado autónomo y crucero adaptativo",
+          "Cámara 360° HD con dashcam",
+          "CarPlay y Android Auto inalámbricos"
+        ]
       }
     ]
   },
@@ -1633,6 +1777,102 @@
           "Android Auto / Apple CarPlay",
           "Control de estabilidad (ESP)",
           "6 airbags"
+        ]
+      },
+      {
+        "id": "byd-shark-2026",
+        "nombre": "Shark",
+        "año": "2026",
+        "categoria": "Pick-up mediana",
+        "combustible": "Híbrido enchufable (DMO)",
+        "transmision": "EHS",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/byd/byd-shark-2026.jpg",
+        "descripcion": "Pick-up híbrida enchufable DMO, con 321 kW combinados, 100 km eléctricos NEDC y 840 km combinados NEDC.",
+        "especificaciones": {
+          "motor": "Híbrido enchufable, 321 kW combinados",
+          "potencia": "321 kW y 650 Nm",
+          "traccion": "4WD",
+          "capacidad_tanque": "Por especificar",
+          "peso": "2.665 kg"
+        },
+        "caracteristicas": [
+          "100 km eléctricos y 840 km combinados, ciclo NEDC",
+          "0 a 100 km/h en 5,7 segundos",
+          "Batería Blade de 29,58 kWh",
+          "Pantalla giratoria de 12,8 pulgadas"
+        ]
+      },
+      {
+        "id": "byd-atto-2-dm-i-2026",
+        "nombre": "Atto 2 DM-i",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Híbrido enchufable (DM-i)",
+        "transmision": "Sin confirmar",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/byd/byd-atto-2-dm-i-2026.jpg",
+        "descripcion": "SUV híbrido enchufable con 110 km eléctricos NEDC, 1.100 km combinados NEDC y 4,3 L/100 km a batería baja.",
+        "especificaciones": {
+          "motor": "Híbrido enchufable DM-i",
+          "potencia": "145 kW eléctricos y 72 kW de combustión",
+          "traccion": "Delantera",
+          "capacidad_tanque": "Por especificar",
+          "peso": "1.620 kg"
+        },
+        "caracteristicas": [
+          "110 km eléctricos y 1.100 km combinados, ciclo NEDC",
+          "4,3 L/100 km NEDC con batería baja",
+          "Batería Blade de 18,03 kWh",
+          "Pantalla de 12,8 pulgadas y techo panorámico"
+        ]
+      },
+      {
+        "id": "byd-seal-5-dm-i-2026",
+        "nombre": "Seal 5 DM-i",
+        "año": "2026",
+        "categoria": "Sedán",
+        "combustible": "Híbrido enchufable (DM-i)",
+        "transmision": "Sin confirmar",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/byd/byd-seal-5-dm-i-2026.jpg",
+        "descripcion": "Sedán híbrido enchufable con hasta 1.600 km NEDC, consumo de 3,7 L/100 km y 0 a 100 km/h en 8,3 segundos.",
+        "especificaciones": {
+          "motor": "1,5 litros más sistema eléctrico",
+          "potencia": "Por especificar",
+          "traccion": "Delantera",
+          "capacidad_tanque": "Por especificar",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": [
+          "Hasta 1.600 km NEDC y 3,7 L/100 km",
+          "Hasta 50 km eléctricos NEDC",
+          "6 airbags y cámara 360°",
+          "Baúl de 522 litros"
+        ]
+      },
+      {
+        "id": "byd-seal-u-dm-i-2026",
+        "nombre": "Seal U DM-i",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido enchufable (DM-i)",
+        "transmision": "Sin confirmar",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/byd/byd-seal-u-dm-i-2026.jpg",
+        "descripcion": "SUV híbrido enchufable con batería Blade de 18,3 kWh, hasta 105 km eléctricos y hasta 1.105 km combinados NEDC.",
+        "especificaciones": {
+          "motor": "Híbrido enchufable DM-i",
+          "potencia": "Por especificar",
+          "traccion": "Por especificar",
+          "capacidad_tanque": "Por especificar",
+          "peso": "Por especificar"
+        },
+        "caracteristicas": [
+          "Hasta 105 km eléctricos y 1.105 km combinados",
+          "Batería Blade de 18,3 kWh",
+          "5 estrellas Green NCAP",
+          "Baúl de 552 litros"
         ]
       }
     ]

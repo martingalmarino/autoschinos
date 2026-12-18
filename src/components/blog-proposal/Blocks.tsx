@@ -13,7 +13,7 @@ import { TableScroll } from '@/components/blog-proposal/TableScroll';
 import { tableCellTone, type TableCellTone } from '@/lib/blog-table';
 
 function isPriceColumn(header: string): boolean {
-  return /precio/i.test(header);
+  return /^(?:precio|importe|costo|valor|revisiones|\d[\d.]*\s*km$)/i.test(header.trim());
 }
 
 function cellClass(header: string, value?: string): string {
@@ -66,6 +66,9 @@ export function Callout({ block }: { block: BlogCalloutBlock }) {
 }
 
 export function DataTable({ block }: { block: BlogTableBlock }) {
+  const comparison = block.headers.length === 3 &&
+    /^(dato|equipamiento|rubro|característica|especificación)$/i.test(block.headers[0].trim());
+  const layout = comparison ? 'compare' : block.headers.length <= 3 ? 'compact' : 'wide';
   const label = block.caption?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') || 'Tabla';
   return (
     <figure className="my-6" data-block="table">
@@ -75,11 +78,11 @@ export function DataTable({ block }: { block: BlogTableBlock }) {
         </figcaption>
       ) : null}
       <TableScroll label={label}>
-        <table className="proposal-table">
-          <thead>
-            <tr>
+        <table className="proposal-table" data-layout={layout} aria-label={label} role="table">
+          <thead role="rowgroup">
+            <tr role="row">
               {block.headers.map((header) => (
-                <th key={header} scope="col" className={cellClass(header)}>
+                <th role="columnheader" key={header} scope="col" className={cellClass(header)}>
                   <TableText tone={tableCellTone(header)}>
                     <RichText text={header} />
                   </TableText>
@@ -87,17 +90,21 @@ export function DataTable({ block }: { block: BlogTableBlock }) {
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {block.rows.map((row, rowIndex) => (
-              <tr key={`${row[0]}-${rowIndex}`}>
+              <tr role="row" key={`${row[0]}-${rowIndex}`}>
                 {row.map((cell, cellIndex) => {
                   const header = block.headers[cellIndex] || '';
+                  const Cell = cellIndex === 0 ? 'th' : 'td';
                   return (
-                    <td key={`${header}-${cellIndex}`} data-label={header} className={cellClass(header, cell)}>
+                    <Cell
+                      role={cellIndex === 0 ? 'rowheader' : 'cell'}
+                      scope={cellIndex === 0 ? 'row' : undefined}
+                      key={`${header}-${cellIndex}`} data-label={header} className={cellClass(header, cell)}>
                       <TableText tone={tableCellTone(header, cell)}>
                         <RichText text={cell} />
                       </TableText>
-                    </td>
+                    </Cell>
                   );
                 })}
               </tr>

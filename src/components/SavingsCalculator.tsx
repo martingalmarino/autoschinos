@@ -141,7 +141,7 @@ export default function SavingsCalculator({
     <div className="space-y-10">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Electrified selector */}
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 space-y-4">
+        <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 min-w-0 space-y-4">
           <h2 className="text-xl font-bold text-gray-900">
             Modelo electrificado
           </h2>
@@ -198,7 +198,7 @@ export default function SavingsCalculator({
         </div>
 
         {/* Combustion selector */}
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 space-y-4">
+        <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 min-w-0 space-y-4">
           <h2 className="text-xl font-bold text-gray-900">
             Comparar contra (combustión)
           </h2>
@@ -238,7 +238,7 @@ export default function SavingsCalculator({
       </div>
 
       {/* Inputs */}
-      <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 min-w-0">
         <h2 className="text-xl font-bold text-gray-900 mb-6">Tus parámetros</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <NumberField
@@ -272,7 +272,7 @@ export default function SavingsCalculator({
             max={2000}
             step={10}
             onChange={setKwh}
-            hint="Default AMBA referencial: $232/kWh"
+            hint="Referencia AMBA: $232/kWh"
           />
           {showPhev ? (
             <NumberField
@@ -300,16 +300,17 @@ export default function SavingsCalculator({
 
       {/* Results */}
       <div
-        className={`rounded-2xl p-8 text-white shadow-xl ${
+        aria-live="polite"
+        className={`rounded-xl p-5 sm:p-8 text-white border-l-4 bg-gray-900 ${
           positive
-            ? 'bg-gradient-to-br from-emerald-600 to-teal-700'
-            : 'bg-gradient-to-br from-slate-700 to-slate-900'
+            ? 'border-emerald-400'
+            : 'border-primary-500'
         }`}
       >
         <p className="text-sm uppercase tracking-wide opacity-90 mb-2">
           {positive ? 'Ahorro estimado anual' : 'Costo extra estimado anual'}
         </p>
-        <p className="text-4xl md:text-5xl font-bold mb-2">
+        <p className="text-3xl md:text-5xl font-bold mb-2 tabular-nums break-words">
           {formatArs(Math.abs(result.annualSavings))}
         </p>
         <p className="text-lg opacity-95 mb-6">
@@ -342,7 +343,7 @@ export default function SavingsCalculator({
         />
       </div>
 
-      <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 min-w-0">
         <h3 className="text-lg font-bold text-gray-900 mb-4">
           Proyección acumulada
         </h3>
@@ -508,7 +509,7 @@ function CostCard({
   href: string;
 }) {
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+    <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 min-w-0">
       <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
       <p className="text-3xl font-bold text-primary-600 mb-1">
         {formatArs(cost)}

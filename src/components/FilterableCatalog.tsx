@@ -27,15 +27,16 @@ export default function FilterableCatalog({ cards }: FilterableCatalogProps) {
 
   return (
     <div>
-      <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-4 mb-6">
+      <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-3 mb-4">
         {brands.map((brand) => (
           <button
             key={brand}
             type="button"
+            aria-pressed={activeBrand === brand}
             onClick={() => setActiveBrand(brand)}
-            className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+            className={`whitespace-nowrap px-4 min-h-11 rounded-full text-sm font-medium border transition-colors ${
               activeBrand === brand
-                ? 'bg-primary-500 text-white border-primary-500'
+                ? 'bg-gray-900 text-white border-gray-900'
                 : 'bg-white text-gray-700 border-gray-200 hover:border-primary-300'
             }`}
           >

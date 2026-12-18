@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { formatPostDate, getPosts } from '@/lib/blog';
 import { postsAboutModel } from '@/lib/blog-proposal';
 import type { CarModel } from '@/lib/catalog';
@@ -19,12 +20,15 @@ export default function ModelNotes({ model }: { model: CarModel }) {
 
   return (
     <section className="py-12 bg-white" aria-label={heading}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">{heading}</h2>
-        <ul className="space-y-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="ac-title mb-6">{heading}</h2>
+        <ul className="grid md:grid-cols-3 gap-6">
           {notes.map((post) => (
             <li key={post.slug} className="border-b border-gray-100 pb-4">
-              <Link href={`/blog/${post.slug}`} className="text-lg font-semibold text-primary-700 hover:underline">
+              <Link href={`/blog/${post.slug}`} className="block text-lg font-bold hover:text-primary-700">
+                <span className="block relative rounded-lg aspect-video mb-3 overflow-hidden bg-gray-100">
+                  <Image src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                </span>
                 {post.title}
               </Link>
               <p className="mt-1 text-sm text-gray-500">

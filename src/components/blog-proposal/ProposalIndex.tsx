@@ -21,7 +21,7 @@ function Chip({ href, current, children }: { href: string; current: boolean; chi
     <Link
       href={href}
       aria-current={current ? 'page' : undefined}
-      className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium ${
+      className={`inline-flex shrink-0 min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium ${
         current ? 'bg-gray-900 text-white' : 'border border-gray-300 bg-white text-gray-800 hover:border-gray-900'
       }`}
     >
@@ -32,7 +32,7 @@ function Chip({ href, current, children }: { href: string; current: boolean; chi
 
 function Filters({ view, stacked = false }: { view: IndexView; stacked?: boolean }) {
   return (
-    <nav aria-label="Categorías" className={stacked ? 'flex flex-col items-start gap-2' : 'flex flex-wrap gap-2'}>
+    <nav aria-label="Categorías" className={stacked ? 'flex flex-col items-start gap-2' : 'flex overflow-x-auto gap-2 pb-2'}>
       <Chip href={blogPath()} current={!view.category}>
         Todas
         <span className={view.category ? 'text-gray-500' : 'text-gray-300'}>{view.posts.length}</span>
@@ -43,7 +43,7 @@ function Filters({ view, stacked = false }: { view: IndexView; stacked?: boolean
           slug={facet.slug}
           posts={view.posts}
           current={view.category?.slug === facet.slug}
-          className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium ${
+          className={`inline-flex shrink-0 min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium ${
             view.category?.slug === facet.slug
               ? 'bg-gray-900 text-white'
               : 'border border-gray-300 bg-white text-gray-800 hover:border-gray-900'
@@ -103,8 +103,8 @@ function Pager({ view }: { view: IndexView }) {
 
 function Formats({ view }: { view: IndexView }) {
   return (
-    <section aria-label="Formatos" className="mt-10">
-      <h2 className="font-serif text-2xl text-gray-900">Formatos</h2>
+    <details className="mt-10 border-t pt-5">
+      <summary className="font-semibold cursor-pointer">Formatos editoriales</summary>
       <div className="mt-4 grid gap-3 md:grid-cols-3">
         {FORMAT_SLOTS.map((slot) => {
           const post = view.posts.find((item) => seriesOf(item)?.id === slot.id);
@@ -116,24 +116,20 @@ function Formats({ view }: { view: IndexView }) {
             </>
           );
           if (!post) {
-            return (
-              <div key={slot.id} className="rounded-3xl border border-gray-200 bg-white p-5">
-                {body}
-              </div>
-            );
+            return <p key={slot.id} className="text-sm text-gray-600">{slot.title} · {slot.text}</p>;
           }
           return (
             <Link
               key={slot.id}
               href={blogPath({ slug: post.slug })}
-              className="rounded-3xl border border-gray-200 bg-white p-5 hover:border-gray-900"
+              className="rounded-lg border border-gray-200 bg-white p-5 hover:border-gray-900"
             >
               {body}
             </Link>
           );
         })}
       </div>
-    </section>
+    </details>
   );
 }
 
@@ -154,48 +150,38 @@ export function ProposalIndexBody({ view }: { view: IndexView }) {
     <>
       <JsonLd data={crumbSchema(crumbs)} />
       <JsonLd data={proposalListSchema(view)} />
-      <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-700">autoschinos.ar</p>
-        <h1 className="mt-2 max-w-3xl font-serif text-4xl leading-tight text-gray-900 md:text-5xl">{heading}</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-700">
-          {intro}
-          {pricePost ? (
-            <>
-              {' '}
-              La lista vigente:{' '}
-              <Link href={blogPath({ slug: pricePost.slug })} className="font-semibold text-primary-800 underline">
-                {priceAnchor(pricePost)}
-              </Link>
-              .
-            </>
-          ) : null}
-        </p>
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+        <h1 className="font-extrabold text-3xl md:text-4xl">{heading}</h1>
+        <p className="mt-2 text-gray-600">{intro}</p>
+        <div className="my-5"><Filters view={view} /></div>
         {view.featured ? (
-          <div className="mt-8">
+          <div className={view.cards.length ? 'grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-7' : 'max-w-3xl'}>
             <PostCard post={view.featured} layout="feature" />
+            {view.cards.length > 0 && (
+              <section>
+                <h2 className="ac-title">Últimas noticias</h2>
+                {view.cards.map((post) => <PostCard key={post.slug} post={post} layout="row" />)}
+              </section>
+            )}
           </div>
         ) : (
-          <div className="mt-8">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <Empty posts={view.posts} />
-          </div>
-        )}
-        {!view.category && view.page === 1 ? <Formats view={view} /> : null}
-        <div className="mt-10">
-          <Filters view={view} />
-        </div>
-        {view.cards.length > 0 ? (
-          <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {view.cards.map((post, index) => (
-              <PostCard
-                key={post.slug}
-                post={post}
-                layout="grid"
-                priority={!view.featured && index === 0}
-              />
+              <PostCard key={post.slug} post={post} layout="grid" priority={index === 0} />
             ))}
           </div>
-        ) : null}
+        )}
+        {pricePost && (
+          <Link className="mt-8 flex flex-wrap items-center justify-between gap-4 bg-gray-900 rounded-xl p-6 text-white" href={blogPath({ slug: pricePost.slug })}>
+            <span><span className="block text-gray-300 mb-1">La lista vigente:</span>
+              <strong className="text-xl">{priceAnchor(pricePost)}</strong>
+            </span>
+            <span className="btn-primary">Ver precios →</span>
+          </Link>
+        )}
         <Pager view={view} />
+        {!view.category && view.page === 1 ? <Formats view={view} /> : null}
       </div>
     </>
   );
@@ -203,7 +189,7 @@ export function ProposalIndexBody({ view }: { view: IndexView }) {
 
 export default function ProposalIndex({ view }: { view: IndexView }) {
   return (
-    <SiteShell className="min-h-screen bg-gray-50" breadcrumbs={indexCrumbs(view)}>
+    <SiteShell className="min-h-screen bg-white" breadcrumbs={indexCrumbs(view)}>
       <ProposalIndexBody view={view} />
     </SiteShell>
   );

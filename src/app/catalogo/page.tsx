@@ -32,18 +32,18 @@ export default async function CatalogoPage({
 
   return (
     <SiteShell
-      className="min-h-screen bg-gray-50"
+      className="min-h-screen bg-white"
       breadcrumbs={[
         { name: 'Inicio', href: '/' },
         { name: 'Catálogo', href: '/catalogo' },
       ]}
     >
-      <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+      <section className="bg-gray-50 py-7 md:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
             Catálogo de Modelos
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-base md:text-lg text-gray-600 max-w-3xl">
             {models.length} modelos de autos chinos con fichas técnicas, marcas y
             datos relevantes.
           </p>
@@ -52,17 +52,15 @@ export default async function CatalogoPage({
 
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-8">
-            <CatalogFilters query={{ ...query, page }} options={catalogFilterOptions(models)} />
-            <CatalogResults
-              indexModels={toListingCards(indexModels)}
-              pageItems={toListingCards(pageItems)}
-              filteredCount={filtered.length}
-              page={page}
-              totalPages={totalPages}
-              query={{ ...query, page }}
-            />
-          </div>
+          <CatalogResults
+            filters={<CatalogFilters query={{ ...query, page }} options={catalogFilterOptions(models)} />}
+            indexModels={toListingCards(indexModels)}
+            pageItems={toListingCards(pageItems)}
+            filteredCount={filtered.length}
+            page={page}
+            totalPages={totalPages}
+            query={{ ...query, page }}
+          />
         </div>
       </section>
     </SiteShell>

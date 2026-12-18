@@ -1,5 +1,8 @@
 import type { ContentSection } from '@/lib/content-blocks';
-import { brandSlug, getModelsByBrand } from '@/lib/models';
+import { getBrands, publishedModels } from '@/lib/models';
+import { brandPath, modelPath } from '@/lib/catalog';
+import { getBrandLogo } from '@/lib/logo-utils';
+import { displayName } from '@/lib/display-name';
 
 export const MARCAS_TITLE = 'Marcas de autos chinos en Argentina: modelos y representantes';
 
@@ -37,13 +40,27 @@ export function marcasIntroParagraphs(): string[] {
   ];
 }
 
+export function brandDirectory() {
+  const published = publishedModels();
+  return getBrands().filter(({ modelCount }) => modelCount > 0).map(({ name, slug }) => ({
+    name,
+    slug,
+    href: brandPath(name),
+    logo: getBrandLogo(name),
+    group: GRUPOS.find(({ brand }) => brand === name)?.grupo ?? 'Sin datos',
+    models: published.filter((model) => model.brand === name).map((model) => ({
+      name: model.nombre,
+      label: displayName(name, model.nombre),
+      href: modelPath(model),
+    })),
+  }));
+}
+
 export function marcasSections(): ContentSection[] {
-  const rows = GRUPOS.map(({ brand, grupo }) => [
-    `[${brand}](/marcas/${brandSlug(brand)})`,
-    getModelsByBrand(brand)
-      .map((model) => model.nombre)
-      .join(', '),
-    grupo,
+  const rows = brandDirectory().map(({ name, href, models, group }) => [
+    `[${name}](${href})`,
+    models.map((model) => model.name).join(', '),
+    group,
   ]);
 
   return [

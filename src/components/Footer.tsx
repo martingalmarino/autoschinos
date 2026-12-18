@@ -30,11 +30,11 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="text-white footer-neutral-gray">
+    <footer className="text-white bg-[#171a20] border-t-4 border-primary-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-white mb-4">
+            <h4 className="text-sm tracking-wider uppercase font-semibold text-white mb-4">
               Navegación
             </h4>
             <ul className="space-y-2">
@@ -42,7 +42,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors underline"
+                    className="text-gray-300 hover:text-white transition-colors hover:underline"
                   >
                     {link.name}
                   </Link>
@@ -52,7 +52,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-white mb-4">
+            <h4 className="text-sm tracking-wider uppercase font-semibold text-white mb-4">
               Nuestra Empresa
             </h4>
             <ul className="space-y-2">
@@ -60,7 +60,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors underline"
+                    className="text-gray-300 hover:text-white transition-colors hover:underline"
                   >
                     {link.name}
                   </Link>
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-white mb-4">
+            <h4 className="text-sm tracking-wider uppercase font-semibold text-white mb-4">
               Legal & Privacidad
             </h4>
             <ul className="space-y-2">
@@ -78,7 +78,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors underline"
+                    className="text-gray-300 hover:text-white transition-colors hover:underline"
                   >
                     {link.name}
                   </Link>
@@ -114,7 +114,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10">
-          <h4 className="text-lg font-semibold text-white mb-4">Sitios relacionados</h4>
+          <h4 className="text-sm tracking-wider uppercase font-semibold text-white mb-4">Sitios relacionados</h4>
           <ul className="space-y-2">
             <li>
               <ExternalLink
@@ -122,7 +122,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener"
                 follow
-                className="text-gray-300 hover:text-white transition-colors underline"
+                className="text-gray-300 hover:text-white transition-colors hover:underline"
               >
                 Motos Chinas en Argentina
               </ExternalLink>

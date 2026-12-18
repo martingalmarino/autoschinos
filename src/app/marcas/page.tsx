@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import BrandGrid from '@/components/BrandGrid';
-import ContentSections, { LinkedText } from '@/components/ContentSections';
+import BrandDirectory from '@/components/BrandDirectory';
+import { LinkedText } from '@/components/ContentSections';
 import {
   MARCAS_DESCRIPTION,
   MARCAS_H1,
   MARCAS_TITLE,
   marcasIntroParagraphs,
-  marcasSections,
+  brandDirectory,
 } from '@/data/editorial/marcas';
 import { absoluteUrl, pageTitle } from '@/lib/site';
 
@@ -29,23 +30,26 @@ export const metadata: Metadata = {
 export default function MarcasPage() {
   return (
     <SiteShell
-      className="min-h-screen bg-gray-50"
+      className="min-h-screen bg-white"
       breadcrumbs={[
         { name: 'Inicio', href: '/' },
         { name: 'Marcas', href: '/marcas' },
       ]}
     >
-      <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
+      <section className="bg-gray-50 py-7 md:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4">
             {MARCAS_H1}
           </h1>
-          <div className="max-w-3xl mx-auto space-y-4 text-left">
+          <div className="max-w-4xl space-y-3 text-left">
             {marcasIntroParagraphs().map((paragraph) => (
-              <p key={paragraph} className="text-lg md:text-xl leading-relaxed text-gray-600">
+              <p key={paragraph} className="text-base md:text-lg leading-relaxed text-gray-600">
                 <LinkedText text={paragraph} />
               </p>
             ))}
+            <a href="#representantes" className="inline-block font-semibold text-primary-700 hover:underline">
+              Ver grupos y representantes ↓
+            </a>
           </div>
         </div>
       </section>
@@ -56,7 +60,7 @@ export default function MarcasPage() {
         </div>
       </section>
 
-      <ContentSections sections={marcasSections()} />
+      <BrandDirectory brands={brandDirectory()} />
     </SiteShell>
   );
 }

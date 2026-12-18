@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { formatPostDate, type BlogPost } from '@/lib/blog';
 
@@ -14,10 +15,10 @@ export default function BlogTeaser({ posts }: { posts: BlogPost[] }) {
   const preview = posts.slice(0, 3);
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-10 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Blog</h2>
+        <div className="mb-6">
+          <h2 className="ac-title mb-3">Actualidad</h2>
           {preview.length === 0 ? (
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Todavía no hay artículos publicados.
@@ -31,12 +32,15 @@ export default function BlogTeaser({ posts }: { posts: BlogPost[] }) {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="rounded-xl border border-gray-200 bg-gray-50 p-6 hover:border-primary-300 hover:shadow-md transition-all"
+                className="group"
               >
-                <p className="text-xs font-medium text-primary-600 mb-2 uppercase tracking-wide">
+                <div className="relative aspect-video overflow-hidden rounded-lg bg-gray-100 mb-4">
+                  <Image src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                </div>
+                <p className="ac-kicker mb-2">
                   {post.category}
                 </p>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{post.title}</h3>
+                <h3 className="text-xl font-bold mb-2 group-hover:text-primary-700">{post.title}</h3>
                 {cardDescription(post.description) ? (
                   <p className="text-sm text-gray-600 mb-3 line-clamp-3">{cardDescription(post.description)}</p>
                 ) : null}

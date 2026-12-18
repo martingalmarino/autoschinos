@@ -20,7 +20,26 @@ import ShareBar from '@/components/blog-proposal/ShareBar';
 import { BlockView, Callout, KeyFacts, ModelCards } from '@/components/blog-proposal/Blocks';
 import RichText from '@/components/blog-proposal/RichText';
 import ExternalLink from '@/components/ExternalLink';
+import PriceExplorer, { type PriceRow } from '@/components/blog-proposal/PriceExplorer';
 import SourceList from '@/components/SourceList';
+
+// Los resúmenes de fin de nota repiten modelos. Solo se usan tablas de marca.
+function priceRows(view: ArticleView): PriceRow[] {
+  if (view.series?.id !== 'precios-mensuales') return [];
+  return view.post.sections.flatMap((section, i) => {
+    const brand = section.heading.split(':')[0].trim();
+    if (/^Los (autos|más)/i.test(brand)) return [];
+    return section.blocks.flatMap((block) => {
+      if (block.type !== 'table' || block.headers[0] !== 'Modelo' ||
+          block.headers[1] !== 'Versión' || block.headers[2] !== 'Precio (US$)') return [];
+      const kind = block.headers.indexOf('Tipo de precio');
+      return block.rows.filter((row) => /^\d/.test(row[2])).map((row) => ({
+        brand, model: row[0], version: row[1], price: row[2],
+        kind: row[kind] ?? '', section: view.sectionIds[i],
+      }));
+    });
+  });
+}
 
 function monogram(name: string): string {
   const parts = name.split(/\s+/).filter(Boolean);
@@ -55,57 +74,60 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
     <>
       <JsonLd data={crumbSchema(crumbs)} />
       <JsonLd data={proposalArticleSchema(post, path, view.author)} />
-      <article className="pb-16">
-        <header className="mx-auto max-w-3xl px-4 pt-8 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <CategoryLink
-              slug={slugify(post.category)}
-              className="text-sm font-semibold uppercase tracking-wide text-primary-700"
-            >
-              {post.category}
-            </CategoryLink>
-            {view.series ? (
-              <span className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
-            ) : null}
-          </div>
-          <h1 className="mt-3 font-serif text-4xl leading-tight text-gray-900 md:text-5xl">{post.title}</h1>
-          <p className="mt-4 text-sm text-gray-600">
-            <span className="font-semibold text-gray-900">{view.author}</span>
-            <span aria-hidden="true"> · </span>
-            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-            {post.updated && post.updated !== post.date ? (
-              <>
-                <span aria-hidden="true"> · </span>
-                <span>
-                  Actualizada el <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
-                </span>
-              </>
-            ) : null}
-            <span aria-hidden="true"> · </span>
-            <span>{view.minutes} min de lectura</span>
-          </p>
-        </header>
+      <article className="pb-16 ac-article">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 grid lg:grid-cols-2 gap-5 lg:gap-10 items-center">
+          <header className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <CategoryLink
+                slug={slugify(post.category)}
+                className="text-sm font-semibold uppercase tracking-wide text-primary-700"
+              >
+                {post.category}
+              </CategoryLink>
+              {view.series ? (
+                <span className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
+              ) : null}
+            </div>
+            <h1 className="mt-3 font-extrabold text-3xl leading-tight md:text-4xl xl:text-5xl">{post.title}</h1>
+            <p className="mt-4 md:text-lg text-gray-700">{post.description}</p>
+            <p className="mt-4 text-sm text-gray-600">
+              <span className="font-semibold text-gray-900">{view.author}</span>
+              <span aria-hidden="true"> · </span>
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              {post.updated && post.updated !== post.date ? (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <span>
+                    Actualizada el <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+                  </span>
+                </>
+              ) : null}
+              <span aria-hidden="true"> · </span>
+              <span>{view.minutes} min de lectura</span>
+            </p>
+          </header>
 
-        <figure className="mx-auto mt-6 max-w-5xl px-4 sm:px-6">
-          <div className={`overflow-hidden rounded-[1.5rem] ${fit === 'contain' ? 'bg-white' : 'bg-gray-200'}`}>
-            <Image
-              src={post.image.src}
-              alt={post.image.alt}
-              width={post.image.width}
-              height={post.image.height}
-              priority
-              sizes="(min-width: 1024px) 960px, 100vw"
-              className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
-            />
-          </div>
-          <figcaption className="mt-2 text-xs text-gray-500">
-            <RichText text={post.image.credit} />
-          </figcaption>
-        </figure>
+          <figure className="min-w-0">
+            <div className={`overflow-hidden rounded-xl ${fit === 'contain' ? 'bg-white' : 'bg-gray-200'}`}>
+              <Image
+                src={post.image.src}
+                alt={post.image.alt}
+                width={post.image.width}
+                height={post.image.height}
+                priority
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+              />
+            </div>
+            <figcaption className="mt-2 text-xs text-gray-500">
+              <RichText text={post.image.credit} />
+            </figcaption>
+          </figure>
+        </div>
 
         <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-8">
           <div className="mx-auto w-full min-w-0 max-w-[42rem] xl:mx-0 xl:max-w-none">
-            <p className="max-w-[42rem] text-xl leading-8 text-gray-800">{post.description}</p>
+            <PriceExplorer rows={priceRows(view)} />
 
             <details className="mt-6 rounded-2xl border border-gray-200 bg-white px-4 py-3 lg:hidden">
               <summary className="cursor-pointer text-sm font-semibold">En esta nota</summary>
@@ -115,10 +137,10 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
             {view.leadKeyfacts ? <KeyFacts block={view.leadKeyfacts} /> : null}
             {view.leadCallout ? <Callout block={view.leadCallout} /> : null}
 
-            <div className="mt-8 space-y-10 text-[1.0625rem] leading-8 text-gray-800">
+            <div className="mt-8 space-y-10 text-[1.0625rem] md:text-lg leading-8 text-gray-800">
               {post.sections.map((section, index) => (
                 <section key={view.sectionIds[index]} id={view.sectionIds[index]} className="scroll-mt-32">
-                  <h2 className="mb-4 max-w-[42rem] font-serif text-2xl text-gray-900">{section.heading}</h2>
+                  <h2 className="mb-4 max-w-[42rem] font-bold text-2xl text-gray-900">{section.heading}</h2>
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="mb-4 max-w-[42rem]">
                       <RichText text={paragraph} />
@@ -168,8 +190,8 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
             </div>
           </div>
 
-          <aside className="hidden self-start lg:block">
-            <div className="sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-2xl border border-gray-200 bg-white p-4">
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 max-h-[calc(100vh-9rem)] overflow-y-auto border-t-2 border-primary-600 bg-white py-4">
               <Toc view={view} />
             </div>
           </aside>
@@ -191,7 +213,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
 
         {view.related.length > 0 ? (
           <section className="mx-auto mt-14 max-w-6xl px-4 sm:px-6" aria-label="Seguir leyendo">
-            <h2 className="font-serif text-2xl text-gray-900">Seguir leyendo</h2>
+            <h2 className="font-bold text-2xl text-gray-900">Seguir leyendo</h2>
             <div className="mt-5 grid gap-5 md:grid-cols-3">
               {view.related.map((item) => (
                 <PostCard key={item.slug} post={item} layout="grid" />
@@ -206,7 +228,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
 
 export default function ProposalArticle({ view, path }: { view: ArticleView; path: string }) {
   return (
-    <SiteShell className="min-h-screen bg-gray-50" breadcrumbs={articleCrumbs(view.post, path)}>
+    <SiteShell className="min-h-screen bg-white" breadcrumbs={articleCrumbs(view.post, path)}>
       <ProposalArticleBody view={view} path={path} />
     </SiteShell>
   );

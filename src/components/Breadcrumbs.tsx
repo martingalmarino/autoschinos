@@ -16,11 +16,11 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
 
   return (
     <nav
-      className="bg-white border-b border-gray-200 shadow-sm pt-[7rem]"
+      className="bg-white border-b border-gray-200"
       aria-label="Breadcrumb"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ol className="flex flex-wrap items-center gap-1 py-6">
+        <ol className="flex flex-wrap items-center gap-1 py-3">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             const label = (
@@ -30,23 +30,23 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
               </>
             );
             return (
-              <li key={`${item.name}-${index}`} className="flex items-center">
+              <li key={`${item.name}-${index}`} className="flex min-w-0 items-center">
                 {index > 0 && (
-                  <ChevronRightIcon className="h-4 w-4 text-gray-400 mx-2" />
+                  <ChevronRightIcon className="h-4 w-4 text-gray-400 mx-1" />
                 )}
                 {isLast ? (
-                  <span className="flex items-center text-sm font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-md">
+                  <span className="flex items-center text-sm font-semibold text-gray-600 bg-gray-100 px-1 sm:px-3 py-1 rounded-md">
                     {label}
                   </span>
                 ) : item.href ? (
                   <Link
                     href={item.href}
-                    className="flex items-center text-sm font-medium text-gray-700 hover:text-primary-500 px-3 py-1 rounded-md"
+                    className="flex items-center text-sm font-medium text-gray-700 hover:text-primary-500 px-1 sm:px-3 py-1 rounded-md"
                   >
                     {label}
                   </Link>
                 ) : (
-                  <span className="flex items-center text-sm font-medium text-gray-700 px-3 py-1 rounded-md">
+                  <span className="flex items-center text-sm font-medium text-gray-700 px-1 sm:px-3 py-1 rounded-md">
                     {label}
                   </span>
                 )}

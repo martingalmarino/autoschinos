@@ -6,10 +6,10 @@ export default function BrandPills() {
   const brands = getBrands();
 
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-10 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
+        <div className="mb-6">
+          <h2 className="ac-title mb-2">
             Marcas chinas en Argentina
           </h2>
           <p className="text-base sm:text-lg text-gray-600">
@@ -17,12 +17,12 @@ export default function BrandPills() {
           </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
+        <div className="flex flex-wrap gap-2 sm:gap-4 lg:justify-center">
           {brands.map((brand) => (
             <Link
               key={brand.slug}
               href={`/marcas/${brand.slug}`}
-              className="flex items-center space-x-2 sm:space-x-3 px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-white border border-gray-200 shadow-md hover:shadow-lg hover:scale-105 transform transition-all duration-300 text-sm sm:text-base font-medium text-gray-800"
+              className="flex items-center space-x-2 sm:space-x-3 px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-white border border-gray-200 hover:border-primary-600 transition-colors text-sm sm:text-base font-medium text-gray-800"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

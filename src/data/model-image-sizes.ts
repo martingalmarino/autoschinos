@@ -82,6 +82,16 @@ export const modelImageSizes: Record<string, { width: number; height: number }> 
   '/images/models/omoda/omoda-o5-2026.jpg': { width: 800, height: 600 },
   '/images/models/omoda/omoda-o7-2026.jpg': { width: 800, height: 600 },
   '/images/models/soueast/soueast-s06-2026.jpg': { width: 800, height: 600 },
+  '/images/models/chery/chery-himla-2026.jpg': { width: 800, height: 600 },
+  '/images/models/chery/chery-tiggo-7-pro-2026.jpg': { width: 800, height: 600 },
+  '/images/models/jac/jac-t9-2026.jpg': { width: 800, height: 600 },
+  '/images/models/jac/jac-js6-phev-2026.jpg': { width: 800, height: 600 },
+  '/images/models/byd/byd-shark-2026.jpg': { width: 800, height: 600 },
+  '/images/models/byd/byd-atto-2-dm-i-2026.jpg': { width: 800, height: 600 },
+  '/images/models/byd/byd-seal-5-dm-i-2026.jpg': { width: 800, height: 600 },
+  '/images/models/byd/byd-seal-u-dm-i-2026.jpg': { width: 800, height: 600 },
+  '/images/models/changan/changan-cs55-plus-2026.jpg': { width: 800, height: 600 },
+  '/images/models/changan/changan-eado-plus-2026.jpg': { width: 800, height: 600 },
 };
 
 export function modelImageSize(src: string): { width: number; height: number } | undefined {

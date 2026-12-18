@@ -71,6 +71,46 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'Kaiyi X7 Hybrid gris, vista tres cuartos delantera frente a un portón',
     credit: 'Imagen: Kaiyi Argentina',
   },
+  'chery-himla-2026': {
+    alt: 'Chery Himla gris, de tres cuartos traseros, en un campo con montañas',
+    credit: 'Imagen: Chery Argentina',
+  },
+  'chery-tiggo-7-pro-2026': {
+    alt: 'Chery Tiggo 7 Pro plateado, de tres cuartos delanteros, en una costanera',
+    credit: 'Imagen: Chery Argentina',
+  },
+  'jac-t9-2026': {
+    alt: 'JAC T9 blanca, de tres cuartos delanteros, sobre fondo gris',
+    credit: 'Imagen: JAC Argentina',
+  },
+  'jac-js6-phev-2026': {
+    alt: 'JAC JS6 PHEV celeste, de tres cuartos delanteros, sobre fondo blanco',
+    credit: 'Imagen: JAC Argentina',
+  },
+  'byd-shark-2026': {
+    alt: 'BYD Shark azul, de tres cuartos delanteros, sobre una plataforma',
+    credit: 'Imagen: BYD Argentina',
+  },
+  'byd-atto-2-dm-i-2026': {
+    alt: 'BYD Atto 2 DM-i turquesa, de tres cuartos delanteros, en un camino de montaña',
+    credit: 'Imagen: BYD Argentina',
+  },
+  'byd-seal-5-dm-i-2026': {
+    alt: 'BYD Seal 5 DM-i gris, de tres cuartos delanteros, junto a un puente sobre el mar',
+    credit: 'Imagen: BYD Argentina',
+  },
+  'byd-seal-u-dm-i-2026': {
+    alt: 'BYD Seal U DM-i gris, de frente en tres cuartos, sobre un piso claro',
+    credit: 'Imagen: BYD Argentina',
+  },
+  'changan-cs55-plus-2026': {
+    alt: 'Changan CS55 Plus blanco, de perfil, sobre fondo blanco',
+    credit: 'Imagen: Changan Argentina',
+  },
+  'changan-eado-plus-2026': {
+    alt: 'Changan EADO Plus gris oscuro, de tres cuartos delanteros, en un estudio',
+    credit: 'Imagen: Changan Argentina',
+  },
 };
 
 export function modelPhotoAlt(model: { id: string; brand: string; nombre: string }): string {

@@ -38,6 +38,11 @@ const DECEMBER = 'precios-autos-chinos-argentina-diciembre-2026';
 const CATEGORY = 'posventa';
 
 const INTERNAL_LINKS = [
+  '/marcas/chery/tiggo-7-pro',
+  '/marcas/jac/js6-phev',
+  '/marcas/jac/t9',
+  '/marcas/changan/cs55-plus',
+  '/marcas/changan/eado-plus',
   '/marcas/jac/x200',
   '/marcas/great-wall',
   '/marcas/chery/tiggo-8-pro',

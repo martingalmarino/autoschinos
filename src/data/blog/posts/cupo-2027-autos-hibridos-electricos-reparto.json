@@ -1,0 +1,372 @@
+{
+  "slug": "cupo-2027-autos-hibridos-electricos-reparto",
+  "title": "Cupo 2027 de autos híbridos y eléctricos: reparto oficial de 50.000 unidades",
+  "date": "2026-12-19",
+  "publishAt": "2026-12-19T19:00:00-03:00",
+  "description": "Cupo 2027 de autos híbridos y eléctricos: 50.000 unidades sin arancel, 25.000 para terminales y 25.000 para importadores, con la asignación oficial por empresa.",
+  "category": "Novedades",
+  "image": {
+    "src": "/blog/cupo-2027-autos-hibridos-electricos-reparto/portada.webp",
+    "alt": "BYD Yuan Pro gris circulando por un puente costero junto al mar",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "Boletín Oficial — Disposición 531/2026 de la Dirección Nacional de Gestión de Política Industrial (17/12/2026)",
+      "url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/351959/20261217"
+    },
+    {
+      "title": "Argentina.gob.ar — Resumen de la Disposición 531/2026",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-433487"
+    },
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (ZTY Motors S.A.)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "BAIC Argentina — Red de concesionarios oficiales (Adachi Motors S.A.)",
+      "url": "https://baic.com.ar/"
+    },
+    {
+      "title": "Changan Argentina — Grupo Antelo",
+      "url": "https://changan.com.ar/acerca-de"
+    },
+    {
+      "title": "JAC Motors Argentina — Modelos (Astrak S.A.)",
+      "url": "https://jacargentina.com.ar/modelos/"
+    },
+    {
+      "title": "Jetour Argentina — Legales modelos (Lifcar S.A.)",
+      "url": "https://jetour.com.ar/legales-modelos/"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Legales modelos (Logimport S.A.)",
+      "url": "https://www.dongfengmotors.com.ar/legales-modelos/"
+    },
+    {
+      "title": "AutodataAR — Cupo 2027 de autos eléctricos e híbridos: cuánto recibió cada marca",
+      "url": "https://www.autodataar.com/nota/cupo-2027-autos-electricos-e-hibridos-cuanto-recibio-cada-marca"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Cupo 2027 de autos híbridos y eléctricos: cómo quedó el reparto",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El cupo 2027 de autos híbridos y eléctricos ya tiene reparto oficial: la Disposición 531/2026 de la Dirección Nacional de Gestión de Política Industrial, firmada el 16/12/2026 y publicada en el Boletín Oficial el 17/12/2026, asignó las 50.000 unidades que pueden importarse con un derecho de importación extrazona del 0 %, en lugar del 35 %."
+        },
+        {
+          "type": "paragraph",
+          "text": "La mitad del cupo, 25.000 unidades, es para las terminales radicadas en la Argentina. La otra mitad, 25.000 unidades, es para los importadores. La autoridad analizó 43 presentaciones, recibidas por la plataforma Trámites a Distancia hasta el 17 de noviembre de 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "El detalle por empresa figura en los anexos de la disposición, que identifican a cada beneficiario por su razón social. Varias marcas chinas llegan por esas empresas: BYD, Chery, [BAIC](/marcas/baic), Changan, Great Wall, JAC, Jetour y Dongfeng, entre otras."
+        }
+      ]
+    },
+    {
+      "heading": "Terminales: 25.000 unidades repartidas entre 11 empresas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Entre las terminales, Ford Argentina encabeza la asignación con 5.825 unidades, seguida por Stellantis, con 4.085, y Volkswagen, con 3.068. Renault Argentina, que distribuye vehículos de nuevas energías de Geely según el [acuerdo entre Renault y Geely](/blog/renault-geely-distribuidor-oficial-argentina), recibió 2.599 unidades."
+        },
+        {
+          "type": "table",
+          "caption": "Cupo 2027: asignación a empresas terminales radicadas en la Argentina",
+          "headers": [
+            "Empresa terminal",
+            "Unidades asignadas",
+            "Fundamentación según el anexo"
+          ],
+          "rows": [
+            [
+              "Ford Argentina S.C.A.",
+              "5.825",
+              "Asignación fija + cuota + excedente"
+            ],
+            [
+              "Stellantis Automóviles de Argentina S.A.",
+              "4.085",
+              "Asignación fija + cuota + excedente"
+            ],
+            [
+              "Volkswagen Argentina S.A.",
+              "3.068",
+              "Asignación fija + cuota + excedente"
+            ],
+            [
+              "Peugeot Citroën Argentina S.A.",
+              "2.605",
+              "Asignación fija + cuota con el tope del art. 2°"
+            ],
+            [
+              "Renault Argentina S.A.",
+              "2.599",
+              "Asignación fija + cuota + excedente"
+            ],
+            [
+              "General Motors de Argentina S.R.L.",
+              "2.478",
+              "Asignación fija + cuota + excedente"
+            ],
+            [
+              "Prestige Auto S.A.U.",
+              "1.800",
+              "Asignación fija + cuota con el tope del art. 2°"
+            ],
+            [
+              "Honda Motor de Argentina S.A.",
+              "750",
+              "Asignación fija"
+            ],
+            [
+              "Minarelli S.A.",
+              "750",
+              "Asignación fija"
+            ],
+            [
+              "Ralitor S.A.",
+              "750",
+              "Asignación fija"
+            ],
+            [
+              "Toyota Argentina S.A.",
+              "290",
+              "Solicitado (tope art. 2°)"
+            ],
+            [
+              "Total",
+              "25.000",
+              "Agota el 100 % del cupo de la categoría"
+            ]
+          ],
+          "note": "Fuente: Anexo I de la Disposición 531/2026, publicada en el Boletín Oficial el 17/12/2026. Ralitor S.A. es la terminal que representa, importa, distribuye y produce vehículos Shineray en la Argentina, según el sitio oficial de Shineray Argentina."
+        }
+      ]
+    },
+    {
+      "heading": "Importadores: cuatro grandes con 3.750 unidades cada uno",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Entre los importadores, los grandes recibieron 3.750 unidades cada uno: BYD Auto Argentina, ZTY Motors y dos grupos de empresas. ZTY Motors es la empresa que importa y distribuye Chery en la Argentina, según la lista de precios oficial de Chery."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Grupo G1 reúne a Adachi Motors, Blackrock Motors y Emotions. Adachi Motors figura en los sitios oficiales de BAIC y Arcfox Argentina. El Grupo G3 reúne a Chan-One, Great Cars y Mitsu Motors: Chan-One es la empresa que figura en las fichas técnicas de Changan, Great Cars es la que figura en las de GWM, y Changan es representada en la Argentina por el Grupo Antelo, según su sitio oficial."
+        },
+        {
+          "type": "table",
+          "caption": "Cupo 2027: asignación a importadores",
+          "headers": [
+            "Subcategoría",
+            "Grupo o solicitante",
+            "Empresas integrantes",
+            "Unidades asignadas"
+          ],
+          "rows": [
+            [
+              "Grandes importadores",
+              "Grupo G1",
+              "Adachi Motors, Blackrock Motors y Emotions",
+              "3.750"
+            ],
+            [
+              "Grandes importadores",
+              "Grupo G2",
+              "BYD Auto Argentina",
+              "3.750"
+            ],
+            [
+              "Grandes importadores",
+              "Grupo G3",
+              "Chan-One, Great Cars y Mitsu Motors",
+              "3.750"
+            ],
+            [
+              "Grandes importadores",
+              "Individual",
+              "ZTY Motors",
+              "3.750"
+            ],
+            [
+              "Medianos, tramo 1",
+              "Grupo MT1",
+              "MGM Company, GE Motors Company y Eximar International",
+              "3.000"
+            ],
+            [
+              "Medianos, tramo 2",
+              "Grupo MT2",
+              "Lifcar y Logimport",
+              "375"
+            ],
+            [
+              "Medianos, tramo 2",
+              "Individual",
+              "Avantek",
+              "375"
+            ],
+            [
+              "Medianos, tramo 2",
+              "Individual",
+              "Distribuidora Automotriz Argentina",
+              "375"
+            ],
+            [
+              "Medianos, tramo 2",
+              "Individual",
+              "Astrak",
+              "375"
+            ],
+            [
+              "Pequeños importadores",
+              "Individual",
+              "Oriente Motors",
+              "100"
+            ],
+            [
+              "Pequeños importadores",
+              "Individual",
+              "Colgas",
+              "100"
+            ],
+            [
+              "Pequeños importadores",
+              "Individual",
+              "BMW de Argentina",
+              "100"
+            ],
+            [
+              "Pequeños importadores",
+              "Individual",
+              "Chery Omoda & Jaecoo Argentina",
+              "100"
+            ],
+            [
+              "Pequeños importadores",
+              "Individual",
+              "Hyundai Motor Argentina",
+              "100"
+            ],
+            [
+              "Nuevos importadores",
+              "Individual",
+              "Kia Argentina",
+              "1.050"
+            ],
+            [
+              "Nuevos importadores",
+              "Grupo NI 1",
+              "Moviontec y Gaion",
+              "1.050"
+            ],
+            [
+              "Nuevos importadores",
+              "Individual",
+              "Grupo Simpa",
+              "400"
+            ],
+            [
+              "Nuevos importadores",
+              "Individual",
+              "Tesla Argentina",
+              "2.500"
+            ],
+            [
+              "Total",
+              "—",
+              "—",
+              "25.000"
+            ]
+          ],
+          "note": "Fuente: Anexo II de la Disposición 531/2026, publicada en el Boletín Oficial el 17/12/2026. El anexo identifica a los beneficiarios por razón social."
+        }
+      ]
+    },
+    {
+      "heading": "Qué empresas del cupo representan a marcas chinas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Estas son las empresas asignatarias cuyo vínculo con una marca china surge de los sitios oficiales de cada marca o de su propia razón social:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "BYD Auto Argentina: 3.750 unidades, para [BYD](/marcas/byd).",
+            "ZTY Motors: 3.750 unidades, para [Chery](/marcas/chery).",
+            "Grupo G1, con Adachi Motors: 3.750 unidades. Adachi Motors figura en los sitios de BAIC y Arcfox.",
+            "Grupo G3, con Chan-One y Great Cars: 3.750 unidades, para [Changan](/marcas/changan) y [Great Wall](/marcas/great-wall).",
+            "Lifcar y Logimport: 375 unidades en conjunto. Lifcar importa Jetour y KYC, y Logimport importa [Dongfeng](/marcas/dongfeng).",
+            "Astrak: 375 unidades. Astrak es el importador y distribuidor oficial de [JAC](/marcas/jac).",
+            "Chery Omoda & Jaecoo Argentina: 100 unidades, para [Omoda](/marcas/omoda) y Jaecoo."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Lifcar es el importador de [Jetour](/marcas/jetour) y de [KYC](/marcas/kyc), según los legales de Jetour Argentina. Los precios vigentes de los modelos de cada marca están en la nota de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Solicitudes no admitidas y nuevos importadores",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Anexo III detalla las solicitudes no admitidas, admitidas en parte y desistidas. Entre ellas figura Autos Sustentables del Sur, con 800 unidades no admitidas, por un cumplimiento previo del 19,8 % de su cupo anterior, inferior al mínimo obligatorio del 30 %. También figura una presentación de BYD Auto Argentina por 2.500 unidades en la reserva para infraestructura de carga, no admitida porque esa reserva es solo para nuevos importadores."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tesla Argentina recibió 2.500 unidades como nuevo importador. La disposición establece que quienes acceden a la reserva para infraestructura de carga deben constituir una garantía al oficializar la importación y acreditar que la infraestructura comprometida está instalada y funciona, a más tardar el 31 de enero de 2028."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los interesados pueden presentar un recurso de reconsideración dentro de los 20 días hábiles administrativos o un recurso jerárquico dentro de los 30 días hábiles administrativos."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuántos autos híbridos y eléctricos pueden entrar sin arancel en 2027?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasta 50.000 unidades, con un derecho de importación extrazona del 0 % en lugar del 35 %. Son 25.000 para terminales radicadas en el país y 25.000 para importadores."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué empresas recibieron más unidades del cupo 2027?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entre las terminales, Ford Argentina, con 5.825 unidades. Entre los importadores, BYD Auto Argentina, ZTY Motors y los grupos G1 y G3, con 3.750 unidades cada uno."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántas unidades recibieron los importadores de Jetour, Dongfeng y JAC?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lifcar, importador de Jetour y KYC, y Logimport, importador de Dongfeng, recibieron 375 unidades en conjunto. Astrak, importador de JAC, recibió 375 unidades."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuándo se publicó el reparto del cupo 2027?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La Disposición 531/2026 se firmó el 16/12/2026 y se publicó en el Boletín Oficial el 17/12/2026."
+        }
+      ]
+    }
+  ]
+}

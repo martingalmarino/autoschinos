@@ -55,7 +55,7 @@ function FactList({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3 items-start">
       {sections.map((section) => (
         <details key={section.id} open className="min-w-0 border-t border-gray-200 py-3">
-          <summary className="cursor-pointer text-lg font-bold py-2">{section.titulo}</summary>
+          <summary className="cursor-pointer text-lg font-bold py-2"><h3 className="inline">{section.titulo}</h3></summary>
           {section.intro && <p className="text-sm text-gray-600 mb-3">{section.intro}</p>}
           <dl className="divide-y divide-gray-100">
             {section.hechos.map((fact) => {

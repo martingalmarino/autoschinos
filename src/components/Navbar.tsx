@@ -84,6 +84,7 @@ export default function Navbar() {
               return (
                 <Link
                   key={item.name}
+                  aria-current={isActive ? 'page' : undefined}
                   href={item.href}
                   className={`px-2 lg:px-3 py-2 text-sm font-semibold transition-colors duration-200 ${
                     isActive
@@ -108,7 +109,7 @@ export default function Navbar() {
               onClick={() => { setIsMenuOpen(!isMenuOpen); setSearchOpen(false); }}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-500 hover:bg-gray-100"
               aria-expanded={isMenuOpen}
-              aria-label="Abrir menú principal"
+              aria-label={isMenuOpen ? 'Cerrar menú principal' : 'Abrir menú principal'}
             >
               {isMenuOpen ? (
                 <XMarkIcon className="h-6 w-6" />
@@ -121,7 +122,7 @@ export default function Navbar() {
       </div>
 
       {isMenuOpen && (
-        <div className="absolute inset-x-0 top-full lg:hidden border-t border-gray-200 bg-white">
+        <div className="absolute inset-x-0 top-full lg:hidden border-y border-gray-200 bg-white max-h-[75vh] overflow-y-auto">
           <div className="px-2 pt-2 pb-3 space-y-1">
             {navigation.map((item) => (
               <Link

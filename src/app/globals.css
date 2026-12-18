@@ -175,7 +175,6 @@
 }
 
 .editorial :is(h1, h2, h3) {
-  color: inherit;
   letter-spacing: -.035em;
   text-wrap: balance;
   overflow-wrap: anywhere;

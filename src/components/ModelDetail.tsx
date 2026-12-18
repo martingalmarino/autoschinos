@@ -18,7 +18,7 @@ import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
 import { brandSlug, getAllModels, modelPath, type CarModel } from '@/lib/models';
 import { relatedModels } from '@/lib/related-models';
-import { priceIntro, publicProfile } from '@/lib/technical/editorial';
+import { priceIntro, publicProfile, publicSections } from '@/lib/technical/editorial';
 import { versionRows } from '@/lib/version-table';
 
 interface ModelDetailProps {
@@ -33,6 +33,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   const related = relatedModels(model, catalog);
   const rivals = compareWith(model, catalog, related);
   const photoSize = modelImageSize(model.imagen);
+  const hasTechnicalData = sheet && (publicSections(sheet).length || profile.highlights.length || profile.precios.length);
   const versions = versionRows(model, sheet);
   const showMotor = versions.some((row) => row.motor);
   const posts = getPosts();
@@ -114,19 +115,19 @@ export default function ModelDetail({ model }: ModelDetailProps) {
               ) : monthly ? (
                 <MonthlyPricesLink post={monthly} />
               ) : null}
-              {sheet && <a className="btn-primary inline-block" href="#datos-tecnicos">Ver ficha técnica ↓</a>}
+              {Boolean(hasTechnicalData) && <a className="btn-primary inline-block" href="#datos-tecnicos">Ver ficha técnica ↓</a>}
             </div>
           </div>
           {facts.length > 0 && (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 p-5 rounded-xl bg-gray-900 text-white mt-7">
-                  {facts.map((fact) => (
-                    <div key={fact.label} className="min-w-0 px-3 border-l-2 border-primary-500 break-words">
-                      <span className="text-sm text-gray-300">{fact.label}</span>
-                      <p className="font-bold">{fact.value}</p>
-                    </div>
-                  ))}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 p-5 rounded-xl bg-gray-900 text-white mt-7">
+              {facts.map((fact) => (
+                <div key={fact.label} className="min-w-0 px-3 border-l-2 border-primary-500 break-words">
+                  <span className="text-sm text-gray-300">{fact.label}</span>
+                  <p className="font-bold">{fact.value}</p>
                 </div>
-              )}
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

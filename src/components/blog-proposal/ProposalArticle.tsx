@@ -76,53 +76,53 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
       <JsonLd data={proposalArticleSchema(post, path, view.author)} />
       <article className="pb-16 ac-article">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 grid lg:grid-cols-2 gap-5 lg:gap-10 items-center">
-        <header className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <CategoryLink
-              slug={slugify(post.category)}
-              className="text-sm font-semibold uppercase tracking-wide text-primary-700"
-            >
-              {post.category}
-            </CategoryLink>
-            {view.series ? (
-              <span className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
-            ) : null}
-          </div>
-          <h1 className="mt-3 font-extrabold text-3xl leading-tight md:text-4xl xl:text-5xl">{post.title}</h1>
-          <p className="mt-4 md:text-lg text-gray-700">{post.description}</p>
-          <p className="mt-4 text-sm text-gray-600">
-            <span className="font-semibold text-gray-900">{view.author}</span>
-            <span aria-hidden="true"> · </span>
-            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-            {post.updated && post.updated !== post.date ? (
-              <>
-                <span aria-hidden="true"> · </span>
-                <span>
-                  Actualizada el <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
-                </span>
-              </>
-            ) : null}
-            <span aria-hidden="true"> · </span>
-            <span>{view.minutes} min de lectura</span>
-          </p>
-        </header>
+          <header className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <CategoryLink
+                slug={slugify(post.category)}
+                className="text-sm font-semibold uppercase tracking-wide text-primary-700"
+              >
+                {post.category}
+              </CategoryLink>
+              {view.series ? (
+                <span className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
+              ) : null}
+            </div>
+            <h1 className="mt-3 font-extrabold text-3xl leading-tight md:text-4xl xl:text-5xl">{post.title}</h1>
+            <p className="mt-4 md:text-lg text-gray-700">{post.description}</p>
+            <p className="mt-4 text-sm text-gray-600">
+              <span className="font-semibold text-gray-900">{view.author}</span>
+              <span aria-hidden="true"> · </span>
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              {post.updated && post.updated !== post.date ? (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <span>
+                    Actualizada el <time dateTime={post.updated}>{formatPostDate(post.updated)}</time>
+                  </span>
+                </>
+              ) : null}
+              <span aria-hidden="true"> · </span>
+              <span>{view.minutes} min de lectura</span>
+            </p>
+          </header>
 
-        <figure className="min-w-0">
-          <div className={`overflow-hidden rounded-xl ${fit === 'contain' ? 'bg-white' : 'bg-gray-200'}`}>
-            <Image
-              src={post.image.src}
-              alt={post.image.alt}
-              width={post.image.width}
-              height={post.image.height}
-              priority
-              sizes="(min-width: 1024px) 600px, 100vw"
-              className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
-            />
-          </div>
-          <figcaption className="mt-2 text-xs text-gray-500">
-            <RichText text={post.image.credit} />
-          </figcaption>
-        </figure>
+          <figure className="min-w-0">
+            <div className={`overflow-hidden rounded-xl ${fit === 'contain' ? 'bg-white' : 'bg-gray-200'}`}>
+              <Image
+                src={post.image.src}
+                alt={post.image.alt}
+                width={post.image.width}
+                height={post.image.height}
+                priority
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+              />
+            </div>
+            <figcaption className="mt-2 text-xs text-gray-500">
+              <RichText text={post.image.credit} />
+            </figcaption>
+          </figure>
         </div>
 
         <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-8">

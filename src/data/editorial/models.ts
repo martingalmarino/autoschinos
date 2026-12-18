@@ -7,6 +7,26 @@ const JOLION_PRO_PDF = 'https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf';
 
 /** Descriptions escritas a mano. La plantilla automática cortaba la frase o se hablaba a sí misma. */
 const handwrittenDescriptions: Record<string, string> = {
+  'chery-himla-2026':
+    'Precio del Chery Himla en Argentina: desde US$ 32.500 (Comfort 4x2), precio de lista. Pick-up diésel 2.3 de 161 CV y 420 Nm, con caja manual o automática.',
+  'chery-tiggo-7-pro-2026':
+    'Precio del Chery Tiggo 7 Pro en Argentina: desde US$ 30.500 (MHEV), precio de lista. El MHEV rinde 147 CV y el PHEV combina 278 CV.',
+  'jac-t9-2026':
+    'JAC T9 en Argentina: pick-up doble cabina con diésel 2.0 de 170 CV, caja automática de 8 marchas y tracción 4x2 o 4x4. Versiones, medidas y ficha técnica.',
+  'jac-js6-phev-2026':
+    'El JAC JS6 PHEV es un SUV híbrido enchufable en Argentina, con batería de 21,62 kWh y hasta 120 km eléctricos (NEDC). Versiones y ficha técnica.',
+  'byd-shark-2026':
+    'Precio del BYD Shark en Argentina: US$ 59.990 (Shark 6), precio de lista. Pick-up híbrida enchufable, con 100 km eléctricos (NEDC) y 840 km combinados.',
+  'byd-atto-2-dm-i-2026':
+    'El BYD Atto 2 DM-i es un SUV híbrido enchufable en Argentina, con 110 km eléctricos (NEDC), 1.100 km combinados y 4,3 L/100 km a batería baja.',
+  'byd-seal-5-dm-i-2026':
+    'Precio del BYD Seal 5 DM-i en Argentina: US$ 31.990, precio de lista. Sedán híbrido enchufable, con hasta 1.600 km (NEDC) y consumo de 3,7 L/100 km.',
+  'byd-seal-u-dm-i-2026':
+    'Precio del BYD Seal U DM-i en Argentina: US$ 47.990, precio de lista. SUV híbrido enchufable, con batería Blade de 18,3 kWh y hasta 1.105 km (NEDC).',
+  'changan-cs55-plus-2026':
+    'Precio del Changan CS55 Plus en Argentina: US$ 31.990, precio oficial. SUV híbrido enchufable, con hasta 1.215 km combinados (CLTC) y motor eléctrico de 212 HP.',
+  'changan-eado-plus-2026':
+    'Precio del Changan EADO Plus en Argentina: US$ 29.990, precio oficial. Sedán híbrido enchufable, con batería de 18,4 kWh y 132 km eléctricos (NEDC).',
   'chery-tiggo-2-pro-2025':
     'Precio del Chery Tiggo 2 Pro en Argentina: desde US$ 23.000 (Comfort MT), precio de lista. Tiene 1.499 cm³ y 116 CV, con caja manual o CVT.',
   'geely-emgrand-gs-2025':

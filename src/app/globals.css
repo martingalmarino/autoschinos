@@ -150,6 +150,14 @@
     box-shadow: 5px 0 8px -4px rgb(15 23 42 / 22%);
   }
 
+  @media (min-width: 640px) {
+    .proposal-table[data-layout="wide"] { width: 100%; }
+    .proposal-table[data-layout="wide"] tr > * { padding-inline: .5rem; }
+    .proposal-table[data-layout="wide"] tr > th:first-child { min-width: 6.5rem; }
+    .proposal-table[data-layout="wide"] td .proposal-table-text,
+    .proposal-table[data-layout="wide"] thead .proposal-table-text { min-width: 9rem; }
+  }
+
   @media (max-width: 639px) {
     .proposal-table :is(th, td) { padding: .65rem .5rem; }
     .proposal-table[data-layout="wide"] .proposal-table-text { max-width: 10rem; }

@@ -39,7 +39,7 @@ function BrandRow({ brand, searching }: { brand: Brands[number]; searching: bool
   );
 
   return (
-    <li className={columns + ' px-4 lg:px-6 lg:py-4 hover:bg-gray-50'}>
+    <li className={columns + ' px-4 lg:px-6 lg:py-4 last:rounded-b-2xl hover:bg-gray-50'}>
       <a href={href} className="hidden lg:flex items-center gap-3 font-bold text-lg hover:text-primary-700">
         {logo}{name}<ArrowRightIcon className="size-4 text-primary-700" />
       </a>
@@ -64,7 +64,7 @@ function BrandRow({ brand, searching }: { brand: Brands[number]; searching: bool
         ))}
         {more > 0 && !searching && (
           <button type="button" aria-expanded={expanded}
-            aria-label={expanded ? 'Mostrar menos modelos de ' + name : 'Ver ' + more + ' modelos más de ' + name}
+            aria-label={expanded ? 'Mostrar menos modelos de ' + name : 'Ver ' + countModels(more) + ' más de ' + name}
             onClick={() => setExpanded(!expanded)}
             className="hidden lg:block rounded-full px-3 py-1.5 text-sm font-bold bg-red-50 text-primary-700 hover:bg-red-100">
             {expanded ? 'Ver menos' : '+' + more}
@@ -94,7 +94,7 @@ export default function BrandDirectory({ brands }: { brands: Brands }) {
           <MagnifyingGlassIcon className="absolute left-4 top-3 size-5 text-gray-500" />
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
             aria-label="Buscar por marca, modelo, grupo o representante"
-            placeholder="Buscar marca, modelo o representante"
+            placeholder="Marca, modelo o grupo"
             className="w-full rounded-xl border border-gray-300 py-2.5 pl-11 pr-3 text-base focus:outline-primary-600" />
         </label>
         <span role="status" className="text-sm font-semibold text-gray-600">

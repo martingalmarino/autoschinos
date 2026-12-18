@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import BrandGrid from '@/components/BrandGrid';
-import ContentSections, { LinkedText } from '@/components/ContentSections';
+import BrandDirectory from '@/components/BrandDirectory';
+import { LinkedText } from '@/components/ContentSections';
 import {
   MARCAS_DESCRIPTION,
   MARCAS_H1,
   MARCAS_TITLE,
   marcasIntroParagraphs,
-  marcasSections,
+  brandDirectory,
 } from '@/data/editorial/marcas';
 import { absoluteUrl, pageTitle } from '@/lib/site';
 
@@ -46,6 +47,9 @@ export default function MarcasPage() {
                 <LinkedText text={paragraph} />
               </p>
             ))}
+            <a href="#representantes" className="inline-block font-semibold text-primary-700 hover:underline">
+              Ver grupos y representantes ↓
+            </a>
           </div>
         </div>
       </section>
@@ -56,7 +60,7 @@ export default function MarcasPage() {
         </div>
       </section>
 
-      <ContentSections sections={marcasSections()} />
+      <BrandDirectory brands={brandDirectory()} />
     </SiteShell>
   );
 }

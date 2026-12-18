@@ -63,7 +63,7 @@ export default async function BrandPage({ params }: PageProps) {
 
   return (
     <SiteShell
-      className="min-h-screen bg-gray-50"
+      className="min-h-screen bg-white"
       breadcrumbs={[
         { name: 'Inicio', href: '/' },
         { name: 'Marcas', href: '/marcas' },
@@ -89,15 +89,15 @@ export default async function BrandPage({ params }: PageProps) {
         />
       )}
 
-      <section className="relative bg-gradient-to-br from-gray-50 to-white pt-10 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-6">
+      <section className="bg-gray-50 py-7 md:py-10 flow-root">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="sm:float-right sm:ml-5 mb-4 max-w-48">
             <figure className="text-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={logo}
                 alt={`Logo ${brandName}`}
-                className="w-28 h-28 object-contain rounded-full shadow-lg bg-white p-3"
+                className="w-20 h-20 md:w-28 md:h-28 object-contain"
               />
               {logoCredit ? (
                 <figcaption className="mt-2 text-xs text-gray-500">
@@ -106,18 +106,18 @@ export default async function BrandPage({ params }: PageProps) {
               ) : null}
             </figure>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4">
             {seo.h1}
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto">
+          <p className="text-base md:text-lg text-gray-600 max-w-4xl">
             {description}
           </p>
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="mb-6">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
               Catálogo {brandName}
             </h2>

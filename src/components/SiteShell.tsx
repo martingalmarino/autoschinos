@@ -14,7 +14,7 @@ export default function SiteShell({
   className = 'min-h-screen bg-white',
 }: SiteShellProps) {
   return (
-    <div className={className}>
+    <div className={['editorial', className].join(' ')}>
       <Navbar />
       {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
       <main>{children}</main>

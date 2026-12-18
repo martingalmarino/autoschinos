@@ -165,3 +165,70 @@
     background-color: #f9fafb;
   }
 }
+
+
+/* Sistema editorial compartido por portada, fichas y actualidad. */
+.editorial {
+  --ink: #171a20;
+  --accent: #c4243c;
+  color: var(--ink);
+}
+
+.editorial :is(h1, h2, h3) {
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.editorial h1 { letter-spacing: -.045em; }
+.editorial :is(section, h2, h3)[id] { scroll-margin-top: 6rem; }
+.editorial :is(a, button, summary, input, select):focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+.editorial .input { min-height: 46px; font-size: 1rem; font-weight: 400; }
+.editorial .btn-primary { background: var(--accent); min-height: 46px; font-weight: 600; }
+.editorial .btn-primary:hover { background: #a5142c; }
+.ac-logo { font-weight: 850; font-size: clamp(1.25rem, 4vw, 1.65rem); letter-spacing: -.055em; }
+.ac-logo::before {
+  content: '';
+  display: inline-block;
+  width: .73em;
+  height: .7em;
+  margin-right: .35em;
+  background: linear-gradient(90deg, var(--accent) 40%, transparent 40% 56%, var(--accent) 56%);
+  transform: skew(-23deg);
+}
+.ac-title {
+  @apply text-2xl md:text-3xl font-bold;
+  border-left: 5px solid var(--accent);
+  padding-left: .75rem;
+}
+.ac-kicker { color: var(--accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 750; }
+.ac-round { @apply bg-white border border-gray-200 rounded-full w-11 h-11 shrink-0 text-lg hover:bg-gray-900 hover:text-white; }
+.editorial .model-image-detail { @apply h-auto aspect-[16/10] object-contain rounded-xl shadow-none bg-white; }
+.editorial .proposal-table th { background: var(--ink); color: white; }
+.editorial .proposal-table tbody tr:nth-child(even) { background: #f5f6f8; }
+.editorial .proposal-table tbody tr:hover { background: #f1f5f9; }
+@media (prefers-reduced-motion: reduce) {
+  .editorial img { transition: none; transform: none; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ac-article::before {
+      content: '';
+      position: fixed;
+      z-index: 60;
+      inset: 0 0 auto;
+      height: 3px;
+      transform-origin: left;
+      background: var(--accent);
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}

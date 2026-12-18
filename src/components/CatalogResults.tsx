@@ -24,7 +24,7 @@ export function CatalogListing({
   return (
     <>
       {pageItems.length === 0 ? (
-        <div className="bg-white rounded-xl shadow p-10 text-center">
+        <div className="bg-white rounded-xl border p-8 text-center">
           <h3 className="text-xl font-bold text-gray-900 mb-2">
             No encontramos modelos con esos filtros
           </h3>
@@ -76,7 +76,7 @@ export default function CatalogResults({
   query,
 }: CatalogResultsProps) {
   return (
-    <div className="lg:w-3/4">
+    <div className="lg:flex-1 min-w-0">
       <div className="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div>
           <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">

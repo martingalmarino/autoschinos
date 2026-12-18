@@ -27,15 +27,15 @@ export default function CalculadoraAhorroPage() {
 
   return (
     <SiteShell
-      className="min-h-screen bg-gray-50"
+      className="min-h-screen bg-white"
       breadcrumbs={[
         { name: 'Inicio', href: '/' },
         { name: 'Calculadora de ahorro', href: '/calculadora-ahorro' },
       ]}
     >
-      <section className="pt-10 pb-6">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
+      <section className="pt-7 pb-6">
+        <div className="max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4">
             Calculá tu ahorro energético
           </h1>
           <p className="text-lg text-gray-600 mb-3">
@@ -62,7 +62,7 @@ export default function CalculadoraAhorroPage() {
             />
           </Suspense>
 
-          <p className="mt-10 text-xs text-gray-500 text-center max-w-3xl mx-auto leading-relaxed">
+          <p className="mt-10 text-xs text-gray-500 text-center max-w-3xl leading-relaxed">
             Estimación referencial de costo de energía/combustible. No incluye
             patente, seguro, mantenimiento ni precio de compra. Los consumos
             pueden ser estimados por segmento cuando la ficha no los publica.

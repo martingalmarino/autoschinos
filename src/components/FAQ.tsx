@@ -68,15 +68,15 @@ export default function FAQ({ modelCount }: { modelCount: number }) {
   };
 
   return (
-    <section id="faq" className="py-20 bg-white scroll-mt-28">
+    <section id="faq" className="py-12 bg-white scroll-mt-28">
       <JsonLd
         data={faqJsonLd(
           items.map(({ question, answer }) => ({ question, answer }))
         )}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
+        <div className="mb-6">
+          <h2 className="ac-title mb-2">
             Preguntas frecuentes
           </h2>
           <p className="text-base sm:text-lg text-gray-600">
@@ -84,13 +84,13 @@ export default function FAQ({ modelCount }: { modelCount: number }) {
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-1">
           {items.map((item) => (
-            <div key={item.id} className="card overflow-hidden">
+            <div key={item.id} className="border-b border-gray-200 overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleItem(item.id)}
-                className="w-full px-6 py-4 text-left focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full px-2 py-4 text-left focus:outline-none focus:ring-2 focus:ring-primary-500"
               >
                 <div className="flex justify-between items-center">
                   <h3 className="text-lg font-semibold text-gray-900 pr-4">

@@ -48,6 +48,26 @@ describe('tono de las celdas', () => {
 });
 
 describe('tablas del blog', () => {
+  it('distingue comparaciones de fichas y listados sin duplicar los datos en móvil', () => {
+    const cases = [
+      ['compare', ['Dato', 'MG 3 Hybrid', 'New MG 3']],
+      ['compare', ['Rubro', 'BYD', 'Haval']],
+      ['compare', ['Equipamiento', 'Haval', 'Chery']],
+      ['compact', ['Modelo', 'Autonomía', 'Ciclo']],
+      ['compact', ['Dato', 'Geely ICON']],
+      ['wide', ['Modelo', 'Versión', 'Precio', 'Tipo de precio']],
+    ] as const;
+    for (const [layout, headers] of cases) {
+      const html = renderToStaticMarkup(createElement(DataTable, {
+        block: { type: 'table', headers: [...headers], rows: [headers.map((_, i) => 'Celda ' + i)] },
+      }));
+      assert.ok(html.includes('data-layout="' + layout + '"'));
+      assert.equal(html.match(/scope="row"/g)?.length, 1);
+      assert.equal(html.match(/scope="col"/g)?.length, headers.length);
+      assert.equal(html.match(/Celda /g)?.length, headers.length);
+    }
+  });
+
   it('no deja una columna Moneda ni escribe USD o ARS', () => {
     const posts = getAllPosts().filter((post) => tablesOf(post).length > 0);
     assert.ok(posts.length >= 16);

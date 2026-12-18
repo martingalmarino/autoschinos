@@ -1,0 +1,80 @@
+{
+  "actualizado": "18/12/2026",
+  "periodo": "noviembre 2026",
+  "regla": "Doce fichas indexables, sin repetir slug y sin repetir un modelo del slider. Tres colas, intercaladas en este orden: vendido, lanzamiento, busqueda. Si una cola se agota, ese turno se salta. vendido: modelos con cifra de patentamientos de noviembre 2026 publicada por modelo en el informe ACARA/SIOMAA (Tablas 3, 8 o 10), de más a menos unidades, que no entraron al slider; solo si el nombre del informe corresponde a una sola ficha. lanzamiento: fichas cuyo primer commit en git cae entre el 19/10/2026 y el 18/12/2026 (no hay fecha de alta en los datos); la más nueva primero y, a igual instante, el id en orden alfabético. busqueda: solo URLs /marcas/{marca}/{modelo} del export de Search Console del 18/11/2026 al 16/12/2026, ordenadas por clics, luego impresiones y, si empatan, por la ruta. El slider toma los 6 modelos chinos con ficha única e indexable y cifra publicada, en ese orden. posicion cuenta también los modelos del ranking que se saltan.",
+  "slider": [
+    {
+      "slug": "byd-dolphin-mini-2025",
+      "posicion": 2,
+      "unidades": 337,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos)",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
+    {
+      "slug": "byd-song-pro-dmi-2025",
+      "posicion": 4,
+      "unidades": 232,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos)",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
+    {
+      "slug": "baic-bj30-2025",
+      "posicion": 5,
+      "unidades": 226,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos)",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
+    {
+      "slug": "byd-yuan-pro-2025",
+      "posicion": 9,
+      "unidades": 126,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 8 (eléctricos). Los 463 eléctricos de BYD son Dolphin Mini 337 y Yuan Pro 126.",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
+    {
+      "slug": "chery-tiggo-4-pro-2025",
+      "posicion": 10,
+      "unidades": 112,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 10 (híbridos). Cifra de modelo publicada; el total de livianos no entra en el top 50.",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
+    {
+      "slug": "haval-h6-hev-2025",
+      "posicion": 13,
+      "unidades": 95,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 10 (híbridos), línea HAVAL H6. La única ficha híbrida del H6 es la HEV.",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    }
+  ],
+  "destacados": [
+    { "slug": "baic-eu5-2025", "motivo": "vendido" },
+    { "slug": "kaiyi-x3-2026", "motivo": "lanzamiento" },
+    { "slug": "dongfeng-van-312-2025", "motivo": "busqueda" },
+    { "slug": "ora-3-2025", "motivo": "vendido" },
+    { "slug": "kaiyi-x3-pro-2026", "motivo": "lanzamiento" },
+    { "slug": "dongfeng-captain-w412-2025", "motivo": "busqueda" },
+    { "slug": "kaiyi-x7-hybrid-2026", "motivo": "lanzamiento" },
+    { "slug": "foton-gratour-t3-cd-2025", "motivo": "busqueda" },
+    { "slug": "kaiyi-x7-pro-2026", "motivo": "lanzamiento" },
+    { "slug": "baic-bj60-2025", "motivo": "busqueda" },
+    { "slug": "jetour-dashing-2026", "motivo": "lanzamiento" },
+    { "slug": "haval-jolion-2025", "motivo": "busqueda" }
+  ],
+  "fuentes": [
+    "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf",
+    "https://fedebossio.com.ar/informes/informe-mercado-2026-11.pdf",
+    "https://www.ambito.com/autos/el-nuevo-mapa-los-0km-la-argentina-tiene-los-importados-como-protagonistas-n6352562"
+  ]
+}

@@ -24,9 +24,9 @@ export default function Hero({ slides = [] }: { slides?: ListingCard[] }) {
           <Link href="/catalogo" className="hidden md:inline-block mt-6 font-semibold text-primary-700">Ver catálogo →</Link>
         </div>
         <div className="min-w-0 pb-3">
-          <div className="relative h-52 md:h-72 lg:h-80 mix-blend-multiply">
+          <div className="relative h-52 md:h-72 lg:h-80 overflow-hidden mix-blend-multiply">
             <Image src={active?.imagen || '/images/hero-bg.jpg'} alt={active?.label || ''}
-              fill priority fetchPriority="high" sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
+              fill priority fetchPriority="high" sizes="(min-width: 768px) 50vw, 100vw" className={active?.id === 'chery-tiggo-4-pro-2025' ? 'object-cover' : 'object-contain'} />
           </div>
           {active && (
             <div className="flex items-center gap-2 md:justify-end">

@@ -73,7 +73,7 @@ export default function PostCard({
   }
 
   return (
-    <Link href={href} className="group block">
+    <Link href={href} className="group flex flex-col">
       <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-gray-100">
         <Image
           src={post.image.src}
@@ -85,11 +85,11 @@ export default function PostCard({
         />
       </div>
       <p className="mt-2 text-xs text-gray-500">{post.image.credit}</p>
-      <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-primary-700">
+      <p className="mt-4 md:mt-0 md:order-first text-sm font-semibold uppercase tracking-wide text-primary-700">
         {post.category}
         {series ? <span className="ml-2 rounded-full bg-gray-900 px-2.5 py-1 text-xs font-semibold tracking-normal text-white">{series.label}</span> : null}
       </p>
-      <h2 className="mt-2 font-extrabold text-2xl leading-tight text-gray-900 md:text-4xl">
+      <h2 className="mt-2 md:order-first md:mb-4 font-extrabold text-2xl leading-tight text-gray-900 md:text-4xl group-hover:text-primary-700">
         {post.title}
       </h2>
       <p className="mt-3 max-w-3xl text-lg leading-8 text-gray-700">{post.description}</p>

@@ -9,9 +9,23 @@ import { displayName } from '@/lib/display-name';
 import { publicCategory, publicFuel, publicTransmission } from '@/lib/technical/editorial';
 import type { CarModel } from '@/lib/catalog';
 import RichText from '@/components/blog-proposal/RichText';
+import { TableScroll } from '@/components/blog-proposal/TableScroll';
+import { tableCellTone, type TableCellTone } from '@/lib/blog-table';
 
 function isPriceColumn(header: string): boolean {
   return /precio/i.test(header);
+}
+
+function cellClass(header: string, value?: string): string {
+  const tone = tableCellTone(header, value);
+  return [tone === 'nowrap' ? 'is-nowrap' : 'is-text', isPriceColumn(header) ? 'is-price' : '']
+    .filter(Boolean)
+    .join(' ');
+}
+
+function TableText({ tone, children }: { tone: TableCellTone; children: React.ReactNode }) {
+  if (tone === 'text') return <div className="proposal-table-text">{children}</div>;
+  return children;
 }
 
 export function KeyFacts({ block }: { block: BlogKeyFactsBlock }) {
@@ -52,20 +66,23 @@ export function Callout({ block }: { block: BlogCalloutBlock }) {
 }
 
 export function DataTable({ block }: { block: BlogTableBlock }) {
+  const label = block.caption?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') || 'Tabla';
   return (
     <figure className="my-6" data-block="table">
       {block.caption ? (
-        <figcaption className="mb-2 text-sm font-semibold text-gray-900">
+        <figcaption className="mb-2 max-w-[42rem] text-sm font-semibold text-gray-900">
           <RichText text={block.caption} />
         </figcaption>
       ) : null}
-      <div className="md:overflow-hidden md:rounded-2xl md:border md:border-gray-200 md:bg-white">
+      <TableScroll label={label}>
         <table className="proposal-table">
           <thead>
             <tr>
               {block.headers.map((header) => (
-                <th key={header} scope="col" className={isPriceColumn(header) ? 'is-price' : undefined}>
-                  <RichText text={header} />
+                <th key={header} scope="col" className={cellClass(header)}>
+                  <TableText tone={tableCellTone(header)}>
+                    <RichText text={header} />
+                  </TableText>
                 </th>
               ))}
             </tr>
@@ -76,12 +93,10 @@ export function DataTable({ block }: { block: BlogTableBlock }) {
                 {row.map((cell, cellIndex) => {
                   const header = block.headers[cellIndex] || '';
                   return (
-                    <td
-                      key={`${header}-${cellIndex}`}
-                      data-label={header}
-                      className={isPriceColumn(header) ? 'is-price' : undefined}
-                    >
-                      <RichText text={cell} />
+                    <td key={`${header}-${cellIndex}`} data-label={header} className={cellClass(header, cell)}>
+                      <TableText tone={tableCellTone(header, cell)}>
+                        <RichText text={cell} />
+                      </TableText>
                     </td>
                   );
                 })}
@@ -89,9 +104,9 @@ export function DataTable({ block }: { block: BlogTableBlock }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       {block.note ? (
-        <p className="mt-2 text-sm leading-6 text-gray-600">
+        <p className="mt-2 max-w-[42rem] text-sm leading-6 text-gray-600">
           <RichText text={block.note} />
         </p>
       ) : null}
@@ -143,21 +158,21 @@ export function ModelCards({ models, title = 'Modelos mencionados' }: { models: 
 export function BlockView({ block }: { block: BlogBlock }) {
   if (block.type === 'paragraph') {
     return (
-      <p className="mb-4">
+      <p className="mb-4 max-w-[42rem]">
         <RichText text={block.text} />
       </p>
     );
   }
   if (block.type === 'subheading') {
     return (
-      <h3 className="mb-3 mt-6 text-xl font-semibold text-gray-900">
+      <h3 className="mb-3 mt-6 max-w-[42rem] text-xl font-semibold text-gray-900">
         <RichText text={block.text} />
       </h3>
     );
   }
   if (block.type === 'list') {
     return (
-      <ul className="mb-4 list-disc space-y-2 pl-5">
+      <ul className="mb-4 max-w-[42rem] list-disc space-y-2 pl-5">
         {block.items.map((item) => (
           <li key={item}>
             <RichText text={item} />

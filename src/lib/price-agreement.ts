@@ -31,7 +31,7 @@ function fold(value: string): string {
 }
 
 function parseAmount(cell: string): number | undefined {
-  const text = cell.trim();
+  const text = cell.trim().replace(/^(?:US\$|\$)\s+/, '');
   if (!text || text === '—' || text === '-' || /\ba\b/i.test(text)) return undefined;
   const match = text.match(/^(\d{1,3}(?:\.\d{3})+|\d+)$/);
   if (!match) return undefined;

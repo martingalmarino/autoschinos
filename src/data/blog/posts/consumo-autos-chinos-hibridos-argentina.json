@@ -258,7 +258,6 @@
             "Modelo",
             "Versión",
             "Motorización",
-            "Moneda",
             "Precio",
             "Tipo de precio",
             "Vigencia"
@@ -268,62 +267,55 @@
               "New MG 3",
               "1.5L Luxury",
               "Naftero",
-              "US$",
-              "21.900",
+              "US$ 21.900",
               "Lista (desde)",
-              "Consultado el 17/12/2026"
+              "17/12/2026"
             ],
             [
               "MG 3 Hybrid",
               "1.5L HEV Comfort",
               "Híbrido",
-              "US$",
-              "23.500",
+              "US$ 23.500",
               "Lista (desde)",
-              "Consultado el 17/12/2026"
+              "17/12/2026"
             ],
             [
               "MG 3 Hybrid",
               "1.5L HEV Luxury",
               "Híbrido",
-              "US$",
-              "25.900",
+              "US$ 25.900",
               "Lista (desde)",
-              "Consultado el 17/12/2026"
+              "17/12/2026"
             ],
             [
               "New MG ZS",
               "1.5T Comfort",
               "Naftero",
-              "US$",
-              "24.900",
+              "US$ 24.900",
               "Lista (desde)",
-              "Consultado el 17/12/2026"
+              "17/12/2026"
             ],
             [
               "MG ZS Hybrid",
               "1.5L AT Comfort",
               "Híbrido",
-              "US$",
-              "27.500",
+              "US$ 27.500",
               "Lista (desde)",
-              "Consultado el 17/12/2026"
+              "17/12/2026"
             ],
             [
               "MG ZS Hybrid",
               "1.5L AT Luxury",
               "Híbrido",
-              "US$",
-              "29.900",
+              "US$ 29.900",
               "Lista (desde)",
-              "Consultado el 17/12/2026"
+              "17/12/2026"
             ],
             [
               "Chery Tiggo 4 Pro",
               "1.5T CVT Luxury FL",
               "Naftero",
-              "US$",
-              "29.200",
+              "US$ 29.200",
               "Público sugerido",
               "Lista N°16 del 4/12/2026"
             ],
@@ -331,8 +323,7 @@
               "Chery Tiggo 4 Hybrid",
               "1.5L DHT HEV Premium",
               "Híbrido",
-              "US$",
-              "32.500",
+              "US$ 32.500",
               "Público sugerido",
               "Lista N°16 del 4/12/2026"
             ]
@@ -344,7 +335,6 @@
           "caption": "Diferencia de precio entre el híbrido y el naftero",
           "headers": [
             "Modelo",
-            "Moneda",
             "Híbrido",
             "Naftero",
             "Diferencia",
@@ -353,26 +343,23 @@
           "rows": [
             [
               "MG 3",
-              "US$",
-              "23.500",
-              "21.900",
-              "1.600",
+              "US$ 23.500",
+              "US$ 21.900",
+              "US$ 1.600",
               "Diciembre de 2026"
             ],
             [
               "MG ZS",
-              "US$",
-              "27.500",
-              "24.900",
-              "2.600",
+              "US$ 27.500",
+              "US$ 24.900",
+              "US$ 2.600",
               "Diciembre de 2026"
             ],
             [
               "Chery Tiggo 4",
-              "US$",
-              "32.500",
-              "29.200",
-              "3.300",
+              "US$ 32.500",
+              "US$ 29.200",
+              "US$ 3.300",
               "Diciembre de 2026"
             ]
           ],

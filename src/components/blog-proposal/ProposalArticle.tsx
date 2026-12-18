@@ -103,9 +103,9 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
           </figcaption>
         </figure>
 
-        <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-center lg:gap-12">
-          <div className="mx-auto w-full max-w-[42rem]">
-            <p className="text-xl leading-8 text-gray-800">{post.description}</p>
+        <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-8">
+          <div className="mx-auto w-full min-w-0 max-w-[42rem] xl:mx-0 xl:max-w-none">
+            <p className="max-w-[42rem] text-xl leading-8 text-gray-800">{post.description}</p>
 
             <details className="mt-6 rounded-2xl border border-gray-200 bg-white px-4 py-3 lg:hidden">
               <summary className="cursor-pointer text-sm font-semibold">En esta nota</summary>
@@ -118,9 +118,9 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
             <div className="mt-8 space-y-10 text-[1.0625rem] leading-8 text-gray-800">
               {post.sections.map((section, index) => (
                 <section key={view.sectionIds[index]} id={view.sectionIds[index]} className="scroll-mt-32">
-                  <h2 className="mb-4 font-serif text-2xl text-gray-900">{section.heading}</h2>
+                  <h2 className="mb-4 max-w-[42rem] font-serif text-2xl text-gray-900">{section.heading}</h2>
                   {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mb-4">
+                    <p key={paragraph} className="mb-4 max-w-[42rem]">
                       <RichText text={paragraph} />
                     </p>
                   ))}

@@ -51,7 +51,7 @@ Se escribe `[texto visible](url)`. El texto es un ancla. La URL no se muestra.
 - El punto o la coma queda fuera del enlace.
 - La ficha se enlaza con el ancla `{Marca} {Modelo}`, por ejemplo `[BAIC X55 II](/marcas/baic/x55-ii)`. Si el nombre del modelo ya empieza con la marca, el ancla es ese nombre, sin repetirla: `[ORA 3 (Good Cat)](/marcas/ora/ora-3-good-cat)`. La página de marca, con el nombre de la marca: `[BAIC](/marcas/baic)`. La URL no es el ancla.
 
-Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión`, `Precio (US$)` y `Tipo de precio`. La nota de la tabla dice la fuente, la fecha y qué no incluye el importe. En pantallas chicas cada fila se apila: el encabezado pasa a ser la etiqueta de la celda.
+Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión`, `Precio (US$)` y `Tipo de precio`. La nota de la tabla dice la fuente, la fecha y qué no incluye el importe. Si en la misma tabla hay dólares y pesos, el importe lleva la moneda en la celda (`US$ 21.900` o `$ 450.000`) y no hace falta una columna `Moneda`. No se escribe `USD` ni `ARS`. Una vigencia «Consultado el 17/12/2026» puede quedar como `17/12/2026` en la columna `Vigencia` cuando la nota de la tabla ya dice que se consultó esa fecha. En pantallas angostas la tabla se desplaza en horizontal: si no entra, se ve un fade en el borde y la leyenda «Deslizá hacia el costado para ver toda la tabla». Las filas no se apilan. En desktop la tabla no recorta columnas; si no entra en el ancho, el mismo desplazamiento queda a la vista.
 
 ## Campos opcionales
 
@@ -137,7 +137,9 @@ Fichas del catálogo. No lleva precio: el precio queda en la tabla de la nota, c
 
 ### `table`
 
-El JSON no cambia. La columna cuyo encabezado contiene «Precio» se numera en tabular figures.
+El JSON no cambia de forma. La columna cuyo encabezado contiene «Precio» se numera en tabular figures y no parte la línea. Moneda, fechas y versiones cortas tampoco. El texto largo corta en los espacios, dentro de un ancho máximo, y no parte una palabra. El encabezado va sobre fondo gray-50 (`#F9FAFB`), con poco padding vertical.
+
+No se agrega una columna `Moneda` si el importe ya dice `US$ 21.900` o el encabezado es `Precio (US$)`.
 
 ## Índice, categorías y paginación
 

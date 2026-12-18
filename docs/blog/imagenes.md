@@ -21,6 +21,9 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | chery-csh-tecnologia-hibrida | `/blog/chery-csh-tecnologia-hibrida/portada.webp` | https://chery.com.ar/storage/uploads/version/2696b0e0cfcd9b933.41072491.webp |
 | byd-song-pro-dmi-vs-haval-h6-pro-hev | `/blog/byd-song-pro-dmi-vs-haval-h6-pro-hev/portada.webp` | https://www.byd.com/material/byd-site/mx/byd-song-pro/PC-03-b.jpg |
 | sedanes-chinos-argentina | `/blog/sedanes-chinos-argentina/portada.webp` | https://changan.com.ar/eado-principal.jpg |
+| pick-ups-chinas-argentina-comparativa | `/blog/pick-ups-chinas-argentina-comparativa/portada.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/6976b0e15c4918d89.46881008.webp |
+| autos-chinos-hibridos-enchufables-phev-argentina | `/blog/autos-chinos-hibridos-enchufables-phev-argentina/portada.webp` | https://changan.com.ar/cs55-ruta.jpg |
+| baic-bj30-vs-haval-h6-pro-hev | `/blog/baic-bj30-vs-haval-h6-pro-hev/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -55,6 +58,12 @@ La foto de Chery Super Hybrid es el exterior oficial del Arrizo 8 CSH publicado 
 La foto del BYD Song Pro DM-i es el exterior oficial publicado en https://www.byd.com/material/byd-site/mx/byd-song-pro/PC-03-b.jpg, embebido en https://www.byd.com/ar/car/song-pro-dmi. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BYD Argentina».
 
 La foto de los sedanes es el exterior oficial del Changan EADO Plus PHEV publicado en https://changan.com.ar/eado-principal.jpg. Se publicó en WebP de 1920×1024, sin texto encima. El crédito público es «Imagen: Changan Argentina».
+
+La foto de las pick-ups es el exterior oficial de la Chery Himla publicado en https://chery.com.ar/storage/uploads/version_feature_slider/6976b0e15c4918d89.46881008.webp. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Chery Argentina».
+
+La foto de los híbridos enchufables es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/cs55-ruta.jpg. El archivo de origen medía 2200×1646 (4:3). Se recortó al centro a 16:9 y se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Changan Argentina».
+
+La foto del BAIC BJ30 es el exterior oficial publicado en https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BAIC Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

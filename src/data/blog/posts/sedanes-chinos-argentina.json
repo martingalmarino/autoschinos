@@ -1,0 +1,298 @@
+{
+  "slug": "sedanes-chinos-argentina",
+  "title": "Sedanes chinos en Argentina: cinco modelos desde US$ 25.600 en diciembre 2026",
+  "date": "2026-12-20",
+  "publishAt": "2026-12-20T18:00:00-03:00",
+  "description": "Cinco sedanes chinos en Argentina en diciembre de 2026: precios desde US$ 25.600, con opciones naftera, eléctrica y tres híbridos enchufables.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/sedanes-chinos-argentina/portada.webp",
+    "alt": "Changan EADO Plus PHEV gris oscuro, visto de frente en tres cuartos, en un estudio de hormigón",
+    "credit": "Imagen: Changan Argentina",
+    "width": 1920,
+    "height": 1024
+  },
+  "sources": [
+    {
+      "title": "Chery Argentina — Arrizo 8 CSH",
+      "url": "https://chery.com.ar/arrizo8csh"
+    },
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (4/12/2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "Changan Argentina — EADO Plus PHEV",
+      "url": "https://changan.com.ar/modelos/eado-plus"
+    },
+    {
+      "title": "Changan Argentina — Ficha técnica EADO Plus PHEV (PDF)",
+      "url": "https://changan.com.ar/FT-EADO-PLUS-PHEV.pdf"
+    },
+    {
+      "title": "BYD Argentina — BYD Seal 5 DM-i",
+      "url": "https://www.byd.com/ar/byd-seal-5"
+    },
+    {
+      "title": "BYD Argentina — Comunicado de lanzamiento BYD Seal 5 DM-i (3/09/2026)",
+      "url": "https://www.byd.com/ar/news-list/BYD-presento-SEAL-5-DM-i-con-la-mayor-autonomia-combinada-del-mercado-argentino"
+    },
+    {
+      "title": "BAIC Argentina — U5 Plus",
+      "url": "https://baic.com.ar/baic-u5-plus/"
+    },
+    {
+      "title": "BAIC Argentina — EU5",
+      "url": "https://baic.com.ar/baic-eu5/"
+    },
+    {
+      "title": "Autocosmos — Catálogo BAIC",
+      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Qué sedanes chinos se venden en Argentina",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cinco sedanes de marcas chinas se comercializan en Argentina en diciembre de 2026, con precios que van desde US$ 25.600 hasta US$ 36.800. La oferta reúne un sedán naftero ([BAIC U5 Plus](/marcas/baic/u5-plus)), un eléctrico puro ([BAIC EU5](/marcas/baic/eu5)) y tres híbridos enchufables de nueva generación: Changan EADO Plus PHEV, BYD Seal 5 DM-i y Chery Arrizo 8 CSH."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mientras los SUV dominan el volumen de la oferta china en el país, estos cinco modelos apuntan a quienes priorizan carrocería tricuerpo, baúl separado y eficiencia en ruta o ciudad. Los datos y precios salen de los sitios oficiales de [Changan](/marcas/changan), [BYD](/marcas/byd), [Chery](/marcas/chery) y [BAIC](/marcas/baic), con referencia de Autocosmos para los precios de BAIC."
+        },
+        {
+          "type": "keyfacts",
+          "title": "Panorama del segmento en diciembre de 2026",
+          "items": [
+            {
+              "label": "Modelos disponibles",
+              "value": "5 sedanes de 4 marcas (BAIC, Changan, BYD y Chery)"
+            },
+            {
+              "label": "Rango de precios",
+              "value": "De US$ 25.600 (BAIC U5 Plus, Autocosmos) a US$ 36.800 (Arrizo 8 Luxury)"
+            },
+            {
+              "label": "Motorizaciones",
+              "value": "1 naftero, 1 eléctrico puro y 3 híbridos enchufables (PHEV)"
+            },
+            {
+              "label": "Mayor autonomía eléctrica PHEV",
+              "value": "Changan EADO Plus PHEV: 132 km en ciclo NEDC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Precios de los sedanes chinos en Argentina",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Changan, BYD y Chery publican valores oficiales en dólares para sus sedanes híbridos enchufables. Como BAIC Argentina no informa lista de precios en su sitio web, para el U5 Plus y el EU5 se consignan los precios de lista relevados en el [catálogo vigente de BAIC en Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/baic)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de los sedanes chinos en Argentina (diciembre de 2026)",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Motorización",
+            "Precio (US$)",
+            "Tipo de precio y fuente"
+          ],
+          "rows": [
+            [
+              "BAIC U5 Plus",
+              "1.5T",
+              "Naftero",
+              "25.600",
+              "Lista (Autocosmos, consultado el 17/12/2026)"
+            ],
+            [
+              "BAIC EU5",
+              "163 HP",
+              "100% eléctrico",
+              "28.900",
+              "Lista (Autocosmos, consultado el 17/12/2026)"
+            ],
+            [
+              "Changan EADO Plus",
+              "PHEV",
+              "Híbrido enchufable",
+              "29.990",
+              "Sugerido de lanzamiento (Changan Argentina, 17/12/2026)"
+            ],
+            [
+              "BYD Seal 5 DM-i",
+              "DM-i",
+              "Híbrido enchufable",
+              "31.990",
+              "Precio oficial comunicado el 3/09/2026 (BYD Argentina)"
+            ],
+            [
+              "Chery Arrizo 8 Hybrid",
+              "1.5T PHEV Comfort",
+              "Híbrido enchufable",
+              "34.600",
+              "Público sugerido (Chery Lista N°16 del 4/12/2026)"
+            ],
+            [
+              "Chery Arrizo 8 Hybrid",
+              "1.5T PHEV Luxury",
+              "Híbrido enchufable",
+              "36.800",
+              "Público sugerido (Chery Lista N°16 del 4/12/2026)"
+            ]
+          ],
+          "note": "Changan: precio sugerido en dólares según cotización oficial del BNA. BYD: comunicado oficial del 3/09/2026, pagadero en dólares o su equivalente en pesos. Chery: Lista N°16 vigente desde el 4/12/2026 hasta nueva comunicación de ZTY Motors S.A., con impuestos para el continente; no incluye gastos administrativos, patentamiento, seguro de transporte ni flete. BAIC: precios de lista de Autocosmos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Si buscás comparar estos valores frente a SUV, hatchbacks y pick-ups, consultá los [Precios de autos chinos en Argentina: lista actualizada de diciembre 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Comparativa técnica: autonomía, dimensiones y equipamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los tres sedanes híbridos enchufables superan los 4,75 metros de largo y ofrecen baterías recargables para el uso diario sin combustible, pero con enfoques distintos: el EADO Plus prioriza autonomía eléctrica pura (132 km NEDC), el Seal 5 DM-i destaca por su autonomía combinada (hasta 1.600 km NEDC) y su baúl de 522 litros, y el Arrizo 8 CSH suma 278 CV combinados, 8 airbags y dos niveles de equipamiento."
+        },
+        {
+          "type": "table",
+          "caption": "Características principales de los sedanes chinos en Argentina",
+          "headers": [
+            "Modelo",
+            "Sistema y potencia",
+            "Batería y autonomía",
+            "Dimensiones",
+            "Seguridad y equipamiento clave"
+          ],
+          "rows": [
+            [
+              "BAIC U5 Plus",
+              "Naftero 1.5 (111 CV en Autocosmos)",
+              "Combustión interna",
+              "4.660 × 1.820 × 1.480 mm (entre ejes 2.670 mm)",
+              "Pantalla de 12,3\", faros LED, tapizado en ecocuero"
+            ],
+            [
+              "BAIC EU5",
+              "Eléctrico de 120 kW (163 CV), 0-100 en 8,8 s",
+              "Batería de litio con sello IP67",
+              "Sedán compacto con suspensión trasera multibrazo",
+              "Faros LED, asistencias a la conducción"
+            ],
+            [
+              "Changan EADO Plus PHEV",
+              "PHEV iDD: 1.5 (101 HP) + eléctrico 212 HP / 330 Nm",
+              "LFP 18,4 kWh; 132 km EV (NEDC); carga AC 7,4 kW",
+              "4.770 × 1.840 × 1.460 mm (entre ejes 2.765 mm)",
+              "6 airbags, ADAS completos, cámara 360° HD con dashcam, techo panorámico"
+            ],
+            [
+              "BYD Seal 5 DM-i",
+              "PHEV DM 5.0: motor 1.5 de 131 kW y 210 Nm; 0-100 en 8,3 s",
+              "Blade 7,68 kWh; hasta 50 km EV y 1.600 km combinados (NEDC); 3,7 L/100 km",
+              "4.780 × 1.837 × 1.515 mm (baúl 522 L a 1.295 L)",
+              "6 airbags, más de 10 ADAS, pantalla 12,8\", cargador de 7 kW + portátil"
+            ],
+            [
+              "Chery Arrizo 8 CSH",
+              "PHEV DHT: 1.5T + 2 motores eléctricos, 278 CV combinados",
+              "18,6 kWh / 350 V; hasta 101 km EV y 1.300 km combinados; 4,2 L/100 km (CLTC)",
+              "Sedán mediano con llantas de 18\"",
+              "8 airbags, ADAS en Luxury, cámara 540° HD, doble pantalla de 12\", wallbox + portátil"
+            ]
+          ],
+          "note": "Fuentes: fichas técnicas y sitios oficiales de BAIC Argentina, Changan Argentina (FT-EADO-PLUS-PHEV.pdf), BYD Argentina y Chery Argentina, consultados el 17/12/2026."
+        }
+      ]
+    },
+    {
+      "heading": "Uno por uno: qué ofrece cada sedán",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "BAIC U5 Plus y BAIC EU5: entrada naftera y opción eléctrica pura"
+        },
+        {
+          "type": "paragraph",
+          "text": "El [BAIC U5 Plus](https://baic.com.ar/baic-u5-plus/) es la puerta de entrada al segmento con US$ 25.600 de referencia en Autocosmos. Mide 4.660 mm de largo, declara un coeficiente aerodinámico de 0,28 y equipa pantalla central de 12,3 pulgadas y faros LED. Dentro de la misma marca, el [BAIC EU5](https://baic.com.ar/baic-eu5/) propone un sedán 100% eléctrico de 120 kW (163 CV) con aceleración de 0 a 100 km/h en 8,8 segundos y suspensión trasera multibrazo. En la gama SUV de la marca también figuran opciones como el [BAIC X55 Plus](/marcas/baic/x55-plus)."
+        },
+        {
+          "type": "subheading",
+          "text": "Changan EADO Plus PHEV: el enchufable con mayor rango eléctrico"
+        },
+        {
+          "type": "paragraph",
+          "text": "A US$ 29.990 sugeridos de lanzamiento según [Changan Argentina](https://changan.com.ar/modelos/eado-plus), el EADO Plus PHEV destaca por su batería LFP de 18,4 kWh, que declara 132 km en modo eléctrico puro (NEDC) y acepta carga en corriente alterna de 7,4 kW. Suma 6 airbags, frenado autónomo de emergencia, control crucero adaptativo inteligente, cámara 360° HD con dashcam integrada y techo solar panorámico, según su [ficha técnica oficial](https://changan.com.ar/FT-EADO-PLUS-PHEV.pdf)."
+        },
+        {
+          "type": "subheading",
+          "text": "BYD Seal 5 DM-i: foco en autonomía total y baúl"
+        },
+        {
+          "type": "paragraph",
+          "text": "Presentado el 3 de septiembre de 2026 a US$ 31.990 según el [comunicado oficial de BYD Argentina](https://www.byd.com/ar/news-list/BYD-presento-SEAL-5-DM-i-con-la-mayor-autonomia-combinada-del-mercado-argentino), el [BYD Seal 5 DM-i](https://www.byd.com/ar/byd-seal-5) prioriza el alcance combinado: declara hasta 1.600 km bajo ciclo NEDC con un consumo de 3,7 L/100 km y hasta 50 km eléctricos con su batería Blade de 7,68 kWh. Ofrece un baúl de 522 litros (ampliable a 1.295 litros), 6 airbags, más de 10 asistencias a la conducción y se entrega con cargador domiciliario de hasta 7 kW más cargador portátil."
+        },
+        {
+          "type": "subheading",
+          "text": "Chery Arrizo 8 CSH: potencia combinada y 8 airbags"
+        },
+        {
+          "type": "paragraph",
+          "text": "El [Chery Arrizo 8 CSH](https://chery.com.ar/arrizo8csh) se posiciona en lo más alto de este grupo con dos versiones en la [Lista N°16 de Chery](https://chery.com.ar/lista_de_precios): Comfort a US$ 34.600 y Luxury a US$ 36.800. Equipa el sistema híbrido enchufable de 278 CV combinados con batería de 18,6 kWh, declara hasta 101 km en modo eléctrico y hasta 1.300 km combinados, suma 8 airbags, cámara 540° HD y cargador portátil con wallbox. Comparte vidriera en la marca con SUV familiares como el [Chery Tiggo 8 Pro](/marcas/chery/tiggo-8-pro)."
+        },
+        {
+          "type": "table",
+          "caption": "Garantía del Chery Arrizo 8 CSH",
+          "headers": ["Modelo", "Cobertura", "Plazo", "Fuente"],
+          "rows": [["Chery Arrizo 8 CSH", "Garantía", "8 años", "Chery Argentina"]],
+          "note": "Según la página comercial del Arrizo 8 CSH de Chery Argentina, consultada el 17/12/2026."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuál es el sedán chino más barato en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BAIC U5 Plus, con un precio de lista de US$ 25.600 según el catálogo de Autocosmos consultado el 17/12/2026. Entre los modelos con precio oficial publicado directamente por la marca, el más accesible es el Changan EADO Plus PHEV a US$ 29.990 sugeridos."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué sedán chino híbrido enchufable tiene más autonomía eléctrica?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Changan EADO Plus PHEV declara 132 km en modo eléctrico puro (ciclo NEDC) con su batería de 18,4 kWh. Lo siguen el Chery Arrizo 8 CSH (hasta 101 km) y el BYD Seal 5 DM-i (hasta 50 km NEDC)."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Los sedanes híbridos enchufables incluyen cargador?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí en los casos informados por BYD y Chery: el BYD Seal 5 DM-i se entrega con cargador domiciliario de hasta 7 kW y cargador portátil, y el Chery Arrizo 8 Hybrid PHEV incluye cargador portátil y wallbox según la Lista N°16."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Existe algún sedán chino 100% eléctrico en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí, el BAIC EU5, que equipa un motor eléctrico de 120 kW (163 CV), acelera de 0 a 100 km/h en 8,8 segundos y figura a US$ 28.900 de lista en el catálogo de Autocosmos."
+        }
+      ]
+    }
+  ]
+}

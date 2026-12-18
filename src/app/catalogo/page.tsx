@@ -52,17 +52,15 @@ export default async function CatalogoPage({
 
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-8">
-            <CatalogFilters query={{ ...query, page }} options={catalogFilterOptions(models)} />
-            <CatalogResults
-              indexModels={toListingCards(indexModels)}
-              pageItems={toListingCards(pageItems)}
-              filteredCount={filtered.length}
-              page={page}
-              totalPages={totalPages}
-              query={{ ...query, page }}
-            />
-          </div>
+          <CatalogResults
+            filters={<CatalogFilters query={{ ...query, page }} options={catalogFilterOptions(models)} />}
+            indexModels={toListingCards(indexModels)}
+            pageItems={toListingCards(pageItems)}
+            filteredCount={filtered.length}
+            page={page}
+            totalPages={totalPages}
+            query={{ ...query, page }}
+          />
         </div>
       </section>
     </SiteShell>

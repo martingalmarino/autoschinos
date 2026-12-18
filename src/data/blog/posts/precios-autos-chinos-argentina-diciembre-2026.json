@@ -97,7 +97,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Este relevamiento reúne los precios que las marcas chinas publican en sus sitios oficiales en Argentina, consultados el 16 de diciembre de 2026. Para BAIC y para el BYD Seal U y la BYD Shark, sumamos los precios de lista del [catálogo de Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/baic), consultados en la misma fecha."
+          "text": "Este relevamiento reúne los precios que las marcas chinas publican en sus sitios oficiales en Argentina, consultados el 16 de diciembre de 2026. Para BAIC y para el [BYD Seal U](/marcas/byd/seal-u-dm-i) y la [BYD Shark](/marcas/byd/shark), sumamos los precios de lista del [catálogo de Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/baic), consultados en la misma fecha."
         },
         {
           "type": "paragraph",
@@ -121,7 +121,7 @@
           "items": [
             "Precio de lista o sugerido: es el valor de referencia que publica la marca. MG, Kaiyi y JAC informan precios \"desde\" o sugeridos para su red de concesionarios.",
             "Precio bonificado: GWM publica, en varios modelos, un precio final con bonificación especial, más bajo que el sugerido.",
-            "Precio de lanzamiento: BYD (Ti7), Deepal (S05) y Changan (EADO Plus PHEV) informan un precio de lanzamiento.",
+            "Precio de lanzamiento: BYD (Ti7), Deepal (S05) y Changan ([EADO Plus PHEV](/marcas/changan/eado-plus)) informan un precio de lanzamiento.",
             "Flete y patentamiento: las listas de Chery, Jetour y Dongfeng aclaran que no incluyen flete ni patentamiento.",
             "Impuestos: Chery, Kaiyi, Jetour y Dongfeng aclaran que sus precios incluyen impuestos."
           ]
@@ -146,7 +146,7 @@
           "rows": [
             ["Chery Tiggo 4 Pro", "1.5T CVT Luxury FL", "28.700", "29.200", "+500"],
             ["Chery Tiggo 4 Hybrid", "1.5 L DHT HEV Premium", "32.000", "32.500", "+500"],
-            ["Chery Tiggo 7 Pro Hybrid", "1.5T PHEV Premium", "37.500", "38.100", "+600"],
+            ["[Chery Tiggo 7 Pro Hybrid](/marcas/chery/tiggo-7-pro)", "1.5T PHEV Premium", "37.500", "38.100", "+600"],
             ["Ora", "Deluxe (con bonificación)", "29.900", "29.000", "−900"],
             ["Poer Elite", "2WD", "28.730", "28.700", "−30"],
             ["Poer Elite", "2WD (con bonificación)", "28.030", "28.000", "−30"],
@@ -243,7 +243,7 @@
           "caption": "Precios de Changan en diciembre de 2026",
           "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
           "rows": [
-            ["CS55 Plus", "PHEV", "31.990", "Sugerido (desde)"],
+            ["[CS55 Plus](/marcas/changan/cs55-plus)", "PHEV", "31.990", "Sugerido (desde)"],
             ["EADO Plus", "PHEV", "29.990", "Sugerido de lanzamiento"]
           ],
           "note": "Sitio oficial de Changan Argentina, consultado el 16/12/2026. Precios sugeridos de venta al público en dólares según la cotización oficial del BNA."
@@ -271,7 +271,7 @@
             ["Tiggo 8 Pro", "290T 1.6T 7DCT Luxury", "42.800", "Público sugerido"],
             ["Arrizo 8 Hybrid", "1.5T PHEV Comfort", "34.600", "Público sugerido"],
             ["Arrizo 8 Hybrid", "1.5T PHEV Luxury", "36.800", "Público sugerido"],
-            ["Himla", "2.3 TDI MT6 Comfort 4x2", "32.500", "Público sugerido"],
+            ["[Himla](/marcas/chery/himla)", "2.3 TDI MT6 Comfort 4x2", "32.500", "Público sugerido"],
             ["Himla", "2.3 TDI AT8 Luxury 4x4", "40.900", "Público sugerido"]
           ],
           "note": "Lista del 4/12/2026, vigente hasta una nueva comunicación de la marca. Precios con impuestos, en dólares convertibles a pesos, para el continente. No incluyen gastos administrativos, patentamiento, seguro de transporte ni flete."

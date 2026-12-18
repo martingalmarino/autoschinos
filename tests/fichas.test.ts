@@ -35,6 +35,8 @@ const INVENTARIO = [
   'chery/tiggo-2-pro',
   'chery/tiggo-4-pro',
   'chery/tiggo-8-pro',
+  'chery/himla',
+  'chery/tiggo-7-pro',
   'geely/emgrand-gs',
   'geely/emgrand-x7-sport',
   'dfsk/c31',
@@ -43,6 +45,8 @@ const INVENTARIO = [
   'dfsk/glory-500',
   'jac/s2',
   'jac/t8',
+  'jac/t9',
+  'jac/js6-phev',
   'jac/x200',
   'haval/h6',
   'haval/h6-hev',
@@ -73,6 +77,8 @@ const INVENTARIO = [
   'changan/md201-cargo-box',
   'changan/m201-cargo-van',
   'changan/md201-pickup',
+  'changan/cs55-plus',
+  'changan/eado-plus',
   'mg/new-mg-3',
   'mg/new-mg-zs',
   'mg/mg-4',
@@ -95,6 +101,10 @@ const INVENTARIO = [
   'byd/song-pro-dm-i',
   'byd/dolphin-mini',
   'byd/yuan-pro',
+  'byd/shark',
+  'byd/atto-2-dm-i',
+  'byd/seal-5-dm-i',
+  'byd/seal-u-dm-i',
   'lifan/x70',
   'lifan/myway',
   'kyc/mamut',
@@ -137,10 +147,10 @@ function ficha(model: CarModel): string {
 }
 
 describe('catálogo y rutas', () => {
-  it('conserva 82 modelos y las rutas, con redirects de marca o nombre', () => {
+  it('conserva 92 modelos y las rutas, con redirects de marca o nombre', () => {
     const models = getAllModels();
-    assert.equal(models.length, 82);
-    assert.equal(new Set(models.map((model) => model.id)).size, 82);
+    assert.equal(models.length, 92);
+    assert.equal(new Set(models.map((model) => model.id)).size, 92);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
     assert.equal(getBrandNames().length, 20);
     assert.equal(getPublishedBrandNames().length, 20);
@@ -163,7 +173,7 @@ describe('catálogo y rutas', () => {
 
   it('mantiene filtros, sitemap y orden de precios sin convertir monedas', () => {
     const models = getAllModels();
-    assert.equal(filterModels(models, { marca: 'Chery' }).length, 3);
+    assert.equal(filterModels(models, { marca: 'Chery' }).length, 5);
     assert.equal(filterModels(models, { marca: 'Dongfeng' }).length, 12);
     assert.equal(filterModels(models, { marca: 'ORA' }).length, 1);
     assert.equal(filterModels(models, { combustible: 'Híbrido (HEV)' }).some((m) => m.id === 'baic-bj30-2025'), true);
@@ -174,7 +184,7 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/changan/m201-cargo-van')));
     assert.equal(urls.some((url) => url.includes('/marcas/haval/ora-3-good-cat')), false);
     assert.equal(urls.some((url) => url.includes('/marcas/lifan/mamut')), false);
-    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 78);
+    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 88);
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast/s06')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
@@ -357,14 +367,18 @@ describe('correcciones críticas', () => {
 
 describe('fuentes, precios y datos pendientes', () => {
   it('fecha cada fuente con la consulta y no la usa como vigencia', () => {
-    assert.equal(getAllSheets().length, 82);
+    assert.equal(getAllSheets().length, 92);
     const ids = new Set(getAllModels().map((model) => model.id));
     for (const sheet of getAllSheets()) {
       assert.ok(ids.has(sheet.id), sheet.id);
       const fuentes = new Set(sheet.fuentes.map((fuente) => fuente.id));
       assert.equal(fuentes.size, sheet.fuentes.length);
       for (const fuente of sheet.fuentes) {
-        assert.ok(fuente.consulta === '2026-11-08' || fuente.consulta === '2026-12-16');
+        assert.ok(
+          fuente.consulta === '2026-11-08' ||
+            fuente.consulta === '2026-12-16' ||
+            fuente.consulta === '2026-12-18'
+        );
         assert.ok(fuente.url.startsWith('http'));
         assert.doesNotMatch(fuente.edicion, /vigente en noviembre/i);
       }
@@ -379,7 +393,7 @@ describe('fuentes, precios y datos pendientes', () => {
       }
     }
     const counts = coverageCounts();
-    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 82);
+    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 92);
     for (const sheet of getAllSheets()) {
       if (/^(soueast|omoda|jetour|kaiyi)-/.test(sheet.id)) {
         assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-16'), sheet.id);

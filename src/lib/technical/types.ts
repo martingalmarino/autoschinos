@@ -3,8 +3,13 @@
 export const CONSULTA_FECHA = '2026-11-08' as const;
 /** Segunda consulta, para las fichas agregadas en diciembre. No refecha las anteriores. */
 export const CONSULTA_FECHA_DIC = '2026-12-16' as const;
+/** Tercera consulta, para las fichas del 18/12/2026. No refecha las anteriores. */
+export const CONSULTA_FECHA_18 = '2026-12-18' as const;
 export const CONSULTA_ZONA = 'America/Argentina/Cordoba' as const;
-export type ConsultaFecha = typeof CONSULTA_FECHA | typeof CONSULTA_FECHA_DIC;
+export type ConsultaFecha =
+  | typeof CONSULTA_FECHA
+  | typeof CONSULTA_FECHA_DIC
+  | typeof CONSULTA_FECHA_18;
 
 export type SourceKind = 'primaria' | 'secundaria' | 'historica' | 'prensa';
 

@@ -71,11 +71,13 @@ export function getPublishedBrandNames(): string[] {
 }
 
 export function getBrands(): BrandInfo[] {
-  return getPublishedBrandNames().map((name) => ({
-    name,
-    slug: brandSlug(name),
-    modelCount: data[name].modelos.filter((model) => model.noindex !== true).length,
-  }));
+  return getPublishedBrandNames()
+    .map((name) => ({
+      name,
+      slug: brandSlug(name),
+      modelCount: data[name].modelos.filter((model) => model.noindex !== true).length,
+    }))
+    .filter((brand) => brand.modelCount > 0);
 }
 
 export function getBrandBySlug(slug: string): string | null {
@@ -114,6 +116,7 @@ export function getModelBySlugs(
   );
 }
 
+/** Marcas con al menos una ficha indexable. Una marca que solo tiene noindex no cuenta. */
 export function getTotalBrandCount(): number {
-  return getPublishedBrandNames().length;
+  return getBrands().length;
 }

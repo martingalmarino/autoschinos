@@ -1,4 +1,4 @@
-import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
+import { CONSULTA_FECHA_CARGA, CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import type { PriceQuote } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
@@ -93,6 +93,16 @@ const x55Lanzamiento = fuente(
   'Lista difundida en la presentación del 4 de noviembre de 2026.'
 );
 
+const x55Autocosmos = fuente(
+  'baic-x55-ii-autocosmos',
+  'Catálogo de Autocosmos — BAIC X55 II',
+  'https://www.autocosmos.com.ar/catalogo/vigente/baic/x55-ii',
+  'secundaria',
+  'Consultado el 19/12/2026',
+  'Precios de lista oficiales de la Luxury y la HEV.',
+  CONSULTA_FECHA_CARGA
+);
+
 function listaBaic(version: string, monto: number, desde = false): PriceQuote {
   return precio({
     version,
@@ -113,7 +123,7 @@ export const baicSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El folleto es X55 II Luxury 1.5T. La potencia no se unifica: el texto comercial dice 183 HP y la tabla 138 kW a 5.500 rpm. No se “corrige” a 188 HP. Los airbags también contradicen 6 y 8.',
-    fuentes: [x55, centro, x55Lanzamiento, autocosmos],
+    fuentes: [x55, centro, x55Lanzamiento, autocosmos, x55Autocosmos],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Código y cilindrada', 'A156T2H, 1.498 cm³', 'baic-x55'),
@@ -152,12 +162,22 @@ export const baicSheets = [
       listaBaic('Luxury', 36900),
       precio({
         version: 'HEV',
+        lista: 36900,
+        fechaLista: '19/12/2026',
+        vigencia: 'Catálogo de Autocosmos consultado el 19/12/2026.',
+        exclusiones:
+          'Precio de lista en dólares. Precio de lanzamiento del 4 de noviembre de 2026: US$ 34.500.',
+        fuenteId: 'baic-x55-ii-autocosmos',
+        estado: 'lista-fechada',
+      }),
+      precio({
+        version: 'HEV',
         lista: 34500,
         fechaLista: '4/11/2026',
         vigencia: 'Lista difundida en la presentación del 4 de noviembre de 2026.',
         exclusiones: 'Lista difundida en la presentación del 4 de noviembre de 2026.',
         fuenteId: 'baic-x55-hybrid-lanzamiento',
-        estado: 'lista-fechada',
+        estado: 'historico',
       }),
     ],
     public: basePublic({
@@ -166,7 +186,7 @@ export const baicSheets = [
       combustible: 'Nafta',
       transmision: 'DCT 7',
       precio:
-        'USD 34.500 — HEV, lista de la presentación del 4/11/2026. USD 36.900 — Luxury, precio de lista del catálogo de Autocosmos consultado el 16/12/2026.',
+        'USD 36.900 — Luxury, precio de lista del catálogo de Autocosmos consultado el 16/12/2026. USD 36.900 — HEV, precio de lista del catálogo de Autocosmos consultado el 19/12/2026. Precio de lanzamiento de la HEV del 4/11/2026: USD 34.500.',
       especificaciones: {
         motor: '1.498 cm³ A156T2H',
         potencia: 'Sin cifra única',

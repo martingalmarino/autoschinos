@@ -24,6 +24,9 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | pick-ups-chinas-argentina-comparativa | `/blog/pick-ups-chinas-argentina-comparativa/portada.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/6976b0e15c4918d89.46881008.webp |
 | autos-chinos-hibridos-enchufables-phev-argentina | `/blog/autos-chinos-hibridos-enchufables-phev-argentina/portada.webp` | https://changan.com.ar/cs55-ruta.jpg |
 | baic-bj30-vs-haval-h6-pro-hev | `/blog/baic-bj30-vs-haval-h6-pro-hev/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg |
+| hibrido-enchufable-electrico-diferencias | `/blog/hibrido-enchufable-electrico-diferencias/portada.webp` | https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner1-pc.jpg |
+| suv-chinos-7-plazas-argentina | `/blog/suv-chinos-7-plazas-argentina/portada.webp` | https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg |
+| jetour-argentina-precios-vigentes-diciembre-2026 | `/blog/jetour-argentina-precios-vigentes-diciembre-2026/portada.webp` | https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -64,6 +67,12 @@ La foto de las pick-ups es el exterior oficial de la Chery Himla publicado en ht
 La foto de los híbridos enchufables es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/cs55-ruta.jpg. El archivo de origen medía 2200×1646 (4:3). Se recortó al centro a 16:9 y se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Changan Argentina».
 
 La foto del BAIC BJ30 es el exterior oficial publicado en https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BAIC Argentina».
+
+La foto de las diferencias entre híbrido, enchufable y eléctrico es el exterior oficial del BYD Atto 2 DM-i publicado en https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner1-pc.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de los SUV de 7 plazas es el Jetour X70 Plus con sus siete asientos, publicado en https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
+
+La foto de los precios de Jetour es el exterior oficial del Jetour T2 publicado en https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg. Se publicó en WebP de 1825×1027, recorte 16:9, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

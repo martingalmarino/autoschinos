@@ -1,0 +1,233 @@
+{
+  "slug": "hibrido-enchufable-electrico-diferencias",
+  "title": "Híbrido, híbrido enchufable o eléctrico: diferencias de carga y autonomía",
+  "date": "2026-12-22",
+  "publishAt": "2026-12-22T10:00:00-03:00",
+  "description": "Híbrido, híbrido enchufable o eléctrico: en qué se diferencian la carga, la autonomía y el uso, con ejemplos de autos chinos que se venden en Argentina.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/hibrido-enchufable-electrico-diferencias/portada.webp",
+    "alt": "BYD Atto 2 DM-i celeste circulando por una ruta entre campos al atardecer",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "GWM Argentina — Haval H6 Pro HEV",
+      "url": "https://gwm.com.ar/modelos/h6-pro-hev"
+    },
+    {
+      "title": "Chery Argentina — Tiggo 4 CSH",
+      "url": "https://chery.com.ar/tiggo4csh"
+    },
+    {
+      "title": "Soueast Argentina — Soueast S06",
+      "url": "https://soueast.com.ar/modelos/s06"
+    },
+    {
+      "title": "Soueast Argentina — Ficha técnica Soueast S06 (PDF)",
+      "url": "https://soueast.com.ar/pdfs/SOUEAST_S06_Ficha_Tecnica.pdf"
+    },
+    {
+      "title": "BYD Argentina — BYD Song Pro DM-i",
+      "url": "https://www.byd.com/ar/car/song-pro-dmi"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Song Pro (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-SONG-PRO-20250903.pdf"
+    },
+    {
+      "title": "GWM Argentina — Ora 03",
+      "url": "https://gwm.com.ar/modelos/ora"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC E30X",
+      "url": "https://jacargentina.com.ar/modelos/jacev-30x/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Híbrido, híbrido enchufable o eléctrico: las diferencias principales",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La diferencia entre un híbrido, un híbrido enchufable y un eléctrico está en cómo se carga la batería y en cuántos kilómetros se pueden hacer solo con electricidad. El híbrido autorrecargable, como el Haval H6 Pro HEV, recarga su batería con su propio generador o al desacelerar, sin enchufe. El híbrido enchufable, como el [Soueast S06](/marcas/soueast/s06), se carga en un tomacorriente o cargador y además usa nafta. El eléctrico, como el [Ora 03](/marcas/ora/ora-3-good-cat), funciona solo con la energía de su batería."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las tres motorizaciones están a la venta en Argentina con marcas chinas, y cada una conviene para un tipo de uso distinto. Estas son las diferencias, con datos de las fichas oficiales de cada marca."
+        }
+      ]
+    },
+    {
+      "heading": "Comparación de las tres motorizaciones",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Híbrido autorrecargable, híbrido enchufable y eléctrico: diferencias",
+          "headers": [
+            "Característica",
+            "Híbrido autorrecargable (HEV)",
+            "Híbrido enchufable (PHEV)",
+            "Eléctrico (BEV)"
+          ],
+          "rows": [
+            [
+              "Cómo se carga la batería",
+              "Con su propio generador o al desacelerar, sin carga externa",
+              "Enchufado a la red, además de la recuperación de energía",
+              "Solo enchufado a la red"
+            ],
+            [
+              "Combustible",
+              "Nafta",
+              "Nafta y electricidad",
+              "Solo electricidad"
+            ],
+            [
+              "Motor a combustión",
+              "Sí",
+              "Sí",
+              "No"
+            ],
+            [
+              "Ejemplos en Argentina",
+              "Haval H6 Pro HEV, Chery Tiggo 4 CSH",
+              "Soueast S06, BYD Song Pro DM-i",
+              "Ora 03, JAC E30X"
+            ]
+          ],
+          "note": "Elaboración con datos de los sitios oficiales de GWM, Chery, Soueast, BYD y JAC Argentina, consultados el 18/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Para comparar el gasto de uso de cada motorización según tus kilómetros, podés usar la [calculadora de ahorro](/calculadora-ahorro)."
+        }
+      ]
+    },
+    {
+      "heading": "Híbrido autorrecargable (HEV): sin enchufe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un híbrido autorrecargable combina un motor naftero con uno o más motores eléctricos y una batería chica. No se enchufa: según GWM, el sistema híbrido DHT del H6 Pro HEV «recarga la batería con su propio generador, o al desacelerar, sin necesidad de carga externa»."
+        },
+        {
+          "type": "paragraph",
+          "text": "El H6 Pro HEV tiene 243 HP y 530 Nm combinados, con un motor naftero 1.5 turbo de 150 CV y un motor eléctrico de 177 CV. GWM declara un rendimiento de hasta 18,4 km/L en uso mixto."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Chery Tiggo 4 CSH usa la tecnología Chery Super Hybrid, que puede funcionar como híbrido en paralelo o en serie. Chery informa un consumo medio de 5,0 L/100 km y una autonomía de hasta 1.000 km, según ciclo WLTP, y una batería de 1,8 kWh."
+        },
+        {
+          "type": "paragraph",
+          "text": "Este tipo de híbrido sirve para quien quiere gastar menos nafta sin cambiar sus hábitos de carga, porque se carga en una estación de servicio como cualquier auto naftero."
+        }
+      ]
+    },
+    {
+      "heading": "Híbrido enchufable (PHEV): batería más grande y carga externa",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un híbrido enchufable tiene una batería más grande, que se carga conectada a la red, y un motor naftero que entra en acción cuando la batería se agota o cuando se necesita más potencia. Así permite hacer los recorridos diarios en modo eléctrico y viajar lejos sin depender de cargadores."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Soueast S06 tiene una batería LFP de 19,5 kWh y ofrece hasta 120 km en modo 100 % eléctrico y más de 1.300 km de autonomía combinada, según ciclo NEDC. Admite carga en corriente alterna de hasta 6,6 kW y en corriente continua de hasta 40 kW."
+        },
+        {
+          "type": "paragraph",
+          "text": "El [BYD Song Pro DM-i](/marcas/byd/song-pro-dm-i) usa batería Blade, con 12,9 kWh en la versión GL y 18,3 kWh en la GS. Según su ficha técnica, la autonomía eléctrica en ciclo NEDC es de 71 km en la GL y de 100 km en la GS, y la combinada llega a 1.001 km y 1.030 km."
+        },
+        {
+          "type": "paragraph",
+          "text": "Un enchufable conviene a quien puede cargarlo en casa o en el trabajo y hace trayectos diarios que entran dentro de su autonomía eléctrica, pero no quiere quedarse sin nafta en los viajes largos."
+        }
+      ]
+    },
+    {
+      "heading": "Eléctrico (BEV): solo batería",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un eléctrico no tiene motor a combustión ni tanque de nafta. Toda su energía sale de la batería, que se recarga enchufada."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Ora 03 tiene 170 HP y 250 Nm, una autonomía de hasta 310 km según ciclo WLTP y toma de carga CCS2. GWM informa que la carga rápida pasa del 20 % al 80 % en 36 minutos."
+        },
+        {
+          "type": "paragraph",
+          "text": "El JAC E30X tiene un motor de 135 CV y una batería de 41 kWh. JAC declara una autonomía de hasta 405 km CLTC, 356 km NEDC y 293 km WLTP. La carga en corriente alterna, del 0 % al 100 % con 6,6 kW, lleva 7,5 horas, y la carga rápida en corriente continua, del 30 % al 80 % con 41 kW, lleva 30 minutos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Un eléctrico conviene a quien tiene dónde cargarlo y hace recorridos que entran en su autonomía, sobre todo en ciudad. Al comparar autonomías, fijate en qué ciclo se midió cada una, porque CLTC, NEDC y WLTP no dan el mismo resultado."
+        }
+      ]
+    },
+    {
+      "heading": "Qué tener en cuenta antes de elegir",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Si no tenés dónde enchufar el auto, un híbrido autorrecargable evita depender de un cargador.",
+            "Si podés cargar en casa y tus viajes diarios son cortos, un enchufable permite usar el modo eléctrico todos los días y la nafta en ruta.",
+            "Si tus recorridos son urbanos y tenés carga disponible, un eléctrico elimina el uso de nafta.",
+            "Compará la autonomía eléctrica de cada modelo con el mismo ciclo de medición.",
+            "Revisá qué tipo de carga admite cada auto: corriente alterna para casa y corriente continua para carga rápida."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuál es la diferencia entre un híbrido y un híbrido enchufable?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El híbrido autorrecargable no se enchufa: recarga su batería con su propio generador o al desacelerar. El híbrido enchufable tiene una batería más grande que se carga conectada a la red y permite recorrer más kilómetros solo con electricidad."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Un auto eléctrico usa nafta?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. Un eléctrico funciona solo con la energía de su batería y se recarga enchufado a la red."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántos kilómetros puede hacer un híbrido enchufable solo con electricidad?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depende del modelo. El Soueast S06 ofrece hasta 120 km en modo eléctrico y el BYD Song Pro DM-i, 71 km en la versión GL y 100 km en la GS, todos según ciclo NEDC."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto tarda en cargar un auto eléctrico chino?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depende del cargador. El JAC E30X tarda 7,5 horas en corriente alterna de 6,6 kW, del 0 % al 100 %, y 30 minutos en carga rápida de corriente continua, del 30 % al 80 %. El Ora 03 pasa del 20 % al 80 % en 36 minutos con carga rápida."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué conviene si no tengo dónde cargar el auto?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un híbrido autorrecargable, porque no necesita carga externa y se abastece en una estación de servicio, igual que un auto naftero."
+        }
+      ]
+    }
+  ]
+}

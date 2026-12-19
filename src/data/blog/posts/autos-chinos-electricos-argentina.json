@@ -24,6 +24,10 @@
       "url": "https://www.byd.com/ar/car/BYD-Yuan-Pro"
     },
     {
+      "title": "BYD Argentina — Configurador Yuan Pro",
+      "url": "https://www.byd.com/ar/order/order-yuan-pro"
+    },
+    {
       "title": "GWM Argentina — Ora 03",
       "url": "https://gwm.com.ar/modelos/ora"
     },
@@ -111,6 +115,13 @@
               "Autocosmos, consultado el 17/12/2026"
             ],
             [
+              "BYD Yuan Pro",
+              "GL",
+              "30.990",
+              "Precio desde",
+              "BYD Argentina, consultado el 19/12/2026"
+            ],
+            [
               "Ora 03",
               "Deluxe",
               "31.000",
@@ -139,7 +150,7 @@
               "MG Motor Argentina, consultado el 17/12/2026"
             ]
           ],
-          "note": "Precios en dólares estadounidenses. El precio de Dongfeng rige para compras en concesionarios oficiales de Logimport S.A. GWM aclara que el importe del Ora se toma según la cotización oficial del BNA. No incluyen patentamiento ni flete. El precio del EU5 es el de lista que publica [Autocosmos para BAIC](https://www.autocosmos.com.ar/catalogo/vigente/baic)."
+          "note": "Precios en dólares estadounidenses. El precio de Dongfeng rige para compras en concesionarios oficiales de Logimport S.A. GWM aclara que el importe del Ora se toma según la cotización oficial del BNA. No incluyen patentamiento ni flete. El precio del EU5 es el de lista que publica [Autocosmos para BAIC](https://www.autocosmos.com.ar/catalogo/vigente/baic). El [BYD Yuan Pro](/marcas/byd/yuan-pro) figura desde US$ 30.990 en GL y US$ 31.990 en GS en el [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-yuan-pro), consultado el 19 de diciembre de 2026. BYD indica que esos importes están sujetos a cambios."
         },
         {
           "type": "paragraph",
@@ -243,7 +254,7 @@
         },
         {
           "type": "paragraph",
-          "text": "El [BYD Yuan Pro](/marcas/byd/yuan-pro) es el SUV eléctrico de la marca: hasta 380 km NEDC, 0 a 100 km/h en 7,9 segundos, pantalla giratoria de 12,8 pulgadas y un baúl de hasta 1.210 litros con los asientos traseros rebatidos."
+          "text": "El [BYD Yuan Pro](/marcas/byd/yuan-pro) es el SUV eléctrico de la marca: hasta 380 km NEDC, 0 a 100 km/h en 7,9 segundos, pantalla giratoria de 12,8 pulgadas y un baúl de hasta 1.210 litros con los asientos traseros rebatidos. En el configurador oficial figura desde US$ 30.990."
         },
         {
           "type": "subheading",

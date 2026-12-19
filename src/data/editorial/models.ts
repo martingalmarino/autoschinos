@@ -48,7 +48,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'haval-jolion-pro-hev-2025':
     'Precio del Haval Jolion PRO HEV en Argentina: US$ 32.990 (Supreme), precio oficial. Es 1.5 atmosférico: 94 HP térmicos, 154 HP eléctricos y 188 HP combinados.',
   'baic-x55-ii-2025':
-    'Precio del BAIC X55 II en Argentina: desde US$ 34.500 (HEV), lista del lanzamiento, y US$ 36.900 (Luxury). La Luxury es 1.5 turbo con DCT de 7 marchas.',
+    'Precio del BAIC X55 II en Argentina: US$ 36.900 para Luxury y HEV, precio de lista. La Luxury es 1.5 turbo con DCT de 7 marchas.',
   'baic-bj30-2025':
     'Precio del BAIC BJ30 en Argentina: desde US$ 35.800 (4x2) y US$ 42.499 (4x4), precio de lista. El 4x4 es híbrido, con caja DHT y tracción integral.',
   'baic-bj40-2025':
@@ -149,6 +149,11 @@ export const modelEditorial: Record<string, EditorialEntry> = {
   ...Object.fromEntries(
     Object.entries(handwrittenDescriptions).map(([id, description]) => [id, { description }])
   ),
+  'baic-x55-ii-2025': {
+    title: 'BAIC X55 II: precio US$ 36.900 y ficha técnica',
+    description:
+      'Precio del BAIC X55 II en Argentina: US$ 36.900 para Luxury y HEV, precio de lista. La Luxury es 1.5 turbo con DCT de 7 marchas.',
+  },
   'foton-view-cs2-2025': {
     description:
       'Foton View CS2 en Argentina: van de la gama de utilitarios Foton. Comparte catálogo con las pickups Tunland y los Aumark.',

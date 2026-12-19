@@ -1,7 +1,17 @@
 /**
- * Regenera src/data/content-lastmod.json con la fecha del último commit de cada fuente.
- * Un archivo con cambios sin commit usa la hora actual, para que el sitemap no
- * vuelva a poner la fecha del build en todas las URLs.
+ * Regenera src/data/content-lastmod.json.
+ *
+ * Fichas: `git log -1 --no-merges --format=%cI` del archivo de datos de esa ficha.
+ * Páginas estáticas: el último commit que cambia el contenido de los archivos
+ * propios de la ruta (`src/lib/page-sources.ts`). No entran layout, componentes
+ * compartidos, CSS, lib, configuración ni merges. Un commit que solo toca
+ * imports, metadata u clases del page tampoco.
+ * /blog no se guarda acá: el sitemap usa la nota publicada más reciente.
+ *
+ * No usa la fecha de modificación del archivo, la hora del build ni el reloj.
+ * Hay que correrlo en un clon completo. En el build de Vercel el clon es
+ * superficial y `git log` fecharía todo con el commit del deploy, así que
+ * el build no lo ejecuta.
  *
  *   npm run lastmod
  */
@@ -9,22 +19,30 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { brandPath, getAllModels, getPublishedBrandNames, modelPath } from '../src/lib/models';
+import { STATIC_PAGE_SOURCES } from '../src/lib/page-sources';
+import { contentCommitIso } from './content-commit';
 
 const root = process.cwd();
 
+const commitDates = new Map<string, string>();
+
 function gitDate(file: string): string | null {
+  const cached = commitDates.get(file);
+  if (cached) return cached;
   const full = path.join(root, file);
   if (!fs.existsSync(full)) return null;
-  const dirty = execSync(`git status --porcelain -- ${JSON.stringify(file)}`, {
+  const committed = execSync(`git log -1 --no-merges --format=%cI -- ${JSON.stringify(file)}`, {
     cwd: root,
     encoding: 'utf8',
   }).trim();
-  if (dirty) return new Date().toISOString();
-  const committed = execSync(`git log -1 --format=%cI -- ${JSON.stringify(file)}`, {
-    cwd: root,
-    encoding: 'utf8',
-  }).trim();
-  return committed || null;
+  if (!committed) {
+    throw new Error(`content-lastmod: ${file} no tiene un commit. No se inventa la hora.`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(committed)) {
+    throw new Error(`content-lastmod: ${file} no tiene una fecha de commit completa (${committed}).`);
+  }
+  commitDates.set(file, committed);
+  return committed;
 }
 
 function latest(files: string[]): string | null {
@@ -52,23 +70,8 @@ function fileForModel(id: string): string {
 
 const routes: Record<string, string> = {};
 
-const staticRoutes: Record<string, string[]> = {
-  '/': ['src/app/page.tsx', 'src/components/Hero.tsx', 'src/app/layout.tsx'],
-  '/catalogo': ['src/app/catalogo/page.tsx', 'src/components/CatalogResults.tsx'],
-  '/marcas': ['src/app/marcas/page.tsx'],
-  '/blog': ['src/app/blog/page.tsx', 'src/components/blog-proposal/ProposalIndex.tsx'],
-  '/calculadora-ahorro': ['src/app/calculadora-ahorro/page.tsx'],
-  '/acerca-de': ['src/app/acerca-de/page.tsx'],
-  '/contacto': ['src/app/contacto/page.tsx'],
-  '/terminos-condiciones': ['src/app/terminos-condiciones/page.tsx'],
-  '/politica-privacidad': ['src/app/politica-privacidad/page.tsx'],
-  '/politica-cookies': ['src/app/politica-cookies/page.tsx'],
-  '/aviso-legal': ['src/app/aviso-legal/page.tsx'],
-};
-
-for (const [route, files] of Object.entries(staticRoutes)) {
-  const date = latest(files);
-  if (date) routes[route] = date;
+for (const [route, files] of Object.entries(STATIC_PAGE_SOURCES)) {
+  routes[route] = contentCommitIso(files);
 }
 
 const models = getAllModels();

@@ -1,0 +1,143 @@
+/**
+ * Archivos propios de cada ruta estática. El lastmod sale del último commit
+ * que cambia el contenido de esta lista.
+ *
+ * No cuentan los archivos compartidos: `src/app/layout.tsx`, `src/components`,
+ * CSS, `src/lib`, configuración ni commits de merge.
+ * Dentro del `page.tsx` tampoco cuentan los imports, el bloque de metadata
+ * (title, description, Open Graph) ni las clases de estilo.
+ *
+ * Home: `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
+ * El resto de `src/data/editorial` y los recortes de `public/home/slider` no entran.
+ * /catalogo: su page. /marcas: su page y `src/data/editorial/marcas.ts`.
+ * /calculadora-ahorro, /acerca-de, /contacto y las cuatro páginas legales:
+ * solo su page.
+ * /blog no está: el sitemap usa la nota publicada más reciente.
+ */
+export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
+  '/': ['src/app/page.tsx', 'src/data/editorial/home-destacados.json'],
+  '/catalogo': ['src/app/catalogo/page.tsx'],
+  '/marcas': ['src/app/marcas/page.tsx', 'src/data/editorial/marcas.ts'],
+  '/calculadora-ahorro': ['src/app/calculadora-ahorro/page.tsx'],
+  '/acerca-de': ['src/app/acerca-de/page.tsx'],
+  '/contacto': ['src/app/contacto/page.tsx'],
+  '/terminos-condiciones': ['src/app/terminos-condiciones/page.tsx'],
+  '/politica-privacidad': ['src/app/politica-privacidad/page.tsx'],
+  '/politica-cookies': ['src/app/politica-cookies/page.tsx'],
+  '/aviso-legal': ['src/app/aviso-legal/page.tsx'],
+};
+
+/** El listado del blog, su paginación y cada categoría. */
+export const BLOG_LASTMOD = 'nota publicada más reciente';
+
+export function isSharedPath(file: string): boolean {
+  if (file === 'src/app/layout.tsx') return true;
+  if (file.startsWith('src/components/')) return true;
+  if (file.startsWith('src/lib/')) return true;
+  if (file.endsWith('.css')) return true;
+  return /^(?:package(?:-lock)?\.json|next\.config\.[cm]?[jt]s|tsconfig(?:\.[a-z0-9-]+)?\.json|postcss\.config\.[cm]?[jt]s|tailwind\.config\.[cm]?[jt]s|eslint\.config\.[cm]?[jt]s)$/.test(
+    file
+  );
+}
+
+export function commitTouchesRoute(changedFiles: readonly string[], route: string): boolean {
+  const own = new Set(STATIC_PAGE_SOURCES[route] ?? []);
+  return changedFiles.some((file) => own.has(file));
+}
+
+export function isPageSource(file: string): boolean {
+  return file.endsWith('/page.tsx') || file === 'src/app/page.tsx';
+}
+
+/** Texto de la página, sin imports, metadata, clases ni el nombre del componente. */
+export function pageContent(source: string): string {
+  const withoutImports = source
+    .split('\n')
+    .filter((line) => !/^\s*import\s/.test(line))
+    .join('\n');
+  return normalize(stripClassNames(stripTags(stripMetadata(withoutImports))));
+}
+
+export function dataContent(source: string): string {
+  return normalize(source);
+}
+
+function normalize(source: string): string {
+  return source.replace(/\s+/g, ' ').trim();
+}
+
+function stripClassNames(source: string): string {
+  return source
+    .replace(/\sclassName\s*=\s*"[^"]*"/g, '')
+    .replace(/\sclassName\s*=\s*\{[^}]*\}/g, '');
+}
+
+function stripTags(source: string): string {
+  return source.replace(/<\/?[A-Za-z][\w.]*/g, '<');
+}
+
+function stripMetadata(source: string): string {
+  const markers = [
+    'export const metadata',
+    'export async function generateMetadata',
+    'export function generateMetadata',
+  ];
+  let result = '';
+  let index = 0;
+  while (index < source.length) {
+    const marker = markers.find((item) => source.startsWith(item, index));
+    if (!marker) {
+      result += source[index];
+      index += 1;
+      continue;
+    }
+    let cursor = index + marker.length;
+    while (cursor < source.length && source[cursor] !== '{' && source[cursor] !== '(') cursor += 1;
+    if (cursor >= source.length) break;
+    index = endOfBalanced(source, cursor);
+    if (source[index] === ';') index += 1;
+  }
+  return result;
+}
+
+function endOfBalanced(source: string, start: number): number {
+  const open = source[start];
+  const close = open === '{' ? '}' : ')';
+  let depth = 0;
+  let index = start;
+  let quote: string | null = null;
+  while (index < source.length) {
+    const char = source[index];
+    if (quote) {
+      if (char === '\\') {
+        index += 2;
+        continue;
+      }
+      if (char === quote) quote = null;
+      index += 1;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === '`') {
+      quote = char;
+      index += 1;
+      continue;
+    }
+    if (char === '/' && source[index + 1] === '/') {
+      const newline = source.indexOf('\n', index);
+      index = newline === -1 ? source.length : newline + 1;
+      continue;
+    }
+    if (char === '/' && source[index + 1] === '*') {
+      const end = source.indexOf('*/', index + 2);
+      index = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    if (char === open) depth += 1;
+    else if (char === close) {
+      depth -= 1;
+      if (depth === 0) return index + 1;
+    }
+    index += 1;
+  }
+  return source.length;
+}

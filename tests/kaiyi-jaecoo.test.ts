@@ -58,7 +58,7 @@ describe('Kaiyi y Jaecoo', () => {
       assert.equal(prices.length, 1, model.id);
       assert.equal(prices[0]?.amount, expected[model.id], model.id);
       const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
-      assert.match(html, new RegExp(expected[model.id]!.replace('.', '\\.')));
+      assert.match(html, new RegExp(expected[model.id]!.replace('USD', 'US\\$').replace('.', '\\.')));
       assert.match(html, /Imagen: Kaiyi Argentina/);
       assert.doesNotMatch(html, /sin confirmar|pendiente|35\.000|100 km|kaiyi\.cl|2 2720/i);
       if (model.id !== 'kaiyi-x7-hybrid-2026') {

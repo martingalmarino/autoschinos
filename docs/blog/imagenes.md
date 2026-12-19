@@ -124,3 +124,16 @@ Consulta del 2026-12-17. Los dos archivos son PNG de 192×192 con fondo transpar
 | --- | --- | --- | --- |
 | `/images/brands/logos/ora-logo.png` | https://commons.wikimedia.org/wiki/File:Ora_logo.svg | Dominio público. El archivo de Commons acredita a Great Wall Motor y toma el logo de https://www.gwm.com.cn/. Es el logo de marca (emblema y wordmark, con los caracteres 欧拉), no el lockup blanco «ORA 03» de https://gwm.com.ar/logo-ora.svg. Se rasterizó en negro sobre transparente y se encuadró en 192×192, sin cambiar el dibujo. El crédito público es «Imagen: ORA». | 2026-12-17 |
 | `/images/brands/logos/kyc-logo.png` | https://kyc.com.ar/wp-content/uploads/2025/05/Capa_1.svg | Logotipo oficial publicado en https://kyc.com.ar/ (imagen con alt «Logo KYC»). No hay licencia Creative Commons. Se encuadró en 192×192, sin cambiar el dibujo. El crédito público es «Imagen: KYC». | 2026-12-17 |
+
+## Recortes del slider de la home
+
+Consulta del 2026-12-19. Estas imágenes se usan solo en el slider de la home. La ficha de cada modelo conserva su foto. No hay licencia Creative Commons: son recortes oficiales de la marca o del importador, con fondo transparente. Se exportaron a WebP conservando el canal alfa.
+
+| archivo | origen | crédito | nota |
+| --- | --- | --- | --- |
+| `/home/slider/chery-tiggo-7-pro-2026.webp` | https://chery.com.ar/storage/uploads/version_color/4836b0dd9ceca8a71.10098274.webp | Imagen: Chery Argentina | Recorte del selector de color en https://chery.com.ar/tiggo7prohybrid. El original ya era WebP de 1300×600 con transparencia. |
+| `/home/slider/byd-dolphin-mini-2025.webp` | https://www.byd.com/material/byd-site/ar/dolphin-mini-argentina/test-drive/Dolphin_mini.webp | Imagen: BYD Argentina | Recorte oficial de la página de test drive del Dolphin Mini en Argentina. 1600×900. |
+| `/home/slider/byd-atto-2-dm-i-2026.webp` | https://bydauto.com.cy/wp-content/uploads/2026/04/18.ATTO-2-DMi_LHD_Midnight-Blue_17-inch-wheels_download_Left-Front-45°_PNG-1.png | Imagen: BYD | PNG oficial del configurador de BYD Chipre, versión LHD. El sitio argentino solo publica JPEG con fondo. Se redimensionó a 1600 px de ancho. |
+| `/home/slider/byd-song-pro-dmi-2025.webp` | https://www.byd.com/material/byd-site/cl/update-desing/part-3/SONG-PROpng-1.png | Imagen: BYD Chile | PNG oficial de BYD Chile. El recorte publicado en Argentina es más chico. 1600×900. |
+| `/home/slider/baic-bj30-2025.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-26.png | Imagen: BAIC Argentina | PNG oficial con transparencia, incluida la sombra de estudio. 1600×776. |
+| `/home/slider/byd-yuan-pro-2025.webp` | https://www.byd.com/material/byd-site/cl/yuan-pro-dmi/Test-Drive-png.png | Imagen: BYD Chile | PNG oficial de la página de test drive de BYD Chile. El recorte publicado en Argentina es más chico. 1600×900. |

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it } from 'node:test';
+import sharp from 'sharp';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import FeaturedCatalog from '../src/components/FeaturedCatalog';
@@ -167,5 +169,73 @@ describe('criterio mensual de la home', () => {
       assert.ok(at > cursor, model.id);
       cursor = at;
     }
+  });
+
+  it('cada slide usa un recorte con transparencia y la ficha conserva su foto', async () => {
+    const models = publishedModels();
+    const picks = editorial();
+    const slides = selectHomeSlides(models, picks);
+    assert.equal(slides.length, 6);
+    assert.match(picks.regla, /sin imagen recortada no entra/);
+    for (const [index, item] of picks.slider.entries()) {
+      assert.ok(item.imagenSlider, item.slug);
+      assert.equal(slides[index].imagen, item.imagenSlider);
+      const ficha = models.find((model) => model.id === item.slug);
+      assert.ok(ficha);
+      assert.notEqual(ficha.imagen, item.imagenSlider);
+      assert.match(ficha.imagen, /\.jpe?g$/);
+      const file = path.join(process.cwd(), 'public', item.imagenSlider!.slice(1));
+      assert.equal(fs.existsSync(file), true, item.imagenSlider);
+      const image = sharp(file);
+      const meta = await image.metadata();
+      assert.equal(meta.hasAlpha, true, item.slug);
+      const { data, info } = await image.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const alphaAt = (x: number, y: number) => data[(y * info.width + x) * info.channels + 3];
+      let transparentEdge = 0;
+      let edge = 0;
+      for (let x = 0; x < info.width; x += 1) {
+        edge += 2;
+        if (alphaAt(x, 0) < 250) transparentEdge += 1;
+        if (alphaAt(x, info.height - 1) < 250) transparentEdge += 1;
+      }
+      for (let y = 0; y < info.height; y += 1) {
+        edge += 2;
+        if (alphaAt(0, y) < 250) transparentEdge += 1;
+        if (alphaAt(info.width - 1, y) < 250) transparentEdge += 1;
+      }
+      assert.equal(transparentEdge, edge, `${item.slug}: el borde no es transparente`);
+    }
+  });
+
+  it('un slide sin recorte no entra y lo reemplaza el siguiente con ficha y recorte', () => {
+    const models = publishedModels();
+    const current = editorial();
+    const sinRecorte: HomeEditorial = {
+      ...current,
+      slider: current.slider.map((item, index) => (
+        index === 0 ? { ...item, imagenSlider: undefined } : item
+      )),
+    };
+    assert.deepEqual(
+      selectHomeSlides(models, sinRecorte).map((model) => model.id),
+      SLIDER.slice(1),
+    );
+    assert.ok(editorialIssues(sinRecorte, getAllModels()).some((issue) => issue.includes('sin imagen recortada')));
+
+    const reemplazo: HomeEditorial = {
+      ...sinRecorte,
+      reservaSlider: [
+        {
+          slug: 'chery-tiggo-4-pro-2025',
+          posicion: 10,
+          unidades: 112,
+          imagenSlider: current.slider[1].imagenSlider,
+          fuente: current.slider[0].fuente,
+        },
+      ],
+    };
+    const slides = selectHomeSlides(models, reemplazo);
+    assert.deepEqual(slides.map((model) => model.id), [...SLIDER.slice(1), 'chery-tiggo-4-pro-2025']);
+    assert.equal(slides.at(-1)?.imagen, current.slider[1].imagenSlider);
   });
 });

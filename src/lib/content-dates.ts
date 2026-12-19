@@ -17,8 +17,11 @@ import type { PriceQuote } from '@/lib/technical/types';
  * El commit sale de content-lastmod.json: el build de Vercel clona en
  * superficial y `git log` fecharía todo con el commit del deploy.
  * Marcas: el máximo de sus fichas indexables.
- * Blog y categorías: la nota publicada más reciente (`updated`, o la publicación).
- * Páginas estáticas: el último cambio de esa página, guardado en el mismo JSON.
+ * Blog, su paginación y cada categoría: la nota publicada más reciente
+ * (`updated`, o la publicación). No usan el page ni un componente compartido.
+ * Páginas estáticas: el último commit de contenido de los archivos propios
+ * de la ruta, listados en `page-sources.ts` y guardados en el mismo JSON.
+ * No entran layout, componentes compartidos, CSS, lib, configuración ni merges.
  */
 
 const routes = contentLastmod.routes as Record<string, string>;
@@ -178,7 +181,8 @@ export function latestPostStamp(posts: BlogPost[]): ContentStamp {
 }
 
 /**
- * La home combina el último cambio de la página con `actualizado` del criterio mensual.
+ * La home combina el commit de contenido de su page y de
+ * `src/data/editorial/home-destacados.json` con `actualizado` de ese archivo.
  * Se queda con el día más nuevo que no pase de hoy.
  */
 export function homePageStamp(now = new Date()): ContentStamp {

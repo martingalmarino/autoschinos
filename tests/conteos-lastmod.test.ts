@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
@@ -24,6 +25,14 @@ import {
   todayKey,
 } from '../src/lib/content-dates';
 import { getTotalBrandCount, publishedModels } from '../src/lib/models';
+import {
+  BLOG_LASTMOD,
+  STATIC_PAGE_SOURCES,
+  commitTouchesRoute,
+  isSharedPath,
+  pageContent,
+} from '../src/lib/page-sources';
+import { contentCommitIso } from '../scripts/content-commit';
 
 const COUNT_SOURCES = [
   'src/app/page.tsx',
@@ -192,8 +201,9 @@ describe('lastmod del sitemap', () => {
   });
 
   it('no usa mtime, la hora del build ni la hora actual', () => {
-    const generator = fs
-      .readFileSync(path.join(process.cwd(), 'scripts/content-lastmod.ts'), 'utf8')
+    const generator = ['scripts/content-lastmod.ts', 'scripts/content-commit.ts']
+      .map((file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8'))
+      .join('\n')
       .replace(/\/\*[\s\S]*?\*\//g, '');
     assert.doesNotMatch(generator, /new Date\(/);
     assert.doesNotMatch(generator, /Date\.now\(/);
@@ -210,6 +220,84 @@ describe('lastmod del sitemap', () => {
       const at = new Date(item.lastModified || 0);
       assert.equal(at.getTime() % 1000, 0, item.url);
       assert.ok(Math.abs(now - at.getTime()) > 60_000, item.url);
+    }
+  });
+
+  it('cada ruta estática usa solo sus archivos y el blog usa la nota', () => {
+    assert.equal(BLOG_LASTMOD, 'nota publicada más reciente');
+    assert.equal(Object.hasOwn(STATIC_PAGE_SOURCES, '/blog'), false);
+    const blog = sitemap().find((item) => item.url.endsWith('/blog'));
+    assert.equal(
+      new Date(blog?.lastModified || 0).toISOString(),
+      latestPostStamp(getPosts()).at.toISOString()
+    );
+
+    for (const [route, files] of Object.entries(STATIC_PAGE_SOURCES)) {
+      for (const file of files) {
+        assert.equal(isSharedPath(file), false, `${route} ${file}`);
+      }
+      const stamp = contentLastmod.routes[route as keyof typeof contentLastmod.routes];
+      assert.equal(stamp, contentCommitIso(files), route);
+    }
+    assert.deepEqual(
+      [...STATIC_PAGE_SOURCES['/']],
+      ['src/app/page.tsx', 'src/data/editorial/home-destacados.json']
+    );
+    assert.deepEqual([...STATIC_PAGE_SOURCES['/catalogo']], ['src/app/catalogo/page.tsx']);
+    assert.deepEqual(
+      [...STATIC_PAGE_SOURCES['/marcas']],
+      ['src/app/marcas/page.tsx', 'src/data/editorial/marcas.ts']
+    );
+    assert.deepEqual(
+      [...STATIC_PAGE_SOURCES['/calculadora-ahorro']],
+      ['src/app/calculadora-ahorro/page.tsx']
+    );
+
+    const sameBody = (description: string) =>
+      pageContent(`import x from 'y';
+export const metadata = legalMetadata('Título', '${description}', '/contacto');
+export default function Page(){ return <p>Cuerpo editorial</p> }`);
+    assert.equal(sameBody('corta'), sameBody('description del commit compartido'));
+    assert.equal(
+      pageContent('export default function Page(){ return <a href="https://x">texto</a> }'),
+      pageContent('export default function Page(){ return <ExternalLink href="https://x">texto</ExternalLink> }')
+    );
+    assert.equal(
+      pageContent('export default function Page(){ return <h1 className="text-3xl">Calculá</h1> }'),
+      pageContent('export default function Page(){ return <h1 className="font-extrabold">Calculá</h1> }')
+    );
+    assert.notEqual(
+      sameBody('corta'),
+      pageContent('export default function Page(){ return <p>Otro cuerpo</p> }')
+    );
+  });
+
+  it('un commit de layout o de un componente compartido no mueve legales ni contacto', () => {
+    const tip = (file: string) =>
+      execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8' }).trim();
+    const layout = tip('src/app/layout.tsx');
+    const legalLayout = tip('src/components/LegalLayout.tsx');
+    const hero = tip('src/components/Hero.tsx');
+    const sharedCommit = '2026-12-18T21:37:46-03:00';
+    const expected: Record<string, string> = {
+      '/contacto': '2026-09-15T13:06:30-03:00',
+      '/terminos-condiciones': '2026-09-15T13:06:30-03:00',
+      '/politica-privacidad': '2026-09-15T13:35:51-03:00',
+      '/politica-cookies': '2026-09-15T13:35:51-03:00',
+      '/aviso-legal': '2026-12-16T22:49:07-03:00',
+    };
+    for (const [route, iso] of Object.entries(expected)) {
+      for (const file of ['src/app/layout.tsx', 'src/components/Hero.tsx', 'src/components/LegalLayout.tsx']) {
+        assert.equal(commitTouchesRoute([file], route), false, `${route} ${file}`);
+      }
+      const stamp = contentLastmod.routes[route as keyof typeof contentLastmod.routes];
+      assert.equal(stamp, iso, route);
+      assert.notEqual(stamp, layout, route);
+      assert.notEqual(stamp, legalLayout, route);
+      assert.notEqual(stamp, hero, route);
+      assert.notEqual(stamp, sharedCommit, route);
+      const item = sitemap().find((entry) => entry.url.endsWith(route));
+      assert.equal(new Date(item?.lastModified || 0).toISOString(), new Date(iso).toISOString());
     }
   });
 });

@@ -65,6 +65,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                 alt={modelPhotoAlt(model)}
                 width={photoSize?.width}
                 height={photoSize?.height}
+                fetchPriority="high"
                 className="model-image-detail"
               />
               {photoCredit ? (

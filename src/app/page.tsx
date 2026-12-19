@@ -6,7 +6,7 @@ import FeaturedCatalog from '@/components/FeaturedCatalog';
 import BrandPills from '@/components/BrandPills';
 import FAQ from '@/components/FAQ';
 import BlogTeaser from '@/components/BlogTeaser';
-import { getPosts } from '@/lib/blog';
+import { getPosts, homeTeaserPosts } from '@/lib/blog';
 import { syncPublishClock } from '@/lib/publish-clock';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { publicFuel } from '@/lib/technical/editorial';
@@ -46,7 +46,7 @@ export default async function HomePage() {
       <SearchBlock choices={models.map((model) => ({ ...toSearchChoice(model), fuel: publicFuel(model) }))} />
       <FeaturedCatalog models={orderHomeFeatured(models, editorial)} />
       <CalculatorTeaser />
-      <BlogTeaser posts={getPosts()} />
+      <BlogTeaser posts={homeTeaserPosts(getPosts())} />
       <BrandPills />
       <FAQ modelCount={models.length} />
     </SiteShell>

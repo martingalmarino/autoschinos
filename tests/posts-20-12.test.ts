@@ -241,7 +241,8 @@ describe('Posts del 20/12', () => {
       renderToStaticMarkup(createElement(ProposalIndexBody, { view: tecnologia }))
     );
     assert.match(tecnologiaHtml, new RegExp(`href="/blog/${POSTS[0].slug}"`));
-    assert.match(tecnologiaHtml, /href="\/blog\/categoria\/tecnologia"/);
+    assert.match(tecnologiaHtml, />Tecnología</);
+    assert.doesNotMatch(tecnologiaHtml, /href="\/blog\/categoria\/tecnologia"/);
 
     const comparativasBefore = loadIndex('comparativas', undefined, Date.parse(before14));
     assert.ok(comparativasBefore);
@@ -448,7 +449,8 @@ describe('Posts del 20/12', () => {
     const cshEarly = await withClock(beforeTech, () => articleHtml(bySlug(POSTS[0].slug)));
     assert.doesNotMatch(cshEarly, /href="\/blog\/categoria\/tecnologia"/);
     const csh = await withClock(POSTS[0].publishAt, () => articleHtml(bySlug(POSTS[0].slug)));
-    assert.match(csh, /href="\/blog\/categoria\/tecnologia"/);
+    assert.match(csh, />Tecnología</);
+    assert.doesNotMatch(csh, /href="\/blog\/categoria\/tecnologia"/);
 
     const compare = await withClock(POSTS[1].publishAt, () => articleHtml(bySlug(POSTS[1].slug)));
     assert.match(compare, /href="\/blog\/categoria\/comparativas"/);

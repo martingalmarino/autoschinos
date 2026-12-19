@@ -210,6 +210,11 @@ function money(moneda: PriceQuote['moneda'], value: number): string {
   return `${moneda} ${new Intl.NumberFormat('es-AR').format(value)}`;
 }
 
+/** Texto que ve el lector. El dato sigue siendo «USD 31.990» y priceCurrency, USD. */
+export function visibleMoney(value: string): string {
+  return value.replace(/\bUSD\b/g, 'US$');
+}
+
 function listDate(fecha: string): string | undefined {
   const match = fecha.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (!match) return undefined;
@@ -237,7 +242,8 @@ function monthYearIn(text: string): string | undefined {
 export function priceIntro(prices: PublicPrice[]): string | undefined {
   if (!prices.length) return undefined;
   const monedas = [...new Set(prices.map((price) => price.moneda).filter(Boolean))];
-  const moneda = monedas.length === 1 ? monedas[0] : 'USD';
+  const code = monedas.length === 1 ? monedas[0] : 'USD';
+  const moneda = visibleMoney(code ?? 'USD');
   const months = [...new Set(prices.map((price) => price.actualizado).filter(Boolean))];
   const sources = [...new Set(prices.map((price) => price.fuente).filter(Boolean))];
   const source = sources.length === 1 ? `, fuente ${sources[0]}` : '';

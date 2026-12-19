@@ -27,6 +27,10 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | baic-bj30-vs-haval-h6-pro-hev | `/blog/baic-bj30-vs-haval-h6-pro-hev/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg |
 | mg-zs-vs-kaiyi-x3-pro | `/blog/mg-zs-vs-kaiyi-x3-pro/portada.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf |
 | byd-atto-2-dmi-vs-soueast-s06 | `/blog/byd-atto-2-dmi-vs-soueast-s06/portada.webp` | https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner3-pc.jpg |
+| hibrido-enchufable-electrico-diferencias | `/blog/hibrido-enchufable-electrico-diferencias/portada.webp` | https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner1-pc.jpg |
+| suv-chinos-7-plazas-argentina | `/blog/suv-chinos-7-plazas-argentina/portada.webp` | https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg |
+| jetour-argentina-precios-vigentes-diciembre-2026 | `/blog/jetour-argentina-precios-vigentes-diciembre-2026/portada.webp` | https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg |
+| byd-seal-5-dmi-vs-changan-eado-plus-phev | `/blog/byd-seal-5-dmi-vs-changan-eado-plus-phev/portada.webp` | https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -73,6 +77,14 @@ La foto del BAIC BJ30 es el exterior oficial publicado en https://baic.com.ar/wp
 La foto de MG ZS vs Kaiyi X3 Pro es el recorte 16:9 de la imagen de la ficha oficial del New MG ZS, publicada en https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf (página del modelo: https://www.mgargentina.ar/model/NEW-MG-ZS). Se publicó en WebP de 3000×1687, sin texto encima. El crédito público es «Imagen: MG Motor Argentina».
 
 La foto de BYD Atto 2 DM-i vs Soueast S06 es el exterior oficial del BYD Atto 2 DM-i publicado en https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner3-pc.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de las diferencias entre híbrido, enchufable y eléctrico es el exterior oficial del BYD Atto 2 DM-i publicado en https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner1-pc.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de los SUV de 7 plazas es el Jetour X70 Plus con sus siete asientos, publicado en https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
+
+La foto de los precios de Jetour es el exterior oficial del Jetour T2 publicado en https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg. Se publicó en WebP de 1825×1027, recorte 16:9, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
+
+La foto de la comparativa del Seal 5 DM-i y el EADO Plus PHEV es el exterior oficial del BYD Seal 5 DM-i publicado en https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg. Se publicó en WebP de 2880×1620, sin texto encima. El crédito público es «Imagen: BYD Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

@@ -5,7 +5,6 @@ const LOGO_FILES = new Set([
   'byd',
   'changan',
   'chery',
-  'deepal',
   'dfsk',
   'dongfeng',
   'faw',
@@ -28,7 +27,6 @@ const LOGO_FILES = new Set([
 ]);
 
 const BRAND_LOGO_CREDIT: Record<string, string> = {
-  deepal: 'Imagen: Deepal Argentina',
   jetour: 'Imagen: Jetour',
   leapmotor: 'Imagen: Leapmotor Argentina',
   'lynk-co': 'Imagen: Lynk & Co Argentina',

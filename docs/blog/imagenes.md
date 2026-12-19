@@ -144,11 +144,10 @@ JPEG de 800×600, recorte 4:3. Fotos oficiales. No hay licencia Creative Commons
 | `/images/models/lynk-co/lynk-co-06-2026.jpg` | https://lynkcoar.com.ar/images/hero-06.jpg | Imagen: Lynk & Co Argentina | Hero de https://lynkcoar.com.ar/modelos/lynk-co-06.html. |
 | `/images/models/byd/byd-ti7-2026.jpg` | https://www.byd.com/material/__CN/byd-site/ar/ti7/cominicado/imagen4.jpeg | Imagen: BYD Argentina | Imagen del comunicado de lanzamiento. |
 
-Logos nuevos, PNG de 192×192. El de Deepal venía en blanco y se pasó a negro para el fondo claro, sin cambiar el dibujo. El de Tank venía en blanco y se rasterizó en negro.
+Logos nuevos, PNG de 192×192. El de Tank venía en blanco y se rasterizó en negro. El Deepal S05 no abre una marca propia: la ficha queda bajo Changan.
 
 | archivo | origen | crédito |
 | --- | --- | --- |
-| `/images/brands/logos/deepal-logo.png` | https://deepal.com.ar/DEEPALLOGO.png | Imagen: Deepal Argentina |
 | `/images/brands/logos/leapmotor-logo.png` | https://www.leapmotor.com.ar/content/dam/leapmotor/nova-home/logos/leapmotor2-logo.svg | Imagen: Leapmotor Argentina |
 | `/images/brands/logos/tank-logo.png` | https://gwm.com.ar/logo-tank.svg | Imagen: GWM Argentina |
 | `/images/brands/logos/lynk-co-logo.png` | https://lynkcoar.com.ar/images/logo-black.png | Imagen: Lynk & Co Argentina |

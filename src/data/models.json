@@ -1350,6 +1350,29 @@
           "Cámara 360° HD con dashcam",
           "CarPlay y Android Auto inalámbricos"
         ]
+      },
+      {
+        "id": "deepal-s05-2026",
+        "nombre": "Deepal S05",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "Automática de una relación",
+        "precio": "",
+        "imagen": "/images/models/deepal/deepal-s05-2026.jpg",
+        "descripcion": "SUV híbrido enchufable, con motor eléctrico de 218 CV, batería LFP de 18,4 kWh y pantalla de 15,4 pulgadas.",
+        "especificaciones": {
+          "motor": "1.5 atmosférico y eléctrico de 218 CV",
+          "potencia": "218 CV y 320 Nm eléctricos",
+          "traccion": "Delantera",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": [
+          "Híbrido enchufable con eléctrico de 218 CV",
+          "Batería LFP de 18,4 kWh y carga alterna de 6,6 kW",
+          "6 airbags y pantalla de 15,4 pulgadas"
+        ]
       }
     ]
   },
@@ -2475,34 +2498,6 @@
           "peso": ""
         },
         "caracteristicas": ["Hasta 80 km WLTC en modo eléctrico y batería de 18,67 kWh"]
-      }
-    ]
-  },
-  "Deepal": {
-    "marca": "Deepal",
-    "modelos": [
-      {
-        "id": "deepal-s05-2026",
-        "nombre": "S05",
-        "año": "2026",
-        "categoria": "SUV mediano",
-        "combustible": "Híbrido enchufable (PHEV)",
-        "transmision": "Automática de una relación",
-        "precio": "",
-        "imagen": "/images/models/deepal/deepal-s05-2026.jpg",
-        "descripcion": "SUV híbrido enchufable, con motor eléctrico de 218 CV, batería LFP de 18,4 kWh y pantalla de 15,4 pulgadas.",
-        "especificaciones": {
-          "motor": "1.5 atmosférico y eléctrico de 218 CV",
-          "potencia": "218 CV y 320 Nm eléctricos",
-          "traccion": "Delantera",
-          "capacidad_tanque": "",
-          "peso": ""
-        },
-        "caracteristicas": [
-          "Híbrido enchufable con eléctrico de 218 CV",
-          "Batería LFP de 18,4 kWh y carga alterna de 6,6 kW",
-          "6 airbags y pantalla de 15,4 pulgadas"
-        ]
       }
     ]
   },

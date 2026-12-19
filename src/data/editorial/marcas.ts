@@ -16,7 +16,6 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'BYD', grupo: 'BYD' },
   { brand: 'Changan', grupo: 'Changan' },
   { brand: 'Chery', grupo: 'Chery' },
-  { brand: 'Deepal', grupo: 'Deepal' },
   { brand: 'DFSK', grupo: 'DFSK' },
   { brand: 'Dongfeng', grupo: 'Dongfeng' },
   { brand: 'FAW', grupo: 'FAW' },

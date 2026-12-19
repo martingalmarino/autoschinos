@@ -17,7 +17,7 @@ const FICHAS = [
   ['haval', 'h7', 'Haval H7', 'USD 37.900'],
   ['haval', 'h7-hev', 'Haval H7 HEV', 'USD 37.900'],
   ['haval', 'jolion-hev', 'Haval Jolion HEV', 'USD 28.990'],
-  ['deepal', 's05', 'Deepal S05', 'USD 33.990'],
+  ['changan', 'deepal-s05', 'Deepal S05', 'USD 33.990'],
   ['leapmotor', 'b10', 'Leapmotor B10', ''],
   ['leapmotor', 'c10', 'Leapmotor C10', ''],
   ['tank', 'tank-300', 'Tank 300', 'USD 51.900'],

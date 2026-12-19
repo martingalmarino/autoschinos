@@ -45,7 +45,7 @@ const NUEVAS = [
   ['haval', 'h7', '/images/models/haval/haval-h7-2026.jpg'],
   ['haval', 'h7-hev', '/images/models/haval/haval-h7-hev-2026.jpg'],
   ['haval', 'jolion-hev', '/images/models/haval/haval-jolion-hev-2026.jpg'],
-  ['deepal', 's05', '/images/models/deepal/deepal-s05-2026.jpg'],
+  ['changan', 'deepal-s05', '/images/models/deepal/deepal-s05-2026.jpg'],
   ['leapmotor', 'b10', '/images/models/leapmotor/leapmotor-b10-2026.jpg'],
   ['leapmotor', 'c10', '/images/models/leapmotor/leapmotor-c10-2026.jpg'],
   ['tank', 'tank-300', '/images/models/tank/tank-300-2026.jpg'],

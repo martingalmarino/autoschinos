@@ -508,7 +508,7 @@ export const diciembreSheets = [
         version: 'S05',
         lista: 33990,
         fechaLista: 'no explicitada',
-        vigencia: 'Precio de lanzamiento publicado en deepal.com.ar/s05 el 18/12/2026. La página no imprime un vencimiento.',
+        vigencia: 'Precio de lanzamiento publicado en deepal.com.ar/s05 el 19/12/2026. La página no imprime un vencimiento.',
         exclusiones: 'Precio de lanzamiento sugerido al público.',
         fuenteId: 'deepal-s05-web',
         estado: 'observado-sin-vencimiento',

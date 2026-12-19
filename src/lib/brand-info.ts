@@ -18,9 +18,8 @@ export const brandDescriptions: Record<string, string> = {
   'great-wall':
     'Great Wall, de GWM (Great Wall Motors), vende en Argentina las pick-ups medianas Poer Elite y Poer Luxury, diésel, en versiones de tracción simple y 4x4.',
   changan:
-    'Changan es representada en Argentina por el Grupo Antelo y ofrece los híbridos enchufables CS55 Plus (SUV) y EADO Plus (sedán). Su línea de utilitarios incluye el MD201 Cargo Box, la M201 Cargo Van y la MD201 Pickup.',
+    'Changan es representada en Argentina por el Grupo Antelo y ofrece los híbridos enchufables CS55 Plus, EADO Plus y Deepal S05. Su línea de utilitarios incluye el MD201 Cargo Box, la M201 Cargo Van y la MD201 Pickup.',
   byd: 'BYD vende en Argentina el Ti7, un SUV híbrido enchufable DM-p, además de eléctricos como el Dolphin Mini y el Yuan Pro, y los híbridos Song Pro DM-i, Shark, Atto 2 DM-i, Seal 5 DM-i y Seal U DM-i.',
-  deepal: 'Deepal vende en Argentina el S05, un SUV híbrido enchufable con batería LFP de 18,4 kWh y pantalla de 15,4 pulgadas.',
   leapmotor:
     'Leapmotor vende en Argentina los SUV ultra híbridos B10 y C10, con generador 1.5 y tracción trasera.',
   tank: 'Tank vende en Argentina el Tank 300, un SUV 4x4 con motor 2.0 turbo y caja automática de 8 marchas.',

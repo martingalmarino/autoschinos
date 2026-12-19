@@ -131,7 +131,7 @@ const INVENTARIO = [
   'kaiyi/x3-pro',
   'kaiyi/x7-pro',
   'kaiyi/x7-hybrid',
-  'deepal/s05',
+  'changan/deepal-s05',
   'leapmotor/b10',
   'leapmotor/c10',
   'tank/tank-300',
@@ -164,8 +164,8 @@ describe('catálogo y rutas', () => {
     assert.equal(models.length, 104);
     assert.equal(new Set(models.map((model) => model.id)).size, 104);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
-    assert.equal(getBrandNames().length, 24);
-    assert.equal(getPublishedBrandNames().length, 24);
+    assert.equal(getBrandNames().length, 23);
+    assert.equal(getPublishedBrandNames().length, 23);
     assert.equal(getBrandNames().includes('Jaecoo'), false);
     assert.ok(getModelBySlugs('soueast', 's06'));
     assert.ok(getModelBySlugs('omoda', 'o5'));

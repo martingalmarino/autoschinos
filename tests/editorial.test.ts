@@ -252,7 +252,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(intro, /19 marcas|78 modelos/);
     assert.doesNotMatch(String(homeMetadata.description), /\d+\s+marcas/);
     assert.equal(homeMetadata.description, homeDescription());
-    assert.equal(count, 24);
+    assert.equal(count, 23);
     assert.doesNotMatch(home, /16 marcas/);
     assert.doesNotMatch(intro, /16 marcas/);
   });

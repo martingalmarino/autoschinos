@@ -11,15 +11,11 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   changan: {
     description:
-      'Changan en Argentina: CS55 Plus, EADO Plus y los utilitarios MD201 Cargo Box, M201 Cargo Van y MD201 Pickup, con fichas técnicas.',
+      'Changan en Argentina: CS55 Plus, EADO Plus y Deepal S05, más los utilitarios MD201 Cargo Box, M201 Cargo Van y MD201 Pickup, con fichas técnicas.',
   },
   chery: {
     description:
       'Chery en Argentina: SUV Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 4 Hybrid, Tiggo 7 Pro y Tiggo 8 Pro, y la pick-up Himla, con fichas técnicas.',
-  },
-  deepal: {
-    description:
-      'Deepal en Argentina: el SUV S05, híbrido enchufable con batería LFP de 18,4 kWh y pantalla de 15,4 pulgadas, con ficha técnica.',
   },
   dfsk: {
     description:

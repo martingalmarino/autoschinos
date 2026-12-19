@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isIndexableModel, type CarModel } from '@/lib/models';
 
-/** Criterio mensual de la home. Si no está o queda vacío, la home usa el orden anterior. */
+/** Criterio mensual de la home. Sin el archivo, el slider toma modelos elegibles que tengan recorte en /home/slider. */
 export const HOME_EDITORIAL_FILE = path.join(
   process.cwd(),
   'src/data/editorial/home-destacados.json',
@@ -70,7 +70,8 @@ export interface HomeEditorial {
 
 export function isHomeEligible(model: CarModel, excluded: ReadonlySet<string> = new Set()): boolean {
   if (!isIndexableModel(model) || BLOCKED_IDS.has(model.id) || excluded.has(model.id)) return false;
-  return !`${model.id} ${model.brand} ${model.nombre}`.toLowerCase().includes('jaecoo');
+  const label = `${model.id} ${model.brand} ${model.nombre}`.toLowerCase();
+  return !label.includes('jaecoo') && !label.includes('deepal');
 }
 
 function excludedIds(editorial: HomeEditorial | null): Set<string> {
@@ -133,11 +134,6 @@ export function hasSliderCutout(
   return Boolean(file && fs.existsSync(file));
 }
 
-function sliderQueue(editorial: HomeEditorial): HomeSlidePick[] {
-  const reserva = Array.isArray(editorial.reservaSlider) ? editorial.reservaSlider : [];
-  return [...editorial.slider, ...reserva];
-}
-
 function conventionalCutout(slug: string, publicDir: string): string | undefined {
   for (const ext of ['webp', 'png'] as const) {
     const src = `/home/slider/${slug}.${ext}`;
@@ -146,69 +142,37 @@ function conventionalCutout(slug: string, publicDir: string): string | undefined
   return undefined;
 }
 
-function cutoutFor(
-  slug: string,
-  imagenSlider: string | undefined,
-  publicDir: string,
-): string | undefined {
+function cutoutSrc(slug: string, imagenSlider: string | undefined, publicDir: string): string | undefined {
   if (hasSliderCutout(imagenSlider, publicDir)) return imagenSlider;
   return conventionalCutout(slug, publicDir);
 }
 
-/**
- * Si el JSON existe pero ningún titular ni reserva quedó válido, el hero
- * no puede quedar vacío. Primero reusa recortes que sigan en disco; si no
- * hay ninguno, vuelve a los slides anteriores.
- */
-function fallbackWhenEmpty(
+function takeCutouts(
+  picked: CarModel[],
+  seen: Set<string>,
   models: CarModel[],
-  editorial: HomeEditorial,
+  items: { slug: string; imagenSlider?: string }[],
   excluded: ReadonlySet<string>,
   publicDir: string,
-): CarModel[] {
+): void {
   const index = modelsById(models);
-  const preferred = new Map<string, string>();
-  for (const item of sliderQueue(editorial)) {
-    const src = cutoutFor(item.slug, item.imagenSlider, publicDir);
-    if (src) preferred.set(item.slug, src);
-  }
-
-  const order: string[] = [];
-  const queued = new Set<string>();
-  for (const slug of [
-    ...sliderQueue(editorial).map((item) => item.slug),
-    ...FALLBACK_SLIDE_IDS,
-    ...models.map((model) => model.id),
-  ]) {
-    if (queued.has(slug)) continue;
-    queued.add(slug);
-    order.push(slug);
-  }
-
-  const recovered: CarModel[] = [];
-  const seen = new Set<string>();
-  for (const slug of order) {
-    if (recovered.length >= SLIDER_SIZE) break;
-    if (seen.has(slug)) continue;
-    const model = index.get(slug);
-    if (!model || !isHomeEligible(model, excluded)) continue;
-    const src = preferred.get(slug) ?? conventionalCutout(slug, publicDir);
+  for (const item of items) {
+    if (picked.length >= SLIDER_SIZE) return;
+    if (seen.has(item.slug)) continue;
+    const src = cutoutSrc(item.slug, item.imagenSlider, publicDir);
     if (!src) continue;
-    seen.add(slug);
-    recovered.push({ ...model, imagen: src });
+    const model = index.get(item.slug);
+    if (!model || !isHomeEligible(model, excluded)) continue;
+    seen.add(item.slug);
+    picked.push({ ...model, imagen: src });
   }
-  if (recovered.length > 0) return recovered;
-
-  return eligibleBySlug(models, [...FALLBACK_SLIDE_IDS], excluded).map((model) => {
-    const src = conventionalCutout(model.id, publicDir);
-    return src ? { ...model, imagen: src } : model;
-  });
 }
 
 /**
- * Arma el slider mensual. Salta un titular sin imagen recortada y completa
- * con el siguiente de reservaSlider que tenga ficha elegible y recorte.
- * Si el JSON está y no queda ningún slide válido, usa el fallback seguro.
+ * Arma hasta 6 slides, solo con recortes de /home/slider.
+ * Primero los más patentados del criterio, después la reserva y, si faltan,
+ * cualquier otro modelo elegible del catálogo que tenga recorte.
+ * Si no hay suficientes, devuelve menos. Si no hay ninguno, devuelve [].
  */
 export function selectHomeSlides(
   models: CarModel[],
@@ -216,21 +180,23 @@ export function selectHomeSlides(
   publicDir = path.join(process.cwd(), 'public'),
 ): CarModel[] {
   const excluded = excludedIds(editorial);
-  if (!editorial) return eligibleBySlug(models, [...FALLBACK_SLIDE_IDS], excluded);
-
-  const index = modelsById(models);
   const seen = new Set<string>();
   const picked: CarModel[] = [];
-  for (const item of sliderQueue(editorial)) {
-    if (picked.length >= SLIDER_SIZE) break;
-    if (seen.has(item.slug) || !hasSliderCutout(item.imagenSlider, publicDir)) continue;
-    const model = index.get(item.slug);
-    if (!model || !isHomeEligible(model, excluded)) continue;
-    seen.add(item.slug);
-    picked.push({ ...model, imagen: item.imagenSlider as string });
+  if (editorial) {
+    takeCutouts(picked, seen, models, editorial.slider, excluded, publicDir);
+    takeCutouts(picked, seen, models, editorial.reservaSlider ?? [], excluded, publicDir);
   }
-  if (picked.length > 0) return picked;
-  return fallbackWhenEmpty(models, editorial, excluded, publicDir);
+  if (picked.length < SLIDER_SIZE) {
+    takeCutouts(
+      picked,
+      seen,
+      models,
+      models.map((model) => ({ slug: model.id })),
+      excluded,
+      publicDir,
+    );
+  }
+  return picked;
 }
 
 /** Pone los destacados primeros. El resto conserva el orden de `publishedModels`. */

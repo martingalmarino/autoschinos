@@ -9,7 +9,6 @@ import FeaturedCatalog from '../src/components/FeaturedCatalog';
 import Hero from '../src/components/Hero';
 import {
   editorialIssues,
-  FALLBACK_SLIDE_IDS,
   loadHomeEditorial,
   orderHomeFeatured,
   parseHomeEditorial,
@@ -50,6 +49,14 @@ const EXCLUIDOS = [
   'greatwall-wingle-7-2025',
   'dongfeng-captain-d-2025',
 ];
+
+function touchCutouts(slugs: string[]): string {
+  const dir = fs.mkdtempSync(path.join('/tmp', 'slider-recortes-'));
+  const folder = path.join(dir, 'home', 'slider');
+  fs.mkdirSync(folder, { recursive: true });
+  for (const slug of slugs) fs.writeFileSync(path.join(folder, `${slug}.webp`), '');
+  return dir;
+}
 
 function editorial(): HomeEditorial {
   const loaded = loadHomeEditorial(FILE.pathname);
@@ -96,13 +103,26 @@ describe('criterio mensual de la home', () => {
     const raw = fs.readFileSync(FILE, 'utf8');
     assert.equal(/US\$|\bUSD\b|"precio"/i.test(raw), false);
     const models = publishedModels();
-    assert.deepEqual(selectHomeSlides(models, null).map((model) => model.id), [...FALLBACK_SLIDE_IDS]);
+    const conRecorte = [
+      'chery-tiggo-4-pro-2025',
+      'chery-tiggo-7-pro-2026',
+      'baic-bj30-2025',
+      'mg-zs-2025',
+      'byd-song-pro-dmi-2025',
+      'byd-dolphin-mini-2025',
+    ];
+    const sinArchivo = selectHomeSlides(models, null);
+    assert.deepEqual(sinArchivo.map((model) => model.id), conRecorte);
+    for (const model of sinArchivo) {
+      assert.match(model.imagen, /^\/home\/slider\/[a-z0-9-]+\.(webp|png)$/);
+      assert.notEqual(model.imagen, models.find((item) => item.id === model.id)?.imagen);
+    }
     assert.deepEqual(orderHomeFeatured(models, null).map((model) => model.id), models.map((model) => model.id));
     assert.equal(parseHomeEditorial('{"slider":[],"destacados":[]}'), null);
     assert.equal(loadHomeEditorial('/tmp/home-destacados-que-no-existe.json'), null);
     assert.deepEqual(
       selectHomeSlides(models, loadHomeEditorial('/tmp/home-destacados-que-no-existe.json')).map((model) => model.id),
-      [...FALLBACK_SLIDE_IDS],
+      conRecorte,
     );
   });
 
@@ -179,12 +199,14 @@ describe('criterio mensual de la home', () => {
     assert.match(picks.regla, /sin imagen recortada no entra/);
     assert.deepEqual(
       picks.reservaSlider?.map((item) => item.slug),
-      ['chery-tiggo-4-pro-2025', 'mg-zs-2025', 'haval-h6-hev-2025'],
+      ['chery-tiggo-4-pro-2025', 'haval-h6-hev-2025'],
     );
-    assert.equal(picks.reservaSlider?.[2].imagenSlider, undefined);
+    assert.equal(picks.reservaSlider?.some((item) => item.slug === 'mg-zs-2025'), false);
+    assert.equal(picks.reservaSlider?.[1].imagenSlider, undefined);
     const recortes = [
       ...picks.slider,
       ...(picks.reservaSlider ?? []).filter((item) => item.imagenSlider),
+      { slug: 'mg-zs-2025', imagenSlider: '/home/slider/mg-zs-2025.webp' },
     ];
     for (const [index, item] of picks.slider.entries()) {
       assert.ok(item.imagenSlider, item.slug);
@@ -230,7 +252,7 @@ describe('criterio mensual de la home', () => {
     }
   });
 
-  it('un slide sin recorte no entra y lo reemplaza el siguiente con ficha y recorte', () => {
+  it('un slide sin recorte no entra y lo reemplaza la reserva que sí tiene', () => {
     const models = publishedModels();
     const current = editorial();
     const sinRecorte: HomeEditorial = {
@@ -239,14 +261,14 @@ describe('criterio mensual de la home', () => {
         index === 0 ? { ...item, imagenSlider: undefined } : item
       )),
     };
-    assert.deepEqual(
-      selectHomeSlides(models, sinRecorte).map((model) => model.id),
-      [...SLIDER.slice(1), 'chery-tiggo-4-pro-2025'],
-    );
-    assert.equal(
-      selectHomeSlides(models, sinRecorte).at(-1)?.imagen,
-      '/home/slider/chery-tiggo-4-pro-2025.webp',
-    );
+    const dir = touchCutouts([...SLIDER.slice(1), 'chery-tiggo-4-pro-2025']);
+    try {
+      const slides = selectHomeSlides(models, sinRecorte, dir);
+      assert.deepEqual(slides.map((model) => model.id), [...SLIDER.slice(1), 'chery-tiggo-4-pro-2025']);
+      assert.equal(slides.at(-1)?.imagen, '/home/slider/chery-tiggo-4-pro-2025.webp');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
     assert.ok(editorialIssues(sinRecorte, getAllModels()).some((issue) => issue.includes('sin imagen recortada')));
 
     const dosSinRecorte: HomeEditorial = {
@@ -255,49 +277,84 @@ describe('criterio mensual de la home', () => {
         index < 2 ? { ...item, imagenSlider: undefined } : item
       )),
     };
-    assert.deepEqual(
-      selectHomeSlides(models, dosSinRecorte).map((model) => model.id),
-      [...SLIDER.slice(2), 'chery-tiggo-4-pro-2025', 'mg-zs-2025'],
-    );
-
-    const reemplazo: HomeEditorial = {
-      ...sinRecorte,
-      reservaSlider: [
-        {
-          slug: 'chery-tiggo-4-pro-2025',
-          posicion: 10,
-          unidades: 112,
-          imagenSlider: current.slider[1].imagenSlider,
-          fuente: current.slider[0].fuente,
-        },
-      ],
-    };
-    const slides = selectHomeSlides(models, reemplazo);
-    assert.deepEqual(slides.map((model) => model.id), [...SLIDER.slice(1), 'chery-tiggo-4-pro-2025']);
-    assert.equal(slides.at(-1)?.imagen, current.slider[1].imagenSlider);
+    const dirDos = touchCutouts([...SLIDER.slice(2), 'chery-tiggo-4-pro-2025', 'mg-zs-2025']);
+    try {
+      const slides = selectHomeSlides(models, dosSinRecorte, dirDos);
+      assert.equal(dosSinRecorte.reservaSlider?.some((item) => item.slug === 'mg-zs-2025'), false);
+      assert.deepEqual(
+        slides.map((model) => model.id),
+        [...SLIDER.slice(2), 'chery-tiggo-4-pro-2025', 'mg-zs-2025'],
+      );
+      assert.equal(slides.at(-1)?.imagen, '/home/slider/mg-zs-2025.webp');
+      assert.equal(modelPath(slides.at(-1)!), '/marcas/mg/new-mg-zs');
+    } finally {
+      fs.rmSync(dirDos, { recursive: true, force: true });
+    }
   });
 
-  it('si el JSON existe y no queda ningún slide válido, el slider no queda vacío', () => {
+  it('si faltan titulares, completa con reservas y después con otros recortes hasta 6', () => {
+    const base = publishedModels();
+    const current = editorial();
+    const deepal = { ...base[0], id: 'deepal-s05-2026', brand: 'Deepal', nombre: 'S05' };
+    const jaecoo = { ...base[0], id: 'jaecoo-j7-2026', brand: 'Jaecoo', nombre: 'J7' };
+    const models = [...base, deepal, jaecoo];
+    const titulares = SLIDER.slice(3);
+    const reservas = ['chery-tiggo-4-pro-2025'];
+    const otro = 'chery-tiggo-2-pro-2025';
+    const zs = 'mg-zs-2025';
+    const excluidos = [
+      'haval-jolion-2025',
+      'foton-v9-2025',
+      'mg-4-2025',
+      'greatwall-wingle-7-2025',
+      'dongfeng-captain-d-2025',
+      'deepal-s05-2026',
+      'jaecoo-j7-2026',
+    ];
+    const picks: HomeEditorial = {
+      ...current,
+      slider: [
+        ...current.slider.map((item, index) => (
+          index < 3 ? { ...item, imagenSlider: undefined } : item
+        )),
+        current.slider[5],
+      ],
+    };
+    const dir = touchCutouts([...titulares, ...reservas, otro, zs, ...excluidos]);
+    try {
+      const slides = selectHomeSlides(models, picks, dir);
+      assert.equal(picks.reservaSlider?.some((item) => item.slug === zs), false);
+      assert.deepEqual(slides.map((model) => model.id), [...titulares, ...reservas, otro, zs]);
+      assert.equal(slides.at(-1)?.imagen, `/home/slider/${zs}.webp`);
+      assert.equal(modelPath(slides.at(-1)!), '/marcas/mg/new-mg-zs');
+      assert.equal(slides.length, 6);
+      assert.equal(new Set(slides.map((model) => model.id)).size, slides.length);
+      for (const model of slides) {
+        assert.match(model.imagen, /^\/home\/slider\/[a-z0-9-]+\.(webp|png)$/);
+        const ficha = models.find((item) => item.id === model.id);
+        assert.notEqual(model.imagen, ficha?.imagen);
+      }
+      assert.equal(slides.some((model) => excluidos.includes(model.id)), false);
+      const html = renderToStaticMarkup(createElement(Hero, { slides: toListingCards(slides) }));
+      assert.doesNotMatch(html, /\/images\/models\/|hero-bg\.jpg/);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('si no hay ningún recorte válido, la sección del slider no se renderiza', () => {
     const models = publishedModels();
     const current = editorial();
-    const sinValidos: HomeEditorial = {
-      ...current,
-      slider: current.slider.map((item) => ({ ...item, imagenSlider: undefined })),
-      reservaSlider: (current.reservaSlider ?? []).map((item) => ({ ...item, imagenSlider: undefined })),
-    };
-    const recuperados = selectHomeSlides(models, sinValidos);
-    assert.equal(recuperados.length, 6);
-    assert.deepEqual(recuperados.map((model) => model.id), SLIDER);
-    for (const model of recuperados) {
-      assert.match(model.imagen, /^\/home\/slider\/.+\.webp$/);
-      assert.equal(fs.existsSync(path.join(process.cwd(), 'public', model.imagen.slice(1))), true, model.imagen);
-    }
-
     const vacio = fs.mkdtempSync(path.join('/tmp', 'slider-sin-recorte-'));
     try {
-      const anteriores = selectHomeSlides(models, sinValidos, vacio);
-      assert.ok(anteriores.length > 0);
-      assert.deepEqual(anteriores.map((model) => model.id), [...FALLBACK_SLIDE_IDS]);
+      const slides = selectHomeSlides(models, current, vacio);
+      assert.deepEqual(slides, []);
+      const page = fs.readFileSync(new URL('../src/app/page.tsx', import.meta.url), 'utf8');
+      assert.match(page, /slides\.length > 0 \? <Hero slides=\{toListingCards\(slides\)\} \/> : null/);
+      const section = slides.length > 0
+        ? renderToStaticMarkup(createElement(Hero, { slides: toListingCards(slides) }))
+        : null;
+      assert.equal(section, null);
     } finally {
       fs.rmSync(vacio, { recursive: true, force: true });
     }

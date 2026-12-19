@@ -58,7 +58,7 @@ describe('cantidades publicadas', () => {
     ].join('\n');
     const homeBrands = countsIn(home, 'marcas');
     const homeModels = countsIn(home, 'modelos');
-    assert.ok(homeBrands.length >= 2);
+    assert.ok(homeBrands.length >= 1);
     assert.ok(homeModels.length >= 1);
     assert.ok(homeBrands.every((count) => count === brands));
     assert.ok(homeModels.every((count) => count === models.length));

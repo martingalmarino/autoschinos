@@ -89,8 +89,8 @@ describe('cabecera, versiones y enlaces de la ficha', () => {
     const tiggo = renderToStaticMarkup(
       createElement(ModelDetail, { model: byId('chery-tiggo-8-pro-2023') })
     );
-    assert.match(tiggo, /Precio de lista oficial en USD, actualizado en diciembre 2026, fuente Lista pública Chery Argentina N°16/);
-    assert.match(tiggo, /USD 42\.800/);
+    assert.match(tiggo, /Precio de lista oficial en US\$, actualizado en diciembre 2026, fuente Lista pública Chery Argentina N°16/);
+    assert.match(tiggo, /US\$ 42\.800/);
     assert.match(tiggo, /Lista del 4 de diciembre de 2026/);
     assert.match(tiggo, /Tiggo 8 PRO 290T 1\.6T 7DCT Luxury/);
     assert.doesNotMatch(tiggo, /41\.800/);

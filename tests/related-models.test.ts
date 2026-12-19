@@ -193,7 +193,7 @@ describe('modelos parecidos', () => {
     const tiggo = renderToStaticMarkup(
       createElement(ModelDetail, { model: byId('chery-tiggo-2-pro-2025') })
     );
-    assert.match(tiggo, /USD 23\.000/);
+    assert.match(tiggo, /US\$ 23\.000/);
     assert.match(tiggo, /Lista del 4 de diciembre de 2026/);
 
     const tiggo8 = byId('chery-tiggo-8-pro-2023');

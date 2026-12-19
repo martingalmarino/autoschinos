@@ -31,6 +31,10 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | chery-q-preventa-argentina | `/blog/chery-q-preventa-argentina/portada.webp` | https://www.cheryinternational.com/global/data/tms/website/html/images/cheryQ/transition_pic2.jpg |
 | todoterrenos-chinos-argentina-tank-300-baic-bj40 | `/blog/todoterrenos-chinos-argentina-tank-300-baic-bj40/portada.webp` | https://gwm.com.ar/tank300-1.webp |
 | haval-h7-h7-hev-argentina | `/blog/haval-h7-h7-hev-argentina/portada.webp` | https://gwm.com.ar/h7-hev/h7-hev-hero-v2-poster.jpg |
+| autos-chinos-argentina-balance-2026 | `/blog/autos-chinos-argentina-balance-2026/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-Desktop-HUGE-1.jpg |
+| dongfeng-box-mage-huge-argentina-precios | `/blog/dongfeng-box-mage-huge-argentina-precios/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-desktop-BOX-1.jpg |
+| cargar-auto-electrico-chino-casa | `/blog/cargar-auto-electrico-chino-casa/portada.webp` | https://deepal.com.ar/s05/light-ring.jpg |
+| mg-hibridos-argentina-mg3-zs-hs | `/blog/mg-hibridos-argentina-mg3-zs-hs/portada.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -85,6 +89,14 @@ La foto del Chery Q es el exterior oficial publicado en https://www.cheryinterna
 La foto de los todoterrenos es el exterior oficial del Tank 300 publicado en https://gwm.com.ar/tank300-1.webp (página del modelo: https://gwm.com.ar/modelos/tank). El archivo de origen medía 2560×1706 (3:2). Se recortó al centro a 16:9 y se publicó en WebP de 1920×1080, sin texto encima. El alt es «Tank 300 naranja circulando por una ruta de montaña, visto de frente en tres cuartos». El crédito público es «Imagen: GWM Argentina».
 
 La foto del Haval H7 y H7 HEV es el exterior oficial del Haval H7 publicado en https://gwm.com.ar/h7-hev/h7-hev-hero-v2-poster.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El alt es «Haval H7 gris mate, visto de costado, estacionado frente a una casa moderna con grandes ventanales». El crédito público es «Imagen: GWM Argentina».
+
+La foto del balance 2026 es el exterior oficial del Dongfeng HUGE publicado en https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-Desktop-HUGE-1.jpg. El archivo de origen medía 1920×850. Se recortó a 16:9 alineado a la derecha y se publicó en WebP de 1511×850, sin texto encima. El crédito público es «Imagen: Dongfeng Argentina».
+
+La foto del Dongfeng BOX, MAGE y HUGE es el exterior oficial del Dongfeng BOX publicado en https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-desktop-BOX-1.jpg. El archivo de origen medía 1920×850. Se recortó a 16:9 alineado a la derecha y se publicó en WebP de 1511×850, sin texto encima. El crédito público es «Imagen: Dongfeng Argentina».
+
+La foto de la guía de carga es el puerto de carga del Deepal S05 publicado en https://deepal.com.ar/s05/light-ring.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Deepal Argentina».
+
+La foto de los MG híbridos es el exterior oficial del MG HS Hybrid+ de la portada del folleto oficial https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf, porque las fotos de la página del modelo tienen texto encima. El archivo de origen medía 2666×1499. Se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: MG Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

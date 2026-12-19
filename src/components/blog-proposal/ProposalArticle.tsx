@@ -115,6 +115,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
                 width={post.image.width}
                 height={post.image.height}
                 priority
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 600px, 100vw"
                 className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
               />

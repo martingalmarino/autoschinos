@@ -33,6 +33,7 @@ TZ=America/Argentina/Cordoba npm run lastmod
 ## Recorte
 
 - Marcas: lista cerrada de `src/lib/patentamientos-conteo.ts`. Si aparece una marca nueva, se revisa a mano antes de sumarla.
-- Tipos: SEDAN*, RURAL*, TODO TERRENO, FAMILIAR, COUPE, CONVERTIBLE, DESCAPOTABLE, PHAETON, PICK-UP*, FURGON* y UTILITARIO.
+- Tipos: SEDAN*, RURAL*, TODO TERRENO, FAMILIAR, CONVERTIBLE, DESCAPOTABLE, PHAETON, PICK-UP*, FURGON* y UTILITARIO.
+- Coupés de pasajeros: `COUPE` y las variantes cuya descripción empieza con `COUPE ` (`COUPE ROADSTER`, `COUPE CONVERTIBLE`, `COUPE SEDAN 2 PUERTAS`, `COUPE SPORT`) más `MICROCOUPE`. En 2026 esas variantes son inscripciones de auto clásico, de uso privado.
 - El denominador de la participación usa el mismo filtro.
 - Quedan afuera camiones, chasis, buses, remolques y cuadriciclos.

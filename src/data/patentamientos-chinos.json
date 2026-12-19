@@ -5,14 +5,14 @@
     "dataset": "https://datos.jus.gob.ar/dataset/inscripciones-iniciales-de-autos",
     "licencia": "CC BY 4.0",
     "publicacionDataset": "2026-12-11T11:39:28-03:00",
-    "consulta": "2026-12-19T12:28:37-03:00"
+    "consulta": "2026-12-19T12:54:05-03:00"
   },
   "ultimoMes": "2026-11",
   "meses": [
     {
       "mes": "2026-01",
       "chinos": 4436,
-      "denominador": 62644,
+      "denominador": 62646,
       "participacion": 7.1,
       "autos": 4179,
       "comercialesLivianos": 257
@@ -20,7 +20,7 @@
     {
       "mes": "2026-02",
       "chinos": 3083,
-      "denominador": 39148,
+      "denominador": 39149,
       "participacion": 7.9,
       "autos": 2830,
       "comercialesLivianos": 253
@@ -28,7 +28,7 @@
     {
       "mes": "2026-03",
       "chinos": 4483,
-      "denominador": 46214,
+      "denominador": 46217,
       "participacion": 9.7,
       "autos": 4153,
       "comercialesLivianos": 330
@@ -36,7 +36,7 @@
     {
       "mes": "2026-04",
       "chinos": 4955,
-      "denominador": 44276,
+      "denominador": 44278,
       "participacion": 11.2,
       "autos": 4578,
       "comercialesLivianos": 377
@@ -1467,7 +1467,7 @@
     "desde": "2026-01",
     "hasta": "2026-11",
     "chinos": 49974,
-    "denominador": 486553,
+    "denominador": 486561,
     "participacion": 10.3,
     "marcas": [
       {

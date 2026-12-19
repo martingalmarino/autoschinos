@@ -82,7 +82,13 @@ const TIPOS_AUTO_EXACTOS = new Set([
   'CONVERTIBLE',
   'DESCAPOTABLE',
   'PHAETON',
+  'MICROCOUPE',
 ]);
+
+/** Variantes de coupé de pasajeros: COUPE ROADSTER, COUPE CONVERTIBLE, COUPE SPORT, etc. */
+function esCoupeDePasajeros(tipo: string): boolean {
+  return tipo === 'COUPE' || tipo.startsWith('COUPE ') || tipo === 'MICROCOUPE';
+}
 
 const NOMBRE_MARCA: Record<string, string> = {
   BYD: 'BYD',
@@ -251,7 +257,7 @@ export function esMarcaChina(valor: string): boolean {
 
 export function esAuto(tipo: string): boolean {
   const t = tipo.trim().toUpperCase();
-  return t.startsWith('SEDAN') || t.startsWith('RURAL') || TIPOS_AUTO_EXACTOS.has(t);
+  return t.startsWith('SEDAN') || t.startsWith('RURAL') || TIPOS_AUTO_EXACTOS.has(t) || esCoupeDePasajeros(t);
 }
 
 export function esComercialLiviano(tipo: string): boolean {

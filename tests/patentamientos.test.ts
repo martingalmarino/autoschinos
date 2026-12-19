@@ -61,11 +61,11 @@ function renderPage() {
 describe('conteo de patentamientos DNRPA', () => {
   it('cuenta filas, aplica el recorte y agrupa versiones', () => {
     const filas = parseCsv(fixture);
-    assert.equal(filas.length, 12);
+    assert.equal(filas.length, 18);
     const mes = contarMes('2026-11', filas);
-    assert.equal(mes.denominador, 9);
+    assert.equal(mes.denominador, 15);
     assert.equal(mes.chinos, 7);
-    assert.equal(mes.autos, 4);
+    assert.equal(mes.autos, 10);
     assert.equal(mes.comercialesLivianos, 3);
     assert.equal(mes.marcas.find((item) => item.clave === 'BYD')?.unidades, 2);
     assert.equal(mes.marcas.find((item) => item.clave === 'CHERY')?.unidades, 2);
@@ -76,13 +76,20 @@ describe('conteo de patentamientos DNRPA', () => {
     assert.equal(enAlcance('CAMION'), false);
     assert.equal(enAlcance('PICK-UP'), true);
     assert.equal(enAlcance('FURGONETA'), true);
+    assert.equal(enAlcance('COUPE'), true);
+    assert.equal(enAlcance('COUPE ROADSTER'), true);
+    assert.equal(enAlcance('MICROCOUPE'), true);
+    assert.equal(enAlcance('COUPE CONVERTIBLE'), true);
+    assert.equal(enAlcance('COUPE SEDAN 2 PUERTAS'), true);
+    assert.equal(enAlcance('COUPE SPORT'), true);
+    assert.equal(enAlcance('CHASIS CON CABINA'), false);
     assert.deepEqual(agruparModelo('CHERY', 'TIGGO 7 PRO HYBRID 1.5T PHEV PREMIUM'), {
       clave: 'CHERY|TIGGO 7 PRO',
       nombre: 'Chery Tiggo 7 Pro',
     });
     const ytd = acumular([mes, mes]);
     assert.equal(ytd.chinos, 14);
-    assert.equal(ytd.denominador, 18);
+    assert.equal(ytd.denominador, 30);
   });
 });
 
@@ -120,6 +127,12 @@ describe('página de patentamientos', () => {
     assert.match(html, /4\.376/);
     assert.match(html, /36\.461/);
     assert.match(html, /12,0 %/);
+    assert.equal(data.acumulado.denominador, 486561);
+    assert.equal(data.meses.find((item) => item.mes === '2026-01')?.denominador, 62646);
+    assert.equal(data.meses.find((item) => item.mes === '2026-02')?.denominador, 39149);
+    assert.equal(data.meses.find((item) => item.mes === '2026-03')?.denominador, 46217);
+    assert.equal(data.meses.find((item) => item.mes === '2026-04')?.denominador, 44278);
+    assert.match(html, /486\.561/);
 
     const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]);
     for (const href of hrefs) {

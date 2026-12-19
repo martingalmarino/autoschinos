@@ -39,6 +39,10 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | kyc-argentina-mamut-furgon-v7 | `/blog/kyc-argentina-mamut-furgon-v7/portada.webp` | https://kyc.com.ar/wp-content/uploads/2025/05/mamut-cabina-simple-perfil.jpg |
 | mejores-autos-chinos-argentina | `/blog/mejores-autos-chinos-argentina/portada.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/1466b0dbeb3563457.48305656.webp |
 | baic-x55-ii-vs-baic-x55-plus | `/blog/baic-x55-ii-vs-baic-x55-plus/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/X55-Plus_BAIC-Argentina-23-scaled.jpg |
+| byd-song-pro-vs-byd-atto-2-dm-i | `/blog/byd-song-pro-vs-byd-atto-2-dm-i/portada.webp` | https://www.byd.com/material/byd-site/mx/byd-song-pro/banner-PC.jpg |
+| dongfeng-captain-versiones-w-c | `/blog/dongfeng-captain-versiones-w-c/portada.webp` | https://ar.dfacdongfeng.com/assets/0bde927b-e412-4fa2-88fd-f083e781c5aa?width=1920&quality=90 |
+| baic-eu5-vs-dongfeng-box | `/blog/baic-eu5-vs-dongfeng-box/portada.webp` | https://baic.com.ar/wp-content/uploads/2024/11/BAIC-EU5-2-scaled.jpg |
+| autos-chinos-hibridos-hev-argentina | `/blog/autos-chinos-hibridos-hev-argentina/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/MAGE-Encabezado.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -109,6 +113,14 @@ La foto de KYC en Argentina es el exterior oficial del KYC Mamut cabina simple p
 La foto de Mejores autos chinos en Argentina es el exterior oficial del Chery Tiggo 4 Pro publicado en https://chery.com.ar/storage/uploads/version_feature_slider/1466b0dbeb3563457.48305656.webp (página https://chery.com.ar/tiggo4pro). El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Chery Argentina».
 
 La foto de BAIC X55 II vs BAIC X55 Plus es el exterior oficial del BAIC X55 Plus publicado en https://baic.com.ar/wp-content/uploads/2025/01/X55-Plus_BAIC-Argentina-23-scaled.jpg. El archivo de origen medía 2560×1440. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BAIC Argentina».
+
+La foto de BYD Song Pro DM-i vs BYD Atto 2 DM-i es el exterior oficial del BYD Song Pro publicado en https://www.byd.com/material/byd-site/mx/byd-song-pro/banner-PC.jpg. El archivo de origen medía 2880×1620. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de Dongfeng Captain en Argentina es el exterior oficial del Dongfeng Captain C 1016 publicado en https://ar.dfacdongfeng.com/assets/0bde927b-e412-4fa2-88fd-f083e781c5aa (página https://dongfeng.ar/modelos/captain-c-1016). El archivo de origen medía 1920×1200. Se recortó a 16:9, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Dongfeng Argentina».
+
+La foto de BAIC EU5 vs Dongfeng BOX es el exterior oficial del BAIC EU5 publicado en https://baic.com.ar/wp-content/uploads/2024/11/BAIC-EU5-2-scaled.jpg. El archivo de origen medía 2560×1440. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BAIC Argentina».
+
+La foto de Híbridos autorrecargables (HEV) chinos en Argentina es el exterior oficial del Dongfeng MAGE HEV publicado en https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/MAGE-Encabezado.jpg (página https://www.dongfengmotors.com.ar/mage/). El archivo de origen medía 1920×895. Se recortó a 16:9 por los laterales, se redimensionó a 1600×900 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Dongfeng Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

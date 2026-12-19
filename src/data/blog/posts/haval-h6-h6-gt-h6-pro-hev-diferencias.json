@@ -1,0 +1,318 @@
+{
+  "slug": "haval-h6-h6-gt-h6-pro-hev-diferencias",
+  "title": "Haval H6, H6 GT y H6 Pro HEV: diferencias y precios desde US$ 35.500",
+  "date": "2026-12-26",
+  "publishAt": "2026-12-26T13:00:00-03:00",
+  "shortTitle": "Haval H6, H6 GT y H6 Pro HEV: diferencias, motores y equipamiento",
+  "description": "Haval H6, H6 GT y H6 Pro HEV en Argentina: diferencias de motor, potencia, transmisión y tracción, precios desde US$ 35.500, consumo, medidas y garantía.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/haval-h6-h6-gt-h6-pro-hev-diferencias/portada.webp",
+    "alt": "Haval H6 GT azul, visto de frente en tres cuartos, estacionado frente a un edificio moderno con fachada de vidrio",
+    "credit": "Imagen: GWM Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "GWM Argentina — Haval H6",
+      "url": "https://gwm.com.ar/modelos/h6"
+    },
+    {
+      "title": "GWM Argentina — Haval H6 GT",
+      "url": "https://gwm.com.ar/modelos/h6-gt"
+    },
+    {
+      "title": "GWM Argentina — Haval H6 Pro HEV",
+      "url": "https://gwm.com.ar/modelos/h6-pro-hev"
+    },
+    {
+      "title": "GWM Argentina — Ficha técnica Haval H6 4WD (PDF)",
+      "url": "https://gwm.com.ar/FT-Haval-H6-4WD.pdf"
+    },
+    {
+      "title": "GWM Argentina — Ficha técnica Haval H6 GT (PDF)",
+      "url": "https://gwm.com.ar/FT-Haval-H6-GT.pdf"
+    },
+    {
+      "title": "GWM Argentina — Ficha técnica H6 Pro HEV (PDF)",
+      "url": "https://gwm.com.ar/FT-H6-Pro-HEV.pdf?v=2026-11-06"
+    },
+    {
+      "title": "Autocosmos — Catálogo Haval",
+      "url": "https://www.autocosmos.com.ar/catalogo/vigente/haval"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Haval H6, H6 GT y H6 Pro HEV: tres versiones de un mismo SUV",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [Haval H6](/marcas/haval/h6) se vende en Argentina en tres versiones: el H6 4WD y el H6 GT 4WD, los dos nafteros con motor 2.0 turbo, y el H6 Pro HEV, un híbrido autorrecargable con motor 1.5 turbo. Las tres son SUV medianos de cinco plazas de Haval, la marca de SUV de GWM."
+        },
+        {
+          "type": "paragraph",
+          "text": "Según el sitio oficial de GWM Argentina, consultado el 19 de diciembre de 2026, el H6 Pro HEV tiene un precio sugerido de US$ 35.500, el H6 4WD, de US$ 39.900, y el H6 GT 4WD, de US$ 44.400, con una bonificación especial que lo deja en US$ 41.990."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del Haval H6, el H6 GT y el H6 Pro HEV",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios del Haval H6, el Haval H6 GT y el Haval H6 Pro HEV en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y consulta"
+          ],
+          "rows": [
+            [
+              "Haval H6 Pro HEV",
+              "H6 Pro HEV",
+              "US$ 35.500",
+              "Sugerido de venta al público",
+              "19/12/2026 (GWM Argentina)"
+            ],
+            [
+              "Haval H6",
+              "H6 4WD",
+              "US$ 39.900",
+              "Sugerido de venta al público",
+              "19/12/2026 (GWM Argentina)"
+            ],
+            [
+              "Haval H6 GT",
+              "H6 GT 4WD",
+              "US$ 44.400",
+              "Sugerido de venta al público",
+              "19/12/2026 (GWM Argentina)"
+            ],
+            [
+              "Haval H6 GT",
+              "H6 GT 4WD",
+              "US$ 41.990",
+              "Con bonificación especial",
+              "19/12/2026 (GWM Argentina)"
+            ]
+          ],
+          "note": "Precios en dólares estadounidenses publicados en las páginas oficiales de cada modelo en el sitio de GWM Argentina, consultadas el 19/12/2026. GWM indica que son precios sugeridos de venta al público según la cotización oficial del BNA."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los precios del resto de las marcas chinas están en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Diferencias entre el Haval H6, el H6 GT y el H6 Pro HEV",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Haval H6, H6 GT y H6 Pro HEV: datos técnicos comparados",
+          "headers": [
+            "Dato",
+            "Haval H6 4WD",
+            "Haval H6 GT 4WD",
+            "Haval H6 Pro HEV"
+          ],
+          "rows": [
+            [
+              "Motorización",
+              "Naftero 2.0 turbo",
+              "Naftero 2.0 GDIT turbo",
+              "Híbrido (HEV) 1.5 turbo con transmisión DHT"
+            ],
+            [
+              "Potencia",
+              "235 CV",
+              "201 hp",
+              "243 CV combinados"
+            ],
+            [
+              "Torque",
+              "320 Nm",
+              "320 Nm",
+              "530 Nm combinados"
+            ],
+            [
+              "Transmisión",
+              "Doble embrague de 9 marchas (9DCT)",
+              "DCT de 7 velocidades",
+              "DHT"
+            ],
+            [
+              "Tracción",
+              "4WD",
+              "4WD",
+              "2WD (delantera)"
+            ],
+            [
+              "Largo x ancho x alto",
+              "4.653 x 1.886 x 1.730 mm",
+              "4.653 x 1.886 x 1.730 mm",
+              "4.683 x 1.886 x 1.730 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "2.738 mm",
+              "2.738 mm",
+              "2.738 mm"
+            ],
+            [
+              "Tanque de combustible",
+              "62 litros",
+              "62 litros",
+              "61 litros"
+            ],
+            [
+              "Neumáticos",
+              "225/55 R19",
+              "235/55 R19",
+              "225/55 R19"
+            ],
+            [
+              "Airbags",
+              "Frontales, laterales y de cortina",
+              "7",
+              "6"
+            ],
+            [
+              "Garantía del vehículo",
+              "5 años o 150.000 km",
+              "5 años o 150.000 km",
+              "7 años o 150.000 km"
+            ]
+          ],
+          "note": "Datos de las fichas técnicas oficiales y las páginas de cada modelo en el sitio de GWM Argentina, consultadas el 19/12/2026."
+        }
+      ]
+    },
+    {
+      "heading": "Motores, potencia y tracción",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Haval H6 4WD tiene un motor naftero 2.0 turbo de 235 CV y 320 Nm, asociado a una caja automática de doble embrague de 9 marchas (9DCT). Es la versión más potente de las dos nafteras."
+        },
+        {
+          "type": "paragraph",
+          "text": "El [Haval H6 GT](/marcas/haval/h6gt) usa un motor 2.0 GDIT de 201 hp y 320 Nm, con caja DCT de 7 velocidades y levas al volante. Como el H6, tiene tracción 4WD inteligente. Se distingue por su diseño coupé, con líneas más deportivas."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Haval H6 Pro HEV combina un motor 1.5 turbo de 150 CV y 230 Nm con un motor eléctrico de 177 CV y 300 Nm, para una potencia combinada de 243 CV y 530 Nm. Usa una transmisión híbrida DHT y tracción delantera, y recarga su batería de 1,76 kWh con su propio generador o al desacelerar, sin necesidad de enchufarlo. La ficha técnica declara un consumo de 3,5 L/100 km en ciudad, 6,2 L/100 km en ruta y 5,2 L/100 km en uso mixto."
+        }
+      ]
+    },
+    {
+      "heading": "Medidas y diseño",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El H6 y el H6 GT miden 4.653 mm de largo, 1.886 mm de ancho y 1.730 mm de alto, con 2.738 mm entre ejes. El H6 Pro HEV tiene la misma distancia entre ejes, pero mide 4.683 mm de largo, 30 mm más, y se diferencia por una parrilla frontal más grande, luces diurnas verticales y la nueva identidad GWM en el portón trasero."
+        },
+        {
+          "type": "paragraph",
+          "text": "El tanque es de 62 litros en el H6 y el H6 GT, y de 61 litros en el H6 Pro HEV. El H6 GT calza neumáticos 235/55 R19, mientras que los otros dos usan 225/55 R19."
+        }
+      ]
+    },
+    {
+      "heading": "Equipamiento y seguridad",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El H6 tiene una pantalla central táctil de 14,6 pulgadas y un panel de información de 10,25 pulgadas, Apple CarPlay y Android Auto, audio premium con subwoofer y DTS, climatizador automático bizona y proyección de información en el parabrisas (W-HUD). En seguridad, suma control crucero adaptativo con Stop & Go, frenado autónomo de emergencia, mantenimiento de carril, detección de punto ciego, cámara 360° y estacionamiento automático."
+        },
+        {
+          "type": "paragraph",
+          "text": "El H6 GT trae 7 airbags, una pantalla multimedia de 10,3 pulgadas con Apple CarPlay y Android Auto, audio DTS con 8 parlantes, W-HUD, cámara 360°, estacionamiento automático y techo panorámico. Su paquete ADAS incluye frenado autónomo de emergencia, mantenimiento y centrado de carril, control crucero adaptativo inteligente y monitor de fatiga del conductor."
+        },
+        {
+          "type": "paragraph",
+          "text": "El H6 Pro HEV tiene 6 airbags, pantalla multitáctil de 14,6 pulgadas, tablero digital de 10,25 pulgadas, W-HUD, CarPlay inalámbrico y Android Auto, climatizador bizona y techo panorámico con apertura. Entre sus asistencias figuran el frenado autónomo de emergencia con detección de vehículos, peatones y ciclistas, el control crucero adaptativo, el asistente de punto ciego y la cámara 360°."
+        }
+      ]
+    },
+    {
+      "heading": "Garantía",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El H6 y el H6 GT tienen una garantía de 5 años o 150.000 km. El H6 Pro HEV tiene 7 años o 150.000 km para el vehículo y 8 años o 150.000 km para la batería. Los plazos de todas las marcas están en la nota sobre la [garantía de los autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "¿Cuál conviene: Haval H6, H6 GT o H6 Pro HEV?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La elección depende del uso y de lo que se priorice:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "El H6 Pro HEV es el más accesible, con US$ 35.500, y el de menor consumo declarado, con 5,2 L/100 km en uso mixto. Además, tiene la garantía más larga, de 7 años o 150.000 km. Conviene a quien busca gastar menos en combustible y no quiere depender de un enchufe.",
+            "El H6 4WD tiene el motor naftero más potente, de 235 CV, tracción integral y caja de 9 marchas. Conviene a quien busca potencia y tracción 4WD.",
+            "El H6 GT 4WD suma diseño coupé, 7 airbags y levas al volante, con un precio de US$ 44.400 o US$ 41.990 con la bonificación especial. Conviene a quien prioriza el diseño deportivo y el equipamiento de seguridad."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La marca también ofrece los SUV [Haval H7](/marcas/haval/h7) y [Haval H7 HEV](/marcas/haval/h7-hev), y el resto de la gama está en la página de [Haval](/marcas/haval)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el Haval H6 en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Haval H6 4WD tiene un precio sugerido de US$ 39.900, según el sitio oficial de GWM Argentina consultado el 19 de diciembre de 2026. El H6 GT 4WD figura a US$ 44.400, o US$ 41.990 con bonificación especial, y el H6 Pro HEV, a US$ 35.500."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué diferencia hay entre el Haval H6 y el H6 GT?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos son nafteros con tracción 4WD y miden lo mismo, pero el H6 tiene un motor 2.0 turbo de 235 CV con caja de 9 marchas, y el H6 GT, un motor 2.0 GDIT de 201 hp con caja DCT de 7 velocidades y diseño coupé. El H6 GT trae además 7 airbags."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El Haval H6 Pro HEV se enchufa?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. Es un híbrido autorrecargable: recarga su batería de 1,76 kWh con su propio generador o al desacelerar, sin necesidad de carga externa."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto consume el Haval H6 Pro HEV?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La ficha técnica oficial declara 3,5 L/100 km en ciudad, 6,2 L/100 km en ruta y 5,2 L/100 km en uso mixto."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tienen el Haval H6, el H6 GT y el H6 Pro HEV?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El H6 y el H6 GT tienen 5 años o 150.000 km. El H6 Pro HEV tiene 7 años o 150.000 km, y su batería, 8 años o 150.000 km."
+        }
+      ]
+    }
+  ]
+}

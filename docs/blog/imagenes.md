@@ -31,6 +31,10 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | suv-chinos-7-plazas-argentina | `/blog/suv-chinos-7-plazas-argentina/portada.webp` | https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg |
 | jetour-argentina-precios-vigentes-diciembre-2026 | `/blog/jetour-argentina-precios-vigentes-diciembre-2026/portada.webp` | https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg |
 | byd-seal-5-dmi-vs-changan-eado-plus-phev | `/blog/byd-seal-5-dmi-vs-changan-eado-plus-phev/portada.webp` | https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg |
+| changan-cs55-plus-phev-vs-deepal-s05 | `/blog/changan-cs55-plus-phev-vs-deepal-s05/portada.webp` | https://changan.com.ar/cs55-video-inicio-poster.jpg |
+| haval-h6-h6-gt-h6-pro-hev-diferencias | `/blog/haval-h6-h6-gt-h6-pro-hev-diferencias/portada.webp` | https://gwm.com.ar/h6gt-gal3.webp |
+| repuestos-autos-chinos-argentina | `/blog/repuestos-autos-chinos-argentina/portada.webp` | https://api.wbsuite.app/public/557896504bce0b1-compressed.webp |
+| foton-tunland-v7-mild-hybrid-argentina | `/blog/foton-tunland-v7-mild-hybrid-argentina/portada.webp` | https://foton.com.ar/wp-content/uploads/2026/09/FTN-005-Ficha-Tecnica-Tunland-V7-4x4-AT-Ultimate-Mild-Hybrid.pdf |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -85,6 +89,14 @@ La foto de los SUV de 7 plazas es el Jetour X70 Plus con sus siete asientos, pub
 La foto de los precios de Jetour es el exterior oficial del Jetour T2 publicado en https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg. Se publicó en WebP de 1825×1027, recorte 16:9, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
 
 La foto de la comparativa del Seal 5 DM-i y el EADO Plus PHEV es el exterior oficial del BYD Seal 5 DM-i publicado en https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg. Se publicó en WebP de 2880×1620, sin texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de Changan CS55 Plus PHEV vs Deepal S05 es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/cs55-video-inicio-poster.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Changan Argentina».
+
+La foto de Haval H6, H6 GT y H6 Pro HEV es el exterior oficial del Haval H6 GT publicado en https://gwm.com.ar/h6gt-gal3.webp. El archivo de origen ya medía 1600×900. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: GWM Argentina».
+
+La foto de Repuestos de autos chinos en Argentina es la imagen oficial de posventa de Geely Argentina, con un técnico revisando un Geely EX5 en el taller, publicada en https://api.wbsuite.app/public/557896504bce0b1-compressed.webp (página https://geelyargentina.com.ar/posventa/). El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Geely Argentina».
+
+La foto de la Foton Tunland V7 es el exterior oficial de la Tunland V7 de la página 2 de su ficha técnica oficial, publicada en https://foton.com.ar/wp-content/uploads/2026/09/FTN-005-Ficha-Tecnica-Tunland-V7-4x4-AT-Ultimate-Mild-Hybrid.pdf. El archivo de origen medía 2101×1182. Se recortó a 16:9 centrado, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Foton Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

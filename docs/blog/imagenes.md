@@ -130,7 +130,7 @@ Consulta del 2026-12-17. Los dos archivos son PNG de 192×192 con fondo transpar
 
 ## Recortes del slider de la home
 
-Consulta del 2026-12-19. Estas imágenes se usan solo en el slider de la home. La ficha de cada modelo conserva su foto. No hay licencia Creative Commons: son recortes oficiales de la marca o del importador, con fondo transparente. Se exportaron a WebP conservando el canal alfa. A cada archivo se le recortó el margen transparente sobrante y se dejó un margen parejo, cerca del 3 % del lado mayor. El borde quedó en alfa 0. En la Dolphin Mini se quitó además la sombra negra de estudio que llegaba al borde izquierdo con alfa bajo.
+Consulta del 2026-12-19. Estas imágenes se usan solo en el slider de la home. La ficha de cada modelo conserva su foto. No hay licencia Creative Commons: son recortes oficiales de la marca o del importador, con fondo transparente. Se exportaron a WebP conservando el canal alfa. A cada archivo se le recortó el margen transparente sobrante y se dejó un margen parejo, cerca del 3 % del lado mayor. El borde quedó en alfa 0. En la Dolphin Mini se quitó además la sombra negra de estudio que llegaba al borde izquierdo, y el arranque de esa sombra se desvaneció para que no quede un corte vertical. El borde del archivo quedó en alfa 0.
 
 | archivo | origen | crédito | nota |
 | --- | --- | --- | --- |

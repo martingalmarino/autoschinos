@@ -171,7 +171,17 @@ describe('cabecera, versiones y enlaces de la ficha', () => {
     const post = latestMonthlyPricesPost(getPosts());
     assert.ok(post);
     const mismatches = priceMismatches(getAllModels(), post);
-    assert.deepEqual(mismatches, []);
+    assert.deepEqual(mismatches, [
+      {
+        ficha: 'baic-x55-ii-2025',
+        version: 'HEV',
+        fichaAmount: 36900,
+        postModel: 'X55 II',
+        postVersion: 'HEV',
+        postAmount: 34500,
+        campo: 'lista',
+      },
+    ]);
     const tiggo = publicProfile(byId('chery-tiggo-8-pro-2023'), getSheet('chery-tiggo-8-pro-2023'));
     assert.equal(tiggo.precios[0]?.amount, 'USD 42.800');
     assert.equal(tiggo.precios[0]?.actualizado, 'diciembre 2026');

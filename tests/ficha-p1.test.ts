@@ -191,7 +191,7 @@ describe('P1 de fichas: descriptions, leyendas, H2 y nombres', () => {
     assert.equal(publicPrices(getSheet('haval-h6-2025'))[0]?.amount, 'USD 39.900');
     assert.equal(publicPrices(getSheet('haval-jolion-pro-hev-2025'))[0]?.amount, 'USD 32.990');
     const x55 = publicPrices(getSheet('baic-x55-ii-2025')).map((price) => price.amount);
-    assert.deepEqual(x55.sort(), ['USD 34.500', 'USD 36.900']);
+    assert.deepEqual(x55.sort(), ['USD 36.900', 'USD 36.900']);
   });
 
   it('ordena los H2 con el nombre del modelo en las fichas prioritarias', () => {

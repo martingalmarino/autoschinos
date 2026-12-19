@@ -15,6 +15,10 @@ describe('verificación de ChatGPT Business', () => {
       layout,
       new RegExp(`'business-profile-verification':\\s*'${TOKEN}'`)
     );
+    assert.match(
+      layout,
+      /<meta\s+name="business-profile-verification"\s+content="jEV-3JV2NT0dzah5_cHz2Vx3i8BGSt8yPdHbTdvsO8M"\s*\/>/
+    );
   });
 
   it('ninguna página ni layout hijo pisa other', () => {

@@ -59,6 +59,11 @@ export default function RootLayout({
   return (
     <html lang="es-AR" className={inter.variable}>
       <head>
+        {/* verificación de ChatGPT Business */}
+        <meta
+          name="business-profile-verification"
+          content="jEV-3JV2NT0dzah5_cHz2Vx3i8BGSt8yPdHbTdvsO8M"
+        />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
       </head>

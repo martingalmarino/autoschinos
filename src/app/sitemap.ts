@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/blog`, lastModified: blogDate, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${SITE_URL}/calculadora-ahorro`, lastModified: staticPageStamp('/calculadora-ahorro').at, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${SITE_URL}/calculadora-tiempo-carga-auto-electrico`, lastModified: staticPageStamp('/calculadora-tiempo-carga-auto-electrico').at, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${SITE_URL}/patentamientos-autos-chinos`, lastModified: staticPageStamp('/patentamientos-autos-chinos').at, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${SITE_URL}/acerca-de`, lastModified: staticPageStamp('/acerca-de').at, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/contacto`, lastModified: staticPageStamp('/contacto').at, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/terminos-condiciones`, lastModified: staticPageStamp('/terminos-condiciones').at, changeFrequency: 'monthly', priority: 0.3 },

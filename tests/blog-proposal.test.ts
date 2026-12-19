@@ -423,7 +423,8 @@ describe('propuesta de blog', () => {
     assert.equal(JSON.stringify(crumbSchema(crumbs)).includes('/blog/categoria/comparativas'), false);
     const published = getPosts(Date.parse('2026-12-17T14:00:00-03:00'));
     assert.equal(loadIndex('comparativas', undefined, Date.parse('2026-12-17T14:00:00-03:00')) != null, true);
-    assert.equal(articleCrumbs(scheduled, path, published)[2]?.href, '/blog/categoria/comparativas');
+    assert.equal(articleCrumbs(scheduled, path, published)[2]?.name, 'Comparativas');
+    assert.equal(articleCrumbs(scheduled, path, published)[2]?.href, undefined);
   });
 });
 

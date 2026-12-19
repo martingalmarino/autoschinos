@@ -242,7 +242,7 @@ describe('Posts del 20/12', () => {
     );
     assert.match(tecnologiaHtml, new RegExp(`href="/blog/${POSTS[0].slug}"`));
     assert.match(tecnologiaHtml, />Tecnología</);
-    assert.doesNotMatch(tecnologiaHtml, /href="\/blog\/categoria\/tecnologia"/);
+    assert.match(tecnologiaHtml, /href="\/blog\/categoria\/tecnologia"/);
 
     const comparativasBefore = loadIndex('comparativas', undefined, Date.parse(before14));
     assert.ok(comparativasBefore);

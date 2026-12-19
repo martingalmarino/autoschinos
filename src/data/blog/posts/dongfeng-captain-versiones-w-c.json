@@ -1,0 +1,278 @@
+{
+  "slug": "dongfeng-captain-versiones-w-c",
+  "title": "Dongfeng Captain en Argentina: diferencias entre las versiones W y C",
+  "date": "2026-12-28",
+  "publishAt": "2026-12-28T13:00:00-03:00",
+  "description": "Dongfeng Captain en Argentina: diferencias entre los W 310 y W 412 nafteros y los C 615, C 815, C 1016 y C 1217 diésel, con motor, carga, medidas y equipo.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/dongfeng-captain-versiones-w-c/portada.webp",
+    "alt": "Dongfeng Captain C 1016 blanco sin caja de carga, visto de costado sobre un camino junto a un campo",
+    "credit": "Imagen: Dongfeng Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "Dongfeng Argentina — Captain W 310 Cabina Simple",
+      "url": "https://dongfeng.ar/modelos/captain-w-310"
+    },
+    {
+      "title": "Dongfeng Argentina — Captain W 412 Cabina Simple",
+      "url": "https://dongfeng.ar/modelos/captain-w-412"
+    },
+    {
+      "title": "Dongfeng Argentina — Captain C 615",
+      "url": "https://dongfeng.ar/modelos/captain-c-615"
+    },
+    {
+      "title": "Dongfeng Argentina — Captain C 815",
+      "url": "https://dongfeng.ar/modelos/captain-c-815"
+    },
+    {
+      "title": "Dongfeng Argentina — Captain C 1016",
+      "url": "https://dongfeng.ar/modelos/captain-c-1016"
+    },
+    {
+      "title": "Dongfeng Argentina — Captain C 1217",
+      "url": "https://dongfeng.ar/modelos/captain-c-1217"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Dongfeng Captain en Argentina: la línea W y la línea C",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dongfeng Argentina agrupa sus camiones Captain en varias líneas. Los Captain W son ultralivianos con motor naftero, pensados para el reparto urbano, y los Captain C son camiones livianos con motor diésel, para cargas más pesadas. En la línea W, las versiones de cabina simple son el [Captain W 310](/marcas/dongfeng/captain-w-310) y el [Captain W 412](/marcas/dongfeng/captain-w-412). En la línea C están el [Captain C 615](/marcas/dongfeng/captain-c-615), el [Captain C 815](/marcas/dongfeng/captain-c-815), el [Captain C 1016](/marcas/dongfeng/captain-c-1016) y el [Captain C 1217](/marcas/dongfeng/captain-c-1217)."
+        },
+        {
+          "type": "paragraph",
+          "text": "La diferencia principal está en la capacidad de carga: los Captain W de cabina simple llevan 1.180 kg (W 310) o 2.045 kg (W 412), mientras que los Captain C van de 3.300 kg (C 615) a 8.400 kg (C 1217), según las páginas oficiales de Dongfeng Argentina."
+        }
+      ]
+    },
+    {
+      "heading": "Captain W: ultralivianos nafteros para la ciudad",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Captain W 310 Cabina Simple tiene un motor Wuling 1.3 naftero de 90 hp y 118 Nm, caja manual, tanque de 45 L y frenos hidráulicos con ABS y ESC. Su peso bruto vehicular (PBV) es de 2.500 kg y la carga, de 1.180 kg. Tiene ruedas traseras simples."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Captain W 412 Cabina Simple usa un motor Wuling 1.6 naftero de 122 hp y 161 Nm, también con caja manual y tanque de 45 L. Tiene ruedas traseras dobles, un PBV de 3.490 kg y una carga de 2.045 kg. Los dos miden 4.990 mm de largo y 2.030 mm de alto, con 3.050 mm de distancia entre ejes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dongfeng también ofrece el W 310 y el W 412 con cabina doble, y el W 412 CS Caja, una versión paquetera o refrigerada con 1.650 kg de carga."
+        }
+      ]
+    },
+    {
+      "heading": "Captain C: camiones livianos diésel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los Captain C 615 y C 815 tienen un motor Nissan ZD30 3.0 diésel de 148 hp y 370 Nm, caja manual y tanque de 120 L. El C 615 tiene un PBV de 6.000 kg y una carga de 3.300 kg; el C 815, un PBV de 8.000 kg y una carga de 4.550 kg. Dongfeng indica que los dos se ofrecen con caja de carga."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los Captain C 1016 y C 1217 usan motores Cummins 3.8 diésel. El C 1016 entrega 154 hp y 500 Nm, tiene tanque de 120 L, cabina simple, PBV de 10.000 kg y carga de 6.005 kg. El C 1217 entrega 168 hp y 600 Nm, tiene tanque de 200 L, cabina extendida, PBV de 12.000 kg y carga de 8.400 kg. Dongfeng indica que estos dos se ofrecen en configuración de caja o de chasis."
+        }
+      ]
+    },
+    {
+      "heading": "Tabla comparativa de los Captain W y C",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Dongfeng Captain W y C: datos oficiales",
+          "headers": [
+            "Dato",
+            "W 310 CS",
+            "W 412 CS",
+            "C 615",
+            "C 815",
+            "C 1016",
+            "C 1217"
+          ],
+          "rows": [
+            [
+              "Motor",
+              "Wuling 1.3 nafta",
+              "Wuling 1.6 nafta",
+              "Nissan ZD30 3.0 diésel",
+              "Nissan ZD30 3.0 diésel",
+              "Cummins 3.8 diésel",
+              "Cummins 3.8 diésel"
+            ],
+            [
+              "Potencia",
+              "90 hp",
+              "122 hp",
+              "148 hp",
+              "148 hp",
+              "154 hp",
+              "168 hp"
+            ],
+            [
+              "Torque",
+              "118 Nm",
+              "161 Nm",
+              "370 Nm",
+              "370 Nm",
+              "500 Nm",
+              "600 Nm"
+            ],
+            [
+              "Carga",
+              "1.180 kg",
+              "2.045 kg",
+              "3.300 kg",
+              "4.550 kg",
+              "6.005 kg",
+              "8.400 kg"
+            ],
+            [
+              "PBV",
+              "2.500 kg",
+              "3.490 kg",
+              "6.000 kg",
+              "8.000 kg",
+              "10.000 kg",
+              "12.000 kg"
+            ],
+            [
+              "Cabina",
+              "Simple",
+              "Simple",
+              "Simple",
+              "Simple",
+              "Simple",
+              "Extendida"
+            ],
+            [
+              "Tanque",
+              "45 L",
+              "45 L",
+              "120 L",
+              "120 L",
+              "120 L",
+              "200 L"
+            ],
+            [
+              "Frenos",
+              "Hidráulicos, ABS y ESC",
+              "Hidráulicos, ABS y ESC",
+              "Neumáticos, ABS y ESC",
+              "Neumáticos, ABS y ESC",
+              "Neumáticos, ABS y ESC",
+              "Neumáticos, ABS y ESC"
+            ],
+            [
+              "Largo × ancho × alto (mm)",
+              "4.990 × 1.630 × 2.030",
+              "4.990 × 1.840 × 2.030",
+              "5.995 × 2.135 × 2.445",
+              "6.995 × 2.264 × 2.474",
+              "7.963 × 2.294 × 2.523",
+              "7.963 × 2.294 × 2.523"
+            ],
+            [
+              "Distancia entre ejes",
+              "3.050 mm",
+              "3.050 mm",
+              "3.308 mm",
+              "3.800 mm",
+              "4.400 mm",
+              "4.700 mm"
+            ],
+            [
+              "Caja de carga (mm)",
+              "3.050 × 1.540 × 360",
+              "3.050 × 1.750 × 360",
+              "4.170 × 2.050 × 400",
+              "5.150 × 2.120 × 550",
+              "6.150 × 2.150 × 550",
+              "6.150 × 2.150 × 550"
+            ]
+          ],
+          "note": "Páginas oficiales de cada modelo en Dongfeng Argentina, consultadas el 19/12/2026. CS: cabina simple. Las medidas de la caja de carga corresponden a la configuración con caja."
+        }
+      ]
+    },
+    {
+      "heading": "Equipamiento y garantía",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los Captain W de cabina simple traen aire acondicionado, levantavidrios eléctricos, cierre centralizado, radio con MP3, pantalla multimedia con USB, cámara de retroceso y deflector de techo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los Captain C suman asiento del conductor calefaccionado, volante multifunción, sensor de estacionamiento y luces antiniebla delanteras, además de aire acondicionado, levantavidrios eléctricos, cierre centralizado, radio con MP3, cámara de retroceso y deflector de techo. Todos tienen ABS y ESC."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dongfeng Argentina publica para todos estos modelos una garantía de 3 años o 200.000 km."
+        }
+      ]
+    },
+    {
+      "heading": "Qué Captain elegir según la carga",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Para reparto urbano con cargas de hasta 1.180 kg, el Captain W 310 Cabina Simple, con motor naftero 1.3 y ruedas traseras simples.",
+            "Para cargas de hasta 2.045 kg en ciudad, el Captain W 412 Cabina Simple, con motor naftero 1.6 y ruedas traseras dobles.",
+            "Para cargas de entre 3.300 y 4.550 kg, los Captain C 615 y C 815, con motor diésel Nissan 3.0.",
+            "Para cargas de entre 6.005 y 8.400 kg, los Captain C 1016 y C 1217, con motor diésel Cummins 3.8 y opción de chasis."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Otras opciones de carga de la marca, como la [Dongfeng Van 312](/marcas/dongfeng/van-312) y la [Dongfeng U-VAN 414 Cargo](/marcas/dongfeng/u-van-414-cargo), están en la página de [Dongfeng](/marcas/dongfeng)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué diferencia hay entre el Dongfeng Captain W y el Captain C?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los Captain W son ultralivianos con motor naftero Wuling, con una carga de 1.180 kg (W 310) o 2.045 kg (W 412) en cabina simple. Los Captain C son camiones livianos con motor diésel Nissan o Cummins, con una carga de 3.300 kg a 8.400 kg."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto carga el Dongfeng Captain C 1217?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Captain C 1217 tiene una carga de 8.400 kg y un peso bruto vehicular de 12.000 kg, según Dongfeng Argentina."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué motor tiene el Dongfeng Captain W 412?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un motor Wuling 1.6 naftero de 122 hp y 161 Nm, con caja manual."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tienen los Dongfeng Captain?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dongfeng Argentina publica una garantía de 3 años o 200.000 km para los Captain W y C."
+        }
+      ]
+    }
+  ]
+}

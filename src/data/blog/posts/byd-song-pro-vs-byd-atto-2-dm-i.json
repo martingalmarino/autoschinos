@@ -1,0 +1,337 @@
+{
+  "slug": "byd-song-pro-vs-byd-atto-2-dm-i",
+  "title": "BYD Song Pro DM-i vs BYD Atto 2 DM-i: diferencias, autonomía y precios",
+  "date": "2026-12-28",
+  "publishAt": "2026-12-28T10:00:00-03:00",
+  "description": "BYD Song Pro DM-i vs BYD Atto 2 DM-i en Argentina: precios del configurador oficial, autonomía eléctrica, batería, consumo, medidas, seguridad y equipamiento.",
+  "category": "Comparativas",
+  "image": {
+    "src": "/blog/byd-song-pro-vs-byd-atto-2-dm-i/portada.webp",
+    "alt": "BYD Song Pro DM-i azul, visto de frente en tres cuartos, sobre una superficie reflectante con fondo degradado",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "BYD Argentina — BYD Song Pro DM-i",
+      "url": "https://www.byd.com/ar/car/song-pro-dmi"
+    },
+    {
+      "title": "BYD Argentina — Configurador Song Pro",
+      "url": "https://www.byd.com/ar/order/order-song-pro"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Song Pro (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-SONG-PRO-20250903.pdf"
+    },
+    {
+      "title": "BYD Argentina — BYD Atto 2 DM-i",
+      "url": "https://www.byd.com/ar/car/BYDATTO2DM-i"
+    },
+    {
+      "title": "BYD Argentina — Configurador Atto 2 DM-i",
+      "url": "https://www.byd.com/ar/order/order-atto2"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Atto 2 DM-i 2026 (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/atto-2-dmi/FICHA-TECNICA-ATTO2-DM-i-2026.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "BYD Song Pro DM-i vs BYD Atto 2 DM-i: dos SUV enchufables de la misma marca",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BYD Song Pro DM-i](/marcas/byd/song-pro-dm-i) y el [BYD Atto 2 DM-i](/marcas/byd/atto-2-dm-i) son dos SUV híbridos enchufables de cinco plazas y tracción delantera que BYD vende en Argentina. Comparten el motor eléctrico de 145 kW (300 Nm), la batería Blade y la carga en corriente alterna de 6,6 kW con conector Tipo 2. Las diferencias están en el tamaño, la autonomía eléctrica, el precio y el equipamiento."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Song Pro DM-i mide 4.738 mm de largo y se vende en dos versiones, GL y GS. El Atto 2 DM-i mide 4.330 mm, 408 mm menos, y se ofrece en la versión GS. Según el configurador oficial de BYD Argentina, consultado el 19/12/2026, el Atto 2 DM-i GS cuesta US$ 33.990 y el Song Pro DM-i parte de US$ 35.490 en la versión GL."
+        },
+        {
+          "type": "keyfacts",
+          "title": "Resumen frente a frente",
+          "items": [
+            {
+              "label": "Precio",
+              "value": "Atto 2 DM-i GS: US$ 33.990 · Song Pro DM-i: desde US$ 35.490 (GL)"
+            },
+            {
+              "label": "Largo",
+              "value": "Song Pro DM-i: 4.738 mm · Atto 2 DM-i: 4.330 mm"
+            },
+            {
+              "label": "Autonomía eléctrica (NEDC)",
+              "value": "Song Pro DM-i: 71 km (GL) o 100 km (GS) · Atto 2 DM-i: 110 km"
+            },
+            {
+              "label": "Batería Blade",
+              "value": "Song Pro DM-i: 12,9 kWh (GL) o 18,3 kWh (GS) · Atto 2 DM-i: 18,03 kWh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Precios del BYD Song Pro DM-i y del BYD Atto 2 DM-i",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios del BYD Song Pro DM-i y del BYD Atto 2 DM-i en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "BYD Atto 2 DM-i",
+              "GS",
+              "US$ 33.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador oficial de BYD Argentina)"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "GL",
+              "US$ 35.490",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador oficial de BYD Argentina)"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "GS, interior Gravel Beige",
+              "US$ 36.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador oficial de BYD Argentina)"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "GS, interior Black",
+              "US$ 37.490",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador oficial de BYD Argentina)"
+            ]
+          ],
+          "note": "Precios de compra en dólares publicados en el configurador oficial de BYD Argentina, consultado el 19/12/2026. BYD indica que los precios están sujetos a cambios y remite al distribuidor. En el Song Pro DM-i, el GL cuesta lo mismo en todas las combinaciones y el GS cambia según el interior."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Atto 2 DM-i GS cuesta US$ 1.500 menos que el Song Pro DM-i GL y US$ 3.000 menos que el Song Pro DM-i GS con interior Gravel Beige. Los precios del resto de las marcas están en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Motor, batería, autonomía y carga",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "BYD Song Pro DM-i vs BYD Atto 2 DM-i: datos técnicos oficiales",
+          "headers": [
+            "Dato",
+            "BYD Song Pro DM-i GL",
+            "BYD Song Pro DM-i GS",
+            "BYD Atto 2 DM-i GS"
+          ],
+          "rows": [
+            [
+              "Motor naftero",
+              "1.5, 78 kW y 130 Nm",
+              "1.5, 78 kW y 130 Nm",
+              "72 kW y 122 Nm"
+            ],
+            [
+              "Motor eléctrico",
+              "145 kW y 300 Nm",
+              "145 kW y 300 Nm",
+              "145 kW y 300 Nm"
+            ],
+            [
+              "Batería Blade",
+              "12,9 kWh",
+              "18,3 kWh",
+              "18,03 kWh"
+            ],
+            [
+              "Autonomía eléctrica (NEDC)",
+              "71 km",
+              "100 km",
+              "110 km"
+            ],
+            [
+              "Autonomía combinada (NEDC)",
+              "1.001 km",
+              "1.030 km",
+              "1.100 km"
+            ],
+            [
+              "Consumo combinado (NEDC)",
+              "4,4 L/100 km",
+              "4,5 L/100 km",
+              "4,3 L/100 km con batería baja"
+            ],
+            [
+              "0 a 100 km/h",
+              "8,3 s",
+              "7,9 s",
+              "7,5 s"
+            ],
+            [
+              "Carga AC",
+              "6,6 kW, conector Tipo 2",
+              "6,6 kW, conector Tipo 2",
+              "6,6 kW, conector Tipo 2"
+            ],
+            [
+              "Tracción",
+              "Delantera",
+              "Delantera",
+              "Delantera"
+            ]
+          ],
+          "note": "Fichas técnicas oficiales de BYD Argentina para el Song Pro DM-i (archivo de septiembre de 2025) y el Atto 2 DM-i 2026, consultadas el 19/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Atto 2 DM-i declara la mayor autonomía eléctrica de los dos, con 110 km NEDC, frente a 100 km del Song Pro DM-i GS y 71 km del GL. También declara la autonomía combinada más alta, 1.100 km, y la aceleración de 0 a 100 km/h más rápida, 7,5 segundos. El Song Pro DM-i tiene un motor naftero de 78 kW, mientras que el del Atto 2 DM-i entrega 72 kW."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos modelos tienen función de descarga externa para alimentar dispositivos. Para estimar cuánto tarda cada uno en cargar según el cargador, se puede usar la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico)."
+        }
+      ]
+    },
+    {
+      "heading": "Tamaño, baúl y medidas",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Medidas del BYD Song Pro DM-i y del BYD Atto 2 DM-i",
+          "headers": [
+            "Dato",
+            "BYD Song Pro DM-i",
+            "BYD Atto 2 DM-i"
+          ],
+          "rows": [
+            [
+              "Largo × ancho × alto",
+              "4.738 × 1.860 × 1.710 mm",
+              "4.330 × 1.830 × 1.670 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "2.712 mm",
+              "2.620 mm"
+            ],
+            [
+              "Radio de giro mínimo",
+              "5,8 m",
+              "5,3 m"
+            ],
+            [
+              "Peso en vacío",
+              "1.675 kg (GL) / 1.735 kg (GS)",
+              "1.620 kg"
+            ],
+            [
+              "Suspensión trasera",
+              "Multibrazo",
+              "Eje de torsión"
+            ]
+          ],
+          "note": "Fichas técnicas oficiales de BYD Argentina, consultadas el 19/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Song Pro DM-i es más largo, más ancho y más alto, y tiene 92 mm más de distancia entre ejes, lo que se traduce en más espacio para los pasajeros de atrás. El Atto 2 DM-i es más compacto y tiene un radio de giro menor, de 5,3 m contra 5,8 m, una ventaja para estacionar y moverse en la ciudad. BYD informa para el Atto 2 DM-i un baúl de 435 L, que llega a 1.335 L con los asientos traseros rebatidos."
+        }
+      ]
+    },
+    {
+      "heading": "Seguridad y equipamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los dos modelos tienen airbags frontales, laterales delanteros y de cortina, control de estabilidad, monitoreo de presión de neumáticos y cámara de 360°. En asistencias a la conducción, el Atto 2 DM-i GS trae de serie control de crucero adaptativo con función Stop & Go, frenado automático de emergencia, detección de punto ciego, advertencia de apertura de puerta y asistente de conducción en atascos."
+        },
+        {
+          "type": "paragraph",
+          "text": "En el Song Pro DM-i, el control de crucero adaptativo, el frenado automático de emergencia, la detección de punto ciego y la alerta de tráfico cruzado trasero corresponden a la versión GS. El GL tiene control de crucero convencional."
+        },
+        {
+          "type": "paragraph",
+          "text": "En confort, el Song Pro DM-i tiene pantalla central giratoria de 12,8 pulgadas, instrumental de 8,8 pulgadas y climatizador bizona; el techo panorámico eléctrico y la carga inalámbrica son exclusivos del GS. El Atto 2 DM-i tiene pantalla central de 12,8 pulgadas con Apple CarPlay y Android Auto inalámbricos, instrumental de 8,2 pulgadas, techo panorámico, carga inalámbrica de 50 W y sistema multimedia con Google integrado."
+        }
+      ]
+    },
+    {
+      "heading": "¿BYD Song Pro DM-i o BYD Atto 2 DM-i?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La elección depende sobre todo del espacio que se necesita y del uso diario:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "El Atto 2 DM-i GS conviene si se busca el precio más bajo, US$ 33.990, la mayor autonomía eléctrica (110 km NEDC), las asistencias a la conducción de serie y un tamaño compacto para la ciudad.",
+            "El Song Pro DM-i conviene si se necesita más espacio interior y un SUV más grande. El GL, a US$ 35.490, tiene 71 km de autonomía eléctrica, y el GS, desde US$ 36.990, llega a 100 km y suma las asistencias a la conducción y el techo panorámico."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "El resto de la gama, con el Dolphin Mini, el Yuan Pro y el Seal 5 DM-i, está en la página de [BYD](/marcas/byd)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el BYD Song Pro DM-i en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Según el configurador oficial de BYD Argentina, consultado el 19/12/2026, el Song Pro DM-i GL cuesta US$ 35.490 y el GS, US$ 36.990 con interior Gravel Beige o US$ 37.490 con interior Black."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el BYD Atto 2 DM-i?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BYD Atto 2 DM-i GS cuesta US$ 33.990, según el configurador oficial de BYD Argentina consultado el 19/12/2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuál tiene más autonomía eléctrica, el Song Pro DM-i o el Atto 2 DM-i?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Atto 2 DM-i GS, con 110 km NEDC. El Song Pro DM-i declara 100 km en la versión GS y 71 km en la GL, también en ciclo NEDC."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué diferencia de tamaño hay entre los dos?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Song Pro DM-i mide 4.738 mm de largo y tiene 2.712 mm de distancia entre ejes. El Atto 2 DM-i mide 4.330 mm de largo y tiene 2.620 mm de distancia entre ejes."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Los dos se cargan con el mismo conector?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. Los dos cargan en corriente alterna hasta 6,6 kW con conector Tipo 2, según las fichas técnicas de BYD Argentina."
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@
  * (title, description, Open Graph) ni las clases de estilo.
  *
  * Home: `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
+ * El resto de `src/data/editorial` y los recortes de `public/home/slider` no entran.
  * /catalogo: su page. /marcas: su page y `src/data/editorial/marcas.ts`.
  * /calculadora-ahorro, /acerca-de, /contacto y las cuatro páginas legales:
  * solo su page.

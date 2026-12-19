@@ -2,7 +2,6 @@ import contentLastmod from '@/data/content-lastmod.json';
 import { getSheet } from '@/data/technical';
 import { editorialDateTime, postModifiedDateTime, type BlogPost } from '@/lib/blog';
 import { brandPath, modelPath, type CarModel } from '@/lib/catalog';
-import { loadHomeEditorial } from '@/lib/home-destacados';
 import { getModelsByBrand, indexableModels } from '@/lib/models';
 import type { PriceQuote } from '@/lib/technical/types';
 
@@ -21,6 +20,7 @@ import type { PriceQuote } from '@/lib/technical/types';
  * (`updated`, o la publicación). No usan el page ni un componente compartido.
  * Páginas estáticas: el último commit de contenido de los archivos propios
  * de la ruta, listados en `page-sources.ts` y guardados en el mismo JSON.
+ * La home usa `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
  * No entran layout, componentes compartidos, CSS, lib, configuración ni merges.
  */
 
@@ -181,17 +181,11 @@ export function latestPostStamp(posts: BlogPost[]): ContentStamp {
 }
 
 /**
- * La home combina el commit de contenido de su page y de
- * `src/data/editorial/home-destacados.json` con `actualizado` de ese archivo.
- * Se queda con el día más nuevo que no pase de hoy.
+ * La home usa el commit de contenido de `src/app/page.tsx` y de
+ * `src/data/editorial/home-destacados.json`. `actualizado` no adelanta esa fecha.
  */
-export function homePageStamp(now = new Date()): ContentStamp {
-  const page = staticPageStamp('/');
-  const day = usableDay(loadHomeEditorial()?.actualizado ?? '', now);
-  if (!day) return page;
-  const at = new Date(editorialDateTime(day));
-  if (at.getTime() <= page.at.getTime()) return page;
-  return { at, fuente: 'actualizado de home-destacados' };
+export function homePageStamp(): ContentStamp {
+  return staticPageStamp('/');
 }
 
 /** Páginas que no se arman con fichas ni notas. La fecha está documentada en content-lastmod.json. */

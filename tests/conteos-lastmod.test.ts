@@ -14,7 +14,6 @@ import { marcasIntroParagraphs } from '../src/data/editorial/marcas';
 import { getSheet } from '../src/data/technical';
 import { editorialDateTime, getPosts } from '../src/lib/blog';
 import { categoryGroups, categoryPath } from '../src/lib/blog-seo';
-import { modelPath } from '../src/lib/catalog';
 import {
   brandStamp,
   calendarDay,
@@ -111,7 +110,7 @@ describe('lastmod del sitemap', () => {
     );
     const home = items.find((item) => item.url.endsWith('autoschinos.ar/'));
     assert.equal(new Date(home?.lastModified || 0).toISOString(), homePageStamp().at.toISOString());
-    assert.match(homePageStamp().fuente, /^(actualizado de home-destacados|página \/, último cambio registrado)$/);
+    assert.equal(homePageStamp().fuente, 'página /, último cambio registrado');
 
     const blog = items.find((item) => item.url.endsWith('/blog'));
     assert.equal(
@@ -243,6 +242,11 @@ describe('lastmod del sitemap', () => {
       [...STATIC_PAGE_SOURCES['/']],
       ['src/app/page.tsx', 'src/data/editorial/home-destacados.json']
     );
+    assert.equal(
+      STATIC_PAGE_SOURCES['/'].some((file) => file.startsWith('src/data/editorial/') && file !== 'src/data/editorial/home-destacados.json'),
+      false
+    );
+    assert.equal(STATIC_PAGE_SOURCES['/'].some((file) => file.startsWith('public/home/slider')), false);
     assert.deepEqual([...STATIC_PAGE_SOURCES['/catalogo']], ['src/app/catalogo/page.tsx']);
     assert.deepEqual(
       [...STATIC_PAGE_SOURCES['/marcas']],
@@ -316,6 +320,23 @@ export default function Page(){ return <p>Cuerpo editorial</p> }`);
       assert.equal(byUrl.get(`${site}${path}`), new Date(iso).toISOString(), path);
     }
     assert.equal(structuredDay('no explicitada'), null);
+  });
+
+  it('la home toma el commit de home-destacados.json y no la fecha actualizado', () => {
+    const iso = '2026-12-18T22:31:18-03:00';
+    const files = STATIC_PAGE_SOURCES['/'];
+    assert.deepEqual([...files], ['src/app/page.tsx', 'src/data/editorial/home-destacados.json']);
+    assert.equal(contentCommitIso(files), iso);
+    assert.equal(contentLastmod.routes['/'], iso);
+    assert.equal(
+      execFileSync('git', ['log', '-1', '--no-merges', '--format=%cI', '--', 'src/data/editorial/home-destacados.json'], {
+        encoding: 'utf8',
+      }).trim(),
+      iso
+    );
+    const home = sitemap().find((item) => item.url.endsWith('autoschinos.ar/'));
+    assert.equal(new Date(home?.lastModified || 0).toISOString(), new Date(iso).toISOString());
+    assert.notEqual(new Date(home?.lastModified || 0).toISOString(), new Date(editorialDateTime('2026-12-19')).toISOString());
   });
 
   it('un commit de layout o de un componente compartido no mueve legales ni contacto', () => {

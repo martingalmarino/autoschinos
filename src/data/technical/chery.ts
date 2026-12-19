@@ -1,14 +1,5 @@
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
-const lista = fuente(
-  'chery-lista-20261006',
-  'Lista pública Chery Argentina N°14',
-  'https://chery.com.ar/wp-content/uploads/2026/10/20261006_CHERY-ARG-PUBLICA-N°14-OCT26-Segunda.pdf',
-  'primaria',
-  '6/10/2026, lista N°14',
-  'Vigente desde esa fecha hasta su reemplazo. Excluye administrativos, patentamiento, seguro de transporte y flete. La conversión a pesos depende del tipo de cambio al cierre. No certifica que no exista una lista posterior.'
-);
-
 const lista16 = fuente(
   'chery-lista-20261204',
   'Lista pública Chery Argentina N°16',
@@ -21,7 +12,7 @@ const lista16 = fuente(
 const pdf2 = fuente(
   'chery-tiggo2-my25',
   'PDF MY25 Tiggo 2 PRO MAX',
-  'https://chery.com.ar/wp-content/uploads/2025/12/MY25_TIGGO2_PRO.pdf',
+  'https://chery.com.ar/ficha_tecnica/tiggo2promax',
   'primaria',
   'MY25, archivo en ruta diciembre 2025',
   'Es el documento enlazado para Tiggo 2 PRO MAX Comfort MT y CVT. Los PDF de agosto y diciembre difieren en dirección y en la descripción de la CVT: no se combinan.'
@@ -30,7 +21,7 @@ const pdf2 = fuente(
 const pdf4 = fuente(
   'chery-tiggo4',
   'Ficha técnica Tiggo 4 Pro',
-  'https://chery.com.ar/wp-content/uploads/2026/10/FICHA-TECNICA-TIGGO-4-PRO.pdf',
+  'https://chery.com.ar/ficha_tecnica/tiggo4pro',
   'primaria',
   'Documento actual, ruta octubre 2026',
   'Versión 1.5T CVT Luxury. El lanzamiento es de 2026: no se atribuye a un supuesto MY2025.'
@@ -39,7 +30,7 @@ const pdf4 = fuente(
 const pdf8 = fuente(
   'chery-tiggo8-my25',
   'PDF MY25 Tiggo 8 Pro',
-  'https://chery.com.ar/wp-content/uploads/2025/12/MY25_TIGGO_8_PRO.pdf',
+  'https://chery.com.ar/ficha_tecnica/tiggo8pro',
   'primaria',
   'MY25, archivo en ruta diciembre 2025',
   '290T 1.6T 7DCT Luxury. No confirma la ficha de catálogo etiquetada 2023.'
@@ -143,7 +134,7 @@ export const cherySheets = [
     cobertura: 'integrada',
     correspondencia:
       'La ficha oficial actual es 1.5T CVT Luxury y corresponde a un lanzamiento de 2026. No se atribuye automáticamente a la etiqueta 2025 del catálogo. El ADAS de la lista de precios se muestra aparte de la ficha técnica.',
-    fuentes: [pdf4, lista, lista16],
+    fuentes: [pdf4, lista16],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Cilindrada', '1.498 cm³, turbo', 'chery-tiggo4'),
@@ -165,7 +156,7 @@ export const cherySheets = [
       seccion('seguridad', 'Seguridad', [
         hecho('Airbags', '6', 'chery-tiggo4'),
         hecho('Estabilidad', 'ESP y TCS', 'chery-tiggo4'),
-        hecho('ADAS en la lista de precios', 'ACC, FCW, AEB, LDW e IHC para la versión de esa lista', 'chery-lista-20261006', 'confirmado', 'No se copia a un supuesto MY2025.'),
+        hecho('ADAS en la lista de precios', 'ACC, FCW, AEB, LDW e IHC para la versión de esa lista', 'chery-lista-20261204', 'confirmado', 'No se copia a un supuesto MY2025.'),
       ]),
       seccion('confort', 'Confort y multimedia', [
         hecho('Pantallas', 'Multimedia e instrumental de 10,25 pulgadas', 'chery-tiggo4'),

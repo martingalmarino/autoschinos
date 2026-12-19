@@ -144,8 +144,8 @@ describe('precios de Poer Elite y Song Pro', () => {
     );
 
     const html = htmlOf('greatwall-poer-elite-2025');
-    assert.match(html, /USD 28\.700/);
-    assert.match(html, /USD 32\.700/);
+    assert.match(html, /US\$ 28\.700/);
+    assert.match(html, /US\$ 32\.700/);
     assert.doesNotMatch(html, /28\.730|32\.697/);
   });
 
@@ -209,8 +209,8 @@ describe('BAIC X55 II HEV', () => {
 
     const faqs = modelFaqs(model, getSheet(model.id));
     const sale = faqs.find((item) => item.question.startsWith('¿Cuánto sale'));
-    assert.match(sale?.answer || '', /HEV: USD 34\.500/);
-    assert.match(sale?.answer || '', /Luxury: USD 36\.900/);
+    assert.match(sale?.answer || '', /HEV: US\$ 34\.500/);
+    assert.match(sale?.answer || '', /Luxury: US\$ 36\.900/);
 
     const offers = vehicleJsonLd(model, modelPath(model)).offers;
     const list = Array.isArray(offers) ? offers : [offers];
@@ -379,7 +379,7 @@ describe('faq, titles, vigencia e imágenes', () => {
     const model = byId('chery-tiggo-8-pro-2023');
     const answer = modelFaqs(model, getSheet(model.id)).find((item) => item.question.startsWith('¿Cuánto sale'));
     assert.ok(answer);
-    assert.match(answer.answer, /USD 42\.800\. Lista del 4 de diciembre de 2026/);
+    assert.match(answer.answer, /US\$ 42\.800\. Lista del 4 de diciembre de 2026/);
     assert.doesNotMatch(answer.answer, /\. lista del/);
   });
 

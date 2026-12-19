@@ -18,7 +18,7 @@ import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
 import { brandSlug, getAllModels, modelPath, type CarModel } from '@/lib/models';
 import { relatedModels } from '@/lib/related-models';
-import { priceIntro, publicProfile, publicSections } from '@/lib/technical/editorial';
+import { priceIntro, publicProfile, publicSections, visibleMoney } from '@/lib/technical/editorial';
 import { versionRows } from '@/lib/version-table';
 
 interface ModelDetailProps {
@@ -97,13 +97,13 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                   {profile.precios.map((price) => (
                     <div key={`${price.version}-${price.amount}`}>
                       <p className="text-2xl md:text-3xl font-extrabold tracking-tight break-words">
-                        {price.amount}
+                        {visibleMoney(price.amount)}
                         <span className="block text-sm font-semibold text-gray-800">
                           {price.version}
                         </span>
                       </p>
                       {price.bonificado && (
-                        <p className="text-sm text-gray-700">Con bonificación: {price.bonificado}</p>
+                        <p className="text-sm text-gray-700">Con bonificación: {visibleMoney(price.bonificado)}</p>
                       )}
                       <p className="text-sm text-gray-600">{price.note}</p>
                       {price.condiciones && (
@@ -157,9 +157,9 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                       <th scope="row" className="px-4 py-3 font-semibold text-gray-900">{row.version}</th>
                       {showMotor && <td className="px-4 py-3 text-gray-700">{row.motor}</td>}
                       <td className="px-4 py-3 text-gray-900">
-                        {row.precio}
+                        {visibleMoney(row.precio)}
                         {row.bonificado && (
-                          <span className="block text-gray-600">Con bonificación: {row.bonificado}</span>
+                          <span className="block text-gray-600">Con bonificación: {visibleMoney(row.bonificado)}</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-gray-700">{row.fecha}</td>

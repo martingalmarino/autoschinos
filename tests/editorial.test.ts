@@ -183,10 +183,10 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(html, /href="\/marcas\/jaecoo"/);
 
     const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });
-    assert.equal(haval.title, 'Haval en Argentina: modelos, precios y fichas');
+    assert.equal(haval.title, 'Haval en Argentina: modelos y fichas técnicas');
     assert.equal(haval.description?.toString().includes('US$'), false);
     const chery = await brandMetadata({ params: Promise.resolve({ brand: 'chery' }) });
-    assert.equal(chery.title, 'Chery Argentina: Modelos, Precios y Ficha Técnica');
+    assert.equal(chery.title, 'Chery Argentina: Modelos y Ficha Técnica');
 
     assert.equal(MARCAS_H1, 'Marcas de autos chinos en Argentina: modelos y representantes');
     assert.equal(MARCAS_TITLE, MARCAS_H1);
@@ -228,8 +228,15 @@ describe('textos de fichas, marcas y home', () => {
       absolute: pageTitle(HOME_TITLE),
     });
     assert.equal(homeMetadata.description, homeDescription());
+    assert.equal(
+      homeMetadata.openGraph && 'description' in homeMetadata.openGraph
+        ? homeMetadata.openGraph.description
+        : '',
+      homeDescription()
+    );
+    assert.equal(homeMetadata.twitter?.description, homeDescription());
     assert.equal(pageTitle(HOME_TITLE), 'Autos chinos en Argentina 2026: marcas y precios | autoschinos.ar');
-    assert.doesNotMatch(homeDescription(), /US\$|\d{2}\.\d{3}/);
+    assert.doesNotMatch(homeDescription(), /US\$|\d{2}\.\d{3}|\d+\s+marcas/);
     const teaser = renderToStaticMarkup(createElement(BlogTeaser, { posts: getPosts() }));
     assert.doesNotMatch(teaser, /US\$|\bUSD\b|\d{2}\.\d{3}/);
     assert.match(teaser, /diciembre 2026/);
@@ -243,8 +250,8 @@ describe('textos de fichas, marcas y home', () => {
     const intro = marcasIntroParagraphs().join('\n');
     assert.match(home, new RegExp(`Explorá modelos de las ${count} marcas`));
     assert.doesNotMatch(intro, /19 marcas|78 modelos/);
-    assert.match(String(homeMetadata.description), new RegExp(`: ${count} marcas`));
-    assert.equal(homeMetadata.description, homeDescription(count));
+    assert.doesNotMatch(String(homeMetadata.description), /\d+\s+marcas/);
+    assert.equal(homeMetadata.description, homeDescription());
     assert.equal(count, 20);
     assert.doesNotMatch(home, /16 marcas/);
     assert.doesNotMatch(intro, /16 marcas/);

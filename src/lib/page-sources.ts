@@ -12,6 +12,7 @@
  * /catalogo: su page. /marcas: su page y `src/data/editorial/marcas.ts`.
  * /calculadora-ahorro, /acerca-de, /contacto y las cuatro páginas legales:
  * solo su page.
+ * /patentamientos-autos-chinos: su page y `src/data/patentamientos-chinos.json`.
  * /blog no está: el sitemap usa la nota publicada más reciente.
  */
 export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
@@ -19,6 +20,10 @@ export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
   '/catalogo': ['src/app/catalogo/page.tsx'],
   '/marcas': ['src/app/marcas/page.tsx', 'src/data/editorial/marcas.ts'],
   '/calculadora-ahorro': ['src/app/calculadora-ahorro/page.tsx'],
+  '/patentamientos-autos-chinos': [
+    'src/app/patentamientos-autos-chinos/page.tsx',
+    'src/data/patentamientos-chinos.json',
+  ],
   '/acerca-de': ['src/app/acerca-de/page.tsx'],
   '/contacto': ['src/app/contacto/page.tsx'],
   '/terminos-condiciones': ['src/app/terminos-condiciones/page.tsx'],

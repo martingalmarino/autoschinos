@@ -1,0 +1,3142 @@
+{
+  "version": 1,
+  "fuente": {
+    "nombre": "DNRPA. Inscripciones iniciales de autos",
+    "dataset": "https://datos.jus.gob.ar/dataset/inscripciones-iniciales-de-autos",
+    "licencia": "CC BY 4.0",
+    "publicacionDataset": "2026-12-11T11:39:28-03:00",
+    "consulta": "2026-12-19T12:28:37-03:00"
+  },
+  "ultimoMes": "2026-11",
+  "meses": [
+    {
+      "mes": "2026-01",
+      "chinos": 4436,
+      "denominador": 62644,
+      "participacion": 7.1,
+      "autos": 4179,
+      "comercialesLivianos": 257
+    },
+    {
+      "mes": "2026-02",
+      "chinos": 3083,
+      "denominador": 39148,
+      "participacion": 7.9,
+      "autos": 2830,
+      "comercialesLivianos": 253
+    },
+    {
+      "mes": "2026-03",
+      "chinos": 4483,
+      "denominador": 46214,
+      "participacion": 9.7,
+      "autos": 4153,
+      "comercialesLivianos": 330
+    },
+    {
+      "mes": "2026-04",
+      "chinos": 4955,
+      "denominador": 44276,
+      "participacion": 11.2,
+      "autos": 4578,
+      "comercialesLivianos": 377
+    },
+    {
+      "mes": "2026-05",
+      "chinos": 4601,
+      "denominador": 39961,
+      "participacion": 11.5,
+      "autos": 4159,
+      "comercialesLivianos": 442
+    },
+    {
+      "mes": "2026-06",
+      "chinos": 4769,
+      "denominador": 44311,
+      "participacion": 10.8,
+      "autos": 4303,
+      "comercialesLivianos": 466
+    },
+    {
+      "mes": "2026-07",
+      "chinos": 3953,
+      "denominador": 42056,
+      "participacion": 9.4,
+      "autos": 3485,
+      "comercialesLivianos": 468
+    },
+    {
+      "mes": "2026-08",
+      "chinos": 4611,
+      "denominador": 42018,
+      "participacion": 11,
+      "autos": 4199,
+      "comercialesLivianos": 412
+    },
+    {
+      "mes": "2026-09",
+      "chinos": 5669,
+      "denominador": 46766,
+      "participacion": 12.1,
+      "autos": 5240,
+      "comercialesLivianos": 429
+    },
+    {
+      "mes": "2026-10",
+      "chinos": 5038,
+      "denominador": 42698,
+      "participacion": 11.8,
+      "autos": 4620,
+      "comercialesLivianos": 418
+    },
+    {
+      "mes": "2026-11",
+      "chinos": 4376,
+      "denominador": 36461,
+      "participacion": 12,
+      "autos": 4018,
+      "comercialesLivianos": 358
+    }
+  ],
+  "ultimo": {
+    "mes": "2026-11",
+    "chinos": 4376,
+    "denominador": 36461,
+    "participacion": 12,
+    "autos": 4018,
+    "comercialesLivianos": 358,
+    "marcas": [
+      {
+        "clave": "BYD",
+        "nombre": "BYD",
+        "marca": "BYD",
+        "unidades": 1247,
+        "participacion": 28.5,
+        "href": "/marcas/byd"
+      },
+      {
+        "clave": "CHERY",
+        "nombre": "Chery",
+        "marca": "CHERY",
+        "unidades": 618,
+        "participacion": 14.1,
+        "href": "/marcas/chery"
+      },
+      {
+        "clave": "BAIC",
+        "nombre": "BAIC",
+        "marca": "BAIC",
+        "unidades": 449,
+        "participacion": 10.3,
+        "href": "/marcas/baic"
+      },
+      {
+        "clave": "HAVAL",
+        "nombre": "Haval",
+        "marca": "HAVAL",
+        "unidades": 349,
+        "participacion": 8,
+        "href": "/marcas/haval"
+      },
+      {
+        "clave": "MG",
+        "nombre": "MG",
+        "marca": "MG",
+        "unidades": 265,
+        "participacion": 6.1,
+        "href": "/marcas/mg"
+      },
+      {
+        "clave": "LYNK&CO",
+        "nombre": "Lynk & Co",
+        "marca": "LYNK&CO",
+        "unidades": 245,
+        "participacion": 5.6,
+        "href": "/marcas/lynk-co"
+      },
+      {
+        "clave": "JETOUR",
+        "nombre": "Jetour",
+        "marca": "JETOUR",
+        "unidades": 179,
+        "participacion": 4.1,
+        "href": "/marcas/jetour"
+      },
+      {
+        "clave": "LEAPMOTOR",
+        "nombre": "Leapmotor",
+        "marca": "LEAPMOTOR",
+        "unidades": 167,
+        "participacion": 3.8,
+        "href": "/marcas/leapmotor"
+      },
+      {
+        "clave": "FOTON",
+        "nombre": "Foton",
+        "marca": "FOTON",
+        "unidades": 115,
+        "participacion": 2.6,
+        "href": "/marcas/foton"
+      },
+      {
+        "clave": "DFSK",
+        "nombre": "DFSK",
+        "marca": "DFSK",
+        "unidades": 109,
+        "participacion": 2.5,
+        "href": "/marcas/dfsk"
+      },
+      {
+        "clave": "JAC",
+        "nombre": "JAC",
+        "marca": "JAC",
+        "unidades": 88,
+        "participacion": 2,
+        "href": "/marcas/jac"
+      },
+      {
+        "clave": "GREAT WALL",
+        "nombre": "Great Wall",
+        "marca": "GREAT WALL",
+        "unidades": 79,
+        "participacion": 1.8,
+        "href": "/marcas/great-wall"
+      },
+      {
+        "clave": "CHANGAN",
+        "nombre": "Changan",
+        "marca": "CHANGAN",
+        "unidades": 68,
+        "participacion": 1.6,
+        "href": "/marcas/changan"
+      },
+      {
+        "clave": "GAC",
+        "nombre": "GAC",
+        "marca": "GAC",
+        "unidades": 59,
+        "participacion": 1.3
+      },
+      {
+        "clave": "JMEV",
+        "nombre": "JMEV",
+        "marca": "JMEV",
+        "unidades": 44,
+        "participacion": 1
+      },
+      {
+        "clave": "SHINERAY",
+        "nombre": "Shineray",
+        "marca": "SHINERAY",
+        "unidades": 37,
+        "participacion": 0.8
+      },
+      {
+        "clave": "KAIYI",
+        "nombre": "Kaiyi",
+        "marca": "KAIYI",
+        "unidades": 34,
+        "participacion": 0.8,
+        "href": "/marcas/kaiyi"
+      },
+      {
+        "clave": "ARCFOX",
+        "nombre": "Arcfox",
+        "marca": "ARCFOX",
+        "unidades": 33,
+        "participacion": 0.8
+      },
+      {
+        "clave": "DONGFENG",
+        "nombre": "Dongfeng",
+        "marca": "DONGFENG",
+        "unidades": 32,
+        "participacion": 0.7,
+        "href": "/marcas/dongfeng"
+      },
+      {
+        "clave": "DEEPAL",
+        "nombre": "Deepal",
+        "marca": "DEEPAL",
+        "unidades": 27,
+        "participacion": 0.6
+      },
+      {
+        "clave": "MAXUS",
+        "nombre": "Maxus",
+        "marca": "MAXUS",
+        "unidades": 27,
+        "participacion": 0.6
+      },
+      {
+        "clave": "DFAC DONGFENG",
+        "nombre": "DFAC Dongfeng",
+        "marca": "DFAC DONGFENG",
+        "unidades": 23,
+        "participacion": 0.5,
+        "href": "/marcas/dongfeng"
+      },
+      {
+        "clave": "SOUEAST",
+        "nombre": "Soueast",
+        "marca": "SOUEAST",
+        "unidades": 22,
+        "participacion": 0.5,
+        "href": "/marcas/soueast"
+      },
+      {
+        "clave": "FORTHING",
+        "nombre": "Forthing",
+        "marca": "FORTHING",
+        "unidades": 19,
+        "participacion": 0.4
+      },
+      {
+        "clave": "KYC",
+        "nombre": "KYC",
+        "marca": "KYC",
+        "unidades": 18,
+        "participacion": 0.4,
+        "href": "/marcas/kyc"
+      },
+      {
+        "clave": "GEELY",
+        "nombre": "Geely",
+        "marca": "GEELY",
+        "unidades": 7,
+        "participacion": 0.2,
+        "href": "/marcas/geely"
+      },
+      {
+        "clave": "JMC",
+        "nombre": "JMC",
+        "marca": "JMC",
+        "unidades": 6,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KARRY",
+        "nombre": "Karry",
+        "marca": "KARRY",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "RELY",
+        "nombre": "Rely",
+        "marca": "RELY",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "SKYWELL",
+        "nombre": "Skywell",
+        "marca": "SKYWELL",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "BAW",
+        "nombre": "BAW",
+        "marca": "BAW",
+        "unidades": 1,
+        "participacion": 0
+      }
+    ],
+    "modelos": [
+      {
+        "clave": "CHERY|TIGGO 7 PRO",
+        "nombre": "Chery Tiggo 7 Pro",
+        "marca": "CHERY",
+        "unidades": 452,
+        "participacion": 10.3,
+        "href": "/marcas/chery/tiggo-7-pro"
+      },
+      {
+        "clave": "BYD|DOLPHIN MINI",
+        "nombre": "BYD Dolphin Mini",
+        "marca": "BYD",
+        "unidades": 338,
+        "participacion": 7.7,
+        "href": "/marcas/byd/dolphin-mini"
+      },
+      {
+        "clave": "BYD|ATTO 2",
+        "nombre": "BYD Atto 2",
+        "marca": "BYD",
+        "unidades": 328,
+        "participacion": 7.5,
+        "href": "/marcas/byd/atto-2-dm-i"
+      },
+      {
+        "clave": "BYD|SONG PRO",
+        "nombre": "BYD Song Pro",
+        "marca": "BYD",
+        "unidades": 232,
+        "participacion": 5.3,
+        "href": "/marcas/byd/song-pro-dm-i"
+      },
+      {
+        "clave": "BAIC|BJ30",
+        "nombre": "BAIC BJ30",
+        "marca": "BAIC",
+        "unidades": 226,
+        "participacion": 5.2,
+        "href": "/marcas/baic/bj30"
+      },
+      {
+        "clave": "LYNK&CO|06",
+        "nombre": "Lynk & Co 06",
+        "marca": "LYNK&CO",
+        "unidades": 195,
+        "participacion": 4.5,
+        "href": "/marcas/lynk-co/06"
+      },
+      {
+        "clave": "BAIC|X55",
+        "nombre": "BAIC X55",
+        "marca": "BAIC",
+        "unidades": 184,
+        "participacion": 4.2
+      },
+      {
+        "clave": "HAVAL|H7",
+        "nombre": "Haval H7",
+        "marca": "HAVAL",
+        "unidades": 162,
+        "participacion": 3.7,
+        "href": "/marcas/haval/h7"
+      },
+      {
+        "clave": "BYD|YUAN PRO",
+        "nombre": "BYD Yuan Pro",
+        "marca": "BYD",
+        "unidades": 126,
+        "participacion": 2.9,
+        "href": "/marcas/byd/yuan-pro"
+      },
+      {
+        "clave": "MG|ZS",
+        "nombre": "MG ZS",
+        "marca": "MG",
+        "unidades": 113,
+        "participacion": 2.6,
+        "href": "/marcas/mg/mg-zs-hybrid"
+      },
+      {
+        "clave": "CHERY|TIGGO 4 HYBRID",
+        "nombre": "Chery Tiggo 4 Hybrid",
+        "marca": "CHERY",
+        "unidades": 112,
+        "participacion": 2.6,
+        "href": "/marcas/chery/tiggo-4-hybrid"
+      },
+      {
+        "clave": "LEAPMOTOR|B10",
+        "nombre": "Leapmotor B10",
+        "marca": "LEAPMOTOR",
+        "unidades": 108,
+        "participacion": 2.5,
+        "href": "/marcas/leapmotor/b10"
+      },
+      {
+        "clave": "MG|MG3",
+        "nombre": "MG 3",
+        "marca": "MG",
+        "unidades": 104,
+        "participacion": 2.4,
+        "href": "/marcas/mg/new-mg-3"
+      },
+      {
+        "clave": "HAVAL|H6",
+        "nombre": "Haval H6",
+        "marca": "HAVAL",
+        "unidades": 100,
+        "participacion": 2.3,
+        "href": "/marcas/haval/h6-hev"
+      },
+      {
+        "clave": "JETOUR|T1",
+        "nombre": "Jetour T1",
+        "marca": "JETOUR",
+        "unidades": 93,
+        "participacion": 2.1,
+        "href": "/marcas/jetour/t1-hibrido"
+      },
+      {
+        "clave": "BYD|TI 7",
+        "nombre": "BYD Ti 7",
+        "marca": "BYD",
+        "unidades": 91,
+        "participacion": 2.1,
+        "href": "/marcas/byd/ti7"
+      },
+      {
+        "clave": "HAVAL|JOLION",
+        "nombre": "Haval Jolion",
+        "marca": "HAVAL",
+        "unidades": 87,
+        "participacion": 2,
+        "href": "/marcas/haval/jolion-hev"
+      },
+      {
+        "clave": "BYD|SEAL U",
+        "nombre": "BYD Seal U",
+        "marca": "BYD",
+        "unidades": 80,
+        "participacion": 1.8,
+        "href": "/marcas/byd/seal-u-dm-i"
+      },
+      {
+        "clave": "GREAT WALL|ORA 5",
+        "nombre": "Ora 5",
+        "marca": "GREAT WALL",
+        "unidades": 66,
+        "participacion": 1.5,
+        "href": "/marcas/ora"
+      },
+      {
+        "clave": "CHANGAN|CS55 PLUS",
+        "nombre": "Changan CS55 Plus",
+        "marca": "CHANGAN",
+        "unidades": 59,
+        "participacion": 1.3,
+        "href": "/marcas/changan/cs55-plus"
+      },
+      {
+        "clave": "LEAPMOTOR|C10",
+        "nombre": "Leapmotor C10",
+        "marca": "LEAPMOTOR",
+        "unidades": 59,
+        "participacion": 1.3,
+        "href": "/marcas/leapmotor/c10"
+      },
+      {
+        "clave": "MG|HS",
+        "nombre": "MG HS",
+        "marca": "MG",
+        "unidades": 48,
+        "participacion": 1.1
+      },
+      {
+        "clave": "JMEV|EVEASY 3",
+        "nombre": "JMEV Eveasy 3",
+        "marca": "JMEV",
+        "unidades": 44,
+        "participacion": 1
+      },
+      {
+        "clave": "DFSK|C31",
+        "nombre": "DFSK C31",
+        "marca": "DFSK",
+        "unidades": 42,
+        "participacion": 1
+      },
+      {
+        "clave": "JETOUR|X50",
+        "nombre": "Jetour X50",
+        "marca": "JETOUR",
+        "unidades": 42,
+        "participacion": 1,
+        "href": "/marcas/jetour/x50"
+      },
+      {
+        "clave": "LYNK&CO|01",
+        "nombre": "Lynk & Co 01",
+        "marca": "LYNK&CO",
+        "unidades": 40,
+        "participacion": 0.9
+      },
+      {
+        "clave": "BYD|SHARK",
+        "nombre": "BYD Shark",
+        "marca": "BYD",
+        "unidades": 39,
+        "participacion": 0.9,
+        "href": "/marcas/byd/shark"
+      },
+      {
+        "clave": "FOTON|TM1",
+        "nombre": "Foton TM1",
+        "marca": "FOTON",
+        "unidades": 38,
+        "participacion": 0.9
+      },
+      {
+        "clave": "FOTON|TM2",
+        "nombre": "Foton TM2",
+        "marca": "FOTON",
+        "unidades": 31,
+        "participacion": 0.7
+      },
+      {
+        "clave": "DEEPAL|S05",
+        "nombre": "Deepal S05",
+        "marca": "DEEPAL",
+        "unidades": 27,
+        "participacion": 0.6
+      },
+      {
+        "clave": "GAC|EMKOO HEV",
+        "nombre": "GAC Emkoo Hev",
+        "marca": "GAC",
+        "unidades": 27,
+        "participacion": 0.6
+      },
+      {
+        "clave": "FOTON|TUNLAND G7",
+        "nombre": "Foton Tunland G7",
+        "marca": "FOTON",
+        "unidades": 26,
+        "participacion": 0.6
+      },
+      {
+        "clave": "JAC|S2",
+        "nombre": "JAC S2",
+        "marca": "JAC",
+        "unidades": 26,
+        "participacion": 0.6,
+        "href": "/marcas/jac/s2"
+      },
+      {
+        "clave": "KAIYI|X7",
+        "nombre": "Kaiyi X7",
+        "marca": "KAIYI",
+        "unidades": 24,
+        "participacion": 0.5
+      },
+      {
+        "clave": "CHERY|ARRIZO 8",
+        "nombre": "Chery Arrizo 8",
+        "marca": "CHERY",
+        "unidades": 23,
+        "participacion": 0.5
+      },
+      {
+        "clave": "DFSK|E5 PLUS PHEV",
+        "nombre": "DFSK E5 Plus Phev",
+        "marca": "DFSK",
+        "unidades": 23,
+        "participacion": 0.5
+      },
+      {
+        "clave": "SOUEAST|S06",
+        "nombre": "Soueast S06",
+        "marca": "SOUEAST",
+        "unidades": 22,
+        "participacion": 0.5
+      },
+      {
+        "clave": "DONGFENG|MAGE",
+        "nombre": "Dongfeng Mage",
+        "marca": "DONGFENG",
+        "unidades": 21,
+        "participacion": 0.5
+      },
+      {
+        "clave": "JAC|JS6 PHEV",
+        "nombre": "JAC JS6 PHEV",
+        "marca": "JAC",
+        "unidades": 20,
+        "participacion": 0.5,
+        "href": "/marcas/jac/js6-phev"
+      },
+      {
+        "clave": "JAC|JS8 PRO",
+        "nombre": "JAC Js8 Pro",
+        "marca": "JAC",
+        "unidades": 17,
+        "participacion": 0.4
+      },
+      {
+        "clave": "FOTON|TUNLAND V9",
+        "nombre": "Foton Tunland V9",
+        "marca": "FOTON",
+        "unidades": 16,
+        "participacion": 0.4
+      },
+      {
+        "clave": "JETOUR|DASHING",
+        "nombre": "Jetour Dashing",
+        "marca": "JETOUR",
+        "unidades": 16,
+        "participacion": 0.4,
+        "href": "/marcas/jetour/dashing"
+      },
+      {
+        "clave": "DFSK|C35",
+        "nombre": "DFSK C35",
+        "marca": "DFSK",
+        "unidades": 15,
+        "participacion": 0.3
+      },
+      {
+        "clave": "GAC|AION UT",
+        "nombre": "GAC Aion Ut",
+        "marca": "GAC",
+        "unidades": 14,
+        "participacion": 0.3
+      },
+      {
+        "clave": "JETOUR|X70 FL",
+        "nombre": "Jetour X70 FL",
+        "marca": "JETOUR",
+        "unidades": 14,
+        "participacion": 0.3
+      },
+      {
+        "clave": "BYD|SEAL 5",
+        "nombre": "BYD Seal 5",
+        "marca": "BYD",
+        "unidades": 13,
+        "participacion": 0.3
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN W 412",
+        "nombre": "Dongfeng Captain W 412",
+        "marca": "DFAC DONGFENG",
+        "unidades": 13,
+        "participacion": 0.3
+      },
+      {
+        "clave": "ARCFOX|T1",
+        "nombre": "Arcfox T1",
+        "marca": "ARCFOX",
+        "unidades": 12,
+        "participacion": 0.3
+      },
+      {
+        "clave": "JAC|JS2 1.5 CVT",
+        "nombre": "JAC Js2 1.5 Cvt",
+        "marca": "JAC",
+        "unidades": 12,
+        "participacion": 0.3
+      },
+      {
+        "clave": "MAXUS|T60 D2.0T 4WD 6MT",
+        "nombre": "Maxus T60 D2.0t 4wd 6mt",
+        "marca": "MAXUS",
+        "unidades": 12,
+        "participacion": 0.3
+      },
+      {
+        "clave": "ARCFOX|KAOLA",
+        "nombre": "Arcfox Kaola",
+        "marca": "ARCFOX",
+        "unidades": 11,
+        "participacion": 0.3
+      },
+      {
+        "clave": "BAIC|EU5",
+        "nombre": "BAIC EU5",
+        "marca": "BAIC",
+        "unidades": 11,
+        "participacion": 0.3
+      },
+      {
+        "clave": "CHERY|TIGGO 8 PRO",
+        "nombre": "Chery Tiggo 8 Pro",
+        "marca": "CHERY",
+        "unidades": 11,
+        "participacion": 0.3,
+        "href": "/marcas/chery/tiggo-8-pro"
+      },
+      {
+        "clave": "KYC|MAMUT",
+        "nombre": "KYC Mamut",
+        "marca": "KYC",
+        "unidades": 11,
+        "participacion": 0.3
+      },
+      {
+        "clave": "SHINERAY|T30",
+        "nombre": "Shineray T30",
+        "marca": "SHINERAY",
+        "unidades": 11,
+        "participacion": 0.3
+      },
+      {
+        "clave": "CHERY|HIMLA",
+        "nombre": "Chery Himla",
+        "marca": "CHERY",
+        "unidades": 10,
+        "participacion": 0.2
+      },
+      {
+        "clave": "LYNK&CO|08",
+        "nombre": "Lynk & Co 08",
+        "marca": "LYNK&CO",
+        "unidades": 10,
+        "participacion": 0.2
+      },
+      {
+        "clave": "SHINERAY|M7",
+        "nombre": "Shineray M7",
+        "marca": "SHINERAY",
+        "unidades": 10,
+        "participacion": 0.2
+      },
+      {
+        "clave": "BAIC|U5 PLUS",
+        "nombre": "BAIC U5 Plus",
+        "marca": "BAIC",
+        "unidades": 9,
+        "participacion": 0.2
+      },
+      {
+        "clave": "CHANGAN|EADO PLUS",
+        "nombre": "Changan Eado Plus",
+        "marca": "CHANGAN",
+        "unidades": 9,
+        "participacion": 0.2
+      },
+      {
+        "clave": "BAIC|X35",
+        "nombre": "BAIC X35",
+        "marca": "BAIC",
+        "unidades": 8,
+        "participacion": 0.2
+      },
+      {
+        "clave": "DFSK|C32",
+        "nombre": "DFSK C32",
+        "marca": "DFSK",
+        "unidades": 8,
+        "participacion": 0.2
+      },
+      {
+        "clave": "GREAT WALL|ORA 03",
+        "nombre": "Ora 03",
+        "marca": "GREAT WALL",
+        "unidades": 8,
+        "participacion": 0.2
+      },
+      {
+        "clave": "CHERY|TIGGO 2 PRO",
+        "nombre": "Chery Tiggo 2 Pro",
+        "marca": "CHERY",
+        "unidades": 7,
+        "participacion": 0.2
+      },
+      {
+        "clave": "DONGFENG|HUGE",
+        "nombre": "Dongfeng Huge",
+        "marca": "DONGFENG",
+        "unidades": 7,
+        "participacion": 0.2
+      },
+      {
+        "clave": "JETOUR|T2",
+        "nombre": "Jetour T2",
+        "marca": "JETOUR",
+        "unidades": 7,
+        "participacion": 0.2
+      },
+      {
+        "clave": "JETOUR|X70 PLUS",
+        "nombre": "Jetour X70 Plus",
+        "marca": "JETOUR",
+        "unidades": 7,
+        "participacion": 0.2
+      },
+      {
+        "clave": "SHINERAY|T50",
+        "nombre": "Shineray T50",
+        "marca": "SHINERAY",
+        "unidades": 7,
+        "participacion": 0.2
+      },
+      {
+        "clave": "ARCFOX|S5",
+        "nombre": "Arcfox S5",
+        "marca": "ARCFOX",
+        "unidades": 6,
+        "participacion": 0.1
+      },
+      {
+        "clave": "BAIC|BJ40",
+        "nombre": "BAIC BJ40",
+        "marca": "BAIC",
+        "unidades": 6,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFSK|GLORY 500",
+        "nombre": "DFSK Glory 500",
+        "marca": "DFSK",
+        "unidades": 6,
+        "participacion": 0.1,
+        "href": "/marcas/dfsk/glory-500"
+      },
+      {
+        "clave": "FORTHING|FRIDAY REEV",
+        "nombre": "Forthing Friday Reev",
+        "marca": "FORTHING",
+        "unidades": 6,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KAIYI|X3",
+        "nombre": "Kaiyi X3",
+        "marca": "KAIYI",
+        "unidades": 6,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KYC|MAMUT BOX REFRIGERADO",
+        "nombre": "KYC Mamut Box Refrigerado",
+        "marca": "KYC",
+        "unidades": 6,
+        "participacion": 0.1
+      },
+      {
+        "clave": "BAIC|BJ60",
+        "nombre": "BAIC BJ60",
+        "marca": "BAIC",
+        "unidades": 5,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFSK|GLORY 580",
+        "nombre": "DFSK Glory 580",
+        "marca": "DFSK",
+        "unidades": 5,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN W 310",
+        "nombre": "Dongfeng Captain W 310",
+        "marca": "DFAC DONGFENG",
+        "unidades": 5,
+        "participacion": 0.1
+      },
+      {
+        "clave": "ARCFOX|T5",
+        "nombre": "Arcfox T5",
+        "marca": "ARCFOX",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN V 414 CARGO",
+        "nombre": "DFAC Dongfeng Captain V 414 Cargo",
+        "marca": "DFAC DONGFENG",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DONGFENG|BOX",
+        "nombre": "Dongfeng Box",
+        "marca": "DONGFENG",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "FORTHING|T5HEV",
+        "nombre": "Forthing T5hev",
+        "marca": "FORTHING",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GAC|AION V",
+        "nombre": "GAC Aion V",
+        "marca": "GAC",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GEELY|ICON",
+        "nombre": "Geely Icon",
+        "marca": "GEELY",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JAC|T9 2.0 4X4 DC 8AT",
+        "nombre": "JAC T9 2.0 4x4 Dc 8at",
+        "marca": "JAC",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JMC|GRAND AVENUE 4X2",
+        "nombre": "JMC Grand Avenue 4x2",
+        "marca": "JMC",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KAIYI|X3 PRO",
+        "nombre": "Kaiyi X3 Pro",
+        "marca": "KAIYI",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "MAXUS|T60 D2.0T 2WD 6MT",
+        "nombre": "Maxus T60 D2.0t 2wd 6mt",
+        "marca": "MAXUS",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "SHINERAY|T50 REFRIGERADA",
+        "nombre": "Shineray T50 Refrigerada",
+        "marca": "SHINERAY",
+        "unidades": 4,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFSK|EC35",
+        "nombre": "DFSK Ec35",
+        "marca": "DFSK",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFSK|K01H BOX",
+        "nombre": "DFSK K01h Box",
+        "marca": "DFSK",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "FORTHING|T5-MT",
+        "nombre": "Forthing T5-mt",
+        "marca": "FORTHING",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "FORTHING|U-TOUR HEV",
+        "nombre": "Forthing U-tour Hev",
+        "marca": "FORTHING",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "FOTON|WONDER",
+        "nombre": "Foton Wonder",
+        "marca": "FOTON",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GAC|GS3 EMZOOM GL R-STYLE",
+        "nombre": "GAC Gs3 Emzoom Gl R-style",
+        "marca": "GAC",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GAC|GS4",
+        "nombre": "GAC Gs4",
+        "marca": "GAC",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GEELY|EX5",
+        "nombre": "Geely EX5",
+        "marca": "GEELY",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KARRY|KQ51",
+        "nombre": "Karry Kq51",
+        "marca": "KARRY",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "MAXUS|D90 FLAGSHIP",
+        "nombre": "Maxus D90 Flagship",
+        "marca": "MAXUS",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "MAXUS|T60 MAX LUXURY",
+        "nombre": "Maxus T60 Max Luxury",
+        "marca": "MAXUS",
+        "unidades": 3,
+        "participacion": 0.1
+      },
+      {
+        "clave": "CHERY|TIGGO 4 PRO",
+        "nombre": "Chery Tiggo 4 Pro",
+        "marca": "CHERY",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "DFSK|K01H BOX REFRIGERADO",
+        "nombre": "DFSK K01h Box Refrigerado",
+        "marca": "DFSK",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|AION ES",
+        "nombre": "GAC Aion Es",
+        "marca": "GAC",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|EMPOW GE",
+        "nombre": "GAC Empow Ge",
+        "marca": "GAC",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "GREAT WALL|POER ELITE",
+        "nombre": "Great Wall Poer Elite",
+        "marca": "GREAT WALL",
+        "unidades": 2,
+        "participacion": 0,
+        "href": "/marcas/great-wall/poer-elite"
+      },
+      {
+        "clave": "JAC|EV30X LUXURY",
+        "nombre": "JAC Ev30x Luxury",
+        "marca": "JAC",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|JS4 FLAGSHIP 1.5 CVT",
+        "nombre": "JAC Js4 Flagship 1.5 Cvt",
+        "marca": "JAC",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|X200 2.0 GASOLINE CD",
+        "nombre": "JAC X200 2.0 Gasoline Cd",
+        "marca": "JAC",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|X200 2.0 GASOLINE CS EXTENDED",
+        "nombre": "JAC X200 2.0 Gasoline Cs Extended",
+        "marca": "JAC",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T60",
+        "nombre": "Maxus T60",
+        "marca": "MAXUS",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T60 MAX",
+        "nombre": "Maxus T60 Max",
+        "marca": "MAXUS",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "RELY|R8 COMFORT",
+        "nombre": "Rely R8 Comfort",
+        "marca": "RELY",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|T32",
+        "nombre": "Shineray T32",
+        "marca": "SHINERAY",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|T52",
+        "nombre": "Shineray T52",
+        "marca": "SHINERAY",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "GREAT WALL|TANK 300",
+        "nombre": "Tank 300",
+        "marca": "GREAT WALL",
+        "unidades": 2,
+        "participacion": 0,
+        "href": "/marcas/tank"
+      },
+      {
+        "clave": "BAW|PONY",
+        "nombre": "BAW Pony",
+        "marca": "BAW",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 4",
+        "nombre": "Chery Tiggo 4",
+        "marca": "CHERY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN V 312L CARGO",
+        "nombre": "DFAC Dongfeng Captain V 312l Cargo",
+        "marca": "DFAC DONGFENG",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "DFSK|E5",
+        "nombre": "DFSK E5",
+        "marca": "DFSK",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "DFSK|GLORY 600",
+        "nombre": "DFSK Glory 600",
+        "marca": "DFSK",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|S7 REEV",
+        "nombre": "Forthing S7 Reev",
+        "marca": "FORTHING",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|T5-EVO",
+        "nombre": "Forthing T5-evo",
+        "marca": "FORTHING",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|U TOUR V9 PHEV",
+        "nombre": "Forthing U Tour V9 Phev",
+        "marca": "FORTHING",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FOTON|TUNLAND V7",
+        "nombre": "Foton Tunland V7",
+        "marca": "FOTON",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS3 1.3 A/T",
+        "nombre": "GAC Gs3 1.3 A/t",
+        "marca": "GAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS8",
+        "nombre": "GAC Gs8",
+        "marca": "GAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS8 AWD GT",
+        "nombre": "GAC Gs8 Awd Gt",
+        "marca": "GAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|S7",
+        "nombre": "GAC S7",
+        "marca": "GAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GREAT WALL|POER",
+        "nombre": "Great Wall Poer",
+        "marca": "GREAT WALL",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|JACX200",
+        "nombre": "JAC Jacx200",
+        "marca": "JAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "JMC|GRAND AVENUE",
+        "nombre": "JMC Grand Avenue",
+        "marca": "JMC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "JMC|GRAND AVENUE 4X4",
+        "nombre": "JMC Grand Avenue 4x4",
+        "marca": "JMC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "KARRY|KQ52",
+        "nombre": "Karry Kq52",
+        "marca": "KARRY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "KYC|V7",
+        "nombre": "KYC V7",
+        "marca": "KYC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T60 2.0TD 4WD 6MT",
+        "nombre": "Maxus T60 2.0td 4wd 6mt",
+        "marca": "MAXUS",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "RELY|R8 LIMITED",
+        "nombre": "Rely R8 Limited",
+        "marca": "RELY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|X30L EV",
+        "nombre": "Shineray X30l Ev",
+        "marca": "SHINERAY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "SKYWELL|BE11",
+        "nombre": "Skywell Be11",
+        "marca": "SKYWELL",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "SKYWELL|ET5 LV3",
+        "nombre": "Skywell Et5 Lv3",
+        "marca": "SKYWELL",
+        "unidades": 1,
+        "participacion": 0
+      }
+    ],
+    "provincias": [
+      {
+        "nombre": "Ciudad Autónoma de Buenos Aires",
+        "unidades": 1617,
+        "participacion": 37
+      },
+      {
+        "nombre": "Buenos Aires",
+        "unidades": 1047,
+        "participacion": 23.9
+      },
+      {
+        "nombre": "Santa Fe",
+        "unidades": 433,
+        "participacion": 9.9
+      },
+      {
+        "nombre": "Córdoba",
+        "unidades": 415,
+        "participacion": 9.5
+      },
+      {
+        "nombre": "Mendoza",
+        "unidades": 178,
+        "participacion": 4.1
+      },
+      {
+        "nombre": "Tucumán",
+        "unidades": 77,
+        "participacion": 1.8
+      },
+      {
+        "nombre": "Neuquén",
+        "unidades": 62,
+        "participacion": 1.4
+      },
+      {
+        "nombre": "Salta",
+        "unidades": 62,
+        "participacion": 1.4
+      },
+      {
+        "nombre": "San Juan",
+        "unidades": 61,
+        "participacion": 1.4
+      },
+      {
+        "nombre": "Entre Ríos",
+        "unidades": 60,
+        "participacion": 1.4
+      },
+      {
+        "nombre": "Tierra del Fuego",
+        "unidades": 52,
+        "participacion": 1.2
+      },
+      {
+        "nombre": "Corrientes",
+        "unidades": 37,
+        "participacion": 0.8
+      },
+      {
+        "nombre": "Santiago del Estero",
+        "unidades": 35,
+        "participacion": 0.8
+      },
+      {
+        "nombre": "Jujuy",
+        "unidades": 32,
+        "participacion": 0.7
+      },
+      {
+        "nombre": "San Luis",
+        "unidades": 31,
+        "participacion": 0.7
+      },
+      {
+        "nombre": "Río Negro",
+        "unidades": 27,
+        "participacion": 0.6
+      },
+      {
+        "nombre": "Santa Cruz",
+        "unidades": 25,
+        "participacion": 0.6
+      },
+      {
+        "nombre": "Chaco",
+        "unidades": 24,
+        "participacion": 0.5
+      },
+      {
+        "nombre": "Chubut",
+        "unidades": 22,
+        "participacion": 0.5
+      },
+      {
+        "nombre": "Misiones",
+        "unidades": 20,
+        "participacion": 0.5
+      },
+      {
+        "nombre": "La Pampa",
+        "unidades": 17,
+        "participacion": 0.4
+      },
+      {
+        "nombre": "La Rioja",
+        "unidades": 17,
+        "participacion": 0.4
+      },
+      {
+        "nombre": "Catamarca",
+        "unidades": 16,
+        "participacion": 0.4
+      },
+      {
+        "nombre": "Formosa",
+        "unidades": 9,
+        "participacion": 0.2
+      }
+    ]
+  },
+  "acumulado": {
+    "desde": "2026-01",
+    "hasta": "2026-11",
+    "chinos": 49974,
+    "denominador": 486553,
+    "participacion": 10.3,
+    "marcas": [
+      {
+        "clave": "BYD",
+        "nombre": "BYD",
+        "marca": "BYD",
+        "unidades": 14886,
+        "participacion": 29.8,
+        "href": "/marcas/byd"
+      },
+      {
+        "clave": "BAIC",
+        "nombre": "BAIC",
+        "marca": "BAIC",
+        "unidades": 8993,
+        "participacion": 18,
+        "href": "/marcas/baic"
+      },
+      {
+        "clave": "CHERY",
+        "nombre": "Chery",
+        "marca": "CHERY",
+        "unidades": 6206,
+        "participacion": 12.4,
+        "href": "/marcas/chery"
+      },
+      {
+        "clave": "HAVAL",
+        "nombre": "Haval",
+        "marca": "HAVAL",
+        "unidades": 4487,
+        "participacion": 9,
+        "href": "/marcas/haval"
+      },
+      {
+        "clave": "MG",
+        "nombre": "MG",
+        "marca": "MG",
+        "unidades": 3351,
+        "participacion": 6.7,
+        "href": "/marcas/mg"
+      },
+      {
+        "clave": "JETOUR",
+        "nombre": "Jetour",
+        "marca": "JETOUR",
+        "unidades": 2018,
+        "participacion": 4,
+        "href": "/marcas/jetour"
+      },
+      {
+        "clave": "CHANGAN",
+        "nombre": "Changan",
+        "marca": "CHANGAN",
+        "unidades": 1679,
+        "participacion": 3.4,
+        "href": "/marcas/changan"
+      },
+      {
+        "clave": "FOTON",
+        "nombre": "Foton",
+        "marca": "FOTON",
+        "unidades": 1408,
+        "participacion": 2.8,
+        "href": "/marcas/foton"
+      },
+      {
+        "clave": "DFSK",
+        "nombre": "DFSK",
+        "marca": "DFSK",
+        "unidades": 1155,
+        "participacion": 2.3,
+        "href": "/marcas/dfsk"
+      },
+      {
+        "clave": "JAC",
+        "nombre": "JAC",
+        "marca": "JAC",
+        "unidades": 994,
+        "participacion": 2,
+        "href": "/marcas/jac"
+      },
+      {
+        "clave": "LEAPMOTOR",
+        "nombre": "Leapmotor",
+        "marca": "LEAPMOTOR",
+        "unidades": 728,
+        "participacion": 1.5,
+        "href": "/marcas/leapmotor"
+      },
+      {
+        "clave": "LYNK&CO",
+        "nombre": "Lynk & Co",
+        "marca": "LYNK&CO",
+        "unidades": 550,
+        "participacion": 1.1,
+        "href": "/marcas/lynk-co"
+      },
+      {
+        "clave": "GAC",
+        "nombre": "GAC",
+        "marca": "GAC",
+        "unidades": 411,
+        "participacion": 0.8
+      },
+      {
+        "clave": "JMEV",
+        "nombre": "JMEV",
+        "marca": "JMEV",
+        "unidades": 371,
+        "participacion": 0.7
+      },
+      {
+        "clave": "GREAT WALL",
+        "nombre": "Great Wall",
+        "marca": "GREAT WALL",
+        "unidades": 361,
+        "participacion": 0.7,
+        "href": "/marcas/great-wall"
+      },
+      {
+        "clave": "DFAC DONGFENG",
+        "nombre": "DFAC Dongfeng",
+        "marca": "DFAC DONGFENG",
+        "unidades": 357,
+        "participacion": 0.7,
+        "href": "/marcas/dongfeng"
+      },
+      {
+        "clave": "SHINERAY",
+        "nombre": "Shineray",
+        "marca": "SHINERAY",
+        "unidades": 345,
+        "participacion": 0.7
+      },
+      {
+        "clave": "ARCFOX",
+        "nombre": "Arcfox",
+        "marca": "ARCFOX",
+        "unidades": 326,
+        "participacion": 0.7
+      },
+      {
+        "clave": "KYC",
+        "nombre": "KYC",
+        "marca": "KYC",
+        "unidades": 245,
+        "participacion": 0.5,
+        "href": "/marcas/kyc"
+      },
+      {
+        "clave": "FORTHING",
+        "nombre": "Forthing",
+        "marca": "FORTHING",
+        "unidades": 225,
+        "participacion": 0.5
+      },
+      {
+        "clave": "DONGFENG",
+        "nombre": "Dongfeng",
+        "marca": "DONGFENG",
+        "unidades": 200,
+        "participacion": 0.4,
+        "href": "/marcas/dongfeng"
+      },
+      {
+        "clave": "KAIYI",
+        "nombre": "Kaiyi",
+        "marca": "KAIYI",
+        "unidades": 199,
+        "participacion": 0.4,
+        "href": "/marcas/kaiyi"
+      },
+      {
+        "clave": "JMC",
+        "nombre": "JMC",
+        "marca": "JMC",
+        "unidades": 153,
+        "participacion": 0.3
+      },
+      {
+        "clave": "MAXUS",
+        "nombre": "Maxus",
+        "marca": "MAXUS",
+        "unidades": 116,
+        "participacion": 0.2
+      },
+      {
+        "clave": "GEELY",
+        "nombre": "Geely",
+        "marca": "GEELY",
+        "unidades": 113,
+        "participacion": 0.2,
+        "href": "/marcas/geely"
+      },
+      {
+        "clave": "DEEPAL",
+        "nombre": "Deepal",
+        "marca": "DEEPAL",
+        "unidades": 29,
+        "participacion": 0.1
+      },
+      {
+        "clave": "SOUEAST",
+        "nombre": "Soueast",
+        "marca": "SOUEAST",
+        "unidades": 26,
+        "participacion": 0.1,
+        "href": "/marcas/soueast"
+      },
+      {
+        "clave": "RELY",
+        "nombre": "Rely",
+        "marca": "RELY",
+        "unidades": 20,
+        "participacion": 0
+      },
+      {
+        "clave": "KARRY",
+        "nombre": "Karry",
+        "marca": "KARRY",
+        "unidades": 9,
+        "participacion": 0
+      },
+      {
+        "clave": "SKYWELL",
+        "nombre": "Skywell",
+        "marca": "SKYWELL",
+        "unidades": 6,
+        "participacion": 0
+      },
+      {
+        "clave": "XIAOMI",
+        "nombre": "Xiaomi",
+        "marca": "XIAOMI",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "BAW",
+        "nombre": "BAW",
+        "marca": "BAW",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "EXEED",
+        "nombre": "Exeed",
+        "marca": "EXEED",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FARIZON",
+        "nombre": "Farizon",
+        "marca": "FARIZON",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MAEXTRO",
+        "nombre": "Maextro",
+        "marca": "MAEXTRO",
+        "unidades": 1,
+        "participacion": 0
+      }
+    ],
+    "modelos": [
+      {
+        "clave": "BAIC|BJ30",
+        "nombre": "BAIC BJ30",
+        "marca": "BAIC",
+        "unidades": 6158,
+        "participacion": 12.3,
+        "href": "/marcas/baic/bj30"
+      },
+      {
+        "clave": "BYD|ATTO 2",
+        "nombre": "BYD Atto 2",
+        "marca": "BYD",
+        "unidades": 4218,
+        "participacion": 8.4,
+        "href": "/marcas/byd/atto-2-dm-i"
+      },
+      {
+        "clave": "BYD|DOLPHIN MINI",
+        "nombre": "BYD Dolphin Mini",
+        "marca": "BYD",
+        "unidades": 4049,
+        "participacion": 8.1,
+        "href": "/marcas/byd/dolphin-mini"
+      },
+      {
+        "clave": "CHERY|TIGGO 7 PRO",
+        "nombre": "Chery Tiggo 7 Pro",
+        "marca": "CHERY",
+        "unidades": 3955,
+        "participacion": 7.9,
+        "href": "/marcas/chery/tiggo-7-pro"
+      },
+      {
+        "clave": "BYD|SONG PRO",
+        "nombre": "BYD Song Pro",
+        "marca": "BYD",
+        "unidades": 3784,
+        "participacion": 7.6,
+        "href": "/marcas/byd/song-pro-dm-i"
+      },
+      {
+        "clave": "HAVAL|H6",
+        "nombre": "Haval H6",
+        "marca": "HAVAL",
+        "unidades": 2308,
+        "participacion": 4.6,
+        "href": "/marcas/haval/h6-hev"
+      },
+      {
+        "clave": "HAVAL|JOLION",
+        "nombre": "Haval Jolion",
+        "marca": "HAVAL",
+        "unidades": 1884,
+        "participacion": 3.8,
+        "href": "/marcas/haval/jolion-hev"
+      },
+      {
+        "clave": "MG|ZS",
+        "nombre": "MG ZS",
+        "marca": "MG",
+        "unidades": 1837,
+        "participacion": 3.7,
+        "href": "/marcas/mg/mg-zs-hybrid"
+      },
+      {
+        "clave": "BAIC|X55",
+        "nombre": "BAIC X55",
+        "marca": "BAIC",
+        "unidades": 1627,
+        "participacion": 3.3
+      },
+      {
+        "clave": "CHANGAN|CS55 PLUS",
+        "nombre": "Changan CS55 Plus",
+        "marca": "CHANGAN",
+        "unidades": 1626,
+        "participacion": 3.3,
+        "href": "/marcas/changan/cs55-plus"
+      },
+      {
+        "clave": "MG|MG3",
+        "nombre": "MG 3",
+        "marca": "MG",
+        "unidades": 1459,
+        "participacion": 2.9,
+        "href": "/marcas/mg/new-mg-3"
+      },
+      {
+        "clave": "CHERY|TIGGO 4 HYBRID",
+        "nombre": "Chery Tiggo 4 Hybrid",
+        "marca": "CHERY",
+        "unidades": 1405,
+        "participacion": 2.8,
+        "href": "/marcas/chery/tiggo-4-hybrid"
+      },
+      {
+        "clave": "BYD|YUAN PRO",
+        "nombre": "BYD Yuan Pro",
+        "marca": "BYD",
+        "unidades": 1200,
+        "participacion": 2.4,
+        "href": "/marcas/byd/yuan-pro"
+      },
+      {
+        "clave": "JETOUR|T1",
+        "nombre": "Jetour T1",
+        "marca": "JETOUR",
+        "unidades": 950,
+        "participacion": 1.9,
+        "href": "/marcas/jetour/t1-hibrido"
+      },
+      {
+        "clave": "BYD|SEAL U",
+        "nombre": "BYD Seal U",
+        "marca": "BYD",
+        "unidades": 747,
+        "participacion": 1.5,
+        "href": "/marcas/byd/seal-u-dm-i"
+      },
+      {
+        "clave": "BYD|SHARK",
+        "nombre": "BYD Shark",
+        "marca": "BYD",
+        "unidades": 645,
+        "participacion": 1.3,
+        "href": "/marcas/byd/shark"
+      },
+      {
+        "clave": "JETOUR|X50",
+        "nombre": "Jetour X50",
+        "marca": "JETOUR",
+        "unidades": 573,
+        "participacion": 1.1,
+        "href": "/marcas/jetour/x50"
+      },
+      {
+        "clave": "LEAPMOTOR|B10",
+        "nombre": "Leapmotor B10",
+        "marca": "LEAPMOTOR",
+        "unidades": 476,
+        "participacion": 1,
+        "href": "/marcas/leapmotor/b10"
+      },
+      {
+        "clave": "FOTON|TM1",
+        "nombre": "Foton TM1",
+        "marca": "FOTON",
+        "unidades": 429,
+        "participacion": 0.9
+      },
+      {
+        "clave": "FOTON|TM2",
+        "nombre": "Foton TM2",
+        "marca": "FOTON",
+        "unidades": 388,
+        "participacion": 0.8
+      },
+      {
+        "clave": "JMEV|EVEASY 3",
+        "nombre": "JMEV Eveasy 3",
+        "marca": "JMEV",
+        "unidades": 371,
+        "participacion": 0.7
+      },
+      {
+        "clave": "CHERY|ARRIZO 8",
+        "nombre": "Chery Arrizo 8",
+        "marca": "CHERY",
+        "unidades": 329,
+        "participacion": 0.7
+      },
+      {
+        "clave": "DFSK|C31",
+        "nombre": "DFSK C31",
+        "marca": "DFSK",
+        "unidades": 323,
+        "participacion": 0.6
+      },
+      {
+        "clave": "BAIC|EU5",
+        "nombre": "BAIC EU5",
+        "marca": "BAIC",
+        "unidades": 317,
+        "participacion": 0.6
+      },
+      {
+        "clave": "BAIC|U5 PLUS",
+        "nombre": "BAIC U5 Plus",
+        "marca": "BAIC",
+        "unidades": 309,
+        "participacion": 0.6
+      },
+      {
+        "clave": "LYNK&CO|01",
+        "nombre": "Lynk & Co 01",
+        "marca": "LYNK&CO",
+        "unidades": 304,
+        "participacion": 0.6
+      },
+      {
+        "clave": "FOTON|TUNLAND G7",
+        "nombre": "Foton Tunland G7",
+        "marca": "FOTON",
+        "unidades": 298,
+        "participacion": 0.6
+      },
+      {
+        "clave": "HAVAL|H7",
+        "nombre": "Haval H7",
+        "marca": "HAVAL",
+        "unidades": 295,
+        "participacion": 0.6,
+        "href": "/marcas/haval/h7"
+      },
+      {
+        "clave": "JAC|JS6 PHEV",
+        "nombre": "JAC JS6 PHEV",
+        "marca": "JAC",
+        "unidades": 289,
+        "participacion": 0.6,
+        "href": "/marcas/jac/js6-phev"
+      },
+      {
+        "clave": "JETOUR|DASHING",
+        "nombre": "Jetour Dashing",
+        "marca": "JETOUR",
+        "unidades": 285,
+        "participacion": 0.6,
+        "href": "/marcas/jetour/dashing"
+      },
+      {
+        "clave": "GAC|EMKOO HEV",
+        "nombre": "GAC Emkoo Hev",
+        "marca": "GAC",
+        "unidades": 281,
+        "participacion": 0.6
+      },
+      {
+        "clave": "BAIC|BJ40",
+        "nombre": "BAIC BJ40",
+        "marca": "BAIC",
+        "unidades": 271,
+        "participacion": 0.5
+      },
+      {
+        "clave": "DFSK|C35",
+        "nombre": "DFSK C35",
+        "marca": "DFSK",
+        "unidades": 262,
+        "participacion": 0.5
+      },
+      {
+        "clave": "BAIC|X35",
+        "nombre": "BAIC X35",
+        "marca": "BAIC",
+        "unidades": 261,
+        "participacion": 0.5
+      },
+      {
+        "clave": "LEAPMOTOR|C10",
+        "nombre": "Leapmotor C10",
+        "marca": "LEAPMOTOR",
+        "unidades": 252,
+        "participacion": 0.5,
+        "href": "/marcas/leapmotor/c10"
+      },
+      {
+        "clave": "CHERY|TIGGO 2 PRO",
+        "nombre": "Chery Tiggo 2 Pro",
+        "marca": "CHERY",
+        "unidades": 235,
+        "participacion": 0.5
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN W 412",
+        "nombre": "Dongfeng Captain W 412",
+        "marca": "DFAC DONGFENG",
+        "unidades": 212,
+        "participacion": 0.4
+      },
+      {
+        "clave": "GREAT WALL|ORA 5",
+        "nombre": "Ora 5",
+        "marca": "GREAT WALL",
+        "unidades": 204,
+        "participacion": 0.4,
+        "href": "/marcas/ora"
+      },
+      {
+        "clave": "LYNK&CO|06",
+        "nombre": "Lynk & Co 06",
+        "marca": "LYNK&CO",
+        "unidades": 199,
+        "participacion": 0.4,
+        "href": "/marcas/lynk-co/06"
+      },
+      {
+        "clave": "FOTON|TUNLAND V9",
+        "nombre": "Foton Tunland V9",
+        "marca": "FOTON",
+        "unidades": 190,
+        "participacion": 0.4
+      },
+      {
+        "clave": "DFSK|E5 PLUS PHEV",
+        "nombre": "DFSK E5 Plus Phev",
+        "marca": "DFSK",
+        "unidades": 167,
+        "participacion": 0.3
+      },
+      {
+        "clave": "BYD|TI 7",
+        "nombre": "BYD Ti 7",
+        "marca": "BYD",
+        "unidades": 152,
+        "participacion": 0.3,
+        "href": "/marcas/byd/ti7"
+      },
+      {
+        "clave": "SHINERAY|T30",
+        "nombre": "Shineray T30",
+        "marca": "SHINERAY",
+        "unidades": 152,
+        "participacion": 0.3
+      },
+      {
+        "clave": "CHERY|TIGGO 4 PRO",
+        "nombre": "Chery Tiggo 4 Pro",
+        "marca": "CHERY",
+        "unidades": 142,
+        "participacion": 0.3
+      },
+      {
+        "clave": "JAC|JS2 1.5 CVT",
+        "nombre": "JAC Js2 1.5 Cvt",
+        "marca": "JAC",
+        "unidades": 139,
+        "participacion": 0.3
+      },
+      {
+        "clave": "ARCFOX|T1",
+        "nombre": "Arcfox T1",
+        "marca": "ARCFOX",
+        "unidades": 134,
+        "participacion": 0.3
+      },
+      {
+        "clave": "JAC|S2",
+        "nombre": "JAC S2",
+        "marca": "JAC",
+        "unidades": 133,
+        "participacion": 0.3,
+        "href": "/marcas/jac/s2"
+      },
+      {
+        "clave": "KAIYI|X7",
+        "nombre": "Kaiyi X7",
+        "marca": "KAIYI",
+        "unidades": 129,
+        "participacion": 0.3
+      },
+      {
+        "clave": "KYC|MAMUT",
+        "nombre": "KYC Mamut",
+        "marca": "KYC",
+        "unidades": 128,
+        "participacion": 0.3
+      },
+      {
+        "clave": "DONGFENG|MAGE",
+        "nombre": "Dongfeng Mage",
+        "marca": "DONGFENG",
+        "unidades": 125,
+        "participacion": 0.3
+      },
+      {
+        "clave": "JAC|JS8 PRO",
+        "nombre": "JAC Js8 Pro",
+        "marca": "JAC",
+        "unidades": 121,
+        "participacion": 0.2
+      },
+      {
+        "clave": "DFSK|C32",
+        "nombre": "DFSK C32",
+        "marca": "DFSK",
+        "unidades": 118,
+        "participacion": 0.2
+      },
+      {
+        "clave": "CHERY|TIGGO 8 PRO",
+        "nombre": "Chery Tiggo 8 Pro",
+        "marca": "CHERY",
+        "unidades": 115,
+        "participacion": 0.2,
+        "href": "/marcas/chery/tiggo-8-pro"
+      },
+      {
+        "clave": "JAC|JS4 FLAGSHIP 1.5 CVT",
+        "nombre": "JAC Js4 Flagship 1.5 Cvt",
+        "marca": "JAC",
+        "unidades": 104,
+        "participacion": 0.2
+      },
+      {
+        "clave": "SHINERAY|M7",
+        "nombre": "Shineray M7",
+        "marca": "SHINERAY",
+        "unidades": 104,
+        "participacion": 0.2
+      },
+      {
+        "clave": "GEELY|EX5",
+        "nombre": "Geely EX5",
+        "marca": "GEELY",
+        "unidades": 100,
+        "participacion": 0.2
+      },
+      {
+        "clave": "ARCFOX|S5",
+        "nombre": "Arcfox S5",
+        "marca": "ARCFOX",
+        "unidades": 91,
+        "participacion": 0.2
+      },
+      {
+        "clave": "BYD|SEAL 5",
+        "nombre": "BYD Seal 5",
+        "marca": "BYD",
+        "unidades": 91,
+        "participacion": 0.2
+      },
+      {
+        "clave": "KYC|MAMUT BOX REFRIGERADO",
+        "nombre": "KYC Mamut Box Refrigerado",
+        "marca": "KYC",
+        "unidades": 90,
+        "participacion": 0.2
+      },
+      {
+        "clave": "JMC|GRAND AVENUE 4X2",
+        "nombre": "JMC Grand Avenue 4x2",
+        "marca": "JMC",
+        "unidades": 80,
+        "participacion": 0.2
+      },
+      {
+        "clave": "JETOUR|X70 PLUS",
+        "nombre": "Jetour X70 Plus",
+        "marca": "JETOUR",
+        "unidades": 77,
+        "participacion": 0.2
+      },
+      {
+        "clave": "FORTHING|T5HEV",
+        "nombre": "Forthing T5hev",
+        "marca": "FORTHING",
+        "unidades": 76,
+        "participacion": 0.2
+      },
+      {
+        "clave": "FOTON|WONDER",
+        "nombre": "Foton Wonder",
+        "marca": "FOTON",
+        "unidades": 76,
+        "participacion": 0.2
+      },
+      {
+        "clave": "ARCFOX|T5",
+        "nombre": "Arcfox T5",
+        "marca": "ARCFOX",
+        "unidades": 75,
+        "participacion": 0.2
+      },
+      {
+        "clave": "DFSK|K01H",
+        "nombre": "DFSK K01h",
+        "marca": "DFSK",
+        "unidades": 67,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GREAT WALL|ORA 03",
+        "nombre": "Ora 03",
+        "marca": "GREAT WALL",
+        "unidades": 66,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JETOUR|X70 FL",
+        "nombre": "Jetour X70 FL",
+        "marca": "JETOUR",
+        "unidades": 64,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GREAT WALL|TANK 300",
+        "nombre": "Tank 300",
+        "marca": "GREAT WALL",
+        "unidades": 61,
+        "participacion": 0.1,
+        "href": "/marcas/tank"
+      },
+      {
+        "clave": "DFSK|GLORY 580",
+        "nombre": "DFSK Glory 580",
+        "marca": "DFSK",
+        "unidades": 60,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JAC|T9 2.0 4X4 DC 8AT",
+        "nombre": "JAC T9 2.0 4x4 Dc 8at",
+        "marca": "JAC",
+        "unidades": 60,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JMC|GRAND AVENUE",
+        "nombre": "JMC Grand Avenue",
+        "marca": "JMC",
+        "unidades": 58,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN W 310",
+        "nombre": "Dongfeng Captain W 310",
+        "marca": "DFAC DONGFENG",
+        "unidades": 56,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JETOUR|T2",
+        "nombre": "Jetour T2",
+        "marca": "JETOUR",
+        "unidades": 56,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JAC|JS4",
+        "nombre": "JAC Js4",
+        "marca": "JAC",
+        "unidades": 55,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFSK|E5",
+        "nombre": "DFSK E5",
+        "marca": "DFSK",
+        "unidades": 52,
+        "participacion": 0.1
+      },
+      {
+        "clave": "BAIC|BJ60",
+        "nombre": "BAIC BJ60",
+        "marca": "BAIC",
+        "unidades": 50,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN V 414 CARGO",
+        "nombre": "DFAC Dongfeng Captain V 414 Cargo",
+        "marca": "DFAC DONGFENG",
+        "unidades": 50,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFSK|GLORY 500",
+        "nombre": "DFSK Glory 500",
+        "marca": "DFSK",
+        "unidades": 49,
+        "participacion": 0.1,
+        "href": "/marcas/dfsk/glory-500"
+      },
+      {
+        "clave": "MG|HS",
+        "nombre": "MG HS",
+        "marca": "MG",
+        "unidades": 48,
+        "participacion": 0.1
+      },
+      {
+        "clave": "CHANGAN|EADO PLUS",
+        "nombre": "Changan Eado Plus",
+        "marca": "CHANGAN",
+        "unidades": 46,
+        "participacion": 0.1
+      },
+      {
+        "clave": "LYNK&CO|08",
+        "nombre": "Lynk & Co 08",
+        "marca": "LYNK&CO",
+        "unidades": 46,
+        "participacion": 0.1
+      },
+      {
+        "clave": "FORTHING|FRIDAY REEV",
+        "nombre": "Forthing Friday Reev",
+        "marca": "FORTHING",
+        "unidades": 45,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DONGFENG|HUGE",
+        "nombre": "Dongfeng Huge",
+        "marca": "DONGFENG",
+        "unidades": 41,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KAIYI|X3",
+        "nombre": "Kaiyi X3",
+        "marca": "KAIYI",
+        "unidades": 40,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GAC|AION UT",
+        "nombre": "GAC Aion Ut",
+        "marca": "GAC",
+        "unidades": 39,
+        "participacion": 0.1
+      },
+      {
+        "clave": "MAXUS|T60 MAX",
+        "nombre": "Maxus T60 Max",
+        "marca": "MAXUS",
+        "unidades": 37,
+        "participacion": 0.1
+      },
+      {
+        "clave": "GAC|EMPOW GE",
+        "nombre": "GAC Empow Ge",
+        "marca": "GAC",
+        "unidades": 35,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DONGFENG|BOX",
+        "nombre": "Dongfeng Box",
+        "marca": "DONGFENG",
+        "unidades": 34,
+        "participacion": 0.1
+      },
+      {
+        "clave": "FORTHING|T5-MT",
+        "nombre": "Forthing T5-mt",
+        "marca": "FORTHING",
+        "unidades": 33,
+        "participacion": 0.1
+      },
+      {
+        "clave": "MAXUS|T60 D2.0T 4WD 6MT",
+        "nombre": "Maxus T60 D2.0t 4wd 6mt",
+        "marca": "MAXUS",
+        "unidades": 33,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFSK|EC35",
+        "nombre": "DFSK Ec35",
+        "marca": "DFSK",
+        "unidades": 31,
+        "participacion": 0.1
+      },
+      {
+        "clave": "FORTHING|T5-EVO",
+        "nombre": "Forthing T5-evo",
+        "marca": "FORTHING",
+        "unidades": 30,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KAIYI|X3 PRO",
+        "nombre": "Kaiyi X3 Pro",
+        "marca": "KAIYI",
+        "unidades": 30,
+        "participacion": 0.1
+      },
+      {
+        "clave": "JAC|X200 2.0 GASOLINE CS EXTENDED",
+        "nombre": "JAC X200 2.0 Gasoline Cs Extended",
+        "marca": "JAC",
+        "unidades": 29,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DEEPAL|S05",
+        "nombre": "Deepal S05",
+        "marca": "DEEPAL",
+        "unidades": 28,
+        "participacion": 0.1
+      },
+      {
+        "clave": "SHINERAY|G03F EDI",
+        "nombre": "Shineray G03f Edi",
+        "marca": "SHINERAY",
+        "unidades": 28,
+        "participacion": 0.1
+      },
+      {
+        "clave": "KYC|V7",
+        "nombre": "KYC V7",
+        "marca": "KYC",
+        "unidades": 27,
+        "participacion": 0.1
+      },
+      {
+        "clave": "ARCFOX|KAOLA",
+        "nombre": "Arcfox Kaola",
+        "marca": "ARCFOX",
+        "unidades": 26,
+        "participacion": 0.1
+      },
+      {
+        "clave": "SOUEAST|S06",
+        "nombre": "Soueast S06",
+        "marca": "SOUEAST",
+        "unidades": 26,
+        "participacion": 0.1
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN V 312 CARGO",
+        "nombre": "DFAC Dongfeng Captain V 312 Cargo",
+        "marca": "DFAC DONGFENG",
+        "unidades": 23,
+        "participacion": 0
+      },
+      {
+        "clave": "FOTON|TUNLAND V7",
+        "nombre": "Foton Tunland V7",
+        "marca": "FOTON",
+        "unidades": 23,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|U-TOUR HEV",
+        "nombre": "Forthing U-tour Hev",
+        "marca": "FORTHING",
+        "unidades": 22,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS8 AWD GT",
+        "nombre": "GAC Gs8 Awd Gt",
+        "marca": "GAC",
+        "unidades": 22,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|X200 2.0 GASOLINE CD",
+        "nombre": "JAC X200 2.0 Gasoline Cd",
+        "marca": "JAC",
+        "unidades": 20,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|EV30X LUXURY",
+        "nombre": "JAC Ev30x Luxury",
+        "marca": "JAC",
+        "unidades": 18,
+        "participacion": 0
+      },
+      {
+        "clave": "GREAT WALL|POER ELITE",
+        "nombre": "Great Wall Poer Elite",
+        "marca": "GREAT WALL",
+        "unidades": 17,
+        "participacion": 0,
+        "href": "/marcas/great-wall/poer-elite"
+      },
+      {
+        "clave": "SHINERAY|T50",
+        "nombre": "Shineray T50",
+        "marca": "SHINERAY",
+        "unidades": 17,
+        "participacion": 0
+      },
+      {
+        "clave": "JMC|GRAND AVENUE 4X4",
+        "nombre": "JMC Grand Avenue 4x4",
+        "marca": "JMC",
+        "unidades": 15,
+        "participacion": 0
+      },
+      {
+        "clave": "DFAC DONGFENG|CAPTAIN V 312L CARGO",
+        "nombre": "DFAC Dongfeng Captain V 312l Cargo",
+        "marca": "DFAC DONGFENG",
+        "unidades": 14,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T60 D2.0T 2WD 6MT",
+        "nombre": "Maxus T60 D2.0t 2wd 6mt",
+        "marca": "MAXUS",
+        "unidades": 14,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|HIMLA",
+        "nombre": "Chery Himla",
+        "marca": "CHERY",
+        "unidades": 13,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|U-TOUR",
+        "nombre": "Forthing U-tour",
+        "marca": "FORTHING",
+        "unidades": 13,
+        "participacion": 0
+      },
+      {
+        "clave": "JETOUR|X70",
+        "nombre": "Jetour X70",
+        "marca": "JETOUR",
+        "unidades": 13,
+        "participacion": 0
+      },
+      {
+        "clave": "GEELY|ICON",
+        "nombre": "Geely Icon",
+        "marca": "GEELY",
+        "unidades": 12,
+        "participacion": 0
+      },
+      {
+        "clave": "GREAT WALL|POER",
+        "nombre": "Great Wall Poer",
+        "marca": "GREAT WALL",
+        "unidades": 12,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|T8 2.0 4X4 DC 6 MT INTELLIGENT",
+        "nombre": "JAC T8 2.0 4x4 Dc 6 Mt Intelligent",
+        "marca": "JAC",
+        "unidades": 12,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|T52",
+        "nombre": "Shineray T52",
+        "marca": "SHINERAY",
+        "unidades": 12,
+        "participacion": 0
+      },
+      {
+        "clave": "DFSK|K01H BOX",
+        "nombre": "DFSK K01h Box",
+        "marca": "DFSK",
+        "unidades": 11,
+        "participacion": 0
+      },
+      {
+        "clave": "RELY|R8 LIMITED",
+        "nombre": "Rely R8 Limited",
+        "marca": "RELY",
+        "unidades": 11,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|T50 REFRIGERADA",
+        "nombre": "Shineray T50 Refrigerada",
+        "marca": "SHINERAY",
+        "unidades": 11,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|D90 FLAGSHIP",
+        "nombre": "Maxus D90 Flagship",
+        "marca": "MAXUS",
+        "unidades": 10,
+        "participacion": 0
+      },
+      {
+        "clave": "DFSK|K01H BOX REFRIGERADO",
+        "nombre": "DFSK K01h Box Refrigerado",
+        "marca": "DFSK",
+        "unidades": 9,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS8",
+        "nombre": "GAC Gs8",
+        "marca": "GAC",
+        "unidades": 8,
+        "participacion": 0
+      },
+      {
+        "clave": "RELY|R8 COMFORT",
+        "nombre": "Rely R8 Comfort",
+        "marca": "RELY",
+        "unidades": 8,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|G03F",
+        "nombre": "Shineray G03f",
+        "marca": "SHINERAY",
+        "unidades": 8,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS3 EMZOOM GL PLUS",
+        "nombre": "GAC Gs3 Emzoom Gl Plus",
+        "marca": "GAC",
+        "unidades": 7,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS3 EMZOOM GL R-STYLE",
+        "nombre": "GAC Gs3 Emzoom Gl R-style",
+        "marca": "GAC",
+        "unidades": 7,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|T6 2.0 4X4 DC 6MT LUXURY",
+        "nombre": "JAC T6 2.0 4x4 Dc 6mt Luxury",
+        "marca": "JAC",
+        "unidades": 6,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T60",
+        "nombre": "Maxus T60",
+        "marca": "MAXUS",
+        "unidades": 6,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|T32",
+        "nombre": "Shineray T32",
+        "marca": "SHINERAY",
+        "unidades": 6,
+        "participacion": 0
+      },
+      {
+        "clave": "KARRY|KQ52",
+        "nombre": "Karry Kq52",
+        "marca": "KARRY",
+        "unidades": 5,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|X30L EV",
+        "nombre": "Shineray X30l Ev",
+        "marca": "SHINERAY",
+        "unidades": 5,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|AION V",
+        "nombre": "GAC Aion V",
+        "marca": "GAC",
+        "unidades": 4,
+        "participacion": 0
+      },
+      {
+        "clave": "KARRY|KQ51",
+        "nombre": "Karry Kq51",
+        "marca": "KARRY",
+        "unidades": 4,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T60 MAX LUXURY",
+        "nombre": "Maxus T60 Max Luxury",
+        "marca": "MAXUS",
+        "unidades": 4,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 4",
+        "nombre": "Chery Tiggo 4",
+        "marca": "CHERY",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "DFSK|EC31",
+        "nombre": "DFSK Ec31",
+        "marca": "DFSK",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "DFSK|GLORY 600",
+        "nombre": "DFSK Glory 600",
+        "marca": "DFSK",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|AION ES",
+        "nombre": "GAC Aion Es",
+        "marca": "GAC",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS4",
+        "nombre": "GAC Gs4",
+        "marca": "GAC",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|JACX200",
+        "nombre": "JAC Jacx200",
+        "marca": "JAC",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|X200 2.0 CS 6MT LUXURY",
+        "nombre": "JAC X200 2.0 Cs 6mt Luxury",
+        "marca": "JAC",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|EDELIVER 3",
+        "nombre": "Maxus Edeliver 3",
+        "marca": "MAXUS",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "SKYWELL|BE11",
+        "nombre": "Skywell Be11",
+        "marca": "SKYWELL",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "SKYWELL|ET5 LV3",
+        "nombre": "Skywell Et5 Lv3",
+        "marca": "SKYWELL",
+        "unidades": 3,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 2",
+        "nombre": "Chery Tiggo 2",
+        "marca": "CHERY",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 7",
+        "nombre": "Chery Tiggo 7",
+        "marca": "CHERY",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "CHANGAN|DEEPAL S05",
+        "nombre": "Deepal S05",
+        "marca": "CHANGAN",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "DFAC DONGFENG|312",
+        "nombre": "DFAC Dongfeng 312",
+        "marca": "DFAC DONGFENG",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|S7 REEV",
+        "nombre": "Forthing S7 Reev",
+        "marca": "FORTHING",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|U-TOUR V9",
+        "nombre": "Forthing U-tour V9",
+        "marca": "FORTHING",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|D90",
+        "nombre": "Maxus D90",
+        "marca": "MAXUS",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|D90 4WD BI TURBO",
+        "nombre": "Maxus D90 4wd Bi Turbo",
+        "marca": "MAXUS",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T60 2.0TD 4WD 6MT",
+        "nombre": "Maxus T60 2.0td 4wd 6mt",
+        "marca": "MAXUS",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "MG|MGA",
+        "nombre": "MG Mga",
+        "marca": "MG",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "XIAOMI|YU7",
+        "nombre": "Xiaomi Yu7",
+        "marca": "XIAOMI",
+        "unidades": 2,
+        "participacion": 0
+      },
+      {
+        "clave": "BAW|PONY",
+        "nombre": "BAW Pony",
+        "marca": "BAW",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHANGAN|DEEPAL S07 REEV",
+        "nombre": "Changan Deepal S07 Reev",
+        "marca": "CHANGAN",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHANGAN|E STAR",
+        "nombre": "Changan E Star",
+        "marca": "CHANGAN",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHANGAN|M201 CARGO VAN",
+        "nombre": "Changan M201 Cargo Van",
+        "marca": "CHANGAN",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHANGAN|MD201",
+        "nombre": "Changan Md201",
+        "marca": "CHANGAN",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHANGAN|NEW CS35 PLUS CONFORT AT",
+        "nombre": "Changan New Cs35 Plus Confort At",
+        "marca": "CHANGAN",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 3 GLS 1.5",
+        "nombre": "Chery Tiggo 3 Gls 1.5",
+        "marca": "CHERY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 3 GLS CVT 1.5 AT",
+        "nombre": "Chery Tiggo 3 Gls Cvt 1.5 At",
+        "marca": "CHERY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 5 2.0 LUXURY CVT",
+        "nombre": "Chery Tiggo 5 2.0 Luxury Cvt",
+        "marca": "CHERY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 5X",
+        "nombre": "Chery Tiggo 5x",
+        "marca": "CHERY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "CHERY|TIGGO 8",
+        "nombre": "Chery Tiggo 8",
+        "marca": "CHERY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "DEEPAL|L07",
+        "nombre": "Deepal L07",
+        "marca": "DEEPAL",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "EXEED|VX 2.0T DCT UNLIMITED AWD",
+        "nombre": "Exeed Vx 2.0t Dct Unlimited Awd",
+        "marca": "EXEED",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FARIZON|V6E",
+        "nombre": "Farizon V6e",
+        "marca": "FARIZON",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|T5",
+        "nombre": "Forthing T5",
+        "marca": "FORTHING",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FORTHING|U TOUR V9 PHEV",
+        "nombre": "Forthing U Tour V9 Phev",
+        "marca": "FORTHING",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FOTON|E-WONDER CS BOX",
+        "nombre": "Foton E-wonder Cs Box",
+        "marca": "FOTON",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FOTON|TOANO CARGO C12",
+        "nombre": "Foton Toano Cargo C12",
+        "marca": "FOTON",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FOTON|TOANO CARGO C9",
+        "nombre": "Foton Toano Cargo C9",
+        "marca": "FOTON",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "FOTON|TUNLAND",
+        "nombre": "Foton Tunland",
+        "marca": "FOTON",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|GS3 1.3 A/T",
+        "nombre": "GAC Gs3 1.3 A/t",
+        "marca": "GAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GAC|S7",
+        "nombre": "GAC S7",
+        "marca": "GAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GEELY|EMGRAND FE 3 GS",
+        "nombre": "Geely Emgrand Fe 3 Gs",
+        "marca": "GEELY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "GREAT WALL|WINGLE 7",
+        "nombre": "Great Wall Wingle 7",
+        "marca": "GREAT WALL",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|S4 1.5T CVT LUXURY",
+        "nombre": "JAC S4 1.5t Cvt Luxury",
+        "marca": "JAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "JAC|X200 2.0 GASOLINE CS",
+        "nombre": "JAC X200 2.0 Gasoline Cs",
+        "marca": "JAC",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "LYNK&CO|900",
+        "nombre": "Lynk & Co 900",
+        "marca": "LYNK&CO",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MAEXTRO|S800",
+        "nombre": "Maextro S800",
+        "marca": "MAEXTRO",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|E DELIVER5",
+        "nombre": "Maxus E Deliver5",
+        "marca": "MAXUS",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|E-TERRON 9",
+        "nombre": "Maxus E-terron 9",
+        "marca": "MAXUS",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MAXUS|T90",
+        "nombre": "Maxus T90",
+        "marca": "MAXUS",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MG|A",
+        "nombre": "MG A",
+        "marca": "MG",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MG|B.ROADSTER",
+        "nombre": "MG B.roadster",
+        "marca": "MG",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MG|RX5",
+        "nombre": "MG Rx5",
+        "marca": "MG",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MG|TC",
+        "nombre": "MG Tc",
+        "marca": "MG",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "MG|YYTYPE 1947",
+        "nombre": "MG Yytype 1947",
+        "marca": "MG",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "RELY|R8 LUXURY",
+        "nombre": "Rely R8 Luxury",
+        "marca": "RELY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|X30L",
+        "nombre": "Shineray X30l",
+        "marca": "SHINERAY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "SHINERAY|X30L (5 ASIENTOS)",
+        "nombre": "Shineray X30l (5 Asientos)",
+        "marca": "SHINERAY",
+        "unidades": 1,
+        "participacion": 0
+      },
+      {
+        "clave": "XIAOMI|YU7 STANDARD",
+        "nombre": "Xiaomi Yu7 Standard",
+        "marca": "XIAOMI",
+        "unidades": 1,
+        "participacion": 0
+      }
+    ]
+  }
+}

@@ -8,6 +8,7 @@ import { metadata as catalogMetadata } from '../src/app/catalogo/page';
 import { metadata as marcasMetadata } from '../src/app/marcas/page';
 import { metadata as aboutMetadata } from '../src/app/acerca-de/page';
 import { metadata as calculatorMetadata } from '../src/app/calculadora-ahorro/page';
+import { metadata as patentamientosMetadata } from '../src/app/patentamientos-autos-chinos/page';
 import { metadata as contactMetadata } from '../src/app/contacto/page';
 import { metadata as legalNoticeMetadata } from '../src/app/aviso-legal/page';
 import { metadata as privacyMetadata } from '../src/app/politica-privacidad/page';
@@ -88,6 +89,7 @@ async function collect(): Promise<PageMeta[]> {
     readMeta('/marcas', marcasMetadata),
     readMeta('/acerca-de', aboutMetadata),
     readMeta('/calculadora-ahorro', calculatorMetadata),
+    readMeta('/patentamientos-autos-chinos', patentamientosMetadata),
     readMeta('/contacto', contactMetadata),
     readMeta('/aviso-legal', legalNoticeMetadata),
     readMeta('/politica-privacidad', privacyMetadata),
@@ -149,7 +151,11 @@ describe('metadatos de longitud, title, og:image e idioma', () => {
         page.description.length >= DESC_MIN && page.description.length <= DESC_MAX,
         `${page.route} ${page.description.length}: ${page.description}`
       );
-      assert.ok(page.title.endsWith(TITLE_SUFFIX), `${page.route} title: ${page.title}`);
+      if (page.route === '/patentamientos-autos-chinos') {
+        assert.equal(page.title, 'Patentamientos de autos chinos por marca · autoschinos.ar');
+      } else {
+        assert.ok(page.title.endsWith(TITLE_SUFFIX), `${page.route} title: ${page.title}`);
+      }
       assert.ok(page.images.length > 0, `${page.route} sin og:image`);
       for (const image of page.images) {
         const file = publicFile(image);

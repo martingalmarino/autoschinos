@@ -1,0 +1,361 @@
+{
+  "slug": "byd-dolphin-mini-vs-byd-yuan-pro",
+  "title": "BYD Dolphin Mini vs BYD Yuan Pro: autonomía, batería y precio de dos eléctricos",
+  "date": "2026-12-25",
+  "publishAt": "2026-12-25T13:00:00-03:00",
+  "description": "BYD Dolphin Mini vs BYD Yuan Pro: precios desde US$ 23.990 (concesionaria oficial BYD ArgenDreams) y US$ 30.990, autonomía NEDC y batería.",
+  "category": "Comparativas",
+  "image": {
+    "src": "/blog/byd-dolphin-mini-vs-byd-yuan-pro/portada.webp",
+    "alt": "BYD Yuan Pro azul, visto de frente en tres cuartos, en un estudio con cielo despejado",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "BYD Argentina — BYD Dolphin Mini",
+      "url": "https://www.byd.com/ar/car/dolphin-mini"
+    },
+    {
+      "title": "BYD Argentina — BYD Yuan Pro",
+      "url": "https://www.byd.com/ar/car/BYD-Yuan-Pro"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica Dolphin Mini (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-DOLPHIN-MINI-20250829.pdf"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica Yuan Pro GL (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-YUAN-PRO-GL-20250828.pdf"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica Yuan Pro GS (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-YUAN-PRO-GS-20250828.pdf"
+    },
+    {
+      "title": "BYD Argentina — Configurador Yuan Pro",
+      "url": "https://www.byd.com/ar/order/order-yuan-pro"
+    },
+    {
+      "title": "BYD Argentina — Política de garantía",
+      "url": "https://www.byd.com/ar/service-maintenance/warranty-policy"
+    },
+    {
+      "title": "BYD ArgenDreams (concesionaria oficial BYD) — Dolphin Mini",
+      "url": "https://bydargendreams.com.ar/modelos/dolphinmini/"
+    },
+    {
+      "title": "Autozoom — Precios BYD 0 km en Argentina, diciembre de 2026",
+      "url": "https://autozoom.com.ar/precios-byd-0km-argentina/"
+    },
+    {
+      "title": "La Nación — Cuánto cuesta en noviembre el BYD Dolphin Mini",
+      "url": "https://www.lanacion.com.ar/autos/cuanto-cuesta-en-noviembre-el-byd-dolphin-mini-el-auto-electrico-mas-vendido-del-pais-nid24112026/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "BYD Dolphin Mini vs BYD Yuan Pro: dos eléctricos de la misma marca",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BYD Dolphin Mini](/marcas/byd/dolphin-mini) y el [BYD Yuan Pro](/marcas/byd/yuan-pro) son los dos modelos 100 % eléctricos que [BYD](/marcas/byd) vende en Argentina. El Dolphin Mini es un hatchback compacto de cuatro plazas y el Yuan Pro, un SUV de cinco plazas. Los dos usan la batería Blade y la plataforma e-Platform 3.0 de BYD."
+        },
+        {
+          "type": "paragraph",
+          "text": "La versión más equipada del Dolphin Mini, la GS, y el Yuan Pro declaran la misma autonomía: 380 km según el ciclo NEDC. La diferencia está en el precio, el tamaño, la potencia y la capacidad de carga."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del BYD Dolphin Mini y del BYD Yuan Pro",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El precio del BYD Dolphin Mini es el que informa la concesionaria oficial BYD ArgenDreams, consultada el 19 de diciembre de 2026: US$ 23.990 para la versión GL y US$ 24.990 para la GS. El BYD Yuan Pro GL figura a US$ 30.990 y el BYD Yuan Pro GS, a US$ 31.990, en el configurador de BYD Argentina, consultado el 19 de diciembre de 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Precios del BYD Dolphin Mini y del BYD Yuan Pro en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Fuente",
+            "Consulta"
+          ],
+          "rows": [
+            [
+              "BYD Dolphin Mini",
+              "GL",
+              "US$ 23.990",
+              "Precio informado por la concesionaria oficial BYD ArgenDreams",
+              "19/12/2026"
+            ],
+            [
+              "BYD Dolphin Mini",
+              "GS",
+              "US$ 24.990",
+              "Precio informado por la concesionaria oficial BYD ArgenDreams",
+              "19/12/2026"
+            ],
+            [
+              "BYD Yuan Pro",
+              "GL",
+              "US$ 30.990",
+              "BYD Argentina, configurador",
+              "19/12/2026"
+            ],
+            [
+              "BYD Yuan Pro",
+              "GS",
+              "US$ 31.990",
+              "BYD Argentina, configurador",
+              "19/12/2026"
+            ]
+          ],
+          "note": "Los valores del Dolphin Mini son los que informa la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026, y coinciden con los de Autozoom para diciembre de 2026 y con los que publicó La Nación en noviembre de 2026. Los valores del Yuan Pro GL y GS son los del configurador de BYD Argentina, consultado el 19/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Con esos valores, el Yuan Pro GL cuesta US$ 7.000 más que el Dolphin Mini GL, y la diferencia entre las versiones GS es de US$ 7.000. Para estimar cuánto se puede ahorrar en combustible con un eléctrico, se puede usar la [calculadora de ahorro](/calculadora-ahorro)."
+        }
+      ]
+    },
+    {
+      "heading": "Ficha técnica comparada",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La tabla reúne los datos de las fichas técnicas oficiales que BYD Argentina publica para cada modelo."
+        },
+        {
+          "type": "table",
+          "caption": "BYD Dolphin Mini y BYD Yuan Pro: datos técnicos",
+          "headers": [
+            "Dato",
+            "BYD Dolphin Mini",
+            "BYD Yuan Pro"
+          ],
+          "rows": [
+            [
+              "Tipo",
+              "Hatchback 100 % eléctrico",
+              "SUV 100 % eléctrico"
+            ],
+            [
+              "Plazas",
+              "4",
+              "5"
+            ],
+            [
+              "Potencia del motor",
+              "65 kW",
+              "130 kW"
+            ],
+            [
+              "Torque",
+              "175 Nm",
+              "—"
+            ],
+            [
+              "Batería Blade (GL)",
+              "30,08 kWh",
+              "45,12 kWh"
+            ],
+            [
+              "Batería Blade (GS)",
+              "43,2 kWh",
+              "45,12 kWh"
+            ],
+            [
+              "Autonomía (GL)",
+              "280 km (NEDC)",
+              "380 km (NEDC)"
+            ],
+            [
+              "Autonomía (GS)",
+              "380 km (NEDC)",
+              "380 km (NEDC)"
+            ],
+            [
+              "Carga en corriente alterna",
+              "Cargador de a bordo de 11 kW",
+              "7 kW"
+            ],
+            [
+              "Carga rápida en corriente continua",
+              "65 kW (GL) y 85 kW (GS)",
+              "65 kW"
+            ],
+            [
+              "Conector",
+              "CCS Combo 2",
+              "Tipo 2"
+            ],
+            [
+              "Largo × ancho × alto",
+              "3.990 × 1.720 × 1.590 mm",
+              "4.310 × 1.830 × 1.675 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "2.500 mm",
+              "2.620 mm"
+            ],
+            [
+              "Baúl",
+              "308 litros",
+              "265 litros; 1.210 litros con los asientos traseros abatidos"
+            ],
+            [
+              "Pantalla",
+              "Giratoria de 10,1\"",
+              "Giratoria de 12,8\""
+            ],
+            [
+              "Airbags",
+              "6",
+              "—"
+            ],
+            [
+              "Garantía del vehículo",
+              "6 años o 150.000 km",
+              "6 años o 150.000 km"
+            ],
+            [
+              "Garantía de la batería",
+              "8 años o 150.000 km",
+              "8 años o 150.000 km"
+            ]
+          ],
+          "note": "Fuentes: fichas técnicas oficiales del BYD Dolphin Mini y del BYD Yuan Pro GL y GS, páginas de cada modelo y política de garantía de BYD Argentina. Las autonomías están medidas en el ciclo NEDC y pueden variar según el uso, la velocidad, el clima y el estado de la batería."
+        }
+      ]
+    },
+    {
+      "heading": "Autonomía y batería",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Dolphin Mini tiene dos baterías: 30,08 kWh en la versión GL, con 280 km de autonomía NEDC, y 43,2 kWh en la GS, con 380 km NEDC. El Yuan Pro usa una batería Blade de 45,12 kWh en sus dos versiones, GL y GS, con 380 km NEDC."
+        },
+        {
+          "type": "paragraph",
+          "text": "Así, el Dolphin Mini GS y el Yuan Pro ofrecen la misma autonomía declarada, con baterías de 43,2 kWh y 45,12 kWh. Quien busca la mayor autonomía al menor precio dentro de estos dos modelos encuentra en el Dolphin Mini GS 380 km NEDC por menos dinero que en el Yuan Pro."
+        }
+      ]
+    },
+    {
+      "heading": "Potencia y carga",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Yuan Pro tiene un motor de 130 kW, el doble de los 65 kW (175 Nm) del Dolphin Mini, tanto en GL como en GS. Es una diferencia que se nota en la respuesta del SUV."
+        },
+        {
+          "type": "paragraph",
+          "text": "En la carga, el Dolphin Mini lleva un cargador de a bordo de 11 kW para corriente alterna y admite carga rápida en corriente continua de 65 kW en la GL y de 85 kW en la GS, con conector CCS Combo 2. BYD indica que pasa del 10 % al 80 % de batería en 30 minutos con carga rápida. El Yuan Pro admite 7 kW en corriente alterna y 65 kW en corriente continua, con conector Tipo 2. El Yuan Pro también ofrece función de descarga VTOL para alimentar equipos externos."
+        }
+      ]
+    },
+    {
+      "heading": "Medidas, plazas y baúl",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Dolphin Mini mide 3.990 mm de largo, con 2.500 mm entre ejes, y tiene cuatro plazas en dos filas (2+2). Su baúl es de 308 litros. Por su tamaño, es un auto pensado para la ciudad."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Yuan Pro mide 4.310 mm de largo, 1.830 mm de ancho y 1.675 mm de alto, con 2.620 mm entre ejes, y lleva cinco plazas. El baúl es de 265 litros y llega a 1.210 litros con los asientos traseros abatidos. Tiene techo solar panorámico, carga inalámbrica de 15 W para el teléfono y pantalla giratoria de 12,8\"."
+        }
+      ]
+    },
+    {
+      "heading": "Seguridad y equipamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Dolphin Mini trae seis airbags de serie: frontales, laterales delanteros y de cortina. Su ficha incluye control crucero adaptativo, frenado automático de emergencia, alerta de salida de carril y centrado de carril, además de pantalla giratoria de 10,1\" con Apple CarPlay y Android Auto y comando de voz «Hi, BYD»."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Yuan Pro GS suma asistencias como control de descenso de pendientes, alerta de tráfico cruzado trasero, detección de punto ciego y advertencia de apertura de puertas. Los dos tienen la batería Blade, que BYD presenta como una de las más seguras del mundo."
+        }
+      ]
+    },
+    {
+      "heading": "Garantía",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Para los vehículos de uso no comercial, BYD Argentina ofrece 6 años o 150.000 km de garantía del vehículo, y 8 años o 150.000 km para la batería de alimentación, siempre que conserve un estado de salud de 70 % o más. El sistema de alto voltaje y el tren motriz también tienen 8 años o 150.000 km. Los plazos valen para el Dolphin Mini y el Yuan Pro."
+        }
+      ]
+    },
+    {
+      "heading": "¿Cuál conviene: Dolphin Mini o Yuan Pro?",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "El Dolphin Mini conviene a quien busca un eléctrico compacto de BYD para uso urbano, con cuatro plazas y un tamaño compacto. La versión GS llega a los mismos 380 km NEDC que el Yuan Pro.",
+            "El Yuan Pro conviene a quien necesita un SUV de cinco plazas, con más potencia (130 kW), más espacio interior y un baúl de hasta 1.210 litros con los asientos abatidos.",
+            "Los dos comparten la garantía de 6 años o 150.000 km del vehículo y de 8 años o 150.000 km de la batería."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "El resto de los eléctricos que se venden en Argentina, con su autonomía y sus precios, está en la nota sobre los [autos chinos eléctricos en Argentina](/blog/autos-chinos-electricos-argentina)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el BYD Dolphin Mini en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BYD Dolphin Mini cuesta US$ 23.990 en la versión GL y US$ 24.990 en la GS, según la concesionaria oficial BYD ArgenDreams, consultada el 19 de diciembre de 2026. Autozoom publica los mismos precios para diciembre de 2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el BYD Yuan Pro?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BYD Yuan Pro GL cuesta US$ 30.990 y el BYD Yuan Pro GS, US$ 31.990, según el configurador de BYD Argentina, consultado el 19 de diciembre de 2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía tienen el Dolphin Mini y el Yuan Pro?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Dolphin Mini tiene 280 km NEDC en la versión GL y 380 km NEDC en la GS. El Yuan Pro tiene 380 km NEDC en sus dos versiones."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántas plazas tiene el BYD Dolphin Mini?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Dolphin Mini tiene cuatro plazas, según su ficha técnica oficial. El Yuan Pro tiene cinco."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tiene la batería de los BYD eléctricos?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La batería de alimentación tiene 8 años o 150.000 km, con un estado de salud de 70 % o más, y el vehículo, 6 años o 150.000 km, según la política de garantía de BYD Argentina."
+        }
+      ]
+    }
+  ]
+}

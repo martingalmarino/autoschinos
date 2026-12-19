@@ -27,6 +27,10 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | baic-bj30-vs-haval-h6-pro-hev | `/blog/baic-bj30-vs-haval-h6-pro-hev/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg |
 | mg-zs-vs-kaiyi-x3-pro | `/blog/mg-zs-vs-kaiyi-x3-pro/portada.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf |
 | byd-atto-2-dmi-vs-soueast-s06 | `/blog/byd-atto-2-dmi-vs-soueast-s06/portada.webp` | https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner3-pc.jpg |
+| changan-cs55-plus-phev-vs-deepal-s05 | `/blog/changan-cs55-plus-phev-vs-deepal-s05/portada.webp` | https://changan.com.ar/cs55-video-inicio-poster.jpg |
+| haval-h6-h6-gt-h6-pro-hev-diferencias | `/blog/haval-h6-h6-gt-h6-pro-hev-diferencias/portada.webp` | https://gwm.com.ar/h6gt-gal3.webp |
+| repuestos-autos-chinos-argentina | `/blog/repuestos-autos-chinos-argentina/portada.webp` | https://api.wbsuite.app/public/557896504bce0b1-compressed.webp |
+| foton-tunland-v7-mild-hybrid-argentina | `/blog/foton-tunland-v7-mild-hybrid-argentina/portada.webp` | https://foton.com.ar/wp-content/uploads/2026/09/FTN-005-Ficha-Tecnica-Tunland-V7-4x4-AT-Ultimate-Mild-Hybrid.pdf |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -73,6 +77,14 @@ La foto del BAIC BJ30 es el exterior oficial publicado en https://baic.com.ar/wp
 La foto de MG ZS vs Kaiyi X3 Pro es el recorte 16:9 de la imagen de la ficha oficial del New MG ZS, publicada en https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf (página del modelo: https://www.mgargentina.ar/model/NEW-MG-ZS). Se publicó en WebP de 3000×1687, sin texto encima. El crédito público es «Imagen: MG Motor Argentina».
 
 La foto de BYD Atto 2 DM-i vs Soueast S06 es el exterior oficial del BYD Atto 2 DM-i publicado en https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner3-pc.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de Changan CS55 Plus PHEV vs Deepal S05 es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/cs55-video-inicio-poster.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Changan Argentina».
+
+La foto de Haval H6, H6 GT y H6 Pro HEV es el exterior oficial del Haval H6 GT publicado en https://gwm.com.ar/h6gt-gal3.webp. El archivo de origen ya medía 1600×900. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: GWM Argentina».
+
+La foto de Repuestos de autos chinos en Argentina es la imagen oficial de posventa de Geely Argentina, con un técnico revisando un Geely EX5 en el taller, publicada en https://api.wbsuite.app/public/557896504bce0b1-compressed.webp (página https://geelyargentina.com.ar/posventa/). El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Geely Argentina».
+
+La foto de la Foton Tunland V7 es el exterior oficial de la Tunland V7 de la página 2 de su ficha técnica oficial, publicada en https://foton.com.ar/wp-content/uploads/2026/09/FTN-005-Ficha-Tecnica-Tunland-V7-4x4-AT-Ultimate-Mild-Hybrid.pdf. El archivo de origen medía 2101×1182. Se recortó a 16:9 centrado, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Foton Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

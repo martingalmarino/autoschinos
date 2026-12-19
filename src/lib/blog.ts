@@ -5,7 +5,8 @@ import path from 'node:path';
  * Artículos del blog. Cada nota es un JSON en src/data/blog/posts/{slug}.json.
  * Sin archivos, el blog queda vacío. No hay notas de ejemplo.
  *
- * Campos: slug, title, date (YYYY-MM-DD), publishAt opcional (YYYY-MM-DDTHH:mm:ss-03:00),
+ * Campos: slug, title, shortTitle opcional (el teaser de la home, sin importes),
+ * date (YYYY-MM-DD), publishAt opcional (YYYY-MM-DDTHH:mm:ss-03:00),
  * updated opcional (YYYY-MM-DD), description, category,
  * series? (precios-mensuales marca el relevamiento mensual; la home
  * enlaza siempre el de fecha más nueva),
@@ -14,7 +15,7 @@ import path from 'node:path';
  * sections[{ heading, paragraphs[]?, blocks[]? }].
  * Un bloque es paragraph, subheading, list, table, keyfacts, callout o models.
  * paragraphs sigue siendo válido. Una sección nueva puede usar solo blocks.
- * author, series (precios-mensuales | radar | balance-anual) y updated son opcionales.
+ * shortTitle, author, series (precios-mensuales | radar | balance-anual) y updated son opcionales.
  * image.src es local, bajo /public/blog/{slug}/, y el archivo tiene que existir.
  * El nombre del archivo tiene que coincidir con el slug.
  */
@@ -112,6 +113,8 @@ export const MIN_COVER_WIDTH = 1200;
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Título del teaser de la home, sin importes. Si no está, la home usa `title`. */
+  shortTitle?: string;
   date: string;
   /**
    * Instante en que la nota entra al sitio, hora de Argentina.
@@ -128,6 +131,47 @@ export interface BlogPost {
   author?: string;
   series?: BlogSeries;
   relatedModels?: string[];
+}
+
+/** La home no muestra importes. La bajada del post sí puede traer el precio. */
+export function homeTeaserDescription(description: string): string {
+  return description
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !/US\$|\bUSD\b/.test(sentence))
+    .join(' ');
+}
+
+/** Lo que pinta una tarjeta del teaser. Sin el título completo ni el resto de la nota. */
+export interface HomeTeaserPost {
+  slug: string;
+  title: string;
+  shortTitle?: string;
+  description: string;
+  category: string;
+  date: string;
+  image: Pick<BlogImage, 'src' | 'alt'>;
+}
+
+/** Cuántas notas muestra el teaser de la home. */
+export const HOME_TEASER_LIMIT = 3;
+
+export function homeTeaserTitle(post: Pick<BlogPost, 'title' | 'shortTitle'>): string {
+  return post.shortTitle ?? post.title;
+}
+
+export function toHomeTeaserPosts(posts: readonly BlogPost[]): HomeTeaserPost[] {
+  return posts.map((post) => ({
+    slug: post.slug,
+    title: homeTeaserTitle(post),
+    description: homeTeaserDescription(post.description),
+    category: post.category,
+    date: post.date,
+    image: { src: post.image.src, alt: post.image.alt },
+  }));
+}
+
+export function homeTeaserPosts(posts: readonly BlogPost[]): HomeTeaserPost[] {
+  return toHomeTeaserPosts(posts).slice(0, HOME_TEASER_LIMIT);
 }
 
 /** Mediodía en Argentina, para que el día calendario no cambie al pasar a UTC. */
@@ -422,9 +466,13 @@ export function parsePost(raw: unknown, file: string): BlogPost {
   }
   const sections = raw.sections.map((section, index) => parseSection(section, file, index));
 
+  const postTitle = requiredString(raw.title, 'title', file);
+  const shortTitle = optionalString(raw.shortTitle, 'shortTitle', file);
+
   return {
     slug,
-    title: requiredString(raw.title, 'title', file),
+    title: postTitle,
+    ...(shortTitle ? { shortTitle } : {}),
     date,
     publishAt,
     updated,

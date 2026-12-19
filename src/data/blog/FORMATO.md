@@ -147,9 +147,9 @@ El índice `/blog` usa el title `Blog de Autos Chinos en Argentina: Lanzamientos
 
 La home enlaza la nota `precios-mensuales` vigente desde el bloque de destacados. `/blog` usa el mismo ancla.
 
-La miga de una nota es `Inicio › Blog › {Categoría} › {Post}`. La categoría es un enlace. El `BreadcrumbList` usa los mismos nombres y las mismas URLs.
+La miga de una nota es `Inicio › Blog › {Categoría} › {Post}`. La categoría es un enlace solo si esa categoría es indexable. El `BreadcrumbList` usa los mismos nombres y las mismas URLs.
 
-`/blog/categoria/{categoria}` responde 200 cuando hay al menos una nota ya publicada, sin `publishAt` futuro. El breadcrumb, la etiqueta de categoría y el listado enlazan esa URL solo en ese caso. Si no hay nota publicada, el nombre queda como texto y el BreadcrumbList no incluye la URL. La página se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Con cero notas publicadas responde 404. Precios ya llega a 3. Novedades, Lanzamientos, Posventa y Consumo no. Comparativas y Guías de compra llegan a 3 con las notas del 20/12 y desde esa hora se indexan: el umbral sigue en 3. Tecnología arranca el 20/12 con una nota y queda en `noindex`.
+`/blog/categoria/{categoria}` responde 200 cuando hay al menos una nota ya publicada, sin `publishAt` futuro. El breadcrumb, la etiqueta de categoría y el listado enlazan esa URL solo si la categoría es indexable. Si no hay nota publicada, o si hay menos de 3, el nombre queda como texto, con la misma clase, y el BreadcrumbList no incluye la URL. La página se indexa solo si tiene al menos 3 notas. Con menos, `noindex` y fuera del sitemap. Con cero notas publicadas responde 404. Precios ya llega a 3. Novedades, Lanzamientos, Posventa y Consumo no. Comparativas y Guías de compra llegan a 3 con las notas del 20/12 y desde esa hora se indexan: el umbral sigue en 3. Tecnología arranca el 20/12 con una nota y queda en `noindex`.
 
 La paginación es `/blog/page/2` (y `/blog/categoria/{categoria}/page/2`) con `<a href>`. La página 1 es la URL limpia. Cada página se canoniciza a sí misma, no a `/blog`, y entra al sitemap. `Pagination.tsx` no se usa para el blog.
 

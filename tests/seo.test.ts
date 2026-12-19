@@ -148,6 +148,10 @@ describe('sitemap y schema', () => {
     const blog = items.find((item) => item.url.endsWith('/blog'));
     assert.notEqual(
       new Date(home?.lastModified || 0).toISOString(),
+      new Date(prices?.lastModified || 0).toISOString()
+    );
+    assert.notEqual(
+      new Date(home?.lastModified || 0).toISOString(),
       new Date(blog?.lastModified || 0).toISOString()
     );
   });

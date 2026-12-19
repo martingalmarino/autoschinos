@@ -198,7 +198,7 @@ describe('Garantía de autos chinos por marca', () => {
       assert.equal(urls.some((url) => url.includes(categoryPath(CATEGORY))), false);
       const indexHtml = renderToStaticMarkup(createElement(ProposalIndexBody, { view: loadIndex()! }));
       assert.match(indexHtml, />Posventa</);
-      assert.doesNotMatch(indexHtml, new RegExp(`href="${categoryPath(CATEGORY)}"`));
+      assert.match(indexHtml, new RegExp(`href="${categoryPath(CATEGORY)}"`));
       const categoryHtml = renderToStaticMarkup(
         createElement(ProposalIndexBody, { view: loadIndex(CATEGORY)! })
       );

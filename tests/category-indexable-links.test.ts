@@ -12,6 +12,7 @@ import {
   articleCrumbs,
   blogPath,
   categoryIsLinked,
+  categoryPageExists,
   crumbSchema,
   indexCrumbs,
   indexRoutes,
@@ -38,6 +39,12 @@ function categorySlugs(html: string): string[] {
   return [...html.matchAll(/\/blog\/categoria\/([a-z0-9-]+)/g)].map((match) => match[1]);
 }
 
+function assertOnlyExistingCategories(html: string, posts: BlogPost[], label: string) {
+  for (const slug of categorySlugs(html)) {
+    assert.equal(categoryPageExists(slug, posts), true, `${label} /blog/categoria/${slug}`);
+  }
+}
+
 function assertOnlyIndexableCategories(html: string, posts: BlogPost[], label: string) {
   for (const slug of categorySlugs(html)) {
     assert.equal(categoryIsLinked(slug, posts), true, `${label} /blog/categoria/${slug}`);
@@ -49,7 +56,7 @@ function assertOnlyIndexableCategories(html: string, posts: BlogPost[], label: s
   }
 }
 
-function renderBlog(posts: BlogPost[]): string {
+function renderIndex(posts: BlogPost[]): string {
   const chunks: string[] = [];
   for (const route of indexRoutes(posts)) {
     const page = route.page == null ? undefined : String(route.page);
@@ -60,6 +67,11 @@ function renderBlog(posts: BlogPost[]): string {
     chunks.push(renderToStaticMarkup(createElement(Breadcrumbs, { items: crumbs })));
     chunks.push(JSON.stringify(crumbSchema(crumbs)));
   }
+  return chunks.join('\n');
+}
+
+function renderArticles(posts: BlogPost[]): string {
+  const chunks: string[] = [];
   for (const post of posts) {
     const path = blogPath({ slug: post.slug });
     const crumbs = articleCrumbs(post, path, posts);
@@ -74,8 +86,12 @@ function renderBlog(posts: BlogPost[]): string {
   return chunks.join('\n');
 }
 
+function renderBlog(posts: BlogPost[]): string {
+  return `${renderIndex(posts)}\n${renderArticles(posts)}`;
+}
+
 describe('enlaces a categorías del blog', () => {
-  it('ningún enlace interno apunta a una categoría no indexable', async () => {
+  it('las pills enlazan categorías publicadas y el resto solo las indexables', async () => {
     const instants = new Set<string>();
     if (process.env.BLOG_AS_OF) instants.add(process.env.BLOG_AS_OF);
     for (const post of getAllPosts()) {
@@ -86,21 +102,22 @@ describe('enlaces a categorías del blog', () => {
     for (const instant of instants) {
       await withClock(instant, () => {
         const posts = getPosts();
-        assertOnlyIndexableCategories(renderBlog(posts), posts, instant);
+        assertOnlyExistingCategories(renderIndex(posts), posts, instant);
+        assertOnlyIndexableCategories(renderArticles(posts), posts, instant);
       });
     }
   });
 
-  it('el chip de una categoría no indexable conserva la clase y pierde el enlace', async () => {
+  it('la pill de una categoría con notas conserva la clase y enlaza aunque no sea indexable', async () => {
     const clock = process.env.BLOG_AS_OF ?? '2026-12-17T13:59:00-03:00';
     await withClock(clock, () => {
       const view = loadIndex();
       assert.ok(view);
       const html = renderToStaticMarkup(createElement(ProposalIndexBody, { view }));
       const linked = view.facets.filter((facet) => categoryIsIndexable(facet.count));
-      const plain = view.facets.filter((facet) => !categoryIsIndexable(facet.count));
+      const thin = view.facets.filter((facet) => facet.count > 0 && !categoryIsIndexable(facet.count));
       assert.ok(linked.length > 0);
-      assert.ok(plain.length > 0);
+      assert.ok(thin.length > 0);
 
       const chipClass = (markup: string, name: string) =>
         markup.match(new RegExp(`<(?:a|span)([^>]*)>${name}<span`))?.[1].match(/class="([^"]*)"/)?.[1];
@@ -108,13 +125,13 @@ describe('enlaces a categorías del blog', () => {
       assert.ok(linkedClass);
       assert.match(html, new RegExp(`href="/blog/categoria/${linked[0].slug}"`));
       assert.match(linkedClass, new RegExp(CHIP_CLASS.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-      for (const facet of plain) {
-        assert.doesNotMatch(html, new RegExp(`href="/blog/categoria/${facet.slug}`));
+      for (const facet of thin) {
+        assert.match(html, new RegExp(`<a[^>]*href="/blog/categoria/${facet.slug}"`));
         assert.equal(chipClass(html, facet.name), linkedClass, facet.slug);
       }
 
       const priced = view.posts.find((post) => slugify(post.category) === linked[0].slug);
-      const quiet = view.posts.find((post) => slugify(post.category) === plain[0].slug);
+      const quiet = view.posts.find((post) => slugify(post.category) === thin[0].slug);
       assert.ok(priced);
       assert.ok(quiet);
       const pricedHtml = renderToStaticMarkup(
@@ -139,23 +156,26 @@ describe('enlaces a categorías del blog', () => {
         quietHtml,
         new RegExp(`<span class="${ARTICLE_CHIP_CLASS}">${quiet.category}</span>`)
       );
-      assert.doesNotMatch(quietHtml, new RegExp(`href="/blog/categoria/${plain[0].slug}`));
+      assert.doesNotMatch(quietHtml, new RegExp(`href="/blog/categoria/${thin[0].slug}`));
     });
   });
 
-  it('vuelve a enlazar la categoría cuando llega a 3 notas', async () => {
+  it('la pill enlaza desde la primera nota y el artículo espera a que sea indexable', async () => {
     const before = '2026-12-20T13:59:59-03:00';
     const at = '2026-12-20T14:00:00-03:00';
     await withClock(before, () => {
       const posts = getPosts();
       assert.equal(categoryIsLinked('comparativas', posts), false);
-      assert.doesNotMatch(renderBlog(posts), /href="\/blog\/categoria\/comparativas"/);
+      assert.equal(categoryPageExists('comparativas', posts), true);
+      assert.match(renderIndex(posts), /href="\/blog\/categoria\/comparativas"/);
+      assert.doesNotMatch(renderArticles(posts), /href="\/blog\/categoria\/comparativas"/);
     });
     await withClock(at, () => {
       const posts = getPosts();
       assert.equal(categoryIsLinked('comparativas', posts), true);
       assert.match(renderBlog(posts), /href="\/blog\/categoria\/comparativas"/);
-      assert.doesNotMatch(renderBlog(posts), /href="\/blog\/categoria\/tecnologia"/);
+      assert.match(renderIndex(posts), /href="\/blog\/categoria\/tecnologia"/);
+      assert.doesNotMatch(renderArticles(posts), /href="\/blog\/categoria\/tecnologia"/);
     });
   });
 });

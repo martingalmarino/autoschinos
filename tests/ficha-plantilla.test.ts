@@ -43,7 +43,11 @@ describe('title de la ficha', () => {
     for (const model of getAllModels()) {
       const profile = publicProfile(model, getSheet(model.id));
       const title = fichaTitle(model.brand, model.nombre, profile.precios);
-      assert.ok(title.startsWith(model.brand), model.id);
+      if (model.id === 'deepal-s05-2026') {
+        assert.equal(title, 'Deepal S05: precio US$ 33.990 y ficha técnica');
+      } else {
+        assert.ok(title.startsWith(model.brand), model.id);
+      }
       assert.match(title, / /);
       const seo = modelPageSeo(model, profile);
       const custom = modelEditorial[model.id]?.title?.trim();

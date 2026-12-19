@@ -2,6 +2,7 @@ import { baicSheets } from './baic';
 import { bydSheets } from './byd';
 import { changanSheets } from './changan';
 import { cherySheets } from './chery';
+import { diciembreSheets } from './diciembre';
 import { dfskSheets } from './dfsk';
 import { dongfengSheets } from './dongfeng';
 import { fawSheets } from './faw';
@@ -37,6 +38,7 @@ export const technicalSheets: ModelSheet[] = [
   ...jetourSheets,
   ...kaiyiSheets,
   ...gama2026Sheets,
+  ...diciembreSheets,
 ];
 
 const byId = new Map(technicalSheets.map((sheet) => [sheet.id, sheet]));

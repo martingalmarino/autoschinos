@@ -20,7 +20,10 @@ it('el directorio mantiene una ficha por modelo publicado incluso si los filtros
   assert.ok(directory);
   const links = Array.from(directory.matchAll(/href="(\/marcas\/[^/"]+\/[^/"]+)"/g), (m) => m[1]);
   assert.deepEqual(links.sort(), indexModels.map((m) => m.href).sort());
-  for (const model of indexModels) assert.ok(directory.includes('aria-label="' + model.label + '"'));
+  for (const model of indexModels) {
+    const label = model.label.replace(/&/g, '&amp;');
+    assert.ok(directory.includes('aria-label="' + label + '"'), model.id);
+  }
 });
 
 it('la búsqueda combina marca y modelo e ignora tildes, espacios y guiones', () => {

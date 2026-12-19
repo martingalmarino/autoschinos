@@ -26,6 +26,7 @@ export function startsWithBrand(brand: string, model: string): boolean {
 const SEARCH_NAME: Record<string, string> = {
   'MG|New MG 3': 'MG 3 (New MG 3)',
   'MG|New MG ZS': 'MG ZS (New MG ZS)',
+  'Changan|Deepal S05': 'Deepal S05',
 };
 
 /**

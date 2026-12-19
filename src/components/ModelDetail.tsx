@@ -65,6 +65,14 @@ export default function ModelDetail({ model }: ModelDetailProps) {
                 alt={modelPhotoAlt(model)}
                 width={photoSize?.width}
                 height={photoSize?.height}
+                {...(photoSize
+                  ? {
+                      srcSet: `${model.imagen} ${photoSize.width}w`,
+                      sizes:
+                        '(min-width: 1280px) 588px, (min-width: 1024px) calc((100vw - 4rem - 2.5rem) / 2), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)',
+                    }
+                  : {})}
+                fetchPriority="high"
                 className="model-image-detail"
               />
               {photoCredit ? (

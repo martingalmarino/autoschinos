@@ -247,6 +247,20 @@ describe('blog, hero, indexnow y llms.txt', () => {
     assert.match(layout, /strategy="lazyOnload"/);
     assert.doesNotMatch(layout, /strategy="afterInteractive"/);
     assert.doesNotMatch(layout, /<script[\s\S]*adsbygoogle/);
+    assert.match(layout, /DeferredAdSense/);
+    assert.doesNotMatch(layout, /pagead2\.googlesyndication/);
+
+    const adsense = fs.readFileSync(
+      path.join(process.cwd(), 'src/components/DeferredAdSense.tsx'),
+      'utf8'
+    );
+    assert.match(adsense, /strategy="lazyOnload"/);
+    assert.doesNotMatch(adsense, /afterInteractive/);
+    assert.match(adsense, /pointerdown/);
+    assert.match(adsense, /keydown/);
+    assert.match(adsense, /touchstart/);
+    assert.match(adsense, /scroll/);
+    assert.match(adsense, /ca-pub-6771833588582297/);
 
     const vercel = fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8');
     assert.match(vercel, /autoschinos\.ar/);

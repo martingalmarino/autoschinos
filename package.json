@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "BLOG_AS_OF=2026-12-17T13:59:00-03:00 tsx --test tests/*.test.ts",
+    "test": "BLOG_AS_OF=2026-12-17T13:59:00-03:00 tsx --tsconfig tsconfig.tests.json --test tests/*.test.ts",
     "lastmod": "tsx scripts/content-lastmod.ts",
     "indexnow": "tsx scripts/indexnow.ts"
   },

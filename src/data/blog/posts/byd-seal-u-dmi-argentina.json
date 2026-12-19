@@ -1,0 +1,221 @@
+{
+  "slug": "byd-seal-u-dmi-argentina",
+  "title": "BYD Seal U DM-i en Argentina: SUV híbrido enchufable con hasta 105 km eléctricos",
+  "date": "2026-12-29",
+  "publishAt": "2026-12-29T19:00:00-03:00",
+  "description": "BYD Seal U DM-i en Argentina: precio, autonomía de hasta 105 km eléctricos y 1.105 km combinados, batería Blade, equipamiento y seguridad.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/byd-seal-u-dmi-argentina/portada.webp",
+    "alt": "BYD Seal U DM-i gris, visto desde arriba en tres cuartos, sobre un fondo de estudio gris claro",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "BYD Argentina — Seal U DM-i",
+      "url": "https://www.byd.com/ar/seal-u-dmi"
+    },
+    {
+      "title": "BYD Argentina — Configurador: BYD Seal U DM-i",
+      "url": "https://www.byd.com/car/byd/ar/CX005012.json"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Seal U DM-i (PDF, junio de 2026)",
+      "url": "https://www.byd.com/material/byd-site/ar/sealudmi/2026%2006%20Ficha%20tenica%20-%20BYD%20SEAL%20U%20DM-i%20ARG.pdf"
+    },
+    {
+      "title": "BYD Argentina — BYD presenta Seal U DM-i (26/06/2026)",
+      "url": "https://www.byd.com/ar/news-list/BYD-presenta-SEAL-U-DM-i-un-nuevo-referente-en-tecnologia-seguridad-y-eficiencia-en-Argentina"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "BYD Seal U DM-i en Argentina",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BYD Seal U DM-i](/marcas/byd/seal-u-dm-i) es un SUV híbrido enchufable mediano con tecnología Super Hybrid DM-i, batería Blade de 18,3 kWh y hasta 105 km de autonomía en modo 100 % eléctrico, según BYD Argentina. Se vende en una única versión GS, a US$ 47.990 según el configurador oficial de BYD Argentina consultado el 19/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "BYD lo presentó en el país en junio de 2026 como el primer modelo de su gama en Argentina con motor naftero turbo. Mide 4.775 mm de largo, tiene 5 plazas y un baúl de 552 litros, ampliable a 1.440 litros."
+        }
+      ]
+    },
+    {
+      "heading": "Precio del BYD Seal U DM-i",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precio del BYD Seal U DM-i en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "BYD Seal U DM-i",
+              "GS",
+              "US$ 47.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ]
+          ],
+          "note": "Precio en dólares publicado por BYD Argentina en su configurador oficial, consultado el 19/12/2026. Coincide con el precio de lanzamiento informado por BYD el 26/06/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Otros modelos de la marca están en la página de [BYD](/marcas/byd), y el resto de los precios, en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Motor, batería y autonomía",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Seal U DM-i combina un motor naftero 1.5 turbo con un sistema eléctrico, con tracción delantera. La batería Blade de 18,3 kWh permite hasta 105 km en modo eléctrico, y la autonomía combinada llega hasta 1.105 km según ciclo NEDC. En modo híbrido, BYD informa un consumo de 5,1 L/100 km (NEDC)."
+        },
+        {
+          "type": "paragraph",
+          "text": "La carga en corriente alterna admite hasta 6,6 kW. BYD entrega cada unidad con un cargador domiciliario de hasta 7 kW, un cargador portátil y un cable V2L, que permite usar la energía de la batería para alimentar dispositivos externos. Para estimar los tiempos de carga se puede usar la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico)."
+        },
+        {
+          "type": "table",
+          "caption": "BYD Seal U DM-i: datos técnicos",
+          "headers": [
+            "Dato",
+            "BYD Seal U DM-i GS"
+          ],
+          "rows": [
+            [
+              "Sistema",
+              "Híbrido enchufable Super Hybrid DM-i"
+            ],
+            [
+              "Motor naftero",
+              "1.5 turbo"
+            ],
+            [
+              "Batería",
+              "Blade, 18,3 kWh"
+            ],
+            [
+              "Autonomía eléctrica (NEDC)",
+              "Hasta 105 km"
+            ],
+            [
+              "Autonomía combinada (NEDC)",
+              "Hasta 1.105 km"
+            ],
+            [
+              "Consumo en modo híbrido (NEDC)",
+              "5,1 L/100 km"
+            ],
+            [
+              "Carga AC",
+              "Hasta 6,6 kW"
+            ],
+            [
+              "Tracción",
+              "Delantera"
+            ],
+            [
+              "Largo",
+              "4.775 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "2.765 mm"
+            ],
+            [
+              "Baúl",
+              "552 L, ampliable a 1.440 L"
+            ],
+            [
+              "Plazas",
+              "5"
+            ]
+          ],
+          "note": "Página oficial, ficha técnica (junio de 2026) y comunicado de lanzamiento del BYD Seal U DM-i de BYD Argentina."
+        }
+      ]
+    },
+    {
+      "heading": "Equipamiento y confort",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El interior tiene pantalla central de 15,6 pulgadas, tablero digital de 12,3 pulgadas, Head-Up Display y sistema operativo de Google integrado, con Google Maps, Google Assistant y Google Play. Suma audio Infinity de 10 parlantes con subwoofer, doble cargador inalámbrico de 15 W, climatizador automático bizona y techo panorámico con apertura eléctrica."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los asientos delanteros tienen regulación eléctrica y ventilación. El modelo se ofrece en los colores exteriores Obsidian Black, Snow White, Time Gray y Smoke Gray."
+        }
+      ]
+    },
+    {
+      "heading": "Seguridad",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Seal U DM-i tiene 6 airbags y cámara panorámica de 360° con chasis transparente. BYD informa que obtuvo 5 estrellas en Euro NCAP y en Green NCAP."
+        },
+        {
+          "type": "paragraph",
+          "text": "El paquete de asistencias incluye frenado autónomo de emergencia, control de crucero adaptativo, control de crucero inteligente, advertencia de colisión frontal, mantenimiento y centrado de carril, detección de punto ciego y alerta de tráfico cruzado trasero con frenado."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el BYD Seal U DM-i en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "US$ 47.990 en la versión GS, según el configurador oficial de BYD Argentina consultado el 19/12/2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánta autonomía eléctrica tiene el BYD Seal U DM-i?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasta 105 km en modo 100 % eléctrico, y hasta 1.105 km de autonomía combinada según ciclo NEDC."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué batería tiene el BYD Seal U DM-i?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Una batería Blade de 18,3 kWh, que se carga en corriente alterna de hasta 6,6 kW."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántas versiones del BYD Seal U DM-i hay en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Una única versión, la GS, en cuatro colores exteriores: Obsidian Black, Snow White, Time Gray y Smoke Gray."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué seguridad tiene el BYD Seal U DM-i?"
+        },
+        {
+          "type": "paragraph",
+          "text": "6 airbags, cámara 360° con chasis transparente y más de 20 asistencias a la conducción. BYD informa 5 estrellas en Euro NCAP y en Green NCAP."
+        }
+      ]
+    }
+  ]
+}

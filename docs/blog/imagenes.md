@@ -110,6 +110,14 @@ La foto de BAIC EU5 vs Dongfeng BOX es el exterior oficial del BAIC EU5 publicad
 
 La foto de Híbridos autorrecargables (HEV) chinos en Argentina es el exterior oficial del Dongfeng MAGE HEV publicado en https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/MAGE-Encabezado.jpg (página https://www.dongfengmotors.com.ar/mage/). El archivo de origen medía 1920×895. Se recortó a 16:9 por los laterales, se redimensionó a 1600×900 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Dongfeng Argentina».
 
+La foto de Pick-ups compactas chinas en Argentina: DFSK C31 y C32 para trabajo liviano es el exterior oficial de la DFSK C31 publicado en https://dfsk.ar/wp-content/uploads/2025/03/headc31.png (encabezado de https://dfsk.ar/c31/). El archivo de origen medía 2000×905. Se recortó a 1608×905 por el lateral izquierdo, se redujo a 1600×900 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: DFSK Argentina».
+
+La foto de Haval Jolion HEV vs Haval H6 HEV es el exterior oficial del Haval Jolion HEV publicado en https://gwm.com.ar/jolionhev-gal4.webp (página https://gwm.com.ar/modelos/jolion-hev). El archivo de origen medía 3870×2580. Se recortó a 16:9 por arriba y por abajo, se redujo a 1920×1080 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: GWM Argentina».
+
+La foto de Soueast S06 vs JAC JS6 PHEV es el exterior oficial del Soueast S06 publicado en https://soueast.com.ar/img-page/car/s06/pic03_01_01.jpg. El archivo de origen medía 3344×1344. Se recortó a 16:9 por los laterales, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Soueast Argentina».
+
+La foto de BYD Seal U DM-i en Argentina es el exterior oficial del BYD Seal U DM-i publicado en https://www.byd.com/material/byd-site/ar/sealudmi/detai-page/banner-ocean-exterior-adjust-pc.jpg. El archivo de origen medía 2880×1620. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BYD Argentina».
+
 ## Logos y fichas de Jetour, Soueast y Omoda
 
 Las fotos de ficha se exportaron a JPEG de 800×600, el mismo tamaño que el resto del catálogo. Los logos son PNG de 192×192 con fondo transparente, como `public/images/brands/logos/`.

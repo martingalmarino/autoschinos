@@ -1,0 +1,249 @@
+{
+  "slug": "pick-ups-compactas-chinas-dfsk",
+  "title": "Pick-ups compactas chinas en Argentina: DFSK C31 y C32 para trabajo liviano",
+  "date": "2026-12-29",
+  "publishAt": "2026-12-29T10:00:00-03:00",
+  "description": "Pick-ups compactas chinas DFSK C31 y C32 para trabajo liviano: motor 1.5 de 101 CV, 1.000 kg de carga, medidas de la caja, seguridad y equipamiento.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/pick-ups-compactas-chinas-dfsk/portada.webp",
+    "alt": "DFSK C31 blanca de cabina simple, vista de frente en tres cuartos, sobre una avenida con edificios de vidrio y árboles al fondo",
+    "credit": "Imagen: DFSK Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "DFSK Argentina — C31",
+      "url": "https://dfsk.ar/c31/"
+    },
+    {
+      "title": "DFSK Argentina — C32",
+      "url": "https://dfsk.ar/c32/"
+    },
+    {
+      "title": "DFSK Argentina — Ficha técnica C31 (PDF)",
+      "url": "https://dfsk.ar/wp-content/uploads/2026/02/C31.pdf"
+    },
+    {
+      "title": "DFSK Argentina — Brochure C32 (PDF)",
+      "url": "https://dfsk.ar/wp-content/uploads/2025/07/DFSK-Brochure-C32.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Pick-ups compactas chinas DFSK C31 y C32",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La [DFSK C31](/marcas/dfsk/c31) y la [DFSK C32 doble cabina](/marcas/dfsk/c32-doble-cabina) son las pick-ups compactas de [DFSK](/marcas/dfsk) en Argentina, pensadas para el trabajo liviano en ciudad y en reparto. Las dos usan un motor 1.5 naftero de 101 CV y 136 Nm, caja manual de 5 velocidades y una capacidad de carga de 1.000 kg, según las fichas técnicas oficiales de DFSK."
+        },
+        {
+          "type": "paragraph",
+          "text": "La diferencia principal está en la cabina: la C31 es de cabina simple, con 2 plazas y una caja de carga de 2.900 mm de largo, y la C32 es de doble cabina, con 5 plazas y una caja de 2.060 mm."
+        }
+      ]
+    },
+    {
+      "heading": "DFSK C31 y C32: ficha técnica comparada",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "DFSK C31 vs DFSK C32: datos técnicos oficiales",
+          "headers": [
+            "Dato",
+            "DFSK C31",
+            "DFSK C32 doble cabina"
+          ],
+          "rows": [
+            [
+              "Tipo",
+              "Pick-up de cabina simple",
+              "Pick-up de doble cabina"
+            ],
+            [
+              "Pasajeros",
+              "2",
+              "5"
+            ],
+            [
+              "Motor",
+              "1.5 nafta Multipoint EFI",
+              "1.5 nafta Multipoint EFI"
+            ],
+            [
+              "Potencia",
+              "101 CV a 6.000 rpm",
+              "101 CV a 6.000 rpm"
+            ],
+            [
+              "Torque",
+              "136 Nm a 3.600 rpm",
+              "136 Nm a 3.600 rpm"
+            ],
+            [
+              "Transmisión",
+              "Manual de 5 velocidades",
+              "Manual de 5 velocidades"
+            ],
+            [
+              "Combustible",
+              "Nafta de 93 octanos o superior",
+              "Nafta de 93 octanos o superior"
+            ],
+            [
+              "Tanque",
+              "55 L",
+              "55 L"
+            ],
+            [
+              "Carga total",
+              "1.000 kg",
+              "1.000 kg"
+            ],
+            [
+              "Peso bruto vehicular",
+              "2.295 kg",
+              "2.315 kg"
+            ]
+          ],
+          "note": "Fichas técnicas oficiales de la DFSK C31 y de la DFSK C32 de DFSK Argentina."
+        },
+        {
+          "type": "paragraph",
+          "text": "Al compartir motor, caja y capacidad de carga, la elección entre las dos depende sobre todo de cuántas personas viajan y de cuánto largo de caja hace falta."
+        }
+      ]
+    },
+    {
+      "heading": "Medidas y caja de carga",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Medidas de la DFSK C31 y de la DFSK C32",
+          "headers": [
+            "Dato",
+            "DFSK C31",
+            "DFSK C32 doble cabina"
+          ],
+          "rows": [
+            [
+              "Largo × ancho × alto",
+              "4.730 × 1.655 × 1.960 mm",
+              "4.740 × 1.655 × 1.910 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "3.050 mm",
+              "3.050 mm"
+            ],
+            [
+              "Caja de carga (largo × ancho × alto)",
+              "2.900 × 1.540 × 370 mm",
+              "2.060 × 1.540 × 370 mm"
+            ],
+            [
+              "Despeje mínimo al suelo",
+              "185 mm",
+              "185 mm"
+            ],
+            [
+              "Radio mínimo de giro",
+              "11 m",
+              "11 m"
+            ],
+            [
+              "Neumáticos",
+              "185R14LT 8PR",
+              "185R14LT 8PR"
+            ]
+          ],
+          "note": "Fichas técnicas oficiales de la DFSK C31 y de la DFSK C32 de DFSK Argentina."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las dos miden lo mismo de ancho y tienen la misma distancia entre ejes. La caja de la C31 es 840 mm más larga que la de la C32, porque la doble cabina ocupa parte del largo total. La C31 suma laterales de caja rebatibles y una caja de herramientas exterior."
+        }
+      ]
+    },
+    {
+      "heading": "Seguridad y equipamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Las dos pick-ups traen doble airbag frontal, frenos ABS con EBD, control electrónico de estabilidad ESP, alarma de cinturón de seguridad, cierre centralizado con llave y rueda de auxilio de tamaño original. Los frenos son a disco adelante y a tambor atrás, y la suspensión combina McPherson adelante con ballestas atrás."
+        },
+        {
+          "type": "paragraph",
+          "text": "En confort, las dos tienen aire acondicionado, levantavidrios eléctricos, radio con MP3 y SD y tapizado de tela. Afuera suman luces de circulación diurna, faros antiniebla delanteros y traseros y espejos exteriores."
+        },
+        {
+          "type": "paragraph",
+          "text": "DFSK indica para la C31 una garantía de 3 años o 60.000 km, lo que ocurra primero. Los plazos de otras marcas están en la nota sobre la [garantía de los autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "Cuál elegir para trabajo liviano",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Si la prioridad es el largo de la caja, la C31 ofrece 2.900 mm de caja de carga y 2 plazas.",
+            "Si además de carga hay que llevar al equipo de trabajo, la C32 tiene doble cabina con 5 plazas y una caja de 2.060 mm.",
+            "Si el uso es urbano, las dos tienen el mismo motor 1.5 de 101 CV, el mismo ancho de 1.655 mm y un radio de giro de 11 m."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dentro de la gama de trabajo de DFSK también está la [DFSK C35 Cargo Van](/marcas/dfsk/c35-cargo-van), una furgoneta cerrada con 1.000 kg de carga. El resto de los precios del mercado está en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cargan la DFSK C31 y la DFSK C32?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Las dos tienen una capacidad de carga de 1.000 kg, según las fichas técnicas oficiales de DFSK."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué motor tienen la DFSK C31 y la DFSK C32?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un motor 1.5 naftero de 101 CV y 136 Nm, con caja manual de 5 velocidades y un tanque de 55 litros."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuál es la diferencia entre la DFSK C31 y la DFSK C32?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La C31 es de cabina simple, con 2 plazas y una caja de 2.900 mm de largo. La C32 es de doble cabina, con 5 plazas y una caja de 2.060 mm."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué seguridad tienen las pick-ups DFSK C31 y C32?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Doble airbag frontal, frenos ABS con EBD, control electrónico de estabilidad ESP y alarma de cinturón de seguridad."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tiene la DFSK C31?"
+        },
+        {
+          "type": "paragraph",
+          "text": "3 años o 60.000 km, lo que ocurra primero, según la ficha técnica oficial de DFSK Argentina."
+        }
+      ]
+    }
+  ]
+}

@@ -145,7 +145,7 @@ No se agrega una columna `Moneda` si el importe ya dice `US$ 21.900` o el encabe
 
 ## Índice, categorías y paginación
 
-El índice `/blog` usa el title `Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades`, el H1 `Blog de autos chinos en Argentina` y un párrafo que nombra lanzamientos, precios y novedades. La primera imagen no lleva `loading="lazy"`.
+El índice `/blog` usa el title `Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades | autoschinos.ar`. La paginación del índice agrega ` · Página N` antes de ese sufijo. El H1 sigue siendo `Blog de autos chinos en Argentina` y el párrafo visible nombra lanzamientos, precios y novedades. La primera imagen no lleva `loading="lazy"`.
 
 La home enlaza la nota `precios-mensuales` vigente desde el bloque de destacados. `/blog` usa el mismo ancla.
 

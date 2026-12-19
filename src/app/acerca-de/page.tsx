@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteShell from '@/components/SiteShell';
-import { absoluteUrl, CONTACT_EMAIL } from '@/lib/site';
+import { absoluteUrl, CONTACT_EMAIL, ogImage } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Acerca de autoschinos.ar: Portal de Autos Chinos',
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Acerca de autoschinos.ar: Portal de Autos Chinos | autoschinos.ar',
     url: absoluteUrl('/acerca-de'),
+    images: ogImage(),
   },
 };
 

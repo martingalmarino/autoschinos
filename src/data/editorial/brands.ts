@@ -1,10 +1,86 @@
 import type { EditorialEntry } from '@/lib/content-blocks';
 
 export const brandEditorial: Record<string, EditorialEntry> = {
-  haval: {
-    title: 'Haval en Argentina: modelos, precios y fichas',
+  baic: {
     description:
-      'Haval en Argentina: modelos H6, H6 GT, H6 PRO HEV, H7 y Jolion, precios oficiales en dólares, versiones híbridas y fichas técnicas.',
+      'BAIC en Argentina: SUV X55 II, X55 Plus, X35 y BJ30, todoterreno BJ40 y BJ60, y sedanes U5 Plus y EU5, con fichas técnicas.',
+  },
+  byd: {
+    description:
+      'BYD en Argentina: Dolphin Mini, Yuan Pro, Song Pro DM-i, Shark, Atto 2 DM-i, Seal 5 DM-i y Seal U DM-i, con fichas técnicas.',
+  },
+  changan: {
+    description:
+      'Changan en Argentina: CS55 Plus, EADO Plus y los utilitarios MD201 Cargo Box, M201 Cargo Van y MD201 Pickup, con fichas técnicas.',
+  },
+  chery: {
+    description:
+      'Chery en Argentina: SUV Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 7 Pro y Tiggo 8 Pro de tres filas, y la pick-up Himla, con fichas técnicas.',
+  },
+  dfsk: {
+    description:
+      'DFSK en Argentina: pick-ups C31 de cabina simple y C32 Doble Cabina, la van C35 Cargo Van y el SUV Glory 500, con fichas técnicas.',
+  },
+  dongfeng: {
+    description:
+      'Dongfeng en Argentina: camiones de la línea Captain y vans 312, 312L y U-Van 414, de carga y minibús, con fichas técnicas.',
+  },
+  faw: {
+    description:
+      'FAW en Argentina: el furgón Actis Box, el mini truck Actis Truck y el SUV T33, con fichas técnicas de motor, versiones y medidas.',
+  },
+  foton: {
+    description:
+      'Foton en Argentina: camiones Aumark, utilitarios Gratour y Wonder, la pick-up Tunland G7 y la van View CS2, con fichas técnicas.',
+  },
+  geely: {
+    description:
+      'Geely en Argentina: los SUV Emgrand GS y Emgrand X7 Sport, con fichas técnicas de versiones, medidas y motorización de cada modelo.',
+  },
+  'great-wall': {
+    description:
+      'Great Wall en Argentina: pick-ups medianas Poer Elite y Poer Luxury, diésel, con fichas técnicas de tracción simple y 4x4.',
+  },
+  jac: {
+    description:
+      'JAC en Argentina: SUV S2 y JS6 PHEV, pick-ups T8 y T9, y el utilitario X200, con fichas técnicas de versiones y medidas.',
+  },
+  jetour: {
+    description:
+      'Jetour en Argentina, de Lifcar: modelos SUV X50, Dashing, X70, X70 Plus, T1 y T2, nafteros e híbridos, con fichas técnicas.',
+  },
+  kaiyi: {
+    description:
+      'Kaiyi en Argentina, del Grupo Empresario Prieto: SUV X3, X3 Pro, X7 Pro y X7 Hybrid, con fichas técnicas de cada modelo.',
+  },
+  kyc: {
+    description:
+      'KYC en Argentina: el utilitario Mamut, naftero de tracción trasera, con caja manual y ficha técnica de cabina simple, doble y box.',
+  },
+  lifan: {
+    description:
+      'Lifan en Argentina: el SUV mediano X70 y el familiar MyWay de siete plazas, con fichas técnicas de motor, versiones y medidas.',
+  },
+  mg: {
+    description:
+      'MG en Argentina: el hatchback New MG 3, el SUV New MG ZS y el roadster eléctrico MG Cyberster, con fichas técnicas de cada modelo.',
+  },
+  omoda: {
+    description:
+      'Omoda en Argentina: los SUV O5, E5 y O7 de Chery Omoda&Jaecoo Argentina S.A.U., con fichas técnicas de cada modelo de la línea.',
+  },
+  ora: {
+    description:
+      'ORA en Argentina, la marca eléctrica de GWM: el hatchback ORA 3 (Good Cat), con ficha técnica de batería, potencia y autonomía.',
+  },
+  soueast: {
+    description:
+      'Soueast volvió a la Argentina con el SUV híbrido enchufable S06, importado por el Grupo Antelo, y publica su ficha técnica.',
+  },
+  haval: {
+    title: 'Haval en Argentina: modelos y fichas técnicas',
+    description:
+      'Haval en Argentina: SUV Jolion, Jolion PRO HEV, H6, H6 HEV y H6GT, en versiones nafteras e híbridas, con fichas técnicas.',
     h1: 'Haval en Argentina: modelos, precios y fichas técnicas',
     sections: [
       {

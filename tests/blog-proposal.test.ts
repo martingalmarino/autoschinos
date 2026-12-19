@@ -10,7 +10,8 @@ import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex
 import { getAllPosts, getPostBySlug, getPosts, parsePost } from '../src/lib/blog';
 import { brandSlug, modelPath, modelSlug } from '../src/lib/catalog';
 import { getModelBySlugs } from '../src/lib/models';
-import { categoryIsIndexable, previousPricesLinkText, priceAnchor, priceMonthLinks } from '../src/lib/blog-seo';
+import { BLOG_INDEX_DESCRIPTION, BLOG_INDEX_TITLE, categoryIsIndexable, previousPricesLinkText, priceAnchor, priceMonthLinks } from '../src/lib/blog-seo';
+import { pageTitle } from '../src/lib/site';
 import { crumbSchema } from '../src/lib/blog-proposal';
 import {
   articleCrumbs,
@@ -139,13 +140,15 @@ describe('propuesta de blog', () => {
     const article = proposalPostMetadata('renault-geely-distribuidor-oficial-argentina');
     assert.deepEqual(index.robots, { index: true, follow: true });
     assert.deepEqual(index.title, {
-      absolute: 'Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades',
+      absolute: pageTitle(BLOG_INDEX_TITLE),
     });
+    assert.equal(index.description, BLOG_INDEX_DESCRIPTION);
     assert.equal(
-      index.description,
-      'Lanzamientos, precios por marca y versión y novedades de los autos chinos que se venden en Argentina.'
+      index.openGraph && 'description' in index.openGraph ? index.openGraph.description : '',
+      BLOG_INDEX_DESCRIPTION
     );
-    assert.doesNotMatch(String(index.description), /semana|lunes|viernes/i);
+    assert.equal(index.twitter?.description, BLOG_INDEX_DESCRIPTION);
+    assert.doesNotMatch(String(index.description), /semana|lunes|viernes|notas publicadas/i);
     assert.equal(
       index.alternates && 'canonical' in index.alternates ? index.alternates.canonical : '',
       'https://www.autoschinos.ar/blog'

@@ -73,7 +73,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El precio del BYD Dolphin Mini es el que informa la concesionaria oficial BYD ArgenDreams, consultada el 19 de diciembre de 2026: US$ 23.990 para la versión GL y US$ 24.990 para la GS. El BYD Yuan Pro GL figura a US$ 30.990 en el configurador de BYD Argentina, consultado el 19 de diciembre de 2026."
+          "text": "El precio del BYD Dolphin Mini es el que informa la concesionaria oficial BYD ArgenDreams, consultada el 19 de diciembre de 2026: US$ 23.990 para la versión GL y US$ 24.990 para la GS. El BYD Yuan Pro GL figura a US$ 30.990 y el BYD Yuan Pro GS, a US$ 31.990, en el configurador de BYD Argentina, consultado el 19 de diciembre de 2026."
         },
         {
           "type": "table",
@@ -111,11 +111,11 @@
               "BYD Yuan Pro",
               "GS",
               "US$ 31.990",
-              "Autozoom",
+              "BYD Argentina, configurador",
               "19/12/2026"
             ]
           ],
-          "note": "Los valores del Dolphin Mini son los que informa la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026, y coinciden con los de Autozoom para diciembre de 2026 y con los que publicó La Nación en noviembre de 2026. El Yuan Pro GS figura en la lista de Autozoom."
+          "note": "Los valores del Dolphin Mini son los que informa la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026, y coinciden con los de Autozoom para diciembre de 2026 y con los que publicó La Nación en noviembre de 2026. Los valores del Yuan Pro GL y GS son los del configurador de BYD Argentina, consultado el 19/12/2026."
         },
         {
           "type": "paragraph",
@@ -329,7 +329,7 @@
         },
         {
           "type": "paragraph",
-          "text": "El BYD Yuan Pro GL cuesta US$ 30.990 según el configurador de BYD Argentina, consultado el 19 de diciembre de 2026. La versión GS figura a US$ 31.990 en Autozoom."
+          "text": "El BYD Yuan Pro GL cuesta US$ 30.990 y el BYD Yuan Pro GS, US$ 31.990, según el configurador de BYD Argentina, consultado el 19 de diciembre de 2026."
         },
         {
           "type": "subheading",

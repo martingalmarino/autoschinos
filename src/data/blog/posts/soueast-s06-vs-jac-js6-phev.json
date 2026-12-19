@@ -1,0 +1,249 @@
+{
+  "slug": "soueast-s06-vs-jac-js6-phev",
+  "title": "Soueast S06 vs JAC JS6 PHEV: dos SUV híbridos enchufables comparados",
+  "date": "2026-12-29",
+  "publishAt": "2026-12-29T16:00:00-03:00",
+  "description": "Soueast S06 vs JAC JS6 PHEV: potencia, batería, autonomía eléctrica de hasta 120 km, carga, equipamiento y garantía de dos SUV enchufables chinos.",
+  "category": "Comparativas",
+  "image": {
+    "src": "/blog/soueast-s06-vs-jac-js6-phev/portada.webp",
+    "alt": "Soueast S06 gris, visto de costado en movimiento, en una calle con edificios antiguos",
+    "credit": "Imagen: Soueast Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "Soueast Argentina — Soueast S06",
+      "url": "https://soueast.com.ar/modelos/s06"
+    },
+    {
+      "title": "Soueast Argentina — Ficha técnica Soueast S06 (PDF)",
+      "url": "https://soueast.com.ar/pdfs/SOUEAST_S06_Ficha_Tecnica.pdf"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC JS6 PHEV",
+      "url": "https://jacargentina.com.ar/modelos/jacjs6-phev/"
+    },
+    {
+      "title": "JAC Motors Argentina — Ficha técnica JAC JS6 PHEV (PDF)",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/11/20251003_jac_js6phev_fichatecnica.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Soueast S06 vs JAC JS6 PHEV: la comparación",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Soueast S06 y la [JAC JS6 PHEV](/marcas/jac/js6-phev) son dos SUV híbridos enchufables chinos que se venden en Argentina, con hasta 120 km de autonomía en modo eléctrico según ciclo NEDC. El S06 tiene un precio publicado de US$ 30.900 en la versión Comfort, según el sitio oficial de Soueast Argentina consultado el 19/12/2026. Soueast volvió al país con el Grupo Antelo, y JAC llega a través de su importador Astrak."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos combinan un motor naftero 1.5 con un motor eléctrico, caja híbrida dedicada y tracción delantera, y los dos tienen 5 plazas. Las diferencias están en la potencia, la batería, la carga rápida, el equipamiento y la garantía."
+        }
+      ]
+    },
+    {
+      "heading": "Precio del Soueast S06",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precio del Soueast S06 en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Consulta y fuente"
+          ],
+          "rows": [
+            [
+              "Soueast S06",
+              "Comfort",
+              "US$ 30.900",
+              "Precio publicado por la marca",
+              "Consultado el 19/12/2026 (Soueast Argentina)"
+            ]
+          ],
+          "note": "Precio en dólares estadounidenses publicado por Soueast Argentina en su sitio oficial. El resto de los precios de autos chinos está en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Ficha comparativa: motor, batería y autonomía",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Soueast S06 vs JAC JS6 PHEV: datos técnicos oficiales",
+          "headers": [
+            "Dato",
+            "Soueast S06",
+            "JAC JS6 PHEV"
+          ],
+          "rows": [
+            [
+              "Motor naftero",
+              "1.5 turbo, 147 CV y 220 Nm",
+              "1.5 ciclo Atkinson, 110 CV y 135 Nm"
+            ],
+            [
+              "Motor eléctrico",
+              "201 CV y 310 Nm",
+              "204 CV y 300 Nm"
+            ],
+            [
+              "Caja",
+              "Automática 1-DHT",
+              "DHT"
+            ],
+            [
+              "Batería",
+              "LFP, 19,5 kWh",
+              "NCM, 21,62 kWh"
+            ],
+            [
+              "Autonomía eléctrica (NEDC)",
+              "120 km",
+              "Hasta 120 km"
+            ],
+            [
+              "Autonomía combinada (NEDC)",
+              "Más de 1.300 km",
+              "Hasta 1.150 km"
+            ],
+            [
+              "Carga AC",
+              "Hasta 6,6 kW",
+              "6,6 kW, 3,5 h (20 % a 100 %)"
+            ],
+            [
+              "Carga DC",
+              "Hasta 40 kW",
+              "26 kW, 26 min (30 % a 80 %)"
+            ],
+            [
+              "Largo x ancho x alto",
+              "4.616 x 1.910 x 1.690 mm",
+              "4.605 x 1.890 x 1.700 mm"
+            ],
+            [
+              "Baúl",
+              "486 L / 977 L",
+              "455 L"
+            ],
+            [
+              "Garantía",
+              "7 años o 200.000 km",
+              "5 años o 100.000 km; batería, 8 años o 150.000 km"
+            ]
+          ],
+          "note": "Datos de las fichas técnicas oficiales de Soueast y JAC Argentina, consultadas el 19/12/2026."
+        }
+      ]
+    },
+    {
+      "heading": "Potencia y prestaciones",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [Soueast S06](/marcas/soueast/s06) combina un motor térmico 1.5 turbo de 147 CV y 220 Nm con un motor eléctrico de 201 CV y 310 Nm, para una potencia combinada de 265 CV y 310 Nm. Soueast declara una aceleración de 0 a 100 km/h en 7,9 segundos y una velocidad máxima de 190 km/h."
+        },
+        {
+          "type": "paragraph",
+          "text": "La JAC JS6 PHEV usa un motor térmico 1.5 de ciclo Atkinson de 110 CV y 135 Nm, y un motor eléctrico de 204 CV y 300 Nm. Tiene modos de manejo Eco, Normal y Sport, y modos de uso EV y HEV."
+        },
+        {
+          "type": "paragraph",
+          "text": "El S06 tiene un motor naftero más potente. La JAC tiene un motor eléctrico de potencia similar y una batería algo más grande."
+        }
+      ]
+    },
+    {
+      "heading": "Batería, autonomía y carga",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los dos ofrecen hasta 120 km en modo eléctrico según ciclo NEDC. En autonomía combinada, el S06 declara más de 1.300 km y la JS6 PHEV, hasta 1.150 km."
+        },
+        {
+          "type": "paragraph",
+          "text": "La batería del S06 es LFP de 19,5 kWh, y la de la JAC es de litio ternario (NCM) de 21,62 kWh. En carga, el S06 admite hasta 6,6 kW en corriente alterna y hasta 40 kW en corriente continua, y suma función V2L con adaptador, que permite alimentar equipos externos."
+        },
+        {
+          "type": "paragraph",
+          "text": "La JAC informa que la carga en corriente alterna, del 20 % al 100 % con 6,6 kW, lleva 3,5 horas, y que la carga rápida en corriente continua, del 30 % al 80 % con 26 kW, lleva 26 minutos. Su conector es GB/T."
+        }
+      ]
+    },
+    {
+      "heading": "Equipamiento y seguridad",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El S06 trae 6 airbags, cámara 540° con chasis transparente, control crucero adaptativo, frenado autónomo de emergencia, mantenimiento de carril y alerta de punto ciego. En confort suma techo panorámico eléctrico, climatizador bizona, asientos delanteros eléctricos con calefacción y ventilación, y pantalla multimedia de 12,8 o 15,6 pulgadas según versión."
+        },
+        {
+          "type": "paragraph",
+          "text": "La JAC JS6 PHEV tiene techo panorámico con apertura eléctrica, faros full LED, portón trasero eléctrico con apertura manos libres, asientos delanteros eléctricos y calefaccionados, climatizador bizona, tablero dual de 12,3 pulgadas con pantalla de 12,3 pulgadas y cámaras de visión 360°."
+        },
+        {
+          "type": "paragraph",
+          "text": "En garantía, [Soueast](/marcas/soueast) ofrece 7 años o 200.000 km. [JAC](/marcas/jac) ofrece 5 años o 100.000 km para el vehículo y 8 años o 150.000 km para la batería."
+        }
+      ]
+    },
+    {
+      "heading": "Cuál elegir",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Si priorizás la potencia combinada y la autonomía en ruta, el S06 declara 265 CV y más de 1.300 km combinados.",
+            "Si te importa la carga rápida, el S06 admite hasta 40 kW en corriente continua, frente a los 26 kW de la JAC.",
+            "Si buscás más capacidad de batería, la JAC tiene 21,62 kWh, frente a los 19,5 kWh del S06.",
+            "Si valorás la cobertura del vehículo, Soueast ofrece 7 años o 200.000 km; JAC suma 8 años o 150.000 km para la batería.",
+            "Otro enchufable del segmento es el [Jetour T1 Híbrido](/marcas/jetour/t1-hibrido)."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el Soueast S06?"
+        },
+        {
+          "type": "paragraph",
+          "text": "US$ 30.900 en la versión Comfort, según el sitio oficial de Soueast Argentina consultado el 19/12/2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánta autonomía eléctrica tienen el Soueast S06 y la JAC JS6 PHEV?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos ofrecen hasta 120 km en modo eléctrico según ciclo NEDC. En autonomía combinada, el S06 declara más de 1.300 km y la JAC JS6 PHEV, hasta 1.150 km."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué potencia tiene el Soueast S06?"
+        },
+        {
+          "type": "paragraph",
+          "text": "265 CV y 310 Nm combinados, con un motor 1.5 turbo de 147 CV y un motor eléctrico de 201 CV. Acelera de 0 a 100 km/h en 7,9 segundos."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tienen?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Soueast ofrece 7 años o 200.000 km. JAC ofrece 5 años o 100.000 km para el vehículo y 8 años o 150.000 km para la batería."
+        }
+      ]
+    }
+  ]
+}

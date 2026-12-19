@@ -17,6 +17,7 @@ import {
   brandStamp,
   calendarDay,
   fichaStamp,
+  homePageStamp,
   latestPostStamp,
   todayKey,
 } from '../src/lib/content-dates';
@@ -97,6 +98,10 @@ describe('lastmod del sitemap', () => {
       items.some((item) => item.url.endsWith(`/blog/${future}`)),
       false
     );
+    const home = items.find((item) => item.url.endsWith('autoschinos.ar/'));
+    assert.equal(new Date(home?.lastModified || 0).toISOString(), homePageStamp().at.toISOString());
+    assert.equal(homePageStamp().fuente, 'actualizado de home-destacados');
+
     const blog = items.find((item) => item.url.endsWith('/blog'));
     assert.equal(
       new Date(blog?.lastModified || 0).toISOString(),

@@ -5,6 +5,7 @@ import { categoryGroups, categoryIsIndexable, categoryPath } from '@/lib/blog-se
 import {
   brandStamp,
   fichaStamp,
+  homePageStamp,
   latestPostStamp,
   postStamp,
   staticPageStamp,
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogDate = latestPostStamp(posts).at;
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, lastModified: staticPageStamp('/').at, changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/`, lastModified: homePageStamp().at, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE_URL}/catalogo`, lastModified: staticPageStamp('/catalogo').at, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/marcas`, lastModified: staticPageStamp('/marcas').at, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: blogDate, changeFrequency: 'weekly', priority: 0.85 },

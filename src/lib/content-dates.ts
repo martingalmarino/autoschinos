@@ -2,6 +2,7 @@ import contentLastmod from '@/data/content-lastmod.json';
 import { getSheet } from '@/data/technical';
 import { editorialDateTime, postModifiedDateTime, type BlogPost } from '@/lib/blog';
 import { brandPath, modelPath, type CarModel } from '@/lib/catalog';
+import { loadHomeEditorial } from '@/lib/home-destacados';
 import { getModelsByBrand, indexableModels } from '@/lib/models';
 import type { PriceQuote } from '@/lib/technical/types';
 
@@ -175,6 +176,19 @@ export function latestPostStamp(posts: BlogPost[]): ContentStamp {
     if (stamp.at > best.at) best = stamp;
   }
   return best;
+}
+
+/**
+ * La home combina el último cambio de la página con `actualizado` del criterio mensual.
+ * Se queda con el día más nuevo que no pase de hoy.
+ */
+export function homePageStamp(now = new Date()): ContentStamp {
+  const page = staticPageStamp('/');
+  const day = latestUsable(daysIn(loadHomeEditorial()?.actualizado ?? ''), now);
+  if (!day) return page;
+  const at = new Date(editorialDateTime(day));
+  if (at.getTime() <= page.at.getTime()) return page;
+  return { at, fuente: 'actualizado de home-destacados' };
 }
 
 /** Páginas que no se arman con fichas ni notas. La fecha está documentada en content-lastmod.json. */

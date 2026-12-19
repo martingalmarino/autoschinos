@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from 'next/link';
 import { getBrands } from '@/lib/models';
 import { getBrandLogo } from '@/lib/logo-utils';
@@ -29,7 +28,6 @@ export default function BrandPills() {
               <img
                 src={getBrandLogo(brand.name)}
                 alt={`Logo ${brand.name}`}
-                loading="lazy"
                 className="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-contain bg-gray-50"
               />
               <span className="font-medium">{brand.name}</span>

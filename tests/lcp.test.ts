@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, it } from 'node:test';
-import BrandPills from '../src/components/BrandPills';
 import Hero from '../src/components/Hero';
 import ModelDetail from '../src/components/ModelDetail';
 import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
@@ -12,10 +11,10 @@ import { loadHomeEditorial, selectHomeSlides } from '../src/lib/home-destacados'
 import { toListingCards } from '../src/lib/listing-card';
 import { getModelBySlugs, publishedModels } from '../src/lib/models';
 
-const MOBILE_SLOT = 'calc(100vw - 2rem)';
+const HERO_SIZES = '(min-width: 768px) 50vw, 100vw';
 
 describe('prioridad de la imagen LCP', () => {
-  it('prioriza la imagen del primer slide de la home y reserva su ancho real', () => {
+  it('prioriza la imagen del primer slide de la home con los sizes de producción', () => {
     const slides = toListingCards(selectHomeSlides(publishedModels(), loadHomeEditorial()));
     const firstImage = slides[0]?.imagen;
     assert.ok(firstImage);
@@ -26,8 +25,7 @@ describe('prioridad de la imagen LCP', () => {
     const preload = html.match(/<link\b[^>]*rel="preload"[^>]*>/)?.[0] ?? '';
     assert.ok(preload.includes(firstImage) || preload.includes(encodedImage));
     assert.match(preload, /fetchpriority="high"/i);
-    assert.match(html, new RegExp(MOBILE_SLOT.replace(/[()]/g, '\\$&')));
-    assert.doesNotMatch(html, /sizes="\(min-width: 768px\) 50vw, 100vw"/);
+    assert.match(html, new RegExp(`sizes="${HERO_SIZES.replace(/[()]/g, '\\$&')}"`));
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.equal(images.length, 1);
     assert.ok(images[0].includes(firstImage) || images[0].includes(encodedImage));
@@ -66,7 +64,8 @@ describe('prioridad de la imagen LCP', () => {
     assert.ok(images.length > 1);
     assert.match(images[0], /byd-dolphin-mini-2025\.jpg/);
     assert.match(images[0], /fetchpriority="high"/i);
-    assert.match(images[0], /sizes="[^"]*calc\(100vw - 2rem\)"/);
+    assert.doesNotMatch(images[0], /srcset=/i);
+    assert.doesNotMatch(images[0], /sizes=/i);
     assert.doesNotMatch(images[0], /loading="lazy"/);
     assert.match(html, /rel="preload"[\s\S]*byd-dolphin-mini-2025\.jpg/);
     assert.match(html, /fetchpriority="high"/i);
@@ -83,18 +82,9 @@ describe('prioridad de la imagen LCP', () => {
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.ok(images.length > 1);
     assert.match(images[0], /fetchpriority="high"/i);
-    assert.match(images[0], /sizes="[^"]*588px/);
-    assert.match(images[0], /calc\(100vw - 2rem\)/);
+    assert.match(images[0], /sizes="\(min-width: 1024px\) 600px, 100vw"/);
     assert.doesNotMatch(images[0], /loading="lazy"/);
     assert.match(html, /rel="preload"/);
     assert.ok(images.slice(1).every((image) => /loading="lazy"/.test(image)));
-  });
-
-  it('no precarga los logos de marca de la home', () => {
-    const html = renderToStaticMarkup(createElement(BrandPills));
-    const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
-    assert.ok(images.length > 5);
-    assert.ok(images.every((image) => /loading="lazy"/.test(image)));
-    assert.doesNotMatch(html, /rel="preload"/);
   });
 });

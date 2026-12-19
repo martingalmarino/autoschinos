@@ -4,6 +4,7 @@
   "shortTitle": "Autos chinos eléctricos en Argentina: modelos, autonomía y carga",
   "date": "2026-12-19",
   "publishAt": "2026-12-19T10:00:00-03:00",
+  "updated": "2026-12-19",
   "description": "Qué autos chinos 100% eléctricos se venden en Argentina: BYD, Ora, JAC, BAIC, Omoda, Dongfeng, Chery, Geely y MG, con autonomía, carga y precios oficiales.",
   "category": "Guías de compra",
   "image": {
@@ -369,7 +370,7 @@
         },
         {
           "type": "paragraph",
-          "text": "En casa, la carga se hace en corriente alterna y lleva horas: el JAC E30X, por ejemplo, necesita 7,5 horas del 0% al 100% con un cargador de 6,6 kW. Para estimar cuánto se ahorra frente a un naftero sirve la [calculadora de ahorro](/calculadora-ahorro)."
+          "text": "En casa, la carga se hace en corriente alterna y lleva horas: el JAC E30X, por ejemplo, necesita 7,5 horas del 0% al 100% con un cargador de 6,6 kW. Esta nota compara modelos. Para estimar el tiempo de un modelo y un cargador concretos está la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico). Para el ahorro frente a un naftero sirve la [calculadora de ahorro](/calculadora-ahorro)."
         }
       ]
     },

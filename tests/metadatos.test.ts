@@ -9,6 +9,7 @@ import { metadata as marcasMetadata } from '../src/app/marcas/page';
 import { metadata as aboutMetadata } from '../src/app/acerca-de/page';
 import { metadata as calculatorMetadata } from '../src/app/calculadora-ahorro/page';
 import { metadata as patentamientosMetadata } from '../src/app/patentamientos-autos-chinos/page';
+import { metadata as chargeTimeMetadata } from '../src/app/calculadora-tiempo-carga-auto-electrico/page';
 import { metadata as contactMetadata } from '../src/app/contacto/page';
 import { metadata as legalNoticeMetadata } from '../src/app/aviso-legal/page';
 import { metadata as privacyMetadata } from '../src/app/politica-privacidad/page';
@@ -89,6 +90,7 @@ async function collect(): Promise<PageMeta[]> {
     readMeta('/marcas', marcasMetadata),
     readMeta('/acerca-de', aboutMetadata),
     readMeta('/calculadora-ahorro', calculatorMetadata),
+    readMeta('/calculadora-tiempo-carga-auto-electrico', chargeTimeMetadata),
     readMeta('/patentamientos-autos-chinos', patentamientosMetadata),
     readMeta('/contacto', contactMetadata),
     readMeta('/aviso-legal', legalNoticeMetadata),

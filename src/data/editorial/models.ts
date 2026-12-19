@@ -382,3 +382,44 @@ export const modelEditorial: Record<string, EditorialEntry> = {
     ],
   },
 };
+
+const CHARGE_TIME_LINK =
+  'Para estimar cuánto tarda en cargar según el cargador y el porcentaje de batería, usá la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico).';
+
+const chargeTimeNotes: Record<string, string> = {
+  'ora-3-2025': CHARGE_TIME_LINK,
+  'byd-dolphin-mini-2025':
+    'El GL y el GS tienen baterías distintas. Para estimar el tiempo de cada versión según el cargador, usá la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico).',
+  'byd-yuan-pro-2025': CHARGE_TIME_LINK,
+  'byd-song-pro-dmi-2025':
+    'El GL y el GS tienen baterías distintas y carga en corriente alterna. Para estimar el tiempo de cada versión, usá la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico).',
+  'byd-atto-2-dm-i-2026': CHARGE_TIME_LINK,
+  'byd-seal-5-dm-i-2026': CHARGE_TIME_LINK,
+  'byd-seal-u-dm-i-2026': CHARGE_TIME_LINK,
+  'chery-tiggo-7-pro-2026':
+    'La versión PHEV es la que se enchufa. Para estimar su tiempo de carga según el cargador, usá la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico).',
+  'jac-js6-phev-2026': CHARGE_TIME_LINK,
+  'changan-eado-plus-2026': CHARGE_TIME_LINK,
+  'deepal-s05-2026': CHARGE_TIME_LINK,
+  'leapmotor-b10-2026': CHARGE_TIME_LINK,
+  'leapmotor-c10-2026': CHARGE_TIME_LINK,
+  'jetour-t2-hibrido-2026':
+    'La ficha 4WD publica batería y potencia de carga. Para estimar ese tiempo según el cargador, usá la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico).',
+  'soueast-s06-2026': CHARGE_TIME_LINK,
+  'lynk-co-06-2026':
+    'La ficha publica la potencia de carga en corriente alterna. Para estimar ese tiempo según el cargador, usá la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico).',
+};
+
+for (const [id, text] of Object.entries(chargeTimeNotes)) {
+  const entry = modelEditorial[id] ?? {};
+  modelEditorial[id] = {
+    ...entry,
+    sections: [
+      ...(entry.sections ?? []),
+      {
+        heading: 'Tiempo de carga',
+        blocks: [{ type: 'paragraph', text }],
+      },
+    ],
+  };
+}

@@ -9,6 +9,7 @@ const navigationLinks = [
   { name: 'Marcas', href: '/marcas' },
   { name: 'Calculadora de ahorro', href: '/calculadora-ahorro' },
   { name: 'Patentamientos', href: '/patentamientos-autos-chinos' },
+  { name: 'Tiempo de carga', href: '/calculadora-tiempo-carga-auto-electrico' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contacto', href: '/contacto' },
 ];

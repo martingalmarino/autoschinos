@@ -1,0 +1,332 @@
+{
+  "slug": "byd-argentina-modelos-precios",
+  "title": "BYD en Argentina: Dolphin Mini, Yuan Pro, Song Pro, Seal, Shark y Ti7",
+  "date": "2026-12-30",
+  "publishAt": "2026-12-30T10:00:00-03:00",
+  "description": "BYD en Argentina: los 8 modelos de la marca, eléctricos y enchufables, con precios por versión, autonomía, batería y garantía, consultados el 19/12/2026.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/byd-argentina-modelos-precios/portada.webp",
+    "alt": "BYD Dolphin Mini verde lima, visto de frente en tres cuartos, sobre una explanada frente al mar",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "BYD Argentina — Inicio",
+      "url": "https://www.byd.com/ar"
+    },
+    {
+      "title": "BYD Argentina — BYD Dolphin Mini",
+      "url": "https://www.byd.com/ar/car/dolphin-mini"
+    },
+    {
+      "title": "BYD Argentina — BYD Yuan Pro",
+      "url": "https://www.byd.com/ar/car/BYD-Yuan-Pro"
+    },
+    {
+      "title": "BYD Argentina — BYD Song Pro DM-i",
+      "url": "https://www.byd.com/ar/car/song-pro-dmi"
+    },
+    {
+      "title": "BYD Argentina — BYD Seal 5 DM-i",
+      "url": "https://www.byd.com/ar/byd-seal-5"
+    },
+    {
+      "title": "BYD Argentina — BYD Atto 2 DM-i",
+      "url": "https://www.byd.com/ar/car/BYDATTO2DM-i"
+    },
+    {
+      "title": "BYD Argentina — BYD Seal U DM-i",
+      "url": "https://www.byd.com/ar/seal-u-dmi"
+    },
+    {
+      "title": "BYD Argentina — BYD Shark",
+      "url": "https://www.byd.com/ar/byd-shark"
+    },
+    {
+      "title": "BYD Argentina — Configurador: BYD Ti7",
+      "url": "https://www.byd.com/car/byd/ar/CX022002.json"
+    },
+    {
+      "title": "BYD Argentina — BYD lanzó el Ti7 en la Argentina (16/10/2026)",
+      "url": "https://www.byd.com/ar/news-list/byd-lanzo-Ti7-en-la-argentina"
+    },
+    {
+      "title": "BYD Argentina — Política de garantía",
+      "url": "https://www.byd.com/ar/service-maintenance/warranty-policy"
+    },
+    {
+      "title": "BYD ArgenDreams (concesionaria oficial BYD) — Dolphin Mini",
+      "url": "https://bydargendreams.com.ar/modelos/dolphinmini/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "BYD en Argentina: la gama actual",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "[BYD](/marcas/byd) vende en Argentina ocho modelos: dos 100 % eléctricos, el Dolphin Mini y el Yuan Pro, y seis híbridos enchufables, el Song Pro DM-i, el Atto 2 DM-i, el Seal 5 DM-i, el Seal U DM-i, la pick-up Shark y el SUV Ti7. La gama va desde un hatchback urbano hasta una pick-up y un SUV grande con tracción integral."
+        },
+        {
+          "type": "paragraph",
+          "text": "Todos los modelos usan la batería Blade de BYD. Los eléctricos se cargan desde la red y los enchufables suman un motor naftero que permite seguir viaje cuando se agota la carga eléctrica. Esta guía reúne los precios, las autonomías y los datos principales de cada modelo para comparar la gama de un vistazo."
+        }
+      ]
+    },
+    {
+      "heading": "Precios de los modelos BYD",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios de los modelos BYD en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "BYD Dolphin Mini",
+              "GL",
+              "US$ 23.990",
+              "Precio informado por la concesionaria oficial",
+              "19/12/2026 (BYD ArgenDreams)"
+            ],
+            [
+              "BYD Dolphin Mini",
+              "GS",
+              "US$ 24.990",
+              "Precio informado por la concesionaria oficial",
+              "19/12/2026 (BYD ArgenDreams)"
+            ],
+            [
+              "BYD Yuan Pro",
+              "—",
+              "US$ 30.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Seal 5 DM-i",
+              "—",
+              "US$ 31.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Atto 2 DM-i",
+              "—",
+              "US$ 33.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "GL",
+              "US$ 35.490",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "GS, interior Gravel Beige",
+              "US$ 36.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "GS, interior Black",
+              "US$ 37.490",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Seal U DM-i",
+              "GS",
+              "US$ 47.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Shark",
+              "—",
+              "US$ 59.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Ti7",
+              "DM-p",
+              "US$ 62.990",
+              "Precio publicado por la marca",
+              "19/12/2026 (configurador de BYD Argentina)"
+            ],
+            [
+              "BYD Ti7",
+              "DM-p",
+              "US$ 59.990",
+              "Precio de lanzamiento (16/10/2026), no es un precio de lista vigente",
+              "16/10/2026 (comunicado de lanzamiento de BYD)"
+            ]
+          ],
+          "note": "Precios en dólares estadounidenses. Los configuradores oficiales de BYD Argentina se consultaron el 19/12/2026. Los valores del Dolphin Mini son los informados por la concesionaria oficial BYD ArgenDreams el 19/12/2026. Los US$ 59.990 del Ti7 corresponden al precio de lanzamiento del 16/10/2026, cuando BYD informó un rango de lanzamiento de US$ 59.990 a US$ 62.990; no es un precio de lista vigente. BYD indica que los precios están sujetos a cambios."
+        },
+        {
+          "type": "paragraph",
+          "text": "El resto de los precios de autos chinos está en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Los eléctricos: Dolphin Mini y Yuan Pro",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BYD Dolphin Mini](/marcas/byd/dolphin-mini) es un hatchback eléctrico de 4 plazas con motor de 65 kW y 175 Nm. La versión GL tiene una batería de 30,08 kWh y 280 km de autonomía NEDC, y la GS, una de 43,2 kWh y 380 km NEDC. Mide 3.990 mm de largo y tiene 6 airbags."
+        },
+        {
+          "type": "paragraph",
+          "text": "El [BYD Yuan Pro](/marcas/byd/yuan-pro) es un SUV compacto eléctrico con motor de 130 kW y 290 Nm, batería de 45,12 kWh y 380 km de autonomía NEDC. Mide 4.310 mm de largo y su baúl pasa de 265 a 1.210 litros con los asientos traseros abatidos."
+        }
+      ]
+    },
+    {
+      "heading": "Los híbridos enchufables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BYD Song Pro DM-i](/marcas/byd/song-pro-dm-i) es un SUV enchufable de cinco plazas con un motor naftero 1.5 y uno eléctrico de 145 kW. La versión GL tiene una batería de 12,9 kWh y 71 km eléctricos NEDC, y la GS, una de 18,3 kWh y 100 km eléctricos NEDC. El [BYD Atto 2 DM-i](/marcas/byd/atto-2-dm-i) es un SUV compacto enchufable con batería Blade de 18,03 kWh, hasta 110 km eléctricos y 1.100 km combinados NEDC."
+        },
+        {
+          "type": "paragraph",
+          "text": "El [BYD Seal 5 DM-i](/marcas/byd/seal-5-dm-i) es el sedán de la gama: hasta 50 km eléctricos y hasta 1.600 km combinados NEDC, con un baúl de 522 litros. El [BYD Seal U DM-i](/marcas/byd/seal-u-dm-i) es un SUV mediano con batería de 18,3 kWh, hasta 105 km eléctricos y 1.105 km combinados NEDC."
+        },
+        {
+          "type": "paragraph",
+          "text": "La [BYD Shark](/marcas/byd/shark) es una pick-up híbrida enchufable con plataforma DMO, tracción 4WD, 321 kW combinados, 100 km eléctricos y 840 km combinados NEDC. El [BYD Ti7](/marcas/byd/ti7) es un SUV grande con sistema DM-p, motor naftero 1.5 turbo y dos motores eléctricos, 354 CV, tracción integral, batería de 26,6 kWh y 115 km eléctricos NEDC. BYD lo lanzó en el país el 16/10/2026."
+        },
+        {
+          "type": "table",
+          "caption": "Modelos BYD en Argentina: tipo y autonomía declarada",
+          "headers": [
+            "Modelo",
+            "Tipo",
+            "Autonomía declarada",
+            "Batería"
+          ],
+          "rows": [
+            [
+              "BYD Dolphin Mini",
+              "Hatchback 100 % eléctrico",
+              "280 km (GL) y 380 km (GS), NEDC",
+              "30,08 kWh (GL) y 43,2 kWh (GS)"
+            ],
+            [
+              "BYD Yuan Pro",
+              "SUV compacto 100 % eléctrico",
+              "380 km, NEDC",
+              "45,12 kWh"
+            ],
+            [
+              "BYD Seal 5 DM-i",
+              "Sedán híbrido enchufable",
+              "Hasta 50 km eléctricos y 1.600 km combinados, NEDC",
+              "7,68 kWh"
+            ],
+            [
+              "BYD Atto 2 DM-i",
+              "SUV compacto híbrido enchufable",
+              "Hasta 110 km eléctricos y 1.100 km combinados, NEDC",
+              "18,03 kWh"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "SUV híbrido enchufable",
+              "71 km (GL) y 100 km (GS) eléctricos, NEDC",
+              "12,9 kWh (GL) y 18,3 kWh (GS)"
+            ],
+            [
+              "BYD Seal U DM-i",
+              "SUV mediano híbrido enchufable",
+              "Hasta 105 km eléctricos y 1.105 km combinados, NEDC",
+              "18,3 kWh"
+            ],
+            [
+              "BYD Shark",
+              "Pick-up híbrida enchufable",
+              "100 km eléctricos y 840 km combinados, NEDC",
+              "29,58 kWh"
+            ],
+            [
+              "BYD Ti7",
+              "SUV grande híbrido enchufable",
+              "115 km eléctricos y 1.015 km combinados, NEDC",
+              "26,6 kWh"
+            ]
+          ],
+          "note": "Datos de las páginas oficiales, fichas técnicas y comunicados de BYD Argentina. Las autonomías son las declaradas por la marca en el ciclo NEDC y pueden variar según el uso."
+        }
+      ]
+    },
+    {
+      "heading": "Garantía de BYD",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "BYD Argentina ofrece 6 años o 150.000 km de garantía para el vehículo y 8 años o 150.000 km para la batería y el motor eléctrico. Las condiciones por marca se detallan en la guía de [garantía de autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca). Para estimar cuánto tarda en cargar un eléctrico o un enchufable, se puede usar la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué modelos vende BYD en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ocho: los eléctricos Dolphin Mini y Yuan Pro, y los híbridos enchufables Song Pro DM-i, Atto 2 DM-i, Seal 5 DM-i, Seal U DM-i, Shark y Ti7."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuál es el BYD más barato en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Dolphin Mini GL, a US$ 23.990 según lo informado por la concesionaria oficial BYD ArgenDreams el 19/12/2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el BYD Song Pro DM-i?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Según el configurador oficial de BYD consultado el 19/12/2026, la versión GL cuesta US$ 35.490 y la GS, US$ 36.990 con interior Gravel Beige o US$ 37.490 con interior Black."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tienen los autos BYD?"
+        },
+        {
+          "type": "paragraph",
+          "text": "6 años o 150.000 km para el vehículo y 8 años o 150.000 km para la batería y el motor eléctrico."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía tiene el BYD Ti7?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasta 115 km en modo eléctrico y hasta 1.015 km combinados, según el ciclo NEDC informado por BYD."
+        }
+      ]
+    }
+  ]
+}

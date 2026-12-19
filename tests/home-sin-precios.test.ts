@@ -121,7 +121,7 @@ function walk(node: ReactNode, parts: string[]): void {
 /** La página llama a connection() si queda una nota futura. Después de la última, el test puede armarla. */
 async function renderHome(): Promise<ReactElement> {
   const previous = process.env.BLOG_AS_OF;
-  process.env.BLOG_AS_OF = '2026-12-29T19:00:00-03:00';
+  process.env.BLOG_AS_OF = '2026-12-30T19:00:00-03:00';
   try {
     return await HomePage();
   } finally {

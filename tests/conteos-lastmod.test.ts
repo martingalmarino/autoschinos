@@ -24,7 +24,7 @@ import {
   structuredDay,
   todayKey,
 } from '../src/lib/content-dates';
-import { getTotalBrandCount, publishedModels } from '../src/lib/models';
+import { brandPath, getTotalBrandCount, modelPath, publishedModels } from '../src/lib/models';
 import {
   BLOG_LASTMOD,
   STATIC_PAGE_SOURCES,
@@ -270,6 +270,52 @@ export default function Page(){ return <p>Cuerpo editorial</p> }`);
       sameBody('corta'),
       pageContent('export default function Page(){ return <p>Otro cuerpo</p> }')
     );
+  });
+
+  it('las fichas y marcas de diciembre usan el commit de su archivo de datos', () => {
+    const iso = '2026-12-18T22:19:22-03:00';
+    const ids = [
+      'chery-tiggo-4-hybrid-2026',
+      'geely-icon-2026',
+      'geely-ex5-2026',
+      'haval-h7-2026',
+      'haval-h7-hev-2026',
+      'haval-jolion-hev-2026',
+      'deepal-s05-2026',
+      'byd-ti7-2026',
+      'leapmotor-b10-2026',
+      'leapmotor-c10-2026',
+      'tank-300-2026',
+      'lynk-co-06-2026',
+    ];
+    const items = sitemap();
+    const byUrl = new Map(items.map((item) => [item.url, new Date(item.lastModified || 0).toISOString()]));
+    const site = 'https://www.autoschinos.ar';
+    const paths = ids.map((id) => {
+      const model = publishedModels().find((item) => item.id === id);
+      assert.ok(model, id);
+      return modelPath(model);
+    });
+    assert.deepEqual(paths, [
+      '/marcas/chery/tiggo-4-hybrid',
+      '/marcas/geely/icon',
+      '/marcas/geely/ex5',
+      '/marcas/haval/h7',
+      '/marcas/haval/h7-hev',
+      '/marcas/haval/jolion-hev',
+      '/marcas/changan/deepal-s05',
+      '/marcas/byd/ti7',
+      '/marcas/leapmotor/b10',
+      '/marcas/leapmotor/c10',
+      '/marcas/tank/tank-300',
+      '/marcas/lynk-co/06',
+    ]);
+    for (const brand of ['Leapmotor', 'Tank', 'Lynk & Co']) paths.push(brandPath(brand));
+    for (const path of paths) {
+      assert.equal(contentLastmod.routes[path as keyof typeof contentLastmod.routes], iso, path);
+      assert.equal(byUrl.get(`${site}${path}`), new Date(iso).toISOString(), path);
+    }
+    assert.equal(structuredDay('no explicitada'), null);
   });
 
   it('un commit de layout o de un componente compartido no mueve legales ni contacto', () => {

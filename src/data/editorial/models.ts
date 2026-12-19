@@ -94,7 +94,9 @@ const handwrittenDescriptions: Record<string, string> = {
   'omoda-o7-2026':
     'Omoda O7 en Argentina: SUV de la marca Omoda. Conocé sus versiones, medidas y ficha técnica, y comparalo con otros SUV chinos del catálogo.',
   'byd-dolphin-mini-2025':
-    'BYD Dolphin Mini en Argentina: hatchback eléctrico. GL y GS tienen 65 kW; la GL, 280 km NEDC con 30,08 kWh, y la GS, 380 km NEDC con 43,2 kWh.',
+    'Precio del BYD Dolphin Mini en Argentina: desde US$ 23.990 (GL), dato de la concesionaria oficial BYD ArgenDreams. Hatchback eléctrico de 65 kW.',
+  'byd-yuan-pro-2025':
+    'Precio del BYD Yuan Pro en Argentina: desde US$ 30.990 (GL), precio oficial. SUV eléctrico; la GS tiene 130 kW, batería de 45,12 kWh y 380 km de autonomía.',
   'dongfeng-captain-c815-2025':
     'Dongfeng Captain C 815 en Argentina: camión mediano con motor Nissan 3.0 diésel de 148 HP, carga de 4.550 kg y peso bruto de 8.000 kg.',
   'greatwall-poer-luxury-2025':
@@ -331,6 +333,14 @@ export const modelEditorial: Record<string, EditorialEntry> = {
         ],
       },
     ],
+  },
+  'byd-yuan-pro-2025': {
+    title: 'BYD Yuan Pro: precio desde US$ 30.990 y ficha técnica',
+    description: handwrittenDescriptions['byd-yuan-pro-2025']!,
+  },
+  'byd-dolphin-mini-2025': {
+    title: 'BYD Dolphin Mini: precio desde US$ 23.990 y ficha técnica',
+    description: handwrittenDescriptions['byd-dolphin-mini-2025']!,
   },
   'mg-zs-2025': {
     description: handwrittenDescriptions['mg-zs-2025']!,

@@ -42,6 +42,24 @@ const yuan = fuente(
   'Archivo 20250828, versión GS',
   'El rótulo “combustión interna” del PDF es un error y no se copia. No acredita el equipamiento GL.'
 );
+const yuanConfig = fuente(
+  'byd-yuan-config',
+  'Configurador Yuan Pro',
+  'https://www.byd.com/ar/order/order-yuan-pro',
+  'primaria',
+  'Consultado el 19/12/2026',
+  'GL USD 30.990 y GS USD 31.990 en todas las combinaciones. BYD indica que los precios están sujetos a cambios.',
+  CONSULTA_FECHA_DIC
+);
+const dolphinDealer = fuente(
+  'byd-dolphin-argendreams',
+  'concesionaria oficial BYD ArgenDreams',
+  'https://bydargendreams.com.ar/modelos/dolphinmini/',
+  'secundaria',
+  'Consultado el 19/12/2026',
+  'GL USD 23.990 y GS USD 24.990.',
+  CONSULTA_FECHA_DIC
+);
 const precios = fuente(
   'byd-precios-2025',
   'Comunicado de precios BYD Argentina',
@@ -68,7 +86,7 @@ export const bydSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El PDF actual publica 65 kW y 175 Nm en GL y GS, con baterías de 30,08 y 43,2 kWh y autonomías de 280 y 380 km NEDC. No se usa la ficha de lanzamiento de 55 kW o 38,88 kWh. La web dice 10–80 % en 30 minutos sin condiciones.',
-    fuentes: [dolphin, dolphinWeb, precios, fin],
+    fuentes: [dolphin, dolphinWeb, precios, fin, dolphinDealer],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Potencia', '65 kW en GL y en GS', 'byd-dolphin'),
@@ -108,6 +126,24 @@ export const bydSheets = [
     precios: [
       precio({ version: 'Dolphin Mini GL', lista: 22990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico' }),
       precio({ version: 'Dolphin Mini GS', lista: 23990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico' }),
+      precio({
+        version: 'Dolphin Mini GL',
+        lista: 23990,
+        fechaLista: '19/12/2026',
+        vigencia: 'Página de la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026. La página no imprime un vencimiento.',
+        exclusiones: 'Informado por la concesionaria oficial BYD ArgenDreams.',
+        fuenteId: 'byd-dolphin-argendreams',
+        estado: 'lista-fechada',
+      }),
+      precio({
+        version: 'Dolphin Mini GS',
+        lista: 24990,
+        fechaLista: '19/12/2026',
+        vigencia: 'Página de la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026. La página no imprime un vencimiento.',
+        exclusiones: 'Informado por la concesionaria oficial BYD ArgenDreams.',
+        fuenteId: 'byd-dolphin-argendreams',
+        estado: 'lista-fechada',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -115,7 +151,8 @@ export const bydSheets = [
       combustible: '100% Eléctrico',
       transmision: 'Sin confirmar',
       precio:
-        'Comunicado del 8/10/2025, sin vigencia 2026 probada: GL USD 22.990 y GS USD 23.990.',
+        'Concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026: GL USD 23.990 y GS USD 24.990.',
+      precioOrden: { moneda: 'USD', monto: 23990 },
       especificaciones: {
         motor: 'Eléctrico',
         potencia: '65 kW',
@@ -242,7 +279,7 @@ export const bydSheets = [
     cobertura: 'integrada',
     correspondencia:
       'El PDF es la versión GS: 130 kW, 290 Nm, batería de 45,12 kWh y 380 km NEDC. No se copian 136 HP, 50 kWh ni 401 km, ni el rótulo erróneo de combustión. El equipamiento no se extiende a GL.',
-    fuentes: [yuan, precios, fin],
+    fuentes: [yuan, precios, fin, yuanConfig],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Potencia', '130 kW', 'byd-yuan'),
@@ -283,6 +320,24 @@ export const bydSheets = [
     precios: [
       precio({ version: 'Yuan Pro GL', lista: 29990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico', nota: 'El precio GL no trae la ficha técnica GL.' }),
       precio({ version: 'Yuan Pro GS', lista: 30990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico' }),
+      precio({
+        version: 'Yuan Pro GL',
+        lista: 30990,
+        fechaLista: 'no explicitada',
+        vigencia: 'Configurador oficial, consultado el 19/12/2026. El GL sale igual en todas las combinaciones. No hay fecha de fin.',
+        exclusiones: 'BYD indica que el precio está sujeto a cambios y remite al distribuidor.',
+        fuenteId: 'byd-yuan-config',
+        estado: 'observado-sin-vencimiento',
+      }),
+      precio({
+        version: 'Yuan Pro GS',
+        lista: 31990,
+        fechaLista: 'no explicitada',
+        vigencia: 'Configurador oficial, consultado el 19/12/2026. El GS sale igual en todas las combinaciones. No hay fecha de fin.',
+        exclusiones: 'BYD indica que el precio está sujeto a cambios y remite al distribuidor.',
+        fuenteId: 'byd-yuan-config',
+        estado: 'observado-sin-vencimiento',
+      }),
     ],
     public: basePublic({
       descripcion:
@@ -290,7 +345,8 @@ export const bydSheets = [
       combustible: '100% Eléctrico',
       transmision: 'Sin confirmar',
       precio:
-        'Comunicado del 8/10/2025, sin vigencia 2026 probada: GL USD 29.990 y GS USD 30.990.',
+        'Configurador del 19/12/2026: GL USD 30.990 y GS USD 31.990. Sin fecha de fin.',
+      precioOrden: { moneda: 'USD', monto: 30990 },
       especificaciones: {
         motor: 'Eléctrico',
         potencia: '130 kW',

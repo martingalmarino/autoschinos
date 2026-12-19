@@ -57,11 +57,11 @@ export default function TiempoCargaPage() {
           <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4">
             Tiempo de carga de un auto eléctrico
           </h1>
-          <p className="text-lg text-gray-600 mb-3">
+          <p className="text-lg text-gray-600 mb-3 max-w-3xl">
             Estimá cuánto tarda en cargar un auto chino eléctrico o enchufable según el modelo, el cargador y el
             porcentaje de batería.
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 max-w-3xl">
             Esta herramienta calcula por modelo y cargador. La comparación entre modelos está en la nota de{' '}
             <Link href="/blog/autos-chinos-electricos-argentina" className="underline">
               autos chinos eléctricos en Argentina

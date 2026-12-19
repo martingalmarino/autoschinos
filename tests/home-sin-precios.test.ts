@@ -122,6 +122,7 @@ function walk(node: ReactNode, parts: string[]): void {
 async function renderHome(): Promise<ReactElement> {
   const previous = process.env.BLOG_AS_OF;
   process.env.BLOG_AS_OF = '2026-12-25T19:00:00-03:00';
+  process.env.BLOG_AS_OF = '2026-12-26T19:00:00-03:00';
   try {
     return await HomePage();
   } finally {

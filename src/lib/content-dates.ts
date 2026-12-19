@@ -9,16 +9,16 @@ import type { PriceQuote } from '@/lib/technical/types';
 /**
  * Fechas de última modificación para el sitemap.
  *
- * Fichas: la fecha de la lista (`fechaLista`) o, si no es un día, la que
- * figura en la vigencia o en `validoHasta`. No hay un campo de actualización
- * aparte. No se usa `consulta`: es la fecha del relevamiento, no del precio.
+ * Fichas: solo un campo cuyo valor entero es un día. `fechaLista` cuenta
+ * cuando es la fecha de la lista. `validoHasta` cuenta cuando es AAAA-MM-DD.
+ * `vigencia` es texto libre: una fecha escrita adentro de una frase no es
+ * un cambio de la ficha. No se usa `consulta`.
+ * Si ese día es anterior al commit registrado de la ficha, queda el commit.
+ * El commit sale de content-lastmod.json: el build de Vercel clona en
+ * superficial y `git log` fecharía todo con el commit del deploy.
  * Marcas: el máximo de sus fichas indexables.
  * Blog y categorías: la nota publicada más reciente (`updated`, o la publicación).
- * Páginas estáticas: el último cambio de esa página, guardado en
- * content-lastmod.json. El build de Vercel clona el repo en superficial y
- * `git log` pondría el commit del deploy en todas las URLs, así que esa
- * fecha no se calcula ahí: ya viene escrita en el JSON, generado con un clon completo.
- * Si una ficha no tiene ninguna fecha de precio usable, cae en ese mismo JSON.
+ * Páginas estáticas: el último cambio de esa página, guardado en el mismo JSON.
  */
 
 const routes = contentLastmod.routes as Record<string, string>;
@@ -73,29 +73,22 @@ function isoDay(year: number, month: number, day: number): string | null {
   return `${year}-${monthText}-${dayText}`;
 }
 
-/** Días completos que el texto escribe. Un mes sin día no cuenta: no se inventa el día. */
-export function daysIn(text: string): string[] {
-  const found = new Set<string>();
-  for (const match of text.matchAll(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g)) {
-    const day = isoDay(Number(match[3]), Number(match[2]), Number(match[1]));
-    if (day) found.add(day);
-  }
-  for (const match of text.matchAll(/\b(\d{4})-(\d{2})-(\d{2})\b/g)) {
-    const day = isoDay(Number(match[1]), Number(match[2]), Number(match[3]));
-    if (day) found.add(day);
-  }
+/**
+ * Día solo cuando el campo entero es una fecha.
+ * `4/12/2026`, `2026-12-04` o `4 de diciembre de 2026` cuentan.
+ * Una frase que menciona un día, o un mes sin día, no cuenta.
+ */
+export function structuredDay(value: string): string | null {
+  const text = value.trim();
+  const slash = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (slash) return isoDay(Number(slash[3]), Number(slash[2]), Number(slash[1]));
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (iso) return isoDay(Number(iso[1]), Number(iso[2]), Number(iso[3]));
   const months = MONTHS.join('|');
-  for (const match of text.matchAll(new RegExp(`\\b(\\d{1,2}) de (${months}) de (\\d{4})\\b`, 'gi'))) {
-    const month = MONTHS.indexOf(match[2].toLowerCase()) + 1;
-    const day = isoDay(Number(match[3]), month, Number(match[1]));
-    if (day) found.add(day);
-  }
-  return [...found];
-}
-
-function latestUsable(days: string[], now: Date): string | null {
-  const today = todayKey(now);
-  return days.filter((day) => day <= today).sort().at(-1) ?? null;
+  const named = text.match(new RegExp(`^(\\d{1,2}) de (${months}) de (\\d{4})$`, 'i'));
+  if (!named) return null;
+  const month = MONTHS.indexOf(named[2].toLowerCase()) + 1;
+  return isoDay(Number(named[3]), month, Number(named[1]));
 }
 
 function consider(
@@ -108,14 +101,16 @@ function consider(
   return best;
 }
 
+function usableDay(value: string, now: Date): string | null {
+  const day = structuredDay(value);
+  if (!day || day > todayKey(now)) return null;
+  return day;
+}
+
 function quoteStamp(quote: PriceQuote, now: Date): { day: string; fuente: string } | null {
   let best: { day: string; fuente: string } | null = null;
-  best = consider(best, latestUsable(daysIn(quote.fechaLista), now), 'fecha de lista');
-  best = consider(
-    best,
-    latestUsable([...daysIn(quote.vigencia), ...daysIn(quote.validoHasta ?? '')], now),
-    'vigencia del precio'
-  );
+  best = consider(best, usableDay(quote.fechaLista, now), 'fecha de lista');
+  best = consider(best, usableDay(quote.validoHasta ?? '', now), 'vigencia del precio');
   return best;
 }
 
@@ -127,15 +122,19 @@ function commitStamp(pathname: string): ContentStamp {
   return { at: new Date(value), fuente: `commit registrado de ${pathname}` };
 }
 
-/** Fecha de la ficha. `now` descarta una vigencia posterior a hoy. */
+/** Fecha de la ficha. `now` descarta un día posterior a hoy. Si el día estructurado es anterior al commit, queda el commit. */
 export function fichaStamp(model: CarModel, now = new Date()): ContentStamp {
+  const path = modelPath(model);
+  const commit = commitStamp(path);
   const sheet = getSheet(model.id);
   let best: { day: string; fuente: string } | null = null;
   for (const quote of sheet?.precios ?? []) {
     const stamp = quoteStamp(quote, now);
     best = consider(best, stamp?.day ?? null, stamp?.fuente ?? '');
   }
-  if (!best) return commitStamp(modelPath(model));
+  if (!best) return commit;
+  const commitDay = calendarDay(commit.at, 'America/Argentina/Cordoba');
+  if (best.day < commitDay) return commit;
   return { at: new Date(editorialDateTime(best.day)), fuente: best.fuente };
 }
 
@@ -184,7 +183,7 @@ export function latestPostStamp(posts: BlogPost[]): ContentStamp {
  */
 export function homePageStamp(now = new Date()): ContentStamp {
   const page = staticPageStamp('/');
-  const day = latestUsable(daysIn(loadHomeEditorial()?.actualizado ?? ''), now);
+  const day = usableDay(loadHomeEditorial()?.actualizado ?? '', now);
   if (!day) return page;
   const at = new Date(editorialDateTime(day));
   if (at.getTime() <= page.at.getTime()) return page;

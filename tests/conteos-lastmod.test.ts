@@ -10,6 +10,7 @@ import FeaturedCatalog from '../src/components/FeaturedCatalog';
 import contentLastmod from '../src/data/content-lastmod.json';
 import { homeDescription } from '../src/data/editorial/home';
 import { marcasIntroParagraphs } from '../src/data/editorial/marcas';
+import { getSheet } from '../src/data/technical';
 import { editorialDateTime, getPosts } from '../src/lib/blog';
 import { categoryGroups, categoryPath } from '../src/lib/blog-seo';
 import { modelPath } from '../src/lib/catalog';
@@ -19,6 +20,7 @@ import {
   fichaStamp,
   homePageStamp,
   latestPostStamp,
+  structuredDay,
   todayKey,
 } from '../src/lib/content-dates';
 import { getTotalBrandCount, publishedModels } from '../src/lib/models';
@@ -116,10 +118,12 @@ describe('lastmod del sitemap', () => {
 
     const byUrl = new Map(items.map((item) => [item.url, new Date(item.lastModified || 0).toISOString()]));
     const site = 'https://www.autoschinos.ar';
-    assert.equal(byUrl.get(`${site}${modelPath(tiggo)}`), new Date(editorialDateTime('2026-12-04')).toISOString());
-    assert.equal(fichaStamp(tiggo).fuente, 'fecha de lista');
-    assert.equal(byUrl.get(`${site}${modelPath(jac)}`), new Date(editorialDateTime('2026-12-16')).toISOString());
-    assert.equal(fichaStamp(jac).fuente, 'vigencia del precio');
+    const tiggoGit = contentLastmod.routes[modelPath(tiggo) as keyof typeof contentLastmod.routes];
+    assert.equal(byUrl.get(`${site}${modelPath(tiggo)}`), new Date(tiggoGit).toISOString());
+    assert.match(fichaStamp(tiggo).fuente, /^commit registrado/);
+    const jacGit = contentLastmod.routes[modelPath(jac) as keyof typeof contentLastmod.routes];
+    assert.equal(byUrl.get(`${site}${modelPath(jac)}`), new Date(jacGit).toISOString());
+    assert.match(fichaStamp(jac).fuente, /^commit registrado/);
     assert.equal(byUrl.get(`${site}${modelPath(shark)}`), new Date(editorialDateTime('2026-12-18')).toISOString());
     assert.equal(fichaStamp(shark).fuente, 'fecha de lista');
 
@@ -138,5 +142,45 @@ describe('lastmod del sitemap', () => {
       new Date(category?.lastModified || 0).toISOString(),
       latestPostStamp(precios.posts).at.toISOString()
     );
+  });
+
+  it('no toma el lastmod de una fecha escrita en el texto de vigencia', () => {
+    const items = sitemap();
+    const byUrl = new Map(items.map((item) => [item.url, new Date(item.lastModified || 0).toISOString()]));
+    const site = 'https://www.autoschinos.ar';
+    const models = publishedModels();
+
+    for (const id of ['byd-dolphin-mini-2025', 'byd-yuan-pro-2025']) {
+      const model = models.find((item) => item.id === id);
+      assert.ok(model);
+      const vigencia = (getSheet(id)?.precios ?? []).map((quote) => quote.vigencia).join('\n');
+      assert.match(vigencia, /18\/9\/2026/);
+      assert.equal(structuredDay(vigencia), null);
+      const path = modelPath(model);
+      const commit = contentLastmod.routes[path as keyof typeof contentLastmod.routes];
+      const stamp = fichaStamp(model);
+      assert.notEqual(calendarDay(stamp.at, 'America/Argentina/Cordoba'), '2026-09-18');
+      assert.equal(byUrl.get(`${site}${path}`), new Date(commit).toISOString());
+      assert.match(stamp.fuente, /^commit registrado/);
+      assert.equal(stamp.at.toISOString(), new Date(commit).toISOString());
+    }
+
+    for (const [id, lista] of [
+      ['byd-seal-u-dm-i-2026', '26/6/2026'],
+      ['byd-seal-5-dm-i-2026', '3/9/2026'],
+    ] as const) {
+      const model = models.find((item) => item.id === id);
+      assert.ok(model);
+      const quote = getSheet(id)?.precios[0];
+      assert.equal(quote?.fechaLista, lista);
+      assert.equal(structuredDay(quote?.fechaLista ?? ''), lista === '26/6/2026' ? '2026-06-26' : '2026-09-03');
+      const path = modelPath(model);
+      const commit = contentLastmod.routes[path as keyof typeof contentLastmod.routes];
+      const stamp = fichaStamp(model);
+      const listAt = new Date(editorialDateTime(structuredDay(lista) || ''));
+      const expected = listAt > new Date(commit) ? listAt : new Date(commit);
+      assert.equal(stamp.at.toISOString(), expected.toISOString());
+      assert.equal(byUrl.get(`${site}${path}`), expected.toISOString());
+    }
   });
 });

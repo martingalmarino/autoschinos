@@ -250,7 +250,7 @@ describe('fechas de consulta y comparar con', () => {
       '2026-12-16'
     );
     const soueast = getSheet('soueast-s06-2026');
-    assert.equal(soueast?.fuentes.find((source) => source.id === 'soueast-s06-web')?.edicion, '16/12/2026');
+    assert.equal(soueast?.fuentes.find((source) => source.id === 'soueast-s06-web')?.edicion, '18/12/2026');
     assert.equal(htmlOf('soueast-s06-2026').includes('17/12/2026'), false);
   });
 

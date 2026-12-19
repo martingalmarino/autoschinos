@@ -245,7 +245,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(intro, /19 marcas|78 modelos/);
     assert.match(String(homeMetadata.description), new RegExp(`: ${count} marcas`));
     assert.equal(homeMetadata.description, homeDescription(count));
-    assert.equal(count, 20);
+    assert.equal(count, 24);
     assert.doesNotMatch(home, /16 marcas/);
     assert.doesNotMatch(intro, /16 marcas/);
   });

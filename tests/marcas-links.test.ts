@@ -65,7 +65,7 @@ describe('/marcas', () => {
     assert.equal(hrefs.includes('/marcas/geely'), true);
     assert.equal(hrefs.includes('/marcas/ora'), true);
     assert.equal(hrefs.includes('/blog/precios-autos-chinos-argentina-diciembre-2026'), true);
-    assert.equal(hrefs.includes('/marcas/deepal'), false);
+    assert.equal(hrefs.includes('/marcas/deepal'), true);
 
     for (const href of hrefs) {
       assert.equal(noindex.has(href), false, href);

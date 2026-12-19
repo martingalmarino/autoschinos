@@ -17,8 +17,8 @@ const web = fuente(
   'Página Soueast S06',
   'https://soueast.com.ar/modelos/s06',
   'primaria',
-  '16/12/2026',
-  'Coincide en 147 CV, 201 CV y 265 CV combinados. No aporta una lista de precios.',
+  '18/12/2026',
+  'Coincide en 147 CV, 201 CV y 265 CV combinados. Publica Comfort a USD 30.900. Nombra Luxury sin un importe.',
   dic
 );
 const prensa = fuente(
@@ -85,25 +85,17 @@ export const soueastSheets = [
     ],
     pendientes: [
       'El depósito figura como 57 L y como 60 L. No queda una asignación de versión que se pueda leer sola.',
-      'No hay lista de precios en soueast.com.ar. Los USD 30.900 y USD 33.900 del comunicado de octubre no tienen vigencia publicada.',
+      'La página publica Comfort a USD 30.900 y nombra Luxury sin importe. No se republica el USD 33.900 del comunicado de octubre.',
       'El S07 fue anunciado para más adelante y no tiene ficha en el sitio.',
     ],
     precios: [
       precio({
-        version: 'S06 Comfort',
+        version: 'Comfort',
         lista: 30900,
-        fechaLista: 'octubre 2026',
-        vigencia: 'Comunicado de lanzamiento de octubre de 2026. Esa comunicación no fecha la vigencia.',
-        fuenteId: 'soueast-s06-prensa',
-        estado: 'prensa-sin-condiciones',
-      }),
-      precio({
-        version: 'S06 Luxury',
-        lista: 33900,
-        fechaLista: 'octubre 2026',
-        vigencia: 'Comunicado de lanzamiento de octubre de 2026. Esa comunicación no fecha la vigencia.',
-        fuenteId: 'soueast-s06-prensa',
-        estado: 'prensa-sin-condiciones',
+        fechaLista: 'no explicitada',
+        vigencia: 'Publicado en soueast.com.ar/modelos/s06 el 18/12/2026. La página no imprime un vencimiento. Luxury aparece sin importe.',
+        fuenteId: 'soueast-s06-web',
+        estado: 'observado-sin-vencimiento',
       }),
     ],
     public: basePublic({
@@ -112,7 +104,8 @@ export const soueastSheets = [
       combustible: 'Híbrido enchufable (PHEV)',
       transmision: 'Automática 1-DHT',
       categoria: 'SUV compacto',
-      precio: 'Sin precio de lista publicado.',
+      precio: '',
+      precioOrden: { moneda: 'USD', monto: 30900 },
       especificaciones: {
         motor: '1.5 turbo y motor eléctrico',
         potencia: '265 CV combinados',

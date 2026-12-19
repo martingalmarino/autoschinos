@@ -116,6 +116,34 @@ JPEG de 800×600, recorte 4:3. Foto oficial del importador o de la marca en su s
 | `/images/models/changan/changan-cs55-plus-2026.jpg` | https://changan.com.ar/CS55-Sinfondo.png | Imagen: Changan Argentina | Foto oficial publicada en https://changan.com.ar/modelos/cs55. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
 | `/images/models/changan/changan-eado-plus-2026.jpg` | https://changan.com.ar/eado-principal.jpg | Imagen: Changan Argentina | Foto oficial publicada en https://changan.com.ar/modelos/eado-plus. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
 
+## Fichas nuevas de diciembre
+
+JPEG de 800×600, recorte 4:3. Fotos oficiales. No hay licencia Creative Commons. Consulta del 18/12/2026. El hero navideño del Tiggo 4 CSH no se usó: mostraba una bonificación.
+
+| archivo | origen | crédito | nota |
+| --- | --- | --- | --- |
+| `/images/models/chery/chery-tiggo-4-hybrid-2026.jpg` | https://chery.com.ar/storage/uploads/version_feature_slider/7586b0dccc1dfc140.70322234.webp | Imagen: Chery Argentina | Foto de la galería de https://chery.com.ar/tiggo4csh. |
+| `/images/models/haval/haval-h7-2026.jpg` | https://gwm.com.ar/h7-4wd/gal-perfil.jpg | Imagen: GWM Argentina | Galería de https://gwm.com.ar/modelos/h7. |
+| `/images/models/haval/haval-h7-hev-2026.jpg` | https://gwm.com.ar/h7/h7-hev-front-studio.jpg | Imagen: GWM Argentina | Interior publicado para el H7 HEV. |
+| `/images/models/haval/haval-jolion-hev-2026.jpg` | https://gwm.com.ar/jolionhev-blue.webp | Imagen: GWM Argentina | Foto de https://gwm.com.ar/modelos/jolion-hev. |
+| `/images/models/deepal/deepal-s05-2026.jpg` | https://deepal.com.ar/s05/color-gris.jpg | Imagen: Deepal Argentina | Foto de https://deepal.com.ar/s05. |
+| `/images/models/leapmotor/leapmotor-b10-2026.jpg` | https://www.leapmotor.com.ar/content/dam/leapmotor/argentina/gamas/b10/frente-dk.png | Imagen: Leapmotor Argentina | Frente publicado en el sitio argentino. |
+| `/images/models/leapmotor/leapmotor-c10-2026.jpg` | https://www.leapmotor.com.ar/content/dam/leapmotor/argentina/home/slider-principal/20260612-kv-c10-dk.png | Imagen: Leapmotor Argentina | Slider de la home argentina. |
+| `/images/models/tank/tank-300-2026.jpg` | https://gwm.com.ar/tank300-orange.webp | Imagen: GWM Argentina | Foto de https://gwm.com.ar/modelos/tank. |
+| `/images/models/geely/geely-icon-2026.jpg` | https://api.wbsuite.app/public/9b638ae47780949-compressed.webp | Imagen: Geely Argentina | Foto embebida en https://geelyargentina.com.ar/modelos/icon/. |
+| `/images/models/geely/geely-ex5-2026.jpg` | https://api.wbsuite.app/public/6d91b6b9a965f5d-compressed.webp | Imagen: Geely Argentina | Foto embebida en https://geelyargentina.com.ar/modelos/ex5. |
+| `/images/models/lynk-co/lynk-co-06-2026.jpg` | https://lynkcoar.com.ar/images/hero-06.jpg | Imagen: Lynk & Co Argentina | Hero de https://lynkcoar.com.ar/modelos/lynk-co-06.html. |
+| `/images/models/byd/byd-ti7-2026.jpg` | https://www.byd.com/material/__CN/byd-site/ar/ti7/cominicado/imagen4.jpeg | Imagen: BYD Argentina | Imagen del comunicado de lanzamiento. |
+
+Logos nuevos, PNG de 192×192. El de Deepal venía en blanco y se pasó a negro para el fondo claro, sin cambiar el dibujo. El de Tank venía en blanco y se rasterizó en negro.
+
+| archivo | origen | crédito |
+| --- | --- | --- |
+| `/images/brands/logos/deepal-logo.png` | https://deepal.com.ar/DEEPALLOGO.png | Imagen: Deepal Argentina |
+| `/images/brands/logos/leapmotor-logo.png` | https://www.leapmotor.com.ar/content/dam/leapmotor/nova-home/logos/leapmotor2-logo.svg | Imagen: Leapmotor Argentina |
+| `/images/brands/logos/tank-logo.png` | https://gwm.com.ar/logo-tank.svg | Imagen: GWM Argentina |
+| `/images/brands/logos/lynk-co-logo.png` | https://lynkcoar.com.ar/images/logo-black.png | Imagen: Lynk & Co Argentina |
+
 ## Logos de ORA y KYC
 
 Consulta del 2026-12-17. Los dos archivos son PNG de 192×192 con fondo transparente. El dibujo queda centrado, con 18 px de margen a izquierda y derecha, igual que `jetour-logo.png`, `omoda-logo.png` y `soueast-logo.png`. No se redibujó el logo.

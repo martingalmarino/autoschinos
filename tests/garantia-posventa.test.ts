@@ -183,7 +183,8 @@ describe('Garantía de autos chinos por marca', () => {
     assert.equal(categoryView.posts.filter((entry) => entry.category === 'Posventa').length, 1);
 
     const crumbsAfter = articleCrumbs(item, `/blog/${SLUG}`, getPosts(AT));
-    assert.equal(crumbsAfter[2]?.href, categoryPath(CATEGORY));
+    assert.equal(crumbsAfter[2]?.name, 'Posventa');
+    assert.equal(crumbsAfter[2]?.href, undefined);
 
     await withClock(PUBLISH_AT, () => {
       const homeAfter = renderToStaticMarkup(createElement(FeaturedCatalog, { models: getAllModels() }));
@@ -196,7 +197,8 @@ describe('Garantía de autos chinos por marca', () => {
       assert.equal(urls.filter((url) => url.endsWith(`/blog/${SLUG}`)).length, 1);
       assert.equal(urls.some((url) => url.includes(categoryPath(CATEGORY))), false);
       const indexHtml = renderToStaticMarkup(createElement(ProposalIndexBody, { view: loadIndex()! }));
-      assert.match(indexHtml, new RegExp(`href="${categoryPath(CATEGORY)}"`));
+      assert.match(indexHtml, />Posventa</);
+      assert.doesNotMatch(indexHtml, new RegExp(`href="${categoryPath(CATEGORY)}"`));
       const categoryHtml = renderToStaticMarkup(
         createElement(ProposalIndexBody, { view: loadIndex(CATEGORY)! })
       );

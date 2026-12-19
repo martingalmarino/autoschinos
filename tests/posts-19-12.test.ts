@@ -254,7 +254,8 @@ describe('Posts del 19/12', () => {
     );
     assert.match(guiasHtml, new RegExp(`href="/blog/${POSTS[0].slug}"`));
     assert.match(guiasHtml, new RegExp(`href="/blog/${POSTS[2].slug}"`));
-    assert.match(guiasHtml, /href="\/blog\/categoria\/guias-de-compra"/);
+    assert.match(guiasHtml, />Guías de compra</);
+    assert.doesNotMatch(guiasHtml, /href="\/blog\/categoria\/guias-de-compra"/);
     const guiasMeta18 = await withClock(at18, () =>
       categoryMetadata({ params: Promise.resolve({ category: 'guias-de-compra' }) })
     );
@@ -416,14 +417,17 @@ describe('Posts del 19/12', () => {
       assert.doesNotMatch(before, /href="\/blog\/categoria\/guias-de-compra"/, slug);
     }
     const electric = await withClock(POSTS[0].publishAt, () => articleHtml(bySlug(POSTS[0].slug)));
-    assert.match(electric, /href="\/blog\/categoria\/guias-de-compra"/);
+    assert.match(electric, />Guías de compra</);
+    assert.doesNotMatch(electric, /href="\/blog\/categoria\/guias-de-compra"/);
     const vans = await withClock(POSTS[2].publishAt, () => articleHtml(bySlug(POSTS[2].slug)));
-    assert.match(vans, /href="\/blog\/categoria\/guias-de-compra"/);
+    assert.match(vans, />Guías de compra</);
+    assert.doesNotMatch(vans, /href="\/blog\/categoria\/guias-de-compra"/);
 
     const beforeCompare = '2026-12-17T13:59:59-03:00';
     const jacEarly = await withClock(beforeCompare, () => articleHtml(bySlug(POSTS[1].slug)));
     assert.doesNotMatch(jacEarly, /href="\/blog\/categoria\/comparativas"/);
     const jac = await withClock(POSTS[1].publishAt, () => articleHtml(bySlug(POSTS[1].slug)));
-    assert.match(jac, /href="\/blog\/categoria\/comparativas"/);
+    assert.match(jac, />Comparativas</);
+    assert.doesNotMatch(jac, /href="\/blog\/categoria\/comparativas"/);
   });
 });

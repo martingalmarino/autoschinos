@@ -1,9 +1,9 @@
 import React, { type ReactNode } from 'react';
 import Link from 'next/link';
 import type { BlogPost } from '@/lib/blog';
-import { blogPath, categoryPageExists } from '@/lib/blog-proposal';
+import { blogPath, categoryIsLinked } from '@/lib/blog-proposal';
 
-/** Enlaza la categoría solo si /blog/categoria/{slug} responde 200. */
+/** Enlaza la categoría solo si es indexable. Si no, el mismo chip queda como texto. */
 export default function CategoryLink({
   slug,
   className,
@@ -17,7 +17,7 @@ export default function CategoryLink({
   current?: boolean;
   children: ReactNode;
 }) {
-  if (!categoryPageExists(slug, posts)) {
+  if (!categoryIsLinked(slug, posts)) {
     return (
       <span className={className} aria-current={current ? 'page' : undefined}>
         {children}

@@ -97,7 +97,7 @@ export const bydSheets = [
         hecho('GL', '30,08 kWh y 280 km NEDC', 'byd-dolphin'),
         hecho('GS', '43,2 kWh y 380 km NEDC', 'byd-dolphin'),
         hecho('AC', '11 kW', 'byd-dolphin'),
-        hecho('DC', '65 kW en una versión y 85 kW en la otra, conector CCS2', 'byd-dolphin'),
+        hecho('DC', '65 kW en GL y 85 kW en GS, conector CCS2', 'byd-dolphin'),
         hecho('Web', '10–80 % en 30 minutos, sin condiciones identificadas', 'byd-dolphin-web'),
       ]),
       seccion('dimensiones', 'Dimensiones', [
@@ -119,10 +119,7 @@ export const bydSheets = [
       ]),
     ],
     conflictos: [],
-    pendientes: [
-      'Qué versión recibe DC de 65 kW y cuál de 85 kW no quedó separado en el extracto.',
-      'El extracto no indica tracción ni tipo de caja.',
-    ],
+    pendientes: ['El extracto no indica tracción ni tipo de caja.'],
     precios: [
       precio({ version: 'Dolphin Mini GL', lista: 22990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico' }),
       precio({ version: 'Dolphin Mini GS', lista: 23990, fechaLista: '8/10/2025', vigencia: vig, fuenteId: 'byd-precios-2025', estado: 'historico' }),

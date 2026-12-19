@@ -18,6 +18,7 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | autos-chinos-electricos-argentina | `/blog/autos-chinos-electricos-argentina/portada.webp` | https://www.byd.com/material/byd-site/ar/dolphin-mini-argentina/pdp/pc/banner01.jpg |
 | jac-s2-vs-chery-tiggo-2-pro | `/blog/jac-s2-vs-chery-tiggo-2-pro/portada.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/5746b0d7e3edcf2a4.60427050.webp |
 | furgones-utilitarios-chinos-argentina | `/blog/furgones-utilitarios-chinos-argentina/portada.webp` | https://foton.com.ar/wp-content/uploads/2026/10/2-Exterior-scaled.jpg |
+| cupo-2027-autos-hibridos-electricos-reparto | `/blog/cupo-2027-autos-hibridos-electricos-reparto/portada.webp` | https://www.byd.com/material/byd-site/ar/yuan-pro/homepage/Yuan-Pro-ibanner-PC.png |
 | chery-csh-tecnologia-hibrida | `/blog/chery-csh-tecnologia-hibrida/portada.webp` | https://chery.com.ar/storage/uploads/version/2696b0e0cfcd9b933.41072491.webp |
 | byd-song-pro-dmi-vs-haval-h6-pro-hev | `/blog/byd-song-pro-dmi-vs-haval-h6-pro-hev/portada.webp` | https://www.byd.com/material/byd-site/mx/byd-song-pro/PC-03-b.jpg |
 | sedanes-chinos-argentina | `/blog/sedanes-chinos-argentina/portada.webp` | https://changan.com.ar/eado-principal.jpg |
@@ -55,6 +56,8 @@ La foto de los eléctricos es el exterior oficial del BYD Dolphin Mini publicado
 La foto de JAC S2 vs Chery Tiggo 2 Pro es el exterior oficial del Tiggo 2 Pro Max publicado en https://chery.com.ar/tiggo2promax (archivo https://chery.com.ar/storage/uploads/version_feature_slider/5746b0d7e3edcf2a4.60427050.webp). El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Chery Argentina».
 
 La foto de furgones y utilitarios es el exterior oficial del Foton Toano publicado en https://foton.com.ar/toano/ (archivo https://foton.com.ar/wp-content/uploads/2026/10/2-Exterior-scaled.jpg). El archivo de origen medía 2560×1448. Se publicó en WebP con las mismas dimensiones, sin recorte. El crédito público es «Imagen: Foton Argentina».
+
+La foto del cupo 2027 es el exterior oficial del BYD Yuan Pro publicado en https://www.byd.com/material/byd-site/ar/yuan-pro/homepage/Yuan-Pro-ibanner-PC.png. El original mide 2860×1620. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BYD Argentina».
 
 La foto de Chery Super Hybrid es el exterior oficial del Arrizo 8 CSH publicado en https://chery.com.ar/storage/uploads/version/2696b0e0cfcd9b933.41072491.webp. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Chery Argentina».
 

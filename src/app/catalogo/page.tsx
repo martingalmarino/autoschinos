@@ -6,16 +6,17 @@ import { catalogPageData, parseCatalogQuery } from '@/lib/catalog';
 import { toListingCards } from '@/lib/listing-card';
 import { catalogFilterOptions } from '@/lib/catalog-options';
 import { publishedModels } from '@/lib/models';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, ogImage } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Catálogo Autos Chinos Argentina: Precios y Fichas 2026',
   description:
-    'Catálogo de autos chinos en Argentina 2026: precios de referencia, fichas técnicas, SUV, sedanes, pick-ups y eléctricos.',
+    'Catálogo de autos chinos en Argentina: fichas técnicas de SUV, sedanes, pick-ups, eléctricos e híbridos, con filtros por marca y segmento.',
   alternates: { canonical: absoluteUrl('/catalogo') },
   openGraph: {
     title: 'Catálogo Autos Chinos Argentina: Precios y Fichas 2026 | autoschinos.ar',
     url: absoluteUrl('/catalogo'),
+    images: ogImage(),
   },
 };
 

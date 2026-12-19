@@ -3,7 +3,7 @@ import Script from 'next/script';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
-import { absoluteUrl, pageTitle, SITE_NAME, SITE_URL } from '@/lib/site';
+import { ogImage, pageTitle, SITE_NAME, SITE_URL } from '@/lib/site';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/json-ld';
 import JsonLd from '@/components/JsonLd';
 import CookieNotice from '@/components/CookieNotice';
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     locale: 'es_AR',
     siteName: SITE_NAME,
     url: SITE_URL,
-    images: [{ url: absoluteUrl('/images/hero-bg.jpg'), width: 1200, height: 630 }],
+    images: ogImage(),
   },
   twitter: {
     card: 'summary_large_image',
@@ -55,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={inter.variable}>
+    <html lang="es-AR" className={inter.variable}>
       <head>
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />

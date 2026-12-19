@@ -9,7 +9,9 @@ import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex
 import Hero from '../src/components/Hero';
 import sitemap from '../src/app/sitemap';
 import { generateMetadata as blogMetadata } from '../src/app/blog/page';
+import { BLOG_INDEX_DESCRIPTION, BLOG_INDEX_TITLE } from '../src/lib/blog-seo';
 import { loadIndex } from '../src/lib/blog-proposal';
+import { pageTitle } from '../src/lib/site';
 import { editorialDateTime, getPosts, parsePost, postModifiedDate } from '../src/lib/blog';
 import {
   CARS_PER_PAGE,
@@ -209,9 +211,9 @@ describe('blog, hero, indexnow y llms.txt', () => {
       meta.title && typeof meta.title === 'object' && 'absolute' in meta.title
         ? meta.title.absolute
         : meta.title,
-      'Blog de Autos Chinos en Argentina: Lanzamientos, Precios y Novedades'
+      pageTitle(BLOG_INDEX_TITLE)
     );
-    assert.match(String(meta.description), /Lanzamientos, precios por marca y versión y novedades/);
+    assert.equal(meta.description, BLOG_INDEX_DESCRIPTION);
 
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.ok(images.length >= 2);

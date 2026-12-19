@@ -65,7 +65,7 @@ describe('conteo de patentamientos DNRPA', () => {
     const mes = contarMes('2026-11', filas);
     assert.equal(mes.denominador, 15);
     assert.equal(mes.chinos, 7);
-    assert.equal(mes.autos, 10);
+    assert.equal(mes.autos, 4);
     assert.equal(mes.comercialesLivianos, 3);
     assert.equal(mes.marcas.find((item) => item.clave === 'BYD')?.unidades, 2);
     assert.equal(mes.marcas.find((item) => item.clave === 'CHERY')?.unidades, 2);

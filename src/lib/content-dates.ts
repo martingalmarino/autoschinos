@@ -21,6 +21,7 @@ import type { PriceQuote } from '@/lib/technical/types';
  * Páginas estáticas: el último commit de contenido de los archivos propios
  * de la ruta, listados en `page-sources.ts` y guardados en el mismo JSON.
  * La home usa `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
+ * /patentamientos-autos-chinos usa su page y `src/data/patentamientos-chinos.json`.
  * No entran layout, componentes compartidos, CSS, lib, configuración ni merges.
  */
 

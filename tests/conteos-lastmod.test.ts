@@ -271,6 +271,10 @@ describe('lastmod del sitemap', () => {
       [...STATIC_PAGE_SOURCES['/calculadora-ahorro']],
       ['src/app/calculadora-ahorro/page.tsx']
     );
+    assert.deepEqual(
+      [...STATIC_PAGE_SOURCES['/patentamientos-autos-chinos']],
+      ['src/app/patentamientos-autos-chinos/page.tsx', 'src/data/patentamientos-chinos.json']
+    );
 
     const sameBody = (description: string) =>
       pageContent(`import x from 'y';

@@ -31,7 +31,7 @@ import {
   isSharedPath,
   pageContent,
 } from '../src/lib/page-sources';
-import { contentCommitIso } from '../scripts/content-commit';
+import { contentCommitIso, cordobaCommitIso } from '../scripts/content-commit';
 
 const COUNT_SOURCES = [
   'src/app/page.tsx',
@@ -201,9 +201,17 @@ describe('lastmod del sitemap', () => {
     const seal5 = byUrl.get(`${site}/marcas/byd/seal-5-dm-i`);
     const sealU = byUrl.get(`${site}/marcas/byd/seal-u-dm-i`);
     assert.equal(seal5, sealU);
-    assert.equal(seal5, new Date('2026-12-19T15:13:07+00:00').toISOString());
-    assert.equal(contentLastmod.routes['/marcas/byd/seal-5-dm-i'], '2026-12-19T15:13:07+00:00');
-    assert.equal(contentLastmod.routes['/marcas/byd/seal-u-dm-i'], '2026-12-19T15:13:07+00:00');
+    assert.equal(seal5, new Date('2026-12-19T12:13:07-03:00').toISOString());
+    assert.equal(contentLastmod.routes['/marcas/byd/seal-5-dm-i'], '2026-12-19T12:13:07-03:00');
+    assert.equal(contentLastmod.routes['/marcas/byd/seal-u-dm-i'], '2026-12-19T12:13:07-03:00');
+  });
+
+  it('pasa fechas de commit en Z o UTC a hora de Córdoba', () => {
+    assert.equal(cordobaCommitIso('2026-12-19T15:13:07Z'), '2026-12-19T12:13:07-03:00');
+    assert.equal(cordobaCommitIso('2026-12-19T15:13:07+00:00'), '2026-12-19T12:13:07-03:00');
+    assert.equal(cordobaCommitIso('2026-12-19T15:13:07+0000'), '2026-12-19T12:13:07-03:00');
+    assert.equal(cordobaCommitIso('2026-12-19T01:48:25+00:00'), '2026-12-18T22:48:25-03:00');
+    assert.equal(cordobaCommitIso('2026-12-18T22:31:18-03:00'), '2026-12-18T22:31:18-03:00');
   });
 
   it('no usa mtime, la hora del build ni la hora actual', () => {

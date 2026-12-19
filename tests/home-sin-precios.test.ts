@@ -125,6 +125,7 @@ async function renderHome(): Promise<ReactElement> {
   process.env.BLOG_AS_OF = '2026-12-26T19:00:00-03:00';
   process.env.BLOG_AS_OF = '2026-12-27T19:00:00-03:00';
   process.env.BLOG_AS_OF = '2026-12-28T19:00:00-03:00';
+  process.env.BLOG_AS_OF = '2026-12-29T19:00:00-03:00';
   try {
     return await HomePage();
   } finally {

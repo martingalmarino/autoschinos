@@ -1,6 +1,6 @@
 import type { CarModel } from '@/lib/catalog';
 import { displayName } from '@/lib/display-name';
-import { isAuditCopy, publicPrices, publicSections } from '@/lib/technical/editorial';
+import { isAuditCopy, publicPrices, publicSections, visibleMoney } from '@/lib/technical/editorial';
 import type { ModelSheet } from '@/lib/technical/types';
 
 export interface ModelFaq {
@@ -20,8 +20,8 @@ function sentence(text: string): string {
 }
 
 function priceAnswer(price: ReturnType<typeof publicPrices>[number]): string {
-  const parts = [`${price.version}: ${price.amount}`];
-  if (price.bonificado) parts.push(`Con bonificación ${price.bonificado}`);
+  const parts = [`${price.version}: ${visibleMoney(price.amount)}`];
+  if (price.bonificado) parts.push(`Con bonificación ${visibleMoney(price.bonificado)}`);
   if (price.note) parts.push(sentence(price.note));
   if (price.condiciones) parts.push(sentence(price.condiciones));
   return `${parts.filter(Boolean).join('. ')}.`;

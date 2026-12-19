@@ -43,6 +43,7 @@ function Filters({ view, stacked = false }: { view: IndexView; stacked?: boolean
           slug={facet.slug}
           posts={view.posts}
           current={view.category?.slug === facet.slug}
+          linkWhenPublished
           className={`inline-flex shrink-0 min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium ${
             view.category?.slug === facet.slug
               ? 'bg-gray-900 text-white'

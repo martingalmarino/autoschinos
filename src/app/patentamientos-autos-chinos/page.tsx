@@ -99,8 +99,8 @@ export default function PatentamientosAutosChinosPage() {
           <h2 className="text-2xl font-semibold text-gray-900 mb-3">
             Patentamientos de {mes}
           </h2>
-          <p className="text-lg text-gray-600 mb-3">{respuestaDirecta(data)}</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-lg text-gray-600 mb-3 max-w-3xl">{respuestaDirecta(data)}</p>
+          <p className="text-sm text-gray-500 max-w-3xl">
             Fuente:{' '}
             <ExternalLink href={DATASET_URL} className="underline">
               DNRPA, inscripciones iniciales de autos, datos.jus.gob.ar

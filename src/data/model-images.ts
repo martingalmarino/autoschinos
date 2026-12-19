@@ -159,6 +159,10 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'BYD Ti7 verde, de tres cuartos delanteros, en una calle de ciudad',
     credit: 'Imagen: BYD Argentina',
   },
+  'mg-zs-hybrid-2026': {
+    alt: 'MG ZS Hybrid+ rojo, de tres cuartos delanteros, en un estudio',
+    credit: 'Imagen: MG Motor Argentina',
+  },
 };
 
 export function modelPhotoAlt(model: { id: string; brand: string; nombre: string }): string {

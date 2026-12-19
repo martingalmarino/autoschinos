@@ -426,7 +426,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "MG publica el precio de entrada de cada modelo y tiene el auto chino más barato del relevamiento. La gama está en la [página de MG](/marcas/mg); también están las fichas del [MG 3](/marcas/mg/new-mg-3), el [MG ZS](/marcas/mg/new-mg-zs) y el [MG Cyberster](/marcas/mg/mg-cyberster)."
+          "text": "MG publica el precio de entrada de cada modelo y tiene el auto chino más barato del relevamiento. La gama está en la [página de MG](/marcas/mg); también están las fichas del [MG 3](/marcas/mg/new-mg-3), el [MG ZS](/marcas/mg/new-mg-zs), el [MG ZS Hybrid+](/marcas/mg/mg-zs-hybrid) y el [MG Cyberster](/marcas/mg/mg-cyberster)."
         },
         {
           "type": "table",
@@ -436,11 +436,12 @@
             ["New MG 3", "Versión de entrada", "21.900", "Lista (desde)"],
             ["MG 3 Hybrid", "Versión de entrada", "23.500", "Lista (desde)"],
             ["New MG ZS", "Versión de entrada", "24.900", "Lista (desde)"],
-            ["MG ZS Hybrid", "Versión de entrada", "27.500", "Lista (desde)"],
+            ["MG ZS Hybrid", "Comfort", "27.500", "Lista"],
+            ["MG ZS Hybrid", "Luxury", "29.900", "Lista"],
             ["MG HS Hybrid", "Versión de entrada", "33.900", "Lista (desde)"],
             ["MG Cyberster", "Versión de entrada", "130.000", "Lista (desde)"]
           ],
-          "note": "Sitio oficial de MG Motor Argentina, consultado el 16/12/2026. Precios desde, en dólares."
+          "note": "Sitio oficial de MG Motor Argentina. El New MG 3, el MG 3 Hybrid, el New MG ZS, el MG HS Hybrid y el MG Cyberster se consultaron el 16/12/2026 y son precios desde. El MG ZS Hybrid se consultó el 18/12/2026: Comfort US$ 27.500 y Luxury US$ 29.900, precios de lista."
         }
       ]
     },

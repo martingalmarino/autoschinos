@@ -36,6 +36,56 @@ const mgWeb = fuente(
   CONSULTA_FECHA_DIC
 );
 
+const zsPdf = fuente(
+  'mg-zs-pdf',
+  'Ficha técnica New MG ZS',
+  'https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf',
+  'primaria',
+  '25/11/2026',
+  'PDF oficial del 25/11/2026. Comfort 114 HP y Luxury 168 HP, caja CVT, tracción delantera y tanque de 55 L.',
+  CONSULTA_FECHA_DIC
+);
+
+const zsWeb = fuente(
+  'mg-zs-web',
+  'MG Motor Argentina',
+  'https://www.mgargentina.ar/model/NEW-MG-ZS',
+  'primaria',
+  '18/12/2026',
+  'La página publica el precio desde, en dólares.',
+  CONSULTA_FECHA_DIC
+);
+
+const zsHevPdf = fuente(
+  'mg-zs-hev-pdf',
+  'Ficha técnica MG ZS Hybrid+',
+  'https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-zs-hev.pdf',
+  'primaria',
+  '25/11/2026',
+  'PDF oficial del 25/11/2026. Sistema de 191 HP, caja AT3, tanque de 41 L y batería de 1,83 kWh.',
+  CONSULTA_FECHA_DIC
+);
+
+const zsHevWeb = fuente(
+  'mg-zs-hev-web',
+  'MG Motor Argentina',
+  'https://www.mgargentina.ar/model/MG-ZS-HEV',
+  'primaria',
+  '18/12/2026',
+  'Comfort USD 27.500 y Luxury USD 29.900. Precios de lista, en dólares.',
+  CONSULTA_FECHA_DIC
+);
+
+const zsHevAutocosmos = fuente(
+  'mg-zs-hev-autocosmos',
+  'Autocosmos',
+  'https://www.autocosmos.com.ar/catalogo/vigente/mg/zs-hev',
+  'secundaria',
+  '18/12/2026',
+  'Catálogo vigente: Comfort u$s 27.500 y Luxury u$s 29.900.',
+  CONSULTA_FECHA_DIC
+);
+
 const condiciones = 'Sin condiciones comerciales completas. No es un presupuesto cerrado.';
 const mgDesde =
   'Consultado el 16 de diciembre de 2026. Precio desde, en dólares.';
@@ -125,64 +175,157 @@ export const mgSheets = [
     id: 'mg-zs-2025',
     cobertura: 'integrada',
     correspondencia:
-      'No hay PDF argentino cerrado de las versiones nafteras. La prensa del 2/10/2026 separa Comfort ICE 1.5/114 CV y Luxury ICE 1.5T/168 CV/275 Nm. No se usa el PDF del ZS Hybrid+ ni se mantienen 118 HP, tanque de 48 L ni un solo motor.',
-    fuentes: [zs, mgWeb],
+      'PDF oficial del 25/11/2026: Comfort 1.498 cm³, 114 HP, 148 Nm y 1.295 kg; Luxury 1.498 cm³ turbo, 168 HP, 275 Nm y 1.390 kg. Las dos, nafta, CVT, tracción delantera y tanque de 55 L. El precio desde es el de la página del modelo.',
+    fuentes: [zsPdf, zsWeb],
     secciones: [
       seccion('motor', 'Motores', [
-        hecho('Comfort ICE', '1.5, 114 CV', 'mg-zs-prensa'),
-        hecho('Luxury ICE', '1.5 turbo, 168 CV y 275 Nm', 'mg-zs-prensa'),
+        hecho('Comfort', '4 cilindros, 1.498 cm³, 114 HP y 148 Nm', 'mg-zs-pdf'),
+        hecho('Luxury', '4 cilindros turbo, 1.498 cm³, 168 HP y 275 Nm', 'mg-zs-pdf'),
+        hecho('Combustible', 'Nafta', 'mg-zs-pdf'),
+        hecho('Tanque', '55 L', 'mg-zs-pdf'),
+      ]),
+      seccion('transmision', 'Transmisión y tracción', [
+        hecho('Caja', 'CVT', 'mg-zs-pdf'),
+        hecho('Tracción', 'Delantera', 'mg-zs-pdf'),
+      ]),
+      seccion('dimensiones', 'Dimensiones', [
+        hecho('Medidas', '4.430 × 1.818 × 1.635 mm', 'mg-zs-pdf'),
+        hecho('Distancia entre ejes', '2.610 mm', 'mg-zs-pdf'),
+        hecho('Baúl', '443 L', 'mg-zs-pdf'),
+        hecho('Peso', '1.295 kg Comfort y 1.390 kg Luxury', 'mg-zs-pdf'),
+        hecho('Neumáticos', '215/55 R17 Comfort y 215/50 R18 Luxury', 'mg-zs-pdf'),
+      ]),
+      seccion('seguridad', 'Seguridad', [
+        hecho('Airbags', '4 en Comfort y 6 en Luxury', 'mg-zs-pdf'),
+      ]),
+      seccion('confort', 'Confort', [
+        hecho('Pantallas', 'Comfort: multimedia de 10,25 pulgadas. Luxury: 12,3 pulgadas', 'mg-zs-pdf'),
+      ]),
+      seccion('garantia', 'Garantía', [
+        hecho('Vehículo', '6 años o 120.000 km', 'mg-zs-pdf'),
       ]),
     ],
     conflictos: [],
-    pendientes: [
-      'Ficha argentina completa del ZS naftero: medidas, tanque, peso, airbags, pantalla y ADAS.',
-      'Condiciones comerciales del precio de prensa.',
-    ],
+    pendientes: [],
     precios: [
-      precio({
-        version: 'ZS Comfort ICE',
-        lista: 23900,
-        fechaLista: '2/10/2026',
-        vigencia: condiciones,
-        fuenteId: 'mg-zs-prensa',
-        estado: 'prensa-sin-condiciones',
-      }),
-      precio({
-        version: 'ZS Luxury ICE',
-        lista: 25900,
-        fechaLista: '2/10/2026',
-        vigencia: condiciones,
-        fuenteId: 'mg-zs-prensa',
-        estado: 'prensa-sin-condiciones',
-      }),
       precio({
         version: 'MG ZS',
         lista: 24900,
         fechaLista: 'no explicitada',
-        vigencia: mgDesde,
-        exclusiones: mgDesde,
-        fuenteId: 'mg-oficial',
+        vigencia: 'Consultado el 18 de diciembre de 2026. Precio desde, en dólares.',
+        exclusiones: 'Consultado el 18 de diciembre de 2026. Precio desde, en dólares.',
+        fuenteId: 'mg-zs-web',
         estado: 'observado-sin-vencimiento',
       }),
     ],
     public: basePublic({
       descripcion:
-        'SUV naftero en dos versiones: Comfort 1.5 de 114 CV y Luxury 1.5 turbo de 168 CV.',
+        'SUV naftero con caja CVT: Comfort de 1.498 cm³ y 114 HP, y Luxury turbo de 168 HP.',
       combustible: 'Nafta',
-      transmision: 'Sin confirmar',
-      precio:
-        'USD 24.900 desde, MG Motor Argentina, consultado el 16/12/2026.',
+      transmision: 'CVT',
+      categoria: 'SUV compacto',
+      precio: '',
+      precioOrden: { moneda: 'USD', monto: 24900 },
       especificaciones: {
-        motor: 'Comfort 1.5 o Luxury 1.5T, según versión',
-        potencia: '114 CV Comfort / 168 CV Luxury',
-        traccion: PEND,
-        capacidad_tanque: PEND,
-        peso: PEND,
+        motor: 'Comfort 1.498 cm³ de 114 HP o Luxury turbo de 168 HP',
+        potencia: '114 HP Comfort y 168 HP Luxury',
+        traccion: 'Delantera',
+        capacidad_tanque: '55 L',
+        peso: '1.295 kg Comfort y 1.390 kg Luxury',
       },
-      caracteristicas: ['Comfort 1.5 de 114 CV y Luxury 1.5 turbo de 168 CV'],
+      caracteristicas: [
+        'Caja CVT, tracción delantera y tanque de 55 L',
+        '4 airbags en Comfort y 6 en Luxury',
+        'Garantía de 6 años o 120.000 km',
+      ],
       aviso: 'Comfort ICE y Luxury ICE no se mezclan con el ZS Hybrid+.',
-      anioNota: anioDe('prensa del 2/10/2026, sin ficha oficial que confirme un MY2025'),
-      avisoCorto: 'Dos nafteros distintos. El PDF híbrido no se aplicó.',
+      anioNota: anioDe('PDF oficial del 25/11/2026'),
+      avisoCorto: 'Comfort 114 HP y Luxury 168 HP, caja CVT.',
+    }),
+  }),
+  ficha({
+    id: 'mg-zs-hybrid-2026',
+    cobertura: 'integrada',
+    correspondencia:
+      'PDF oficial del 25/11/2026: naftero 1.498 cm³ de 100 HP, eléctrico de 134 HP, 191 HP combinados, caja AT3, tanque de 41 L, batería de 1,83 kWh y peso de 1.420 kg. Precios de lista de la página del modelo, contrastados con Autocosmos.',
+    fuentes: [zsHevPdf, zsHevWeb, zsHevAutocosmos],
+    secciones: [
+      seccion('motor', 'Motor', [
+        hecho('Nafta', '4 cilindros, 1.498 cm³, 100 HP y 128 Nm', 'mg-zs-hev-pdf'),
+        hecho('Eléctrico', '134 HP y 250 Nm', 'mg-zs-hev-pdf'),
+        hecho('Combinado', '191 HP', 'mg-zs-hev-pdf'),
+        hecho('Batería', '1,83 kWh', 'mg-zs-hev-pdf'),
+        hecho('Tanque', '41 L', 'mg-zs-hev-pdf'),
+      ]),
+      seccion('transmision', 'Transmisión y tracción', [
+        hecho('Caja', 'AT3', 'mg-zs-hev-pdf'),
+        hecho('Tracción', 'Delantera', 'mg-zs-hev-pdf'),
+      ]),
+      seccion('dimensiones', 'Dimensiones', [
+        hecho('Medidas', '4.430 × 1.818 × 1.635 mm', 'mg-zs-hev-pdf'),
+        hecho('Distancia entre ejes', '2.610 mm', 'mg-zs-hev-pdf'),
+        hecho('Baúl', '443 L', 'mg-zs-hev-pdf'),
+        hecho('Peso', '1.420 kg', 'mg-zs-hev-pdf'),
+        hecho('Neumáticos', '215/55 R17 Comfort y 215/50 R18 Luxury', 'mg-zs-hev-pdf'),
+      ]),
+      seccion('seguridad', 'Seguridad y equipamiento', [
+        hecho('Airbags', '6', 'mg-zs-hev-pdf'),
+        hecho('Pantallas', 'Comfort: multimedia de 10,25 pulgadas. Luxury: 12,3 pulgadas y cámara 360°', 'mg-zs-hev-pdf'),
+      ]),
+      seccion('consumo', 'Consumo y prestaciones', [
+        hecho('Consumo combinado', '4,9 L/100 km', 'mg-zs-hev-pdf'),
+        hecho('0-100 km/h', '8,7 s', 'mg-zs-hev-pdf'),
+        hecho('Velocidad máxima', '170 km/h', 'mg-zs-hev-pdf'),
+      ]),
+      seccion('garantia', 'Garantía', [
+        hecho('Vehículo', '6 años o 120.000 km', 'mg-zs-hev-pdf'),
+        hecho('Batería', '7 años o 150.000 km', 'mg-zs-hev-pdf'),
+      ]),
+    ],
+    conflictos: [],
+    pendientes: [],
+    precios: [
+      precio({
+        version: 'Comfort',
+        lista: 27500,
+        fechaLista: 'no explicitada',
+        vigencia: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
+        exclusiones: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
+        fuenteId: 'mg-zs-hev-web',
+        estado: 'observado-sin-vencimiento',
+      }),
+      precio({
+        version: 'Luxury',
+        lista: 29900,
+        fechaLista: 'no explicitada',
+        vigencia: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
+        exclusiones: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
+        fuenteId: 'mg-zs-hev-web',
+        estado: 'observado-sin-vencimiento',
+      }),
+    ],
+    public: basePublic({
+      descripcion:
+        'SUV híbrido de 191 HP combinados, con naftero de 100 HP, motor eléctrico de 134 HP, caja AT3 y batería de 1,83 kWh.',
+      combustible: 'Híbrido (HEV)',
+      transmision: 'AT3',
+      categoria: 'SUV compacto',
+      precio: '',
+      precioOrden: { moneda: 'USD', monto: 27500 },
+      especificaciones: {
+        motor: '1.498 cm³ nafta de 100 HP y eléctrico de 134 HP',
+        potencia: '191 HP combinados',
+        traccion: 'Delantera',
+        capacidad_tanque: '41 L',
+        peso: '1.420 kg',
+      },
+      caracteristicas: [
+        '191 HP combinados: naftero de 100 HP y eléctrico de 134 HP',
+        'Caja AT3, tracción delantera y tanque de 41 L',
+        'Batería de 1,83 kWh y consumo combinado de 4,9 L/100 km',
+        '6 airbags y garantía de 6 años o 120.000 km',
+      ],
+      anioNota: anioDe('PDF oficial del 25/11/2026'),
     }),
   }),
   ficha({

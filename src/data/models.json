@@ -1410,23 +1410,45 @@
         "año": "2025",
         "categoria": "SUV compacto",
         "combustible": "Nafta",
-        "transmision": "Manual / Automática CVT",
-        "precio": "Consultar precio",
+        "transmision": "CVT",
+        "precio": "",
         "imagen": "/images/models/mg/mg-zs-2025.jpg",
-        "descripcion": "SUV compacto de gran popularidad global, con motor 1.5L, diseño renovado y amplia conectividad.",
+        "descripcion": "SUV naftero con caja CVT: Comfort de 1.498 cm³ y 114 HP, y Luxury turbo de 168 HP.",
         "especificaciones": {
-          "motor": "1.5L Nafta",
-          "potencia": "118 HP",
-          "traccion": "4x2 delantera",
-          "capacidad_tanque": "48 L",
-          "peso": "≈ 1.320 kg"
+          "motor": "Comfort 1.498 cm³ de 114 HP o Luxury turbo de 168 HP",
+          "potencia": "114 HP Comfort y 168 HP Luxury",
+          "traccion": "Delantera",
+          "capacidad_tanque": "55 L",
+          "peso": "1.295 kg Comfort y 1.390 kg Luxury"
         },
         "caracteristicas": [
-          "Pantalla táctil de 10″",
-          "Android Auto / Apple CarPlay",
-          "Control de estabilidad (ESP)",
-          "Airbags múltiples",
-          "Sensores traseros de estacionamiento"
+          "Caja CVT, tracción delantera y tanque de 55 L",
+          "4 airbags en Comfort y 6 en Luxury",
+          "Garantía de 6 años o 120.000 km"
+        ]
+      },
+      {
+        "id": "mg-zs-hybrid-2026",
+        "nombre": "MG ZS Hybrid+",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "AT3",
+        "precio": "",
+        "imagen": "/images/models/mg/mg-zs-hybrid-2026.jpg",
+        "descripcion": "SUV híbrido de 191 HP combinados, con naftero de 100 HP, motor eléctrico de 134 HP, caja AT3 y batería de 1,83 kWh.",
+        "especificaciones": {
+          "motor": "1.498 cm³ nafta de 100 HP y eléctrico de 134 HP",
+          "potencia": "191 HP combinados",
+          "traccion": "Delantera",
+          "capacidad_tanque": "41 L",
+          "peso": "1.420 kg"
+        },
+        "caracteristicas": [
+          "191 HP combinados: naftero de 100 HP y eléctrico de 134 HP",
+          "Caja AT3, tracción delantera y tanque de 41 L",
+          "Batería de 1,83 kWh y consumo combinado de 4,9 L/100 km",
+          "6 airbags y garantía de 6 años o 120.000 km"
         ]
       },
       {

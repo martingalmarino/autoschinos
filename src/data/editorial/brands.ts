@@ -71,7 +71,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   mg: {
     description:
-      'MG en Argentina: el hatchback New MG 3, el SUV New MG ZS y el roadster eléctrico MG Cyberster, con fichas técnicas de cada modelo.',
+      'MG en Argentina: el hatchback New MG 3, el SUV New MG ZS, el MG ZS Hybrid+ y el roadster MG Cyberster, con fichas técnicas.',
   },
   omoda: {
     description:

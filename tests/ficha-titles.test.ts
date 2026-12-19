@@ -55,6 +55,8 @@ function expectedTitle(model: CarModel): string {
   const shown = shownPrice(model);
   if (!shown) return `${head}${NO_PRICE}`;
   const figure = new Intl.NumberFormat('es-AR').format(shown.min);
+  const custom = modelEditorial[model.id]?.title?.trim();
+  if (custom && custom.includes(figure)) return custom;
   if (shown.several) return `${head}: desde US$ ${figure} y ficha técnica`;
   return `${head}: precio US$ ${figure} y ficha técnica`;
 }

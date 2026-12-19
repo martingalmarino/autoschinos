@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
 import ContactForm from '@/components/ContactForm';
-import { absoluteUrl, CONTACT_EMAIL, WHATSAPP_NUMBER } from '@/lib/site';
+import { absoluteUrl, CONTACT_EMAIL, ogImage, WHATSAPP_NUMBER } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contacto Autos Chinos Argentina: Consultas',
-  description:
-    'Consultas sobre autos chinos en Argentina: marcas, modelos, precios de referencia y fichas técnicas.',
+  description: `Consultas sobre marcas, modelos y fichas de autos chinos en Argentina. Escribinos a ${CONTACT_EMAIL} o usá el formulario de contacto.`,
   alternates: { canonical: absoluteUrl('/contacto') },
   openGraph: {
     title: 'Contacto Autos Chinos Argentina: Consultas | autoschinos.ar',
+    description: `Consultas sobre marcas, modelos y fichas de autos chinos en Argentina. Escribinos a ${CONTACT_EMAIL} o usá el formulario de contacto.`,
     url: absoluteUrl('/contacto'),
+    images: ogImage(),
   },
 };
 

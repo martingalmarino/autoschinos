@@ -19,7 +19,7 @@ import { getBrandDescription } from '@/lib/brand-info';
 import { getBrandLogo, getBrandLogoCredit } from '@/lib/logo-utils';
 import { displayName } from '@/lib/display-name';
 import { brandPageSeo } from '@/lib/page-seo';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, ogImage } from '@/lib/site';
 import { breadcrumbJsonLd, itemListJsonLd } from '@/lib/json-ld';
 import { toListingCards } from '@/lib/listing-card';
 
@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: `${seo.title} | autoschinos.ar`,
       url: absoluteUrl(`/marcas/${brand}`),
+      images: ogImage(getBrandLogo(brandName)),
     },
   };
 }

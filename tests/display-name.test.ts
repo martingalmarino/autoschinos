@@ -96,11 +96,13 @@ describe('displayName', () => {
       .map((model) => model.id)
       .sort();
     assert.deepEqual(changed, [
+      'deepal-s05-2026',
       'mg-3-2025',
       'mg-4-2025',
       'mg-cyberster-2025',
       'mg-zs-2025',
       'ora-3-2025',
+      'tank-300-2026',
     ]);
   });
 });

@@ -1,7 +1,7 @@
 /**
  * Regenera src/data/content-lastmod.json.
  *
- * Fichas: `git log -1 --format=%cI` del archivo de datos de esa ficha.
+ * Fichas: `git log -1 --no-merges --format=%cI` del archivo de datos de esa ficha.
  * Páginas estáticas: el último commit que cambia el contenido de los archivos
  * propios de la ruta (`src/lib/page-sources.ts`). No entran layout, componentes
  * compartidos, CSS, lib, configuración ni merges. Un commit que solo toca
@@ -31,7 +31,7 @@ function gitDate(file: string): string | null {
   if (cached) return cached;
   const full = path.join(root, file);
   if (!fs.existsSync(full)) return null;
-  const committed = execSync(`git log -1 --format=%cI -- ${JSON.stringify(file)}`, {
+  const committed = execSync(`git log -1 --no-merges --format=%cI -- ${JSON.stringify(file)}`, {
     cwd: root,
     encoding: 'utf8',
   }).trim();

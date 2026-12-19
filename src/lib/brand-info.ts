@@ -1,9 +1,9 @@
 export const brandDescriptions: Record<string, string> = {
   jac: 'JAC Motors vende en Argentina el SUV S2, la pick-up T8 y el utilitario X200, que tiene versiones diésel y naftera.',
   chery:
-    'Chery ofrece en Argentina SUV, sedanes y pick-ups. Entre sus SUV están el Tiggo 2 Pro, el Tiggo 4 Pro y el Tiggo 8 Pro, de tres filas.',
+    'Chery ofrece en Argentina SUV, sedanes y pick-ups. Entre sus SUV están el Tiggo 2 Pro, el Tiggo 4 Pro, el Tiggo 4 Hybrid, el Tiggo 7 Pro y el Tiggo 8 Pro, de tres filas.',
   geely:
-    'Geely es una de las marcas chinas más innovadoras en Argentina, reconocida por su compromiso con la tecnología y el diseño moderno. Ofrece SUV que combinan elegancia, confort y tecnología de vanguardia.',
+    'Geely vende en Argentina el ICON, un SUV naftero con caja 7-DCT, y el EX5, un SUV eléctrico. También figuran el Emgrand GS y el Emgrand X7 Sport.',
   haval:
     'Haval es la marca de SUV de Great Wall Motors (GWM) en Argentina. Su gama incluye el H6, el H6 GT, el H6 PRO HEV, el H7 y el H7 HEV, además de los híbridos Jolion HEV y Jolion PRO HEV.',
   dfsk: 'DFSK vende en Argentina las pick-ups C31 (cabina simple) y C32 (doble cabina), la C35 Cargo Van y el SUV compacto Glory 500.',
@@ -18,8 +18,13 @@ export const brandDescriptions: Record<string, string> = {
   'great-wall':
     'Great Wall, de GWM (Great Wall Motors), vende en Argentina las pick-ups medianas Poer Elite y Poer Luxury, diésel, en versiones de tracción simple y 4x4.',
   changan:
-    'Changan es representada en Argentina por el Grupo Antelo y ofrece los híbridos enchufables CS55 Plus (SUV) y EADO Plus (sedán). Su línea de utilitarios incluye el MD201 Cargo Box, la M201 Cargo Van y la MD201 Pickup.',
-  byd: 'BYD vende en Argentina eléctricos como el Dolphin Mini y el Yuan Pro, y el SUV híbrido enchufable Song Pro DM-i, en versiones GL y GS.',
+    'Changan es representada en Argentina por el Grupo Antelo y ofrece los híbridos enchufables CS55 Plus, EADO Plus y Deepal S05. Su línea de utilitarios incluye el MD201 Cargo Box, la M201 Cargo Van y la MD201 Pickup.',
+  byd: 'BYD vende en Argentina el Ti7, un SUV híbrido enchufable DM-p, además de eléctricos como el Dolphin Mini y el Yuan Pro, y los híbridos Song Pro DM-i, Shark, Atto 2 DM-i, Seal 5 DM-i y Seal U DM-i.',
+  leapmotor:
+    'Leapmotor vende en Argentina los SUV ultra híbridos B10 y C10, con generador 1.5 y tracción trasera.',
+  tank: 'Tank vende en Argentina el Tank 300, un SUV 4x4 con motor 2.0 turbo y caja automática de 8 marchas.',
+  'lynk-co':
+    'Lynk & Co vende en Argentina el 06, un SUV híbrido enchufable de 299 CV y 445 Nm, con batería de 19,09 kWh.',
   faw: 'FAW (First Automotive Works) vende en Argentina el furgón Actis Box, el mini truck Actis Truck y el SUV T33, con motor 1.2 turbo y caja DCT de 7 marchas.',
   ora: 'ORA es la marca eléctrica de GWM (Great Wall Motors). En Argentina ofrece el ORA 3 (Good Cat), con 126 kW, batería LFP de 48 kWh y 370 km de autonomía NEDC, y el Ora 5 HEV, un SUV híbrido.',
   kyc: 'KYC vende en Argentina el utilitario Mamut, con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera, en versiones de cabina simple, doble cabina y box.',

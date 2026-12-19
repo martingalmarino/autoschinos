@@ -115,6 +115,32 @@ const handwrittenDescriptions: Record<string, string> = {
     'Precio del Jetour T2 en Argentina: US$ 56.500, precio oficial. SUV con motor 2.0 turbo de 254 CV, doble embrague de 7 marchas y tracción integral.',
   'jetour-t2-hibrido-2026':
     'Precio del Jetour T2 Híbrido en Argentina: US$ 66.500, precio oficial. SUV híbrido enchufable, con versión delantera de 156 CV y 4WD de 600 CV combinados.',
+  'chery-tiggo-4-hybrid-2026':
+    'Precio del Chery Tiggo 4 Hybrid en Argentina: US$ 32.500, precio oficial. Híbrido 1.5 DHT de 160 CV combinados, con batería de 5,2 Ah y 7 airbags.',
+  'haval-h7-2026':
+    'Precio del Haval H7 en Argentina: US$ 37.900, precio oficial. SUV 4WD con motor 2.0 turbo de 231 CV y 380 Nm, caja 9DCT y pantalla de 15,6 pulgadas.',
+  'haval-h7-hev-2026':
+    'Precio del Haval H7 HEV en Argentina: US$ 37.900, precio oficial. Híbrido 1.5 turbo con 247 CV y 540 Nm combinados, caja DHT y consumo mixto de 5,3 L/100 km.',
+  'haval-jolion-hev-2026':
+    'Precio del Haval Jolion HEV en Argentina: US$ 28.990 (Supreme), precio oficial. Híbrido 1.5 de 94 HP y 154 HP eléctricos, caja DHT y tanque de 55 L.',
+  'deepal-s05-2026':
+    'Precio del Deepal S05 en Argentina: US$ 33.990, precio oficial. SUV híbrido enchufable, eléctrico de 218 CV y batería LFP de 18,4 kWh.',
+  'leapmotor-b10-2026':
+    'Leapmotor B10 en Argentina: SUV ultra híbrido con motor eléctrico de 215 CV y 240 Nm, batería LFP de 18,8 kWh y autonomía combinada de 900 km.',
+  'leapmotor-c10-2026':
+    'Leapmotor C10 en Argentina: SUV ultra híbrido de 215 CV y 320 Nm, con pantalla de 14,6 pulgadas, 7 airbags y autonomía combinada de 1.150 km.',
+  'tank-300-2026':
+    'Precio del Tank 300 en Argentina: US$ 51.900, precio oficial. SUV 4x4 con motor 2.0 turbo de 217 HP y 380 Nm, caja automática de 8 marchas y tanque de 70 L.',
+  'geely-icon-2026':
+    'Precio del Geely ICON en Argentina: US$ 30.800, precio oficial. SUV con motor turbo 1.5 de 181 CV y 290 Nm, caja 7-DCT y consumo de 6,3 L/100 km WLTC.',
+  'geely-ex5-2026':
+    'Geely EX5 en Argentina: SUV eléctrico de 214 HP, con batería de 60,2 kWh, 430 km de autonomía combinada WLTP y 6 airbags.',
+  'lynk-co-06-2026':
+    'Lynk & Co 06 en Argentina: SUV híbrido enchufable de 299 CV y 445 Nm, con batería de 19,09 kWh, 105 km eléctricos NEDC y pantalla de 14,6 pulgadas.',
+  'byd-ti7-2026':
+    'Precio del BYD Ti7 en Argentina: desde US$ 59.990, precio oficial. SUV híbrido enchufable DM-p, con 354 CV, tracción integral y batería de 26,6 kWh.',
+  'soueast-s06-2026':
+    'Precio del Soueast S06 en Argentina: US$ 30.900 (Comfort), precio oficial. SUV híbrido enchufable de 265 CV combinados y batería LFP de 19,5 kWh.',
 };
 
 export const modelEditorial: Record<string, EditorialEntry> = {
@@ -156,7 +182,12 @@ export const modelEditorial: Record<string, EditorialEntry> = {
             headers: ['Modelo', 'Motorización', 'Potencia', 'Caja'],
             rows: [
               ['Jolion (Deluxe y Supreme)', 'Nafta, 1.5 turbo', '141 HP', 'DCT de 7 marchas'],
-              ['Jolion HEV', 'Híbrido: 1.5 nafta + motor eléctrico', '94 CV nafta + 154 CV eléctrico', 'Híbrida DHT'],
+              [
+                '[Haval Jolion HEV](/marcas/haval/jolion-hev)',
+                'Híbrido: 1.5 nafta + motor eléctrico',
+                '94 CV nafta + 154 CV eléctrico',
+                'Híbrida DHT',
+              ],
               [
                 '[Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev)',
                 'Híbrido: 1.5 nafta + motor eléctrico',

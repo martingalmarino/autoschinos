@@ -111,6 +111,54 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'Changan EADO Plus gris oscuro, de tres cuartos delanteros, en un estudio',
     credit: 'Imagen: Changan Argentina',
   },
+  'chery-tiggo-4-hybrid-2026': {
+    alt: 'Chery Tiggo 4 Hybrid blanco, visto desde arriba, con techo panorámico y tapizado oscuro',
+    credit: 'Imagen: Chery Argentina',
+  },
+  'haval-h7-2026': {
+    alt: 'Haval H7 gris oscuro, de perfil, en un estudio negro',
+    credit: 'Imagen: GWM Argentina',
+  },
+  'haval-h7-hev-2026': {
+    alt: 'Haval H7 HEV, interior con pantalla central y tablero digital',
+    credit: 'Imagen: GWM Argentina',
+  },
+  'haval-jolion-hev-2026': {
+    alt: 'Haval Jolion HEV celeste, de tres cuartos delanteros, sobre fondo negro',
+    credit: 'Imagen: GWM Argentina',
+  },
+  'deepal-s05-2026': {
+    alt: 'Deepal S05 gris, de frente, junto a una pileta y el mar',
+    credit: 'Imagen: Deepal Argentina',
+  },
+  'leapmotor-b10-2026': {
+    alt: 'Leapmotor B10 celeste, detalle del frente y la parrilla',
+    credit: 'Imagen: Leapmotor Argentina',
+  },
+  'leapmotor-c10-2026': {
+    alt: 'Leapmotor C10 verde oscuro, de tres cuartos delanteros, en un camino de montaña',
+    credit: 'Imagen: Leapmotor Argentina',
+  },
+  'tank-300-2026': {
+    alt: 'Tank 300 naranja, de perfil, con auxilio atrás y fondo blanco',
+    credit: 'Imagen: GWM Argentina',
+  },
+  'geely-icon-2026': {
+    alt: 'Geely ICON plateado, de tres cuartos delanteros, en un estudio claro',
+    credit: 'Imagen: Geely Argentina',
+  },
+  'geely-ex5-2026': {
+    alt: 'Geely EX5 gris claro, de tres cuartos traseros, entre pinos',
+    credit: 'Imagen: Geely Argentina',
+  },
+  'lynk-co-06-2026': {
+    alt: 'Lynk Co 06 gris, de perfil, cruzando un puente al atardecer',
+    credit: 'Imagen: Lynk & Co Argentina',
+  },
+  'byd-ti7-2026': {
+    alt: 'BYD Ti7 verde, de tres cuartos delanteros, en una calle de ciudad',
+    credit: 'Imagen: BYD Argentina',
+  },
 };
 
 export function modelPhotoAlt(model: { id: string; brand: string; nombre: string }): string {

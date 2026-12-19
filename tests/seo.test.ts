@@ -28,11 +28,11 @@ import { llmsTxt } from '../src/lib/llms';
 import { getAllModels } from '../src/lib/models';
 
 describe('catálogo en el HTML', () => {
-  it('enlaza las 92 fichas y pagina con href, sin el texto de carga en cliente', () => {
+  it('enlaza las 104 fichas y pagina con href, sin el texto de carga en cliente', () => {
     const models = getAllModels();
     const query = parseCatalogQuery({});
     const data = catalogPageData(models, query);
-    assert.equal(data.indexModels.length, 92);
+    assert.equal(data.indexModels.length, 104);
     assert.equal(data.pageItems.length, CARS_PER_PAGE);
     assert.ok(data.totalPages > 1);
 
@@ -82,7 +82,7 @@ describe('payload de los listados', () => {
       cards: toListingCards(models),
       choices: toSearchChoices(models),
     });
-    assert.equal(models.length, 92);
+    assert.equal(models.length, 104);
     assert.equal(payload.includes('USD'), false);
     assert.equal(payload.includes('precio'), false);
     assert.equal(payload.includes('preciosPublicos'), false);
@@ -145,9 +145,14 @@ describe('sitemap y schema', () => {
       new Date(editorialDateTime('2026-11-16')).toISOString()
     );
     const home = items.find((item) => item.url.endsWith('autoschinos.ar/'));
+    const blog = items.find((item) => item.url.endsWith('/blog'));
     assert.notEqual(
       new Date(home?.lastModified || 0).toISOString(),
       new Date(prices?.lastModified || 0).toISOString()
+    );
+    assert.notEqual(
+      new Date(home?.lastModified || 0).toISOString(),
+      new Date(blog?.lastModified || 0).toISOString()
     );
   });
 

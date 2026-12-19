@@ -92,6 +92,18 @@ export const modelImageSizes: Record<string, { width: number; height: number }> 
   '/images/models/byd/byd-seal-u-dm-i-2026.jpg': { width: 800, height: 600 },
   '/images/models/changan/changan-cs55-plus-2026.jpg': { width: 800, height: 600 },
   '/images/models/changan/changan-eado-plus-2026.jpg': { width: 800, height: 600 },
+  '/images/models/chery/chery-tiggo-4-hybrid-2026.jpg': { width: 800, height: 600 },
+  '/images/models/haval/haval-h7-2026.jpg': { width: 800, height: 600 },
+  '/images/models/haval/haval-h7-hev-2026.jpg': { width: 800, height: 600 },
+  '/images/models/haval/haval-jolion-hev-2026.jpg': { width: 800, height: 600 },
+  '/images/models/deepal/deepal-s05-2026.jpg': { width: 800, height: 600 },
+  '/images/models/leapmotor/leapmotor-b10-2026.jpg': { width: 800, height: 600 },
+  '/images/models/leapmotor/leapmotor-c10-2026.jpg': { width: 800, height: 600 },
+  '/images/models/tank/tank-300-2026.jpg': { width: 800, height: 600 },
+  '/images/models/geely/geely-icon-2026.jpg': { width: 800, height: 600 },
+  '/images/models/geely/geely-ex5-2026.jpg': { width: 800, height: 600 },
+  '/images/models/lynk-co/lynk-co-06-2026.jpg': { width: 800, height: 600 },
+  '/images/models/byd/byd-ti7-2026.jpg': { width: 800, height: 600 },
 };
 
 export function modelImageSize(src: string): { width: number; height: number } | undefined {

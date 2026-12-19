@@ -3,7 +3,7 @@
   "title": "Cupo 2027 de autos híbridos y eléctricos: reparto oficial de 50.000 unidades",
   "date": "2026-12-19",
   "publishAt": "2026-12-19T19:00:00-03:00",
-  "description": "Cupo 2027 de autos híbridos y eléctricos: 50.000 unidades sin arancel, 25.000 para terminales y 25.000 para importadores, con la asignación oficial por empresa.",
+  "description": "Cupo 2027 de híbridos y eléctricos: 50.000 unidades con derecho de importación del 0 %, 25.000 para terminales y 25.000 para importadores.",
   "category": "Novedades",
   "image": {
     "src": "/blog/cupo-2027-autos-hibridos-electricos-reparto/portada.webp",
@@ -20,6 +20,10 @@
     {
       "title": "Argentina.gob.ar — Resumen de la Disposición 531/2026",
       "url": "https://www.argentina.gob.ar/normativa/nacional/norma-433487"
+    },
+    {
+      "title": "Argentina.gob.ar — Decreto 49/2025: derecho de importación extrazona del 0 % (30/01/2025)",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-408925"
     },
     {
       "title": "Chery Argentina — Lista de precios N°16 (ZTY Motors S.A.)",
@@ -57,6 +61,10 @@
         {
           "type": "paragraph",
           "text": "El cupo 2027 de autos híbridos y eléctricos ya tiene reparto oficial: la Disposición 531/2026 de la Dirección Nacional de Gestión de Política Industrial, firmada el 16/12/2026 y publicada en el Boletín Oficial el 17/12/2026, asignó las 50.000 unidades que pueden importarse con un derecho de importación extrazona del 0 %, en lugar del 35 %."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ese 0 % es el derecho de importación extrazona que fijó el Decreto 49/2025, del 30/01/2025, para los vehículos con tecnologías de motorización alternativa, dentro de un cupo anual de 50.000 unidades. Es un arancel que se aplica al importar y no tiene relación con la tasa de interés de un crédito ni con las promociones de financiación."
         },
         {
           "type": "paragraph",
@@ -100,14 +108,14 @@
               "Asignación fija + cuota + excedente"
             ],
             [
-              "Peugeot Citroën Argentina S.A.",
-              "2.605",
-              "Asignación fija + cuota con el tope del art. 2°"
-            ],
-            [
               "Renault Argentina S.A.",
               "2.599",
               "Asignación fija + cuota + excedente"
+            ],
+            [
+              "Peugeot Citroën Argentina S.A.",
+              "2.605",
+              "Asignación fija + cuota con el tope del art. 2°"
             ],
             [
               "General Motors de Argentina S.R.L.",
@@ -145,7 +153,7 @@
               "Agota el 100 % del cupo de la categoría"
             ]
           ],
-          "note": "Fuente: Anexo I de la Disposición 531/2026, publicada en el Boletín Oficial el 17/12/2026. Ralitor S.A. es la terminal que representa, importa, distribuye y produce vehículos Shineray en la Argentina, según el sitio oficial de Shineray Argentina."
+          "note": "Fuente: Anexo I de la Disposición 531/2026, publicada en el Boletín Oficial el 17/12/2026, que asigna el cupo del Decreto 49/2025. Las filas siguen el orden del anexo. Ralitor S.A. es la terminal que representa, importa, distribuye y produce vehículos Shineray en la Argentina, según el sitio oficial de Shineray Argentina."
         }
       ]
     },
@@ -285,7 +293,7 @@
               "25.000"
             ]
           ],
-          "note": "Fuente: Anexo II de la Disposición 531/2026, publicada en el Boletín Oficial el 17/12/2026. El anexo identifica a los beneficiarios por razón social."
+          "note": "Fuente: Anexo II de la Disposición 531/2026, publicada en el Boletín Oficial el 17/12/2026, que asigna el cupo del Decreto 49/2025. El anexo identifica a los beneficiarios por razón social."
         }
       ]
     },
@@ -336,11 +344,11 @@
       "blocks": [
         {
           "type": "subheading",
-          "text": "¿Cuántos autos híbridos y eléctricos pueden entrar sin arancel en 2027?"
+          "text": "¿Cuántos autos híbridos y eléctricos pueden entrar con derecho de importación del 0 % en 2027?"
         },
         {
           "type": "paragraph",
-          "text": "Hasta 50.000 unidades, con un derecho de importación extrazona del 0 % en lugar del 35 %. Son 25.000 para terminales radicadas en el país y 25.000 para importadores."
+          "text": "Hasta 50.000 unidades, con un derecho de importación extrazona del 0 % en lugar del 35 %, según el Decreto 49/2025. Ese 0 % es un arancel que se cobra al importar, no una tasa de financiación. Son 25.000 para terminales radicadas en el país y 25.000 para importadores."
         },
         {
           "type": "subheading",
@@ -365,6 +373,14 @@
         {
           "type": "paragraph",
           "text": "La Disposición 531/2026 se firmó el 16/12/2026 y se publicó en el Boletín Oficial el 17/12/2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El 0 % del cupo 2027 es una tasa de financiación?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. Es el derecho de importación extrazona del 0 % que fijó el Decreto 49/2025 para estos vehículos, y la Disposición 531/2026 repartió el cupo entre las empresas. No es una tasa de interés ni una promoción de crédito para comprar un auto."
         }
       ]
     }

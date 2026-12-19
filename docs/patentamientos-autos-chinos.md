@@ -37,3 +37,4 @@ TZ=America/Argentina/Cordoba npm run lastmod
 - Coupés de pasajeros: `COUPE` y las variantes cuya descripción empieza con `COUPE ` (`COUPE ROADSTER`, `COUPE CONVERTIBLE`, `COUPE SEDAN 2 PUERTAS`, `COUPE SPORT`) más `MICROCOUPE`. En 2026 esas variantes son inscripciones de auto clásico, de uso privado.
 - El denominador de la participación usa el mismo filtro.
 - Quedan afuera camiones, chasis, buses, remolques y cuadriciclos.
+- El acumulado enero–noviembre de 2026 da 486.561. La tabla de la metodología suma 486.560 porque febrero figura en 39.148 y el CSV de ese mes tiene 39.149: la unidad de más es un `MICROCOUPE` del 6 de febrero, inscripción inicial de auto clásico, origen nacional, año 1960, uso privado, marca `SIN ESPECIFICACION`. Enero ya incluye su propio `MICROCOUPE` en los 62.646 de la metodología. Como es un auto de pasajeros, febrero queda en 39.149 y el acumulado en 486.561. La participación acumulada sigue en 10,3 %.

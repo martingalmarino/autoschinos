@@ -1,3 +1,5 @@
+import { brandSlug } from '@/lib/catalog';
+
 const LOGO_FILES = new Set([
   'baic',
   'byd',
@@ -14,15 +16,21 @@ const LOGO_FILES = new Set([
   'jetour',
   'kaiyi',
   'kyc',
+  'leapmotor',
   'lifan',
+  'lynk-co',
   'mg',
   'omoda',
   'ora',
   'soueast',
+  'tank',
 ]);
 
 const BRAND_LOGO_CREDIT: Record<string, string> = {
   jetour: 'Imagen: Jetour',
+  leapmotor: 'Imagen: Leapmotor Argentina',
+  'lynk-co': 'Imagen: Lynk & Co Argentina',
+  tank: 'Imagen: GWM Argentina',
   kaiyi: 'Imagen: Kaiyi Argentina',
   kyc: 'Imagen: KYC',
   omoda: 'Imagen: OMODA',
@@ -31,7 +39,7 @@ const BRAND_LOGO_CREDIT: Record<string, string> = {
 };
 
 export function getBrandLogo(brandName: string): string {
-  const normalizedName = brandName.toLowerCase().replace(/\s+/g, '-');
+  const normalizedName = brandSlug(brandName);
   if (!LOGO_FILES.has(normalizedName)) {
     return getBrandFallbackLogo(brandName);
   }
@@ -39,7 +47,7 @@ export function getBrandLogo(brandName: string): string {
 }
 
 export function getBrandLogoCredit(brandName: string): string | undefined {
-  const normalizedName = brandName.toLowerCase().replace(/\s+/g, '-');
+  const normalizedName = brandSlug(brandName);
   return BRAND_LOGO_CREDIT[normalizedName];
 }
 
@@ -76,6 +84,6 @@ export const brandColors: Record<string, string> = {
 };
 
 export function getBrandColor(brandName: string): string {
-  const normalizedName = brandName.toLowerCase().replace(/\s+/g, '-');
+  const normalizedName = brandSlug(brandName);
   return brandColors[normalizedName] || '#6B7280';
 }

@@ -25,13 +25,16 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Haval', grupo: 'Great Wall Motors (GWM)' },
   { brand: 'JAC', grupo: 'JAC' },
   { brand: 'KYC', grupo: 'KYC' },
+  { brand: 'Leapmotor', grupo: 'Stellantis' },
   { brand: 'Lifan', grupo: 'Lifan' },
+  { brand: 'Lynk & Co', grupo: 'Lynk & Co' },
   { brand: 'MG', grupo: 'MG Motor Argentina' },
   { brand: 'ORA', grupo: 'Great Wall Motors (GWM)' },
   { brand: 'Jetour', grupo: 'Lifcar S.A.' },
   { brand: 'Omoda', grupo: 'Chery Omoda&Jaecoo Argentina S.A.U.' },
   { brand: 'Soueast', grupo: 'Grupo Antelo' },
   { brand: 'Kaiyi', grupo: 'Grupo Empresario Prieto' },
+  { brand: 'Tank', grupo: 'Great Wall Motors (GWM)' },
 ];
 
 export function marcasIntroParagraphs(): string[] {

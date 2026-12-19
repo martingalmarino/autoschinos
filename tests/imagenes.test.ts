@@ -41,6 +41,18 @@ const NUEVAS = [
   ['byd', 'seal-u-dm-i', '/images/models/byd/byd-seal-u-dm-i-2026.jpg'],
   ['changan', 'cs55-plus', '/images/models/changan/changan-cs55-plus-2026.jpg'],
   ['changan', 'eado-plus', '/images/models/changan/changan-eado-plus-2026.jpg'],
+  ['chery', 'tiggo-4-hybrid', '/images/models/chery/chery-tiggo-4-hybrid-2026.jpg'],
+  ['haval', 'h7', '/images/models/haval/haval-h7-2026.jpg'],
+  ['haval', 'h7-hev', '/images/models/haval/haval-h7-hev-2026.jpg'],
+  ['haval', 'jolion-hev', '/images/models/haval/haval-jolion-hev-2026.jpg'],
+  ['changan', 'deepal-s05', '/images/models/deepal/deepal-s05-2026.jpg'],
+  ['leapmotor', 'b10', '/images/models/leapmotor/leapmotor-b10-2026.jpg'],
+  ['leapmotor', 'c10', '/images/models/leapmotor/leapmotor-c10-2026.jpg'],
+  ['tank', 'tank-300', '/images/models/tank/tank-300-2026.jpg'],
+  ['geely', 'icon', '/images/models/geely/geely-icon-2026.jpg'],
+  ['geely', 'ex5', '/images/models/geely/geely-ex5-2026.jpg'],
+  ['lynk-co', '06', '/images/models/lynk-co/lynk-co-06-2026.jpg'],
+  ['byd', 'ti7', '/images/models/byd/byd-ti7-2026.jpg'],
 ] as const;
 
 function escapeHtml(value: string): string {
@@ -108,7 +120,7 @@ describe('imágenes publicadas', () => {
   });
 
   it('las fichas nuevas muestran la foto oficial, con alt y crédito', () => {
-    assert.equal(NUEVAS.length, 26);
+    assert.equal(NUEVAS.length, 38);
     for (const [brand, slug, src] of NUEVAS) {
       const model = getModelBySlugs(brand, slug);
       assert.ok(model, `${brand}/${slug}`);

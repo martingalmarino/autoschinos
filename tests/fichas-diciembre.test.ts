@@ -52,14 +52,16 @@ describe('fichas de diciembre', () => {
       if (amount) {
         assert.equal(prices.some((price) => price.amount === amount), true, model.id);
         assert.ok(prices.every((price) => price.note === 'Precio publicado por la marca'), model.id);
-        assert.match(html, new RegExp(amount.replace('.', '\\.')));
+        const visible = amount.replace(/^USD /, 'US\\$ ').replace('.', '\\.');
+        assert.match(html, new RegExp(visible));
+        assert.doesNotMatch(html, /\bUSD\b/);
         assert.match(html, /Precio publicado por la marca/);
         assert.match(seo.title, /US\$/);
         assert.equal(cards.includes(amount.replace('USD ', '')), false, amount);
       } else {
         assert.equal(prices.length, 0, model.id);
         assert.doesNotMatch(seo.title, /US\$|USD/);
-        assert.doesNotMatch(html, /USD \d/);
+        assert.doesNotMatch(html, /\bUSD\b|US\$/);
       }
     }
 

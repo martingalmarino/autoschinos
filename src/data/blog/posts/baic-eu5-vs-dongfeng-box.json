@@ -1,0 +1,267 @@
+{
+  "slug": "baic-eu5-vs-dongfeng-box",
+  "title": "BAIC EU5 vs Dongfeng BOX: dos eléctricos chinos, precio y autonomía",
+  "date": "2026-12-28",
+  "publishAt": "2026-12-28T16:00:00-03:00",
+  "description": "BAIC EU5 vs Dongfeng BOX en Argentina: precios, autonomía, batería, tiempos de carga, medidas, baúl, seguridad y equipamiento de dos eléctricos chinos.",
+  "category": "Comparativas",
+  "image": {
+    "src": "/blog/baic-eu5-vs-dongfeng-box/portada.webp",
+    "alt": "BAIC EU5 rojo, visto de frente en tres cuartos, sobre una ruta con luces de colores y montañas al fondo",
+    "credit": "Imagen: BAIC Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "BAIC Argentina — EU5",
+      "url": "https://baic.com.ar/baic-eu5/"
+    },
+    {
+      "title": "BAIC Argentina — Brochure BAIC EU5 (PDF, julio de 2025)",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_EU5.pdf"
+    },
+    {
+      "title": "Autocosmos — BAIC EU5: precios y versiones",
+      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic/eu5"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — BOX",
+      "url": "https://www.dongfengmotors.com.ar/box/"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Ficha técnica BOX (PDF)",
+      "url": "https://www.dongfengmotors.com.ar/wp-content/uploads/2026/04/Ficha-te%CC%81cnica-Dongfeng-BOX.pdf"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Legales y lista de precios sugerida (vigencia 31/12/2026)",
+      "url": "https://www.dongfengmotors.com.ar/legales-modelos/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "BAIC EU5 vs Dongfeng BOX: dos eléctricos chinos frente a frente",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BAIC EU5](/marcas/baic/eu5) y el Dongfeng BOX son dos autos 100 % eléctricos que se venden en Argentina, pero con carrocerías distintas: el EU5 es un sedán de 4.650 mm de largo y el BOX, un hatchback de 4.020 mm. Los dos tienen tracción delantera y cinco plazas."
+        },
+        {
+          "type": "paragraph",
+          "text": "Según el catálogo de Autocosmos, consultado el 19/12/2026, el BAIC EU5 tiene un precio de lista desde US$ 28.900. El Dongfeng BOX 430 tiene un precio sugerido de US$ 24.990, según la lista de Dongfeng Motors Argentina vigente hasta el 31/12/2026 inclusive."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del BAIC EU5 y del Dongfeng BOX",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios del BAIC EU5 y del Dongfeng BOX en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "BAIC EU5",
+              "163HP",
+              "US$ 28.900",
+              "Lista (desde)",
+              "19/12/2026 (catálogo de Autocosmos)"
+            ],
+            [
+              "Dongfeng BOX",
+              "430",
+              "US$ 24.990",
+              "Sugerido",
+              "Hasta el 31/12/2026 inclusive (Dongfeng Motors Argentina)"
+            ]
+          ],
+          "note": "Precios en dólares. BAIC Argentina no publica el precio del EU5 en su página del modelo. La lista de Dongfeng incluye IVA, pero no flete, formularios ni patentamiento, rige en todo el país excepto Tierra del Fuego y es válida para vehículos adquiridos en un concesionario oficial de Logimport S.A.; Dongfeng aclara que el precio final lo fija el concesionario."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Dongfeng BOX cuesta US$ 3.910 menos que el BAIC EU5 según estos precios. El resto de las marcas está en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Motor, batería, autonomía y carga",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "BAIC EU5 vs Dongfeng BOX: datos técnicos oficiales",
+          "headers": [
+            "Dato",
+            "BAIC EU5",
+            "Dongfeng BOX 430"
+          ],
+          "rows": [
+            [
+              "Carrocería",
+              "Sedán",
+              "Hatchback"
+            ],
+            [
+              "Motor",
+              "Eléctrico, 120 kW (163 HP) y 240 Nm",
+              "Sincrónico de imanes permanentes, 70 kW (95 CV)"
+            ],
+            [
+              "Batería",
+              "CATL ternaria, 49,6 kWh",
+              "LFP refrigerada por aire, 43,9 kWh"
+            ],
+            [
+              "Autonomía",
+              "416 km (NEDC)",
+              "310 km (WLTC)"
+            ],
+            [
+              "Carga rápida DC",
+              "30 % a 80 % en 30 minutos o menos",
+              "30 % a 80 % en 30 minutos"
+            ],
+            [
+              "Carga general",
+              "10 % a 100 % en 9 horas o menos a 25 °C",
+              "Cargador de a bordo AC de 6,6 kW"
+            ]
+          ],
+          "note": "Brochure oficial del BAIC EU5 (julio de 2025), página y ficha técnica oficial del Dongfeng BOX, consultados el 19/12/2026. Las autonomías no son comparables de forma directa porque BAIC informa ciclo NEDC y Dongfeng, ciclo WLTC."
+        },
+        {
+          "type": "paragraph",
+          "text": "El EU5 tiene más potencia, 120 kW contra 70 kW, y una batería más grande, de 49,6 kWh contra 43,9 kWh. Los dos declaran una carga rápida en corriente continua del 30 % al 80 % en unos 30 minutos. Como las autonomías se miden con ciclos distintos, conviene tomarlas como referencia de cada marca y no como una comparación exacta."
+        },
+        {
+          "type": "paragraph",
+          "text": "Para estimar cuánto tarda cada uno en cargar según el cargador y el porcentaje de batería, se puede usar la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico), y para comparar el gasto frente a un naftero, la [calculadora de ahorro](/calculadora-ahorro)."
+        }
+      ]
+    },
+    {
+      "heading": "Medidas y baúl",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Medidas del BAIC EU5 y del Dongfeng BOX",
+          "headers": [
+            "Dato",
+            "BAIC EU5",
+            "Dongfeng BOX"
+          ],
+          "rows": [
+            [
+              "Largo × ancho × alto",
+              "4.650 × 1.820 × 1.520 mm",
+              "4.020 × 1.810 × 1.570 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "2.670 mm",
+              "2.663 mm"
+            ],
+            [
+              "Peso",
+              "1.580 kg",
+              "1.582 kg"
+            ],
+            [
+              "Neumáticos",
+              "215/50 R17",
+              "215/55 R17"
+            ]
+          ],
+          "note": "Brochure oficial del BAIC EU5 y ficha técnica oficial del Dongfeng BOX, consultados el 19/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "El EU5 es 630 mm más largo que el BOX, una diferencia propia de su carrocería sedán, pero la distancia entre ejes es casi igual: 2.670 mm contra 2.663 mm. BAIC informa un baúl de 430 L para el EU5."
+        }
+      ]
+    },
+    {
+      "heading": "Seguridad y equipamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El BAIC EU5 tiene 6 airbags, ESP y control de tracción, y suma asistencias como el mantenimiento de carril, la alerta de punto ciego, la alerta de colisión y el radar de estacionamiento trasero. Equipa pantalla central de 9 pulgadas, tablero LCD de 7 pulgadas, climatizador eléctrico y llantas de 17 pulgadas."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Dongfeng BOX también tiene 6 airbags, control de estabilidad y un paquete de asistencias con frenado automático de urgencia, alerta de colisión frontal, control de crucero adaptativo, alerta y asistencia de carril, alerta de fatiga y cámara panorámica 360°. En confort trae pantalla central de 12 pulgadas, climatizador automático, cargador inalámbrico y asiento del conductor calefaccionado y ventilado."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dongfeng publica para el BOX 430 una garantía de 8 años o 200.000 km, lo que ocurra primero, para los componentes del tren de potencia, y de 5 años o 150.000 km para el resto del vehículo."
+        }
+      ]
+    },
+    {
+      "heading": "¿BAIC EU5 o Dongfeng BOX?",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "El Dongfeng BOX conviene si se busca el precio más bajo, US$ 24.990 sugerido, un tamaño compacto para la ciudad y más asistencias a la conducción de serie, como el control de crucero adaptativo y la cámara 360°.",
+            "El BAIC EU5 conviene si se prefiere un sedán, con baúl de 430 L y más potencia (120 kW), a un precio de lista desde US$ 28.900."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Otros eléctricos de la oferta local están en la guía de [autos chinos eléctricos en Argentina](/blog/autos-chinos-electricos-argentina), y el resto de la gama BAIC, en la página de [BAIC](/marcas/baic)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el BAIC EU5 en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BAIC EU5 tiene un precio de lista desde US$ 28.900, según el catálogo de Autocosmos consultado el 19/12/2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el Dongfeng BOX?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Dongfeng BOX 430 tiene un precio sugerido de US$ 24.990, según la lista de Dongfeng Motors Argentina vigente hasta el 31/12/2026 inclusive."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía tiene el BAIC EU5?"
+        },
+        {
+          "type": "paragraph",
+          "text": "BAIC declara 416 km de autonomía según el ciclo NEDC, con una batería CATL ternaria de 49,6 kWh."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía tiene el Dongfeng BOX?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dongfeng declara 310 km de autonomía según el ciclo WLTC, con una batería LFP de 43,9 kWh."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto tardan en cargar?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos admiten carga rápida en corriente continua: BAIC indica del 30 % al 80 % en 30 minutos o menos para el EU5, y Dongfeng, del 30 % al 80 % en 30 minutos para el BOX."
+        }
+      ]
+    }
+  ]
+}

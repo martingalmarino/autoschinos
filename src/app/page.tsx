@@ -42,7 +42,7 @@ export default async function HomePage() {
 
   return (
     <SiteShell>
-      <Hero slides={toListingCards(slides)} />
+      {slides.length > 0 ? <Hero slides={toListingCards(slides)} /> : null}
       <SearchBlock choices={models.map((model) => ({ ...toSearchChoice(model), fuel: publicFuel(model) }))} />
       <FeaturedCatalog models={orderHomeFeatured(models, editorial)} />
       <CalculatorTeaser />

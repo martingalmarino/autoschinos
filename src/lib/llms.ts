@@ -24,6 +24,7 @@ export function llmsTxt(): string {
     link('/marcas', 'Marcas', 'las marcas chinas publicadas en el sitio'),
     link('/blog', 'Blog', 'lanzamientos, precios y novedades'),
     link('/calculadora-ahorro', 'Calculadora de ahorro', 'costo de uso de un eléctrico o híbrido frente a un naftero o diésel del catálogo'),
+    link('/calculadora-tiempo-carga-auto-electrico', 'Tiempo de carga', 'estimación de carga por modelo, cargador y porcentaje de batería'),
     link('/acerca-de', 'Acerca de', 'quién publica el sitio y qué no hace'),
     link('/contacto', 'Contacto'),
     '',

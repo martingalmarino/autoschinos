@@ -83,6 +83,7 @@ function knownInternal(path: string): boolean {
     '/marcas',
     '/blog',
     '/calculadora-ahorro',
+    '/calculadora-tiempo-carga-auto-electrico',
     '/acerca-de',
     '/contacto',
     '/aviso-legal',

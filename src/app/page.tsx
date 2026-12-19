@@ -13,7 +13,7 @@ import { publicFuel } from '@/lib/technical/editorial';
 import { toListingCards, toSearchChoice } from '@/lib/listing-card';
 import { publishedModels } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
-import { absoluteUrl, pageTitle } from '@/lib/site';
+import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: pageTitle(HOME_TITLE),
     description: homeDescription(),
     url: absoluteUrl('/'),
-    images: [{ url: absoluteUrl('/images/hero-bg.jpg') }],
+    images: ogImage(),
   },
 };
 

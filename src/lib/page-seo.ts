@@ -220,6 +220,31 @@ function ensureLength(text: string, fuel: string | undefined): string {
   return next.length <= DESC_MAX ? next.replace(/\s+/g, ' ').trim() : text;
 }
 
+/**
+ * Ficha sin texto público suficiente para la plantilla. Usa el nombre, la categoría
+ * si la página la muestra, y el hecho de que la ficha publica la foto.
+ */
+function thinDescription(model: CarModel, profile: PublicProfile): string {
+  const name = displayName(model.brand, model.nombre);
+  const categoria = profile.categoria?.trim();
+  const categoryLead =
+    categoria && /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(categoria)
+      ? categoria.charAt(0).toLowerCase() + categoria.slice(1)
+      : categoria;
+  const lead = categoryLead
+    ? `${name} en Argentina: ${categoryLead} del catálogo de ${model.brand}.`
+    : `${name} en Argentina: página del modelo en el catálogo de ${model.brand}.`;
+  const tails = [
+    'La ficha muestra la foto del vehículo y el nombre con el que está publicada.',
+    'La ficha muestra la foto del vehículo.',
+  ];
+  for (const tail of tails) {
+    const text = `${lead} ${tail}`;
+    if (text.length >= DESC_MIN && text.length <= DESC_MAX) return text;
+  }
+  return `${lead} ${tails[tails.length - 1]}`;
+}
+
 /** Meta description de la ficha. El precio queda acá y no en los listados. */
 export function fichaDescription(model: CarModel, profile: PublicProfile): string {
   const name = displayName(model.brand, model.nombre);
@@ -228,7 +253,8 @@ export function fichaDescription(model: CarModel, profile: PublicProfile): strin
   const prices = profile.precios;
   if (!prices.length) {
     const tail = isUtility(model) ? 'Medidas y ficha técnica.' : 'Versiones, medidas y ficha técnica.';
-    return ensureLength(fitDescription(`${name} en Argentina:`, detail, tail, extras, false), profile.combustible);
+    const text = ensureLength(fitDescription(`${name} en Argentina:`, detail, tail, extras, false), profile.combustible);
+    return text.length >= DESC_MIN ? text : thinDescription(model, profile);
   }
   const low = cheapest(prices);
   const figure = moneyFigure(low.amount);
@@ -248,7 +274,8 @@ export function fichaDescription(model: CarModel, profile: PublicProfile): strin
     !probe || fullText.toLowerCase().includes(probe) || shortVersion === fullVersion
       ? fullText
       : describe(shortVersion);
-  return ensureLength(chosen, profile.combustible);
+  const text = ensureLength(chosen, profile.combustible);
+  return text.length >= DESC_MIN ? text : thinDescription(model, profile);
 }
 
 /** Title de la ficha, sin el sufijo « | autoschinos.ar» que agrega el layout. */
@@ -302,10 +329,10 @@ export function brandPageSeo(
 ): { title: string; description: string; h1: string } {
   const custom = brandEditorial[slug];
   return {
-    title: custom?.title ?? `${brandName} Argentina: Modelos, Precios y Ficha Técnica`,
+    title: custom?.title ?? `${brandName} Argentina: Modelos y Ficha Técnica`,
     description:
       custom?.description ??
-      `Modelos ${brandName} en Argentina: precios de referencia, fichas técnicas, SUV, sedanes y pick-ups.`,
+      `${brandName} en Argentina: modelos publicados en el catálogo de autos chinos, con fichas técnicas de versiones y medidas.`,
     h1: custom?.h1 ?? `Modelos ${brandName}`,
   };
 }

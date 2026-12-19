@@ -183,10 +183,10 @@ describe('textos de fichas, marcas y home', () => {
     assert.doesNotMatch(html, /href="\/marcas\/jaecoo"/);
 
     const haval = await brandMetadata({ params: Promise.resolve({ brand: 'haval' }) });
-    assert.equal(haval.title, 'Haval en Argentina: modelos, precios y fichas');
+    assert.equal(haval.title, 'Haval en Argentina: modelos y fichas técnicas');
     assert.equal(haval.description?.toString().includes('US$'), false);
     const chery = await brandMetadata({ params: Promise.resolve({ brand: 'chery' }) });
-    assert.equal(chery.title, 'Chery Argentina: Modelos, Precios y Ficha Técnica');
+    assert.equal(chery.title, 'Chery Argentina: Modelos y Ficha Técnica');
 
     assert.equal(MARCAS_H1, 'Marcas de autos chinos en Argentina: modelos y representantes');
     assert.equal(MARCAS_TITLE, MARCAS_H1);

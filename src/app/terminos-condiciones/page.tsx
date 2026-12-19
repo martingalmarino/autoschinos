@@ -2,7 +2,7 @@ import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 
 export const metadata = legalMetadata(
   'Términos y Condiciones del Sitio',
-  'Términos y condiciones de uso del sitio web autoschinos.ar.',
+  'Términos y condiciones de autoschinos.ar: acceso libre al sitio, uso lícito en Argentina, contenido informativo referencial y prohibición de malware.',
   '/terminos-condiciones'
 );
 

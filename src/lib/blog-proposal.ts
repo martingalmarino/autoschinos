@@ -18,8 +18,9 @@ import { linkifyParagraph } from '@/lib/blog-links';
 import { modelPath, slugify, type CarModel } from '@/lib/catalog';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/json-ld';
 import { getAllModels, getModelBySlugs } from '@/lib/models';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, pageTitle } from '@/lib/site';
 import {
+  BLOG_INDEX_DESCRIPTION,
   BLOG_INDEX_H1,
   BLOG_INDEX_INTRO,
   BLOG_INDEX_TITLE,
@@ -436,8 +437,6 @@ export function catalogHref(model: CarModel): string {
   return modelPath(model);
 }
 
-const INDEX_DESCRIPTION = BLOG_INDEX_INTRO;
-
 export function proposalIndexMetadata(category?: string, pageRaw?: string): Metadata {
   const view = loadIndex(category, pageRaw);
   const path = blogPath({ category: view?.category?.slug, page: view?.page });
@@ -445,12 +444,12 @@ export function proposalIndexMetadata(category?: string, pageRaw?: string): Meta
   const page = view && view.page > 1 ? ` · Página ${view.page}` : '';
   const title = name
     ? `${name}: notas de autos chinos en Argentina${page}`
-    : `${BLOG_INDEX_TITLE}${page}`;
+    : pageTitle(`${BLOG_INDEX_TITLE}${page}`);
   const thin = Boolean(view?.category && !categoryIsIndexable(view.category.count));
   return {
     title: { absolute: title },
     description:
-      name && view?.category ? categoryIntro(view.category.slug, name) : INDEX_DESCRIPTION,
+      name && view?.category ? categoryIntro(view.category.slug, name) : BLOG_INDEX_DESCRIPTION,
     robots: thin ? { index: false, follow: true } : { index: true, follow: true },
     alternates: { canonical: absoluteUrl(path) },
   };

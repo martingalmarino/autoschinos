@@ -176,4 +176,25 @@ describe('metadatos de longitud, title, og:image e idioma', () => {
       }
     }
   });
+
+  it('la home y el blog no fijan cantidades ni hablan de las notas del blog', () => {
+    const home = String(homeMetadata.description);
+    assert.doesNotMatch(home, /\d+\s+marcas/);
+    assert.equal(
+      homeMetadata.openGraph && 'description' in homeMetadata.openGraph
+        ? homeMetadata.openGraph.description
+        : '',
+      home
+    );
+    assert.equal(homeMetadata.twitter?.description, home);
+
+    const blog = proposalIndexMetadata();
+    const blogDescription = String(blog.description);
+    assert.doesNotMatch(blogDescription, /notas publicadas|en el blog/i);
+    assert.equal(
+      blog.openGraph && 'description' in blog.openGraph ? blog.openGraph.description : '',
+      blogDescription
+    );
+    assert.equal(blog.twitter?.description, blogDescription);
+  });
 });

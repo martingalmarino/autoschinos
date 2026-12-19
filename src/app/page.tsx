@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     url: absoluteUrl('/'),
     images: ogImage(),
   },
+  twitter: {
+    title: pageTitle(HOME_TITLE),
+    description: homeDescription(),
+  },
 };
 
 export default async function HomePage() {

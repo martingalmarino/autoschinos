@@ -143,7 +143,12 @@ describe('propuesta de blog', () => {
       absolute: pageTitle(BLOG_INDEX_TITLE),
     });
     assert.equal(index.description, BLOG_INDEX_DESCRIPTION);
-    assert.doesNotMatch(String(index.description), /semana|lunes|viernes/i);
+    assert.equal(
+      index.openGraph && 'description' in index.openGraph ? index.openGraph.description : '',
+      BLOG_INDEX_DESCRIPTION
+    );
+    assert.equal(index.twitter?.description, BLOG_INDEX_DESCRIPTION);
+    assert.doesNotMatch(String(index.description), /semana|lunes|viernes|notas publicadas/i);
     assert.equal(
       index.alternates && 'canonical' in index.alternates ? index.alternates.canonical : '',
       'https://www.autoschinos.ar/blog'

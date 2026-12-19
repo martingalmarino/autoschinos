@@ -18,7 +18,7 @@ import { linkifyParagraph } from '@/lib/blog-links';
 import { modelPath, slugify, type CarModel } from '@/lib/catalog';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/json-ld';
 import { getAllModels, getModelBySlugs } from '@/lib/models';
-import { absoluteUrl, pageTitle } from '@/lib/site';
+import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
 import {
   BLOG_INDEX_DESCRIPTION,
   BLOG_INDEX_H1,
@@ -452,12 +452,23 @@ export function proposalIndexMetadata(category?: string, pageRaw?: string): Meta
     ? `${name}: notas de autos chinos en Argentina${page}`
     : pageTitle(`${BLOG_INDEX_TITLE}${page}`);
   const thin = Boolean(view?.category && !categoryIsIndexable(view.category.count));
+  const description =
+    name && view?.category ? categoryIntro(view.category.slug, name) : BLOG_INDEX_DESCRIPTION;
   return {
     title: { absolute: title },
-    description:
-      name && view?.category ? categoryIntro(view.category.slug, name) : BLOG_INDEX_DESCRIPTION,
+    description,
     robots: thin ? { index: false, follow: true } : { index: true, follow: true },
     alternates: { canonical: absoluteUrl(path) },
+    openGraph: {
+      title,
+      description,
+      url: absoluteUrl(path),
+      images: ogImage(),
+    },
+    twitter: {
+      title,
+      description,
+    },
   };
 }
 

@@ -222,7 +222,7 @@ function ensureLength(text: string, fuel: string | undefined): string {
 
 /**
  * Ficha sin texto público suficiente para la plantilla. Usa el nombre, la categoría
- * si la página la muestra, y el hecho de que la ficha publica la foto.
+ * pública si existe, y la foto del vehículo.
  */
 function thinDescription(model: CarModel, profile: PublicProfile): string {
   const name = displayName(model.brand, model.nombre);
@@ -233,10 +233,10 @@ function thinDescription(model: CarModel, profile: PublicProfile): string {
       : categoria;
   const lead = categoryLead
     ? `${name} en Argentina: ${categoryLead} del catálogo de ${model.brand}.`
-    : `${name} en Argentina: página del modelo en el catálogo de ${model.brand}.`;
+    : `${name} en Argentina: modelo del catálogo de ${model.brand}.`;
   const tails = [
-    'La ficha muestra la foto del vehículo y el nombre con el que está publicada.',
-    'La ficha muestra la foto del vehículo.',
+    'Incluye la foto del vehículo y el nombre con el que figura en el catálogo.',
+    'Incluye la foto del vehículo y los datos publicados del modelo.',
   ];
   for (const tail of tails) {
     const text = `${lead} ${tail}`;

@@ -21,6 +21,9 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | chery-csh-tecnologia-hibrida | `/blog/chery-csh-tecnologia-hibrida/portada.webp` | https://chery.com.ar/storage/uploads/version/2696b0e0cfcd9b933.41072491.webp |
 | byd-song-pro-dmi-vs-haval-h6-pro-hev | `/blog/byd-song-pro-dmi-vs-haval-h6-pro-hev/portada.webp` | https://www.byd.com/material/byd-site/mx/byd-song-pro/PC-03-b.jpg |
 | sedanes-chinos-argentina | `/blog/sedanes-chinos-argentina/portada.webp` | https://changan.com.ar/eado-principal.jpg |
+| pick-ups-chinas-argentina-comparativa | `/blog/pick-ups-chinas-argentina-comparativa/portada.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/6976b0e15c4918d89.46881008.webp |
+| autos-chinos-hibridos-enchufables-phev-argentina | `/blog/autos-chinos-hibridos-enchufables-phev-argentina/portada.webp` | https://changan.com.ar/cs55-ruta.jpg |
+| baic-bj30-vs-haval-h6-pro-hev | `/blog/baic-bj30-vs-haval-h6-pro-hev/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -56,6 +59,12 @@ La foto del BYD Song Pro DM-i es el exterior oficial publicado en https://www.by
 
 La foto de los sedanes es el exterior oficial del Changan EADO Plus PHEV publicado en https://changan.com.ar/eado-principal.jpg. Se publicó en WebP de 1920×1024, sin texto encima. El crédito público es «Imagen: Changan Argentina».
 
+La foto de las pick-ups es el exterior oficial de la Chery Himla publicado en https://chery.com.ar/storage/uploads/version_feature_slider/6976b0e15c4918d89.46881008.webp. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Chery Argentina».
+
+La foto de los híbridos enchufables es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/cs55-ruta.jpg. El archivo de origen medía 2200×1646 (4:3). Se recortó al centro a 16:9 y se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Changan Argentina».
+
+La foto del BAIC BJ30 es el exterior oficial publicado en https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-23.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: BAIC Argentina».
+
 ## Logos y fichas de Jetour, Soueast y Omoda
 
 Las fotos de ficha se exportaron a JPEG de 800×600, el mismo tamaño que el resto del catálogo. Los logos son PNG de 192×192 con fondo transparente, como `public/images/brands/logos/`.
@@ -89,6 +98,23 @@ Mismo formato que Jetour, Soueast y Omoda: JPEG de 800×600 para las fotos y PNG
 | `/images/models/kaiyi/kaiyi-x3-pro-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/x3pro/x3_7.jpg | Imagen: Kaiyi Argentina | Foto oficial publicada en https://www.kaiyiauto.com.ar/x3pro.html. No hay licencia Creative Commons. Mismo recorte que el X3. |
 | `/images/models/kaiyi/kaiyi-x7-pro-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/x3/Kaiyi_x7Pro.jpg | Imagen: Kaiyi Argentina | Foto oficial de la home. La ruta del archivo está bajo `/x3/` aunque el auto es el X7 Pro. No hay licencia Creative Commons. Mismo recorte que el X3. |
 | `/images/models/kaiyi/kaiyi-x7-hybrid-2026.jpg` | https://www.kaiyiauto.com.ar/assets/img/hybrid/K_X7_HYBRID.jpg | Imagen: Kaiyi Argentina | Foto oficial de la home de https://www.kaiyiauto.com.ar/. No hay licencia Creative Commons. Mismo recorte que el X3. |
+
+## Fichas del 18/12/2026
+
+JPEG de 800×600, recorte 4:3. Foto oficial del importador o de la marca en su sitio argentino. No hay licencia Creative Commons. Consulta del 18/12/2026.
+
+| archivo | origen | crédito | licencia |
+| --- | --- | --- | --- |
+| `/images/models/chery/chery-himla-2026.jpg` | https://chery.com.ar/storage/uploads/version_feature_slider/6976b0e15c4918d89.46881008.webp | Imagen: Chery Argentina | Foto oficial publicada en https://chery.com.ar/himla. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/chery/chery-tiggo-7-pro-2026.jpg` | https://chery.com.ar/storage/uploads/version/2616b0dd751ce8db5.98783228.webp | Imagen: Chery Argentina | Hero oficial de https://chery.com.ar/tiggo7prohybrid. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/jac/jac-t9-2026.jpg` | https://jacargentina.com.ar/wp-content/uploads/2025/11/galeria-T9_0000s_0007_T9-EX-004.jpg | Imagen: JAC Argentina | Foto oficial de la galería de https://jacargentina.com.ar/modelos/jact9/. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/jac/jac-js6-phev-2026.jpg` | https://jacargentina.com.ar/wp-content/uploads/2025/11/galeria-js6phev_0001s_0004_JS6-PHEV-EX-004.jpg | Imagen: JAC Argentina | Foto oficial de la galería de https://jacargentina.com.ar/modelos/jacjs6-phev/. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/byd/byd-shark-2026.jpg` | https://www.byd.com/material/byd-site/mx/shark/banner-3--exterior/Banner3-exterior-PC.jpg | Imagen: BYD Argentina | Exterior publicado en https://www.byd.com/ar/byd-shark. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/byd/byd-atto-2-dm-i-2026.jpg` | https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner1-pc.jpg | Imagen: BYD Argentina | Exterior publicado en https://www.byd.com/ar/car/BYDATTO2DM-i. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/byd/byd-seal-5-dm-i-2026.jpg` | https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/PC.jpg | Imagen: BYD Argentina | Exterior publicado en https://www.byd.com/ar/byd-seal-5. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/byd/byd-seal-u-dm-i-2026.jpg` | https://www.byd.com/material/byd-site/ar/sealudmi/detai-page/banner-key-vision-adjust-pc.jpg | Imagen: BYD Argentina | Exterior publicado en https://www.byd.com/ar/seal-u-dmi. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/changan/changan-cs55-plus-2026.jpg` | https://changan.com.ar/CS55-Sinfondo.png | Imagen: Changan Argentina | Foto oficial publicada en https://changan.com.ar/modelos/cs55. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/changan/changan-eado-plus-2026.jpg` | https://changan.com.ar/eado-principal.jpg | Imagen: Changan Argentina | Foto oficial publicada en https://changan.com.ar/modelos/eado-plus. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
 
 ## Logos de ORA y KYC
 

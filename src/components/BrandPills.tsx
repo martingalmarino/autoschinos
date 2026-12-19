@@ -17,7 +17,7 @@ export default function BrandPills() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 sm:gap-4">
+        <div className="flex flex-wrap gap-2 sm:gap-4 lg:justify-center">
           {brands.map((brand) => (
             <Link
               key={brand.slug}

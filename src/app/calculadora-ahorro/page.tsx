@@ -34,15 +34,15 @@ export default function CalculadoraAhorroPage() {
         { name: 'Calculadora de ahorro', href: '/calculadora-ahorro' },
       ]}
     >
-      <section className="pt-7 pb-6">
-        <div className="max-w-3xl px-4 sm:px-6 lg:px-8">
+      <section className="py-7 md:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4">
             Calculá tu ahorro energético
           </h1>
-          <p className="text-lg text-gray-600 mb-3">
+          <p className="text-lg text-gray-600 mb-3 max-w-3xl">
             Compará el costo de uso de un auto chino eléctrico o híbrido frente a uno naftero o diésel.
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 max-w-3xl">
             Elegí modelos de distintas marcas, ajustá el precio del kWh y mirá el desglose y la proyección a varios años.
           </p>
         </div>

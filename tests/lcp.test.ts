@@ -15,18 +15,22 @@ import { getModelBySlugs, publishedModels } from '../src/lib/models';
 const MOBILE_SLOT = 'calc(100vw - 2rem)';
 
 describe('prioridad de la imagen LCP', () => {
-  it('prioriza la Tiggo 7 Pro, primer slide de la home, y reserva su ancho real', () => {
+  it('prioriza la imagen del primer slide de la home y reserva su ancho real', () => {
     const slides = toListingCards(selectHomeSlides(publishedModels(), loadHomeEditorial()));
-    assert.equal(slides[0]?.id, 'chery-tiggo-7-pro-2026');
+    const firstImage = slides[0]?.imagen;
+    assert.ok(firstImage);
+    const encodedImage = encodeURIComponent(firstImage);
     const html = renderToStaticMarkup(createElement(Hero, { slides }));
-    assert.match(html, /chery-tiggo-7-pro-2026\.jpg/);
+    assert.ok(html.includes(firstImage) || html.includes(encodedImage));
     assert.match(html, /fetchpriority="high"/i);
-    assert.match(html, /rel="preload"[\s\S]*chery-tiggo-7-pro-2026\.jpg/);
+    const preload = html.match(/<link\b[^>]*rel="preload"[^>]*>/)?.[0] ?? '';
+    assert.ok(preload.includes(firstImage) || preload.includes(encodedImage));
+    assert.match(preload, /fetchpriority="high"/i);
     assert.match(html, new RegExp(MOBILE_SLOT.replace(/[()]/g, '\\$&')));
     assert.doesNotMatch(html, /sizes="\(min-width: 768px\) 50vw, 100vw"/);
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.equal(images.length, 1);
-    assert.match(images[0], /chery-tiggo-7-pro-2026\.jpg/);
+    assert.ok(images[0].includes(firstImage) || images[0].includes(encodedImage));
     assert.match(images[0], /fetchpriority="high"/i);
     assert.doesNotMatch(images[0], /loading="lazy"/);
   });

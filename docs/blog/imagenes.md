@@ -28,6 +28,7 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | hibrido-enchufable-electrico-diferencias | `/blog/hibrido-enchufable-electrico-diferencias/portada.webp` | https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner1-pc.jpg |
 | suv-chinos-7-plazas-argentina | `/blog/suv-chinos-7-plazas-argentina/portada.webp` | https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg |
 | jetour-argentina-precios-vigentes-diciembre-2026 | `/blog/jetour-argentina-precios-vigentes-diciembre-2026/portada.webp` | https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg |
+| byd-seal-5-dmi-vs-changan-eado-plus-phev | `/blog/byd-seal-5-dmi-vs-changan-eado-plus-phev/portada.webp` | https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -76,6 +77,8 @@ La foto de las diferencias entre híbrido, enchufable y eléctrico es el exterio
 La foto de los SUV de 7 plazas es el Jetour X70 Plus con sus siete asientos, publicado en https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg. Se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
 
 La foto de los precios de Jetour es el exterior oficial del Jetour T2 publicado en https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg. Se publicó en WebP de 1825×1027, recorte 16:9, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
+
+La foto de la comparativa del Seal 5 DM-i y el EADO Plus PHEV es el exterior oficial del BYD Seal 5 DM-i publicado en https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg. Se publicó en WebP de 2880×1620, sin texto encima. El crédito público es «Imagen: BYD Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

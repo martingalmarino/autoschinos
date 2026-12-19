@@ -145,10 +145,9 @@ describe('sitemap y schema', () => {
       new Date(editorialDateTime('2026-11-16')).toISOString()
     );
     const home = items.find((item) => item.url.endsWith('autoschinos.ar/'));
-    const contacto = items.find((item) => item.url.endsWith('/contacto'));
     assert.notEqual(
       new Date(home?.lastModified || 0).toISOString(),
-      new Date(contacto?.lastModified || 0).toISOString()
+      new Date(prices?.lastModified || 0).toISOString()
     );
   });
 

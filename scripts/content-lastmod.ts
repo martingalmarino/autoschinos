@@ -1,13 +1,13 @@
 /**
  * Regenera src/data/content-lastmod.json con la fecha del último commit de cada fuente.
- * Un archivo con cambios sin commit usa la hora actual, para que el sitemap no
- * vuelva a poner la fecha del build en todas las URLs.
+ * Siempre es `git log -1 --format=%cI`. No usa la fecha de modificación del
+ * archivo, la hora del build ni el reloj, aunque el archivo tenga cambios
+ * sin commit: esa hora no es un dato.
  *
- * El sitemap ya no usa este archivo para fichas, marcas ni el blog: esas fechas
- * salen de los datos. Acá queda el respaldo de las páginas estáticas y de las
- * fichas que no traen una fecha de precio. Hay que correrlo en un clon completo.
- * En el build de Vercel el clon es superficial y `git log` fecharía todo con
- * el commit del deploy, así que el build no lo ejecuta.
+ * El sitemap usa este archivo para páginas estáticas y como respaldo de las
+ * fichas cuya fecha estructurada es anterior a ese commit. Hay que correrlo
+ * en un clon completo. En el build de Vercel el clon es superficial y `git log`
+ * fecharía todo con el commit del deploy, así que el build no lo ejecuta.
  *
  *   npm run lastmod
  */
@@ -18,19 +18,25 @@ import { brandPath, getAllModels, getPublishedBrandNames, modelPath } from '../s
 
 const root = process.cwd();
 
+const commitDates = new Map<string, string>();
+
 function gitDate(file: string): string | null {
+  const cached = commitDates.get(file);
+  if (cached) return cached;
   const full = path.join(root, file);
   if (!fs.existsSync(full)) return null;
-  const dirty = execSync(`git status --porcelain -- ${JSON.stringify(file)}`, {
-    cwd: root,
-    encoding: 'utf8',
-  }).trim();
-  if (dirty) return new Date().toISOString();
   const committed = execSync(`git log -1 --format=%cI -- ${JSON.stringify(file)}`, {
     cwd: root,
     encoding: 'utf8',
   }).trim();
-  return committed || null;
+  if (!committed) {
+    throw new Error(`content-lastmod: ${file} no tiene un commit. No se inventa la hora.`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(committed)) {
+    throw new Error(`content-lastmod: ${file} no tiene una fecha de commit completa (${committed}).`);
+  }
+  commitDates.set(file, committed);
+  return committed;
 }
 
 function latest(files: string[]): string | null {

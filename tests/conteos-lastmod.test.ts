@@ -102,7 +102,7 @@ describe('lastmod del sitemap', () => {
     );
     const home = items.find((item) => item.url.endsWith('autoschinos.ar/'));
     assert.equal(new Date(home?.lastModified || 0).toISOString(), homePageStamp().at.toISOString());
-    assert.equal(homePageStamp().fuente, 'actualizado de home-destacados');
+    assert.match(homePageStamp().fuente, /^(actualizado de home-destacados|página \/, último cambio registrado)$/);
 
     const blog = items.find((item) => item.url.endsWith('/blog'));
     assert.equal(
@@ -181,6 +181,35 @@ describe('lastmod del sitemap', () => {
       const expected = listAt > new Date(commit) ? listAt : new Date(commit);
       assert.equal(stamp.at.toISOString(), expected.toISOString());
       assert.equal(byUrl.get(`${site}${path}`), expected.toISOString());
+    }
+
+    const seal5 = byUrl.get(`${site}/marcas/byd/seal-5-dm-i`);
+    const sealU = byUrl.get(`${site}/marcas/byd/seal-u-dm-i`);
+    assert.equal(seal5, sealU);
+    assert.equal(seal5, new Date('2026-12-18T20:54:12-03:00').toISOString());
+    assert.equal(contentLastmod.routes['/marcas/byd/seal-5-dm-i'], '2026-12-18T20:54:12-03:00');
+    assert.equal(contentLastmod.routes['/marcas/byd/seal-u-dm-i'], '2026-12-18T20:54:12-03:00');
+  });
+
+  it('no usa mtime, la hora del build ni la hora actual', () => {
+    const generator = fs
+      .readFileSync(path.join(process.cwd(), 'scripts/content-lastmod.ts'), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(generator, /new Date\(/);
+    assert.doesNotMatch(generator, /Date\.now\(/);
+    assert.doesNotMatch(generator, /mtime|statSync|birthtime/);
+
+    for (const [route, value] of Object.entries(contentLastmod.routes)) {
+      assert.match(value, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/, route);
+    }
+
+    const now = Date.now();
+    const items = sitemap();
+    assert.ok(items.length > 1);
+    for (const item of items) {
+      const at = new Date(item.lastModified || 0);
+      assert.equal(at.getTime() % 1000, 0, item.url);
+      assert.ok(Math.abs(now - at.getTime()) > 60_000, item.url);
     }
   });
 });

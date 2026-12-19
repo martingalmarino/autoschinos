@@ -433,12 +433,15 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.match(byId('jac-s2-2025').precio, /23\.900/);
     assert.match(getSheet('jac-x200-2025')?.public.precio || '', /31\.900/);
     assert.match(byId('jac-x200-2025').precio, /31\.900/);
-    assert.match(getSheet('byd-dolphin-mini-2025')?.public.precio || '', /8\/10\/2025/);
-    assert.match(getSheet('byd-yuan-pro-2025')?.public.precio || '', /29\.990/);
+    assert.match(getSheet('byd-dolphin-mini-2025')?.public.precio || '', /19\/12\/2026/);
+    assert.match(getSheet('byd-dolphin-mini-2025')?.public.precio || '', /23\.990/);
+    assert.match(getSheet('byd-yuan-pro-2025')?.public.precio || '', /30\.990/);
     assert.match(getSheet('byd-song-pro-dmi-2025')?.public.precio || '', /35\.490/);
     assert.match(getSheet('byd-song-pro-dmi-2025')?.public.precio || '', /37\.490/);
-    assert.equal(byId('byd-dolphin-mini-2025').precio, '');
-    assert.equal(byId('byd-yuan-pro-2025').precio, '');
+    assert.match(byId('byd-dolphin-mini-2025').precio, /23\.990/);
+    assert.match(byId('byd-dolphin-mini-2025').precio, /24\.990/);
+    assert.match(byId('byd-yuan-pro-2025').precio, /30\.990/);
+    assert.match(byId('byd-yuan-pro-2025').precio, /31\.990/);
     assert.match(byId('byd-song-pro-dmi-2025').precio, /35\.490/);
     assert.doesNotMatch(byId('byd-song-pro-dmi-2025').precio, /34\.990/);
     assert.doesNotMatch(ficha(byId('byd-song-pro-dmi-2025')), /197/);
@@ -480,7 +483,8 @@ describe('fuentes, precios y datos pendientes', () => {
     const mini = JSON.stringify(
       vehicleJsonLd(byId('byd-dolphin-mini-2025'), modelPath(byId('byd-dolphin-mini-2025')))
     );
-    assert.equal(mini.includes('Offer'), false);
+    assert.equal(mini.includes('Offer'), true);
+    assert.match(mini, /"price":"23990"/);
     const eu5Json = JSON.stringify(vehicleJsonLd(byId('baic-eu5-2025'), '/marcas/baic/eu5'));
     assert.doesNotMatch(eu5Json, /60 kWh/);
     const oraJson = JSON.stringify(vehicleJsonLd(byId('ora-3-2025'), '/marcas/ora/ora-3-good-cat'));
@@ -670,7 +674,14 @@ describe('fuentes, precios y datos pendientes', () => {
 
     const chery = publicPrices(getSheet('chery-tiggo-2-pro-2025'));
     assert.ok(chery.some((price) => price.note === 'Lista del 4 de diciembre de 2026'));
-    assert.equal(publicPrices(getSheet('byd-dolphin-mini-2025')).length, 0);
+    assert.equal(publicPrices(getSheet('byd-dolphin-mini-2025')).length, 2);
+    assert.equal(publicPrices(getSheet('byd-yuan-pro-2025')).length, 2);
+    assert.ok(publicPrices(getSheet('byd-yuan-pro-2025')).every((price) => price.note === 'Precio publicado por la marca'));
+    assert.ok(
+      publicPrices(getSheet('byd-dolphin-mini-2025')).every(
+        (price) => price.note === 'Consultado el 19 de diciembre de 2026' && price.secundaria
+      )
+    );
     assert.equal(publicPrices(getSheet('jac-s2-2025')).length, 1);
     assert.equal(publicPrices(getSheet('mg-zs-2025')).length, 1);
 

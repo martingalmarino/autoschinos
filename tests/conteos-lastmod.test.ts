@@ -168,6 +168,12 @@ describe('lastmod del sitemap', () => {
       const commit = contentLastmod.routes[path as keyof typeof contentLastmod.routes];
       const stamp = fichaStamp(model);
       assert.notEqual(calendarDay(stamp.at, 'America/Argentina/Cordoba'), '2026-09-18');
+      if (id === 'byd-dolphin-mini-2025') {
+        assert.equal(stamp.fuente, 'fecha de lista');
+        assert.equal(calendarDay(stamp.at, 'America/Argentina/Cordoba'), '2026-12-19');
+        assert.equal(byUrl.get(`${site}${path}`), stamp.at.toISOString());
+        continue;
+      }
       assert.equal(byUrl.get(`${site}${path}`), new Date(commit).toISOString());
       assert.match(stamp.fuente, /^commit registrado/);
       assert.equal(stamp.at.toISOString(), new Date(commit).toISOString());

@@ -16,7 +16,7 @@ it('incluye en el HTML inicial exactamente las fichas públicas del catálogo', 
 });
 
 it('encuentra grupos, representantes y modelos incluso fuera de los primeros tres', () => {
-  assert.deepEqual(filterDirectory(brands, 'gwm').map(b => b.name), ['Great Wall', 'Haval', 'ORA']);
+  assert.deepEqual(filterDirectory(brands, 'gwm').map(b => b.name), ['Great Wall', 'Haval', 'ORA', 'Tank']);
   assert.equal(filterDirectory(brands, 'corven')[0].name, 'Foton');
   assert.deepEqual(filterDirectory(brands, 'baic x-35')[0].models.map(m => m.name), ['X35']);
   assert.equal(filterDirectory(brands, 'sin coincidencias').length, 0);

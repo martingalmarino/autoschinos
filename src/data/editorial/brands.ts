@@ -7,15 +7,15 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   byd: {
     description:
-      'BYD en Argentina: Dolphin Mini, Yuan Pro, Song Pro DM-i, Shark, Atto 2 DM-i, Seal 5 DM-i y Seal U DM-i, con fichas técnicas.',
+      'BYD en Argentina: Dolphin Mini, Yuan Pro, Ti7, Song Pro DM-i, Shark, Atto 2 DM-i, Seal 5 DM-i y Seal U DM-i, con fichas técnicas.',
   },
   changan: {
     description:
-      'Changan en Argentina: CS55 Plus, EADO Plus y los utilitarios MD201 Cargo Box, M201 Cargo Van y MD201 Pickup, con fichas técnicas.',
+      'Changan en Argentina: CS55 Plus, EADO Plus y Deepal S05, más los utilitarios MD201 Cargo Box, M201 Cargo Van y MD201 Pickup, con fichas técnicas.',
   },
   chery: {
     description:
-      'Chery en Argentina: SUV Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 7 Pro y Tiggo 8 Pro de tres filas, y la pick-up Himla, con fichas técnicas.',
+      'Chery en Argentina: SUV Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 4 Hybrid, Tiggo 7 Pro y Tiggo 8 Pro, y la pick-up Himla, con fichas técnicas.',
   },
   dfsk: {
     description:
@@ -35,7 +35,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   geely: {
     description:
-      'Geely en Argentina: los SUV Emgrand GS y Emgrand X7 Sport, con fichas técnicas de versiones, medidas y motorización de cada modelo.',
+      'Geely en Argentina: el SUV ICON, el EX5 eléctrico y los Emgrand GS y Emgrand X7 Sport, con fichas técnicas de versiones y medidas.',
   },
   'great-wall': {
     description:
@@ -52,6 +52,14 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   kaiyi: {
     description:
       'Kaiyi en Argentina, del Grupo Empresario Prieto: SUV X3, X3 Pro, X7 Pro y X7 Hybrid, con fichas técnicas de cada modelo.',
+  },
+  leapmotor: {
+    description:
+      'Leapmotor en Argentina: los SUV B10 y C10, ultra híbridos con generador 1.5 y tracción trasera, con fichas técnicas de cada modelo.',
+  },
+  'lynk-co': {
+    description:
+      'Lynk & Co en Argentina: el SUV 06, híbrido enchufable de 299 CV y 445 Nm, con batería de 19,09 kWh y ficha técnica de medidas.',
   },
   kyc: {
     description:
@@ -77,10 +85,14 @@ export const brandEditorial: Record<string, EditorialEntry> = {
     description:
       'Soueast volvió a la Argentina con el SUV híbrido enchufable S06, importado por el Grupo Antelo, y publica su ficha técnica.',
   },
+  tank: {
+    description:
+      'Tank en Argentina: el Tank 300, SUV 4x4 con motor 2.0 turbo y caja automática de 8 marchas, con ficha técnica de versiones y medidas.',
+  },
   haval: {
     title: 'Haval en Argentina: modelos y fichas técnicas',
     description:
-      'Haval en Argentina: SUV Jolion, Jolion PRO HEV, H6, H6 HEV y H6GT, en versiones nafteras e híbridas, con fichas técnicas.',
+      'Haval en Argentina: SUV Jolion, Jolion HEV, Jolion PRO HEV, H6, H6 HEV, H6GT, H7 y H7 HEV, con fichas técnicas de cada modelo.',
     h1: 'Haval en Argentina: modelos, precios y fichas técnicas',
     sections: [
       {
@@ -91,14 +103,14 @@ export const brandEditorial: Record<string, EditorialEntry> = {
             headers: ['Modelo', 'Tipo', 'Motorización'],
             rows: [
               ['[Haval Jolion](/marcas/haval/jolion)', 'SUV compacto', 'Nafta 1.5 turbo'],
-              ['Jolion HEV', 'SUV compacto híbrido', 'Híbrido'],
+              ['[Haval Jolion HEV](/marcas/haval/jolion-hev)', 'SUV compacto híbrido', 'Híbrido'],
               ['[Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev)', 'SUV compacto híbrido', 'Híbrido'],
               ['[Haval H6](/marcas/haval/h6)', 'SUV mediano', 'Nafta 2.0 turbo, 4WD'],
               ['[Haval H6 HEV](/marcas/haval/h6-hev)', 'SUV mediano híbrido', 'Híbrido'],
               ['Haval H6 PRO HEV', 'SUV mediano híbrido', 'Híbrido'],
               ['[Haval H6GT](/marcas/haval/h6gt)', 'SUV coupé', 'Nafta 2.0 turbo, 4WD'],
-              ['Haval H7', 'SUV grande', 'Nafta'],
-              ['Haval H7 HEV', 'SUV grande híbrido', 'Híbrido'],
+              ['[Haval H7](/marcas/haval/h7)', 'SUV grande', 'Nafta 2.0 turbo, 4WD'],
+              ['[Haval H7 HEV](/marcas/haval/h7-hev)', 'SUV grande híbrido', 'Híbrido'],
             ],
             note: 'Fuentes: [modelos de GWM Argentina](https://gwm.com.ar/modelos), [GWM Argentina](https://gwm.com.ar/) y las páginas de cada modelo, consultadas el 16/12/2026.',
           },
@@ -109,7 +121,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'Los importes de los modelos con ficha están en cada página: [Haval Jolion](/marcas/haval/jolion), [Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev), [Haval H6](/marcas/haval/h6) y [Haval H6GT](/marcas/haval/h6gt).',
+            text: 'Los importes de los modelos con ficha están en cada página: [Haval Jolion](/marcas/haval/jolion), [Haval Jolion HEV](/marcas/haval/jolion-hev), [Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev), [Haval H6](/marcas/haval/h6), [Haval H7](/marcas/haval/h7) y [Haval H7 HEV](/marcas/haval/h7-hev).',
           },
           {
             type: 'paragraph',

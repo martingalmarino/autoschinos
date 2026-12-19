@@ -57,12 +57,14 @@ Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión
 
 ```json
 {
+  "shortTitle": "Geely ICON y EX5 en Argentina: potencia, autonomía y versiones",
   "series": "precios-mensuales",
   "updated": "2026-12-17",
   "relatedModels": ["baic-x55-ii-2025", "haval-h6-2025"]
 }
 ```
 
+- `shortTitle`: título del teaser de la home, sin importes. Hace falta cuando `title` trae un precio (`US$`, `$` o «desde» con una cifra). La home usa `shortTitle` si está y, si no, `title`. La nota, el H1 y la metadata siguen con `title`.
 - La firma visible es siempre «Redacción Autoschinos». No se pone un autor persona en el JSON. El schema usa `Organization` con nombre `Autoschinos` y `url` `https://www.autoschinos.ar`. Quien opera el sitio sigue nombrado en Acerca de, el aviso legal y la privacidad.
 - `series`: `precios-mensuales`, `radar` o `balance-anual`. Pone el chip del formato en la tarjeta y en la nota. No reemplaza a `category`. `precios-mensuales` marca el relevamiento de precios: la home y `/blog` enlazan el de fecha más nueva.
 - `updated`: `YYYY-MM-DD`, solo si la nota se corrigió después de `date`. Pasa a `dateModified` en ISO 8601 con zona `-03:00`. Si falta, `dateModified` es `date` con la misma zona. La página muestra la fecha de publicación y, si hay `updated`, la de actualización.

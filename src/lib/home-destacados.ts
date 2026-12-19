@@ -124,7 +124,10 @@ export function sliderImageFile(src: string, publicDir = path.join(process.cwd()
 }
 
 /** Un slide sin recorte local no entra. La foto de la ficha no alcanza. */
-export function hasSliderCutout(src: string | undefined, publicDir = path.join(process.cwd(), 'public')): boolean {
+export function hasSliderCutout(
+  src: string | undefined,
+  publicDir = path.join(process.cwd(), 'public'),
+): boolean {
   if (!src) return false;
   const file = sliderImageFile(src, publicDir);
   return Boolean(file && fs.existsSync(file));
@@ -135,11 +138,83 @@ function sliderQueue(editorial: HomeEditorial): HomeSlidePick[] {
   return [...editorial.slider, ...reserva];
 }
 
+function conventionalCutout(slug: string, publicDir: string): string | undefined {
+  for (const ext of ['webp', 'png'] as const) {
+    const src = `/home/slider/${slug}.${ext}`;
+    if (hasSliderCutout(src, publicDir)) return src;
+  }
+  return undefined;
+}
+
+function cutoutFor(
+  slug: string,
+  imagenSlider: string | undefined,
+  publicDir: string,
+): string | undefined {
+  if (hasSliderCutout(imagenSlider, publicDir)) return imagenSlider;
+  return conventionalCutout(slug, publicDir);
+}
+
+/**
+ * Si el JSON existe pero ningún titular ni reserva quedó válido, el hero
+ * no puede quedar vacío. Primero reusa recortes que sigan en disco; si no
+ * hay ninguno, vuelve a los slides anteriores.
+ */
+function fallbackWhenEmpty(
+  models: CarModel[],
+  editorial: HomeEditorial,
+  excluded: ReadonlySet<string>,
+  publicDir: string,
+): CarModel[] {
+  const index = modelsById(models);
+  const preferred = new Map<string, string>();
+  for (const item of sliderQueue(editorial)) {
+    const src = cutoutFor(item.slug, item.imagenSlider, publicDir);
+    if (src) preferred.set(item.slug, src);
+  }
+
+  const order: string[] = [];
+  const queued = new Set<string>();
+  for (const slug of [
+    ...sliderQueue(editorial).map((item) => item.slug),
+    ...FALLBACK_SLIDE_IDS,
+    ...models.map((model) => model.id),
+  ]) {
+    if (queued.has(slug)) continue;
+    queued.add(slug);
+    order.push(slug);
+  }
+
+  const recovered: CarModel[] = [];
+  const seen = new Set<string>();
+  for (const slug of order) {
+    if (recovered.length >= SLIDER_SIZE) break;
+    if (seen.has(slug)) continue;
+    const model = index.get(slug);
+    if (!model || !isHomeEligible(model, excluded)) continue;
+    const src = preferred.get(slug) ?? conventionalCutout(slug, publicDir);
+    if (!src) continue;
+    seen.add(slug);
+    recovered.push({ ...model, imagen: src });
+  }
+  if (recovered.length > 0) return recovered;
+
+  return eligibleBySlug(models, [...FALLBACK_SLIDE_IDS], excluded).map((model) => {
+    const src = conventionalCutout(model.id, publicDir);
+    return src ? { ...model, imagen: src } : model;
+  });
+}
+
 /**
  * Arma el slider mensual. Salta un titular sin imagen recortada y completa
  * con el siguiente de reservaSlider que tenga ficha elegible y recorte.
+ * Si el JSON está y no queda ningún slide válido, usa el fallback seguro.
  */
-export function selectHomeSlides(models: CarModel[], editorial: HomeEditorial | null): CarModel[] {
+export function selectHomeSlides(
+  models: CarModel[],
+  editorial: HomeEditorial | null,
+  publicDir = path.join(process.cwd(), 'public'),
+): CarModel[] {
   const excluded = excludedIds(editorial);
   if (!editorial) return eligibleBySlug(models, [...FALLBACK_SLIDE_IDS], excluded);
 
@@ -148,13 +223,14 @@ export function selectHomeSlides(models: CarModel[], editorial: HomeEditorial | 
   const picked: CarModel[] = [];
   for (const item of sliderQueue(editorial)) {
     if (picked.length >= SLIDER_SIZE) break;
-    if (seen.has(item.slug) || !hasSliderCutout(item.imagenSlider)) continue;
+    if (seen.has(item.slug) || !hasSliderCutout(item.imagenSlider, publicDir)) continue;
     const model = index.get(item.slug);
     if (!model || !isHomeEligible(model, excluded)) continue;
     seen.add(item.slug);
     picked.push({ ...model, imagen: item.imagenSlider as string });
   }
-  return picked;
+  if (picked.length > 0) return picked;
+  return fallbackWhenEmpty(models, editorial, excluded, publicDir);
 }
 
 /** Pone los destacados primeros. El resto conserva el orden de `publishedModels`. */

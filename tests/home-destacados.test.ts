@@ -177,6 +177,15 @@ describe('criterio mensual de la home', () => {
     const slides = selectHomeSlides(models, picks);
     assert.equal(slides.length, 6);
     assert.match(picks.regla, /sin imagen recortada no entra/);
+    assert.deepEqual(
+      picks.reservaSlider?.map((item) => item.slug),
+      ['chery-tiggo-4-pro-2025', 'mg-zs-2025', 'haval-h6-hev-2025'],
+    );
+    assert.equal(picks.reservaSlider?.[2].imagenSlider, undefined);
+    const recortes = [
+      ...picks.slider,
+      ...(picks.reservaSlider ?? []).filter((item) => item.imagenSlider),
+    ];
     for (const [index, item] of picks.slider.entries()) {
       assert.ok(item.imagenSlider, item.slug);
       assert.equal(slides[index].imagen, item.imagenSlider);
@@ -184,6 +193,8 @@ describe('criterio mensual de la home', () => {
       assert.ok(ficha);
       assert.notEqual(ficha.imagen, item.imagenSlider);
       assert.match(ficha.imagen, /\.jpe?g$/);
+    }
+    for (const item of recortes) {
       const file = path.join(process.cwd(), 'public', item.imagenSlider!.slice(1));
       assert.equal(fs.existsSync(file), true, item.imagenSlider);
       const image = sharp(file);
@@ -191,19 +202,31 @@ describe('criterio mensual de la home', () => {
       assert.equal(meta.hasAlpha, true, item.slug);
       const { data, info } = await image.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
       const alphaAt = (x: number, y: number) => data[(y * info.width + x) * info.channels + 3];
-      let transparentEdge = 0;
-      let edge = 0;
-      for (let x = 0; x < info.width; x += 1) {
-        edge += 2;
-        if (alphaAt(x, 0) < 250) transparentEdge += 1;
-        if (alphaAt(x, info.height - 1) < 250) transparentEdge += 1;
-      }
+      let borderMax = 0;
+      let minX = info.width;
+      let minY = info.height;
+      let maxX = -1;
+      let maxY = -1;
       for (let y = 0; y < info.height; y += 1) {
-        edge += 2;
-        if (alphaAt(0, y) < 250) transparentEdge += 1;
-        if (alphaAt(info.width - 1, y) < 250) transparentEdge += 1;
+        for (let x = 0; x < info.width; x += 1) {
+          const alpha = alphaAt(x, y);
+          if (x === 0 || y === 0 || x === info.width - 1 || y === info.height - 1) {
+            borderMax = Math.max(borderMax, alpha);
+          }
+          if (alpha > 8) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
       }
-      assert.equal(transparentEdge, edge, `${item.slug}: el borde no es transparente`);
+      assert.equal(borderMax, 0, `${item.slug}: el borde no quedó en alfa 0`);
+      assert.ok(maxX >= minX && maxY >= minY, item.slug);
+      const fillW = (maxX - minX + 1) / info.width;
+      const fillH = (maxY - minY + 1) / info.height;
+      assert.ok(fillW >= 0.9, `${item.slug}: el auto sigue chico a lo ancho (${fillW.toFixed(3)})`);
+      assert.ok(fillH >= 0.82, `${item.slug}: el auto sigue chico a lo alto (${fillH.toFixed(3)})`);
     }
   });
 
@@ -218,9 +241,24 @@ describe('criterio mensual de la home', () => {
     };
     assert.deepEqual(
       selectHomeSlides(models, sinRecorte).map((model) => model.id),
-      SLIDER.slice(1),
+      [...SLIDER.slice(1), 'chery-tiggo-4-pro-2025'],
+    );
+    assert.equal(
+      selectHomeSlides(models, sinRecorte).at(-1)?.imagen,
+      '/home/slider/chery-tiggo-4-pro-2025.webp',
     );
     assert.ok(editorialIssues(sinRecorte, getAllModels()).some((issue) => issue.includes('sin imagen recortada')));
+
+    const dosSinRecorte: HomeEditorial = {
+      ...current,
+      slider: current.slider.map((item, index) => (
+        index < 2 ? { ...item, imagenSlider: undefined } : item
+      )),
+    };
+    assert.deepEqual(
+      selectHomeSlides(models, dosSinRecorte).map((model) => model.id),
+      [...SLIDER.slice(2), 'chery-tiggo-4-pro-2025', 'mg-zs-2025'],
+    );
 
     const reemplazo: HomeEditorial = {
       ...sinRecorte,
@@ -237,5 +275,31 @@ describe('criterio mensual de la home', () => {
     const slides = selectHomeSlides(models, reemplazo);
     assert.deepEqual(slides.map((model) => model.id), [...SLIDER.slice(1), 'chery-tiggo-4-pro-2025']);
     assert.equal(slides.at(-1)?.imagen, current.slider[1].imagenSlider);
+  });
+
+  it('si el JSON existe y no queda ningún slide válido, el slider no queda vacío', () => {
+    const models = publishedModels();
+    const current = editorial();
+    const sinValidos: HomeEditorial = {
+      ...current,
+      slider: current.slider.map((item) => ({ ...item, imagenSlider: undefined })),
+      reservaSlider: (current.reservaSlider ?? []).map((item) => ({ ...item, imagenSlider: undefined })),
+    };
+    const recuperados = selectHomeSlides(models, sinValidos);
+    assert.equal(recuperados.length, 6);
+    assert.deepEqual(recuperados.map((model) => model.id), SLIDER);
+    for (const model of recuperados) {
+      assert.match(model.imagen, /^\/home\/slider\/.+\.webp$/);
+      assert.equal(fs.existsSync(path.join(process.cwd(), 'public', model.imagen.slice(1))), true, model.imagen);
+    }
+
+    const vacio = fs.mkdtempSync(path.join('/tmp', 'slider-sin-recorte-'));
+    try {
+      const anteriores = selectHomeSlides(models, sinValidos, vacio);
+      assert.ok(anteriores.length > 0);
+      assert.deepEqual(anteriores.map((model) => model.id), [...FALLBACK_SLIDE_IDS]);
+    } finally {
+      fs.rmSync(vacio, { recursive: true, force: true });
+    }
   });
 });

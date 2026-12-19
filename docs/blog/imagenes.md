@@ -130,7 +130,7 @@ Consulta del 2026-12-17. Los dos archivos son PNG de 192×192 con fondo transpar
 
 ## Recortes del slider de la home
 
-Consulta del 2026-12-19. Estas imágenes se usan solo en el slider de la home. La ficha de cada modelo conserva su foto. No hay licencia Creative Commons: son recortes oficiales de la marca o del importador, con fondo transparente. Se exportaron a WebP conservando el canal alfa.
+Consulta del 2026-12-19. Estas imágenes se usan solo en el slider de la home. La ficha de cada modelo conserva su foto. No hay licencia Creative Commons: son recortes oficiales de la marca o del importador, con fondo transparente. Se exportaron a WebP conservando el canal alfa. A cada archivo se le recortó el margen transparente sobrante y se dejó un margen parejo, cerca del 3 % del lado mayor. El borde quedó en alfa 0. En la Dolphin Mini se quitó además la sombra negra de estudio que llegaba al borde izquierdo con alfa bajo.
 
 | archivo | origen | crédito | nota |
 | --- | --- | --- | --- |
@@ -140,3 +140,7 @@ Consulta del 2026-12-19. Estas imágenes se usan solo en el slider de la home. L
 | `/home/slider/byd-song-pro-dmi-2025.webp` | https://www.byd.com/material/byd-site/cl/update-desing/part-3/SONG-PROpng-1.png | Imagen: BYD Chile | PNG oficial de BYD Chile. El recorte publicado en Argentina es más chico. 1600×900. |
 | `/home/slider/baic-bj30-2025.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-26.png | Imagen: BAIC Argentina | PNG oficial con transparencia, incluida la sombra de estudio. 1600×776. |
 | `/home/slider/byd-yuan-pro-2025.webp` | https://www.byd.com/material/byd-site/cl/yuan-pro-dmi/Test-Drive-png.png | Imagen: BYD Chile | PNG oficial de la página de test drive de BYD Chile. El recorte publicado en Argentina es más chico. 1600×900. |
+| `/home/slider/chery-tiggo-4-pro-2025.webp` | https://chery.com.ar/storage/uploads/version_color/9906b0dbc65805854.37136508.webp | Imagen: Chery Argentina | Recorte del selector de color en https://chery.com.ar/tiggo4pro. El original ya era WebP de 1300×600 con transparencia. Reserva del slider. |
+| `/home/slider/mg-zs-2025.webp` | https://mgmotor-next.imgix.net/zs-ice-configurator-uk-my26-5-se-arctic-white.webp | Imagen: MG Motor UK | Recorte oficial del configurador de MG Motor UK, New MG ZS blanco. El archivo publicado responde como PNG con alfa real. MG Argentina solo publica fotos con fondo. Se redimensionó a 1600 px de ancho. Reserva del slider. |
+
+La Haval H6 HEV queda en la reserva, posición 13 con 95 patentamientos, y se saltea: no apareció un recorte oficial con alfa real de la ficha `/marcas/haval/h6-hev`. El PDF https://gwm.com.ar/FT-H6-HEV.pdf y la foto de la ficha tienen fondo. Los recortes limpios de https://gwm.com.ar/h6prohev-blanco.webp y https://gwm.com.ar/h6prohev-version2.png son del H6 PRO HEV, otra insignia y otra generación, y no se usaron. Los PNG de color de https://www.gwm.cl/vehiculo/haval/nuevo-h6/ conservan un fondo verde y un sello de patente. El WebP https://mgargentina.ar/img/MG-ZS-HEV/MG-ZS-HEV-WHITE.webp es RGB sin alfa.

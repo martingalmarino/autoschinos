@@ -1,7 +1,7 @@
 {
   "actualizado": "19/12/2026",
   "periodo": "noviembre 2026",
-  "regla": "Doce fichas indexables, sin repetir slug y sin repetir un modelo del slider. Tampoco entra un slug de excluidos: models.json no tiene un campo de estado del modelo, así que discontinuado, en revisión y no promocionar se listan ahí. Tres colas, intercaladas en este orden: vendido, lanzamiento, busqueda. Si una cola se agota, ese turno se salta. vendido: modelos con cifra de patentamientos de noviembre 2026 publicada por modelo en el informe ACARA/SIOMAA (Tablas 3, 8 o 10), de más a menos unidades, que no entraron al slider; solo si el nombre del informe corresponde a una sola ficha. lanzamiento: fichas cuyo primer commit en git cae entre el 19/10/2026 y el 18/12/2026 (no hay fecha de alta en los datos); la más nueva primero y, a igual instante, el id en orden alfabético. Las diez fichas del 18/12/2026 entran en esa ventana. busqueda: solo URLs /marcas/{marca}/{modelo} del export de Search Console del 18/11/2026 al 16/12/2026, ordenadas por clics, luego impresiones y, si empatan, por la ruta. El slider toma los 6 modelos chinos con ficha única e indexable y cifra publicada, en ese orden. posicion cuenta también los modelos del ranking que se saltan. El slider usa solo imagen recortada sin fondo: PNG o WebP con transparencia real, en imagenSlider. Esa imagen se usa solo en el slider; la ficha conserva su foto. Un slide sin imagen recortada no entra. Si un modelo no tiene recorte oficial con derechos claros, lo reemplaza el siguiente de reservaSlider: el chino más patentado del mismo informe que tenga ficha 200 indexable, no esté excluido y tenga imagen recortada. Esta regla se aplica todos los meses.",
+  "regla": "Doce fichas indexables, sin repetir slug y sin repetir un modelo del slider. Tampoco entra un slug de excluidos: models.json no tiene un campo de estado del modelo, así que discontinuado, en revisión y no promocionar se listan ahí. Tres colas, intercaladas en este orden: vendido, lanzamiento, busqueda. Si una cola se agota, ese turno se salta. vendido: modelos con cifra de patentamientos de noviembre 2026 publicada por modelo en el informe ACARA/SIOMAA (Tablas 3, 8 o 10), de más a menos unidades, que no entraron al slider; solo si el nombre del informe corresponde a una sola ficha. lanzamiento: fichas cuyo primer commit en git cae entre el 19/10/2026 y el 18/12/2026 (no hay fecha de alta en los datos); la más nueva primero y, a igual instante, el id en orden alfabético. Las diez fichas del 18/12/2026 entran en esa ventana. busqueda: solo URLs /marcas/{marca}/{modelo} del export de Search Console del 18/11/2026 al 16/12/2026, ordenadas por clics, luego impresiones y, si empatan, por la ruta. El slider toma los 6 modelos chinos con ficha única e indexable y cifra publicada, en ese orden. posicion cuenta también los modelos del ranking que se saltan. El slider usa solo imagen recortada sin fondo: PNG o WebP con transparencia real, en imagenSlider. Esa imagen se usa solo en el slider; la ficha conserva su foto. Un slide sin imagen recortada no entra. Si un modelo no tiene recorte oficial con derechos claros, lo reemplaza el siguiente de reservaSlider: el chino más patentado del mismo informe que tenga ficha 200 indexable, no esté excluido y tenga imagen recortada. Si el archivo existe y no queda ningún slide válido, el slider no queda vacío: usa los recortes que sigan en public/home/slider y, si no hay ninguno, los slides anteriores. Esta regla se aplica todos los meses.",
   "slider": [
     {
       "slug": "chery-tiggo-7-pro-2026",
@@ -69,6 +69,7 @@
       "slug": "chery-tiggo-4-pro-2025",
       "posicion": 10,
       "unidades": 112,
+      "imagenSlider": "/home/slider/chery-tiggo-4-pro-2025.webp",
       "fuente": {
         "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 10 (híbridos). El informe anota Chery Tiggo 4 con 112. En el catálogo la única ficha de esa familia es la Tiggo 4 Pro. Entra al slider solo si un titular no tiene imagen recortada y esta ficha sí la tiene.",
         "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
@@ -78,8 +79,18 @@
       "slug": "mg-zs-2025",
       "posicion": 12,
       "unidades": 99,
+      "imagenSlider": "/home/slider/mg-zs-2025.webp",
       "fuente": {
-        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 10 (híbridos). MG ZS anota 99. Entra al slider solo si hace falta un reemplazo y hay imagen recortada.",
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 10 (híbridos). MG ZS anota 99. En el catálogo la ficha de esa familia es la New MG ZS. Entra al slider solo si hace falta un reemplazo y hay imagen recortada.",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
+    {
+      "slug": "haval-h6-hev-2025",
+      "posicion": 13,
+      "unidades": 95,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026. El informe anota Haval H6 con 95. En el catálogo la ficha híbrida es la H6 HEV. Entra al slider solo si hace falta un reemplazo y hay imagen recortada. Hoy no hay recorte oficial con alfa real de esa ficha, así que se saltea.",
         "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
       }
     }

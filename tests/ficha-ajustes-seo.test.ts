@@ -230,8 +230,10 @@ describe('BAIC X55 II HEV', () => {
     const raw = compareVersions(model.id, prices, rows);
     assert.deepEqual(
       raw.map((item) => [item.version, item.fichaAmount, item.postAmount]),
-      [['HEV', 34500, 36900]]
+      []
     );
+    assert.equal(rows.some((row) => row.version === 'HEV' && row.amount === 34500), true);
+    assert.equal(rows.some((row) => row.version === 'Luxury' && row.amount === 36900), true);
     assert.deepEqual(priceMismatches(getAllModels(), post), []);
   });
 });

@@ -2,7 +2,7 @@
   "slug": "precios-autos-chinos-argentina-diciembre-2026",
   "title": "Precios de autos chinos en Argentina: diciembre 2026",
   "date": "2026-12-16",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "description": "Cuánto sale cada auto chino en Argentina en diciembre de 2026: precios por marca y versión, cambios frente a noviembre y qué incluye cada precio.",
   "category": "Precios",
   "series": "precios-mensuales",
@@ -71,6 +71,10 @@
       "url": "https://deepal.com.ar/s05"
     },
     {
+      "title": "Deepal Argentina — Ficha técnica S05 (PDF)",
+      "url": "https://deepal.com.ar/s05/DEEPAL-FT.pdf"
+    },
+    {
       "title": "BYD Argentina — Comunicado de lanzamiento del Ti7 (16/10/2026)",
       "url": "https://www.byd.com/ar/news-list/byd-lanzo-Ti7-en-la-argentina"
     },
@@ -105,7 +109,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Los valores del mes anterior están en [los precios de autos chinos de noviembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-noviembre-2026). Las fichas de cada modelo están en el [catálogo de autos chinos](https://www.autoschinos.ar/catalogo)."
+          "text": "Los valores del mes anterior están en [los precios de autos chinos de noviembre de 2026](/blog/precios-autos-chinos-argentina-noviembre-2026). Las fichas de cada modelo están en el [catálogo de autos chinos](/catalogo)."
         }
       ]
     },
@@ -174,7 +178,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Estos son los precios de lista de BAIC que figuran en el catálogo de Autocosmos. Fichas técnicas: [BAIC X55 II](https://www.autoschinos.ar/marcas/baic/x55-ii), [BAIC BJ30](https://www.autoschinos.ar/marcas/baic/bj30) y [BAIC U5 Plus](https://www.autoschinos.ar/marcas/baic/u5-plus)."
+          "text": "Estos son los precios de lista de BAIC que figuran en el catálogo de Autocosmos. La X55 II HEV figura con el precio de la lista difundida en su presentación del 4/11/2026. Fichas técnicas: [BAIC X55 II](/marcas/baic/x55-ii), [BAIC BJ30](/marcas/baic/bj30) y [BAIC U5 Plus](/marcas/baic/u5-plus)."
         },
         {
           "type": "table",
@@ -187,17 +191,17 @@
             ["BJ30", "1.5T 4x2", "35.800", "Lista"],
             ["BJ30", "1.5T 4x4", "42.499", "Lista"],
             ["X55 II", "Luxury", "36.900", "Lista"],
-            ["X55 II", "HEV", "36.900", "Lista"],
+            ["X55 II", "HEV", "34.500", "Lanzamiento"],
             ["X55 Plus", "1.5T", "42.500", "Lista (desde)"],
             ["BJ40 Pro", "Pro", "54.500", "Lista (desde)"],
             ["BJ40", "2.0T Plus", "63.900", "Lista (desde)"],
             ["BJ60", "2.0L", "78.599", "Lista (desde)"]
           ],
-          "note": "Catálogo de Autocosmos, consultado el 16/12/2026. Precios de lista en dólares."
+          "note": "Catálogo de Autocosmos, consultado el 16/12/2026. X55 II HEV: lista difundida en la presentación del 4/11/2026. Precios de lista en dólares."
         },
         {
           "type": "paragraph",
-          "text": "El lanzamiento de la versión híbrida está en la nota sobre la [BAIC X55 II Hybrid](https://www.autoschinos.ar/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio)."
+          "text": "El lanzamiento de la versión híbrida está en la nota sobre la [BAIC X55 II Hybrid](/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio)."
         }
       ]
     },
@@ -206,7 +210,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "BYD presentó el Ti7 el 16 de octubre con un precio de lanzamiento oficial. En la nota sobre el [lanzamiento del BYD Ti7 en Argentina](https://www.autoschinos.ar/blog/byd-ti7-argentina-precio-oficial) está el detalle de mecánica y equipamiento."
+          "text": "BYD presentó el Ti7 el 16 de octubre con un precio de lanzamiento oficial. En la nota sobre el [lanzamiento del BYD Ti7 en Argentina](/blog/byd-ti7-argentina-precio-oficial) está el detalle de mecánica y equipamiento."
         },
         {
           "type": "table",
@@ -236,7 +240,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Changan ofrece dos híbridos enchufables: el [Changan CS55 Plus](/marcas/changan/cs55-plus) y el [Changan EADO Plus](/marcas/changan/eado-plus). Más información en la [página de Changan](https://www.autoschinos.ar/marcas/changan)."
+          "text": "Changan ofrece dos híbridos enchufables: el [Changan CS55 Plus](/marcas/changan/cs55-plus) y el Changan EADO Plus. Más información en la [página de Changan](/marcas/changan)."
         },
         {
           "type": "table",
@@ -255,7 +259,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Chery tiene la lista más amplia del relevamiento, con SUV, sedanes y pick-ups, y es la marca con más cambios este mes. La gama completa está en la [página de Chery](https://www.autoschinos.ar/marcas/chery); también están las fichas del [Chery Tiggo 2 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-2-pro), el [Chery Tiggo 4 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-4-pro), el [Chery Tiggo 7 Pro](/marcas/chery/tiggo-7-pro), el [Chery Tiggo 8 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-8-pro) y la [Chery Himla](/marcas/chery/himla)."
+          "text": "Chery tiene la lista más amplia del relevamiento, con SUV, sedanes y pick-ups, y es la marca con más cambios este mes. La gama completa está en la [página de Chery](/marcas/chery); también están las fichas del [Chery Tiggo 2 Pro](/marcas/chery/tiggo-2-pro), el [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro), el Chery Tiggo 7 Pro, el [Chery Tiggo 8 Pro](/marcas/chery/tiggo-8-pro) y la [Chery Himla](/marcas/chery/himla)."
         },
         {
           "type": "table",
@@ -283,7 +287,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Deepal publica el precio de lanzamiento del S05, su SUV eléctrico."
+          "text": "Deepal publica el precio de lanzamiento del S05, su SUV híbrido enchufable (PHEV). Según la ficha técnica oficial, combina un motor naftero 1.5 de 86 CV con un motor eléctrico de 218 CV y una batería de 18,4 kWh."
         },
         {
           "type": "table",
@@ -299,7 +303,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Dongfeng ofrece el BOX eléctrico y dos SUV híbridos. Camiones y utilitarios de la marca: [Dongfeng en Argentina](https://www.autoschinos.ar/marcas/dongfeng)."
+          "text": "Dongfeng ofrece el BOX eléctrico y dos SUV híbridos. Camiones y utilitarios de la marca: [Dongfeng en Argentina](/marcas/dongfeng)."
         },
         {
           "type": "table",
@@ -323,7 +327,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Para ver cada gama están las páginas de [Haval](https://www.autoschinos.ar/marcas/haval) y de [Ora](https://www.autoschinos.ar/marcas/ora), y las fichas de la [Haval H6](https://www.autoschinos.ar/marcas/haval/h6), la [Haval H6 GT](https://www.autoschinos.ar/marcas/haval/h6gt), la [Haval Jolion Pro HEV](https://www.autoschinos.ar/marcas/haval/jolion-pro-hev), el [Ora 3](https://www.autoschinos.ar/marcas/ora/ora-3-good-cat), la [Great Wall Poer Elite](https://www.autoschinos.ar/marcas/great-wall/poer-elite) y la [Great Wall Poer Luxury](https://www.autoschinos.ar/marcas/great-wall/poer-luxury)."
+          "text": "Para ver cada gama están las páginas de [Haval](/marcas/haval) y de [Ora](/marcas/ora), y las fichas de la [Haval H6](/marcas/haval/h6), la [Haval H6 GT](/marcas/haval/h6gt), la [Haval Jolion Pro HEV](/marcas/haval/jolion-pro-hev), el [Ora 3](/marcas/ora/ora-3-good-cat), la [Great Wall Poer Elite](/marcas/great-wall/poer-elite) y la [Great Wall Poer Luxury](/marcas/great-wall/poer-luxury)."
         },
         {
           "type": "table",
@@ -353,7 +357,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La gama está en la [página de JAC](https://www.autoschinos.ar/marcas/jac); también están las fichas del [JAC S2](https://www.autoschinos.ar/marcas/jac/s2), la [JAC T8](https://www.autoschinos.ar/marcas/jac/t8) y la [JAC X200](https://www.autoschinos.ar/marcas/jac/x200)."
+          "text": "La gama está en la [página de JAC](/marcas/jac); también están las fichas del [JAC S2](/marcas/jac/s2), la [JAC T8](/marcas/jac/t8) y la [JAC X200](/marcas/jac/x200)."
         },
         {
           "type": "table",
@@ -372,6 +376,10 @@
     {
       "heading": "Jetour",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La gama de Jetour incluye el X50, el X70, el X70 Plus, el Dashing, el T1 y el T2, estos dos últimos con versión híbrida. El detalle de cada modelo está en la página de [Jetour en Argentina](/marcas/jetour)."
+        },
         {
           "type": "table",
           "caption": "Lista sugerida de Jetour",
@@ -397,7 +405,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El detalle del modelo más nuevo está en la nota sobre el [precio oficial del Kaiyi X3 Pro](https://www.autoschinos.ar/blog/kaiyi-x3-pro-argentina-precio-oficial)."
+          "text": "El detalle del modelo más nuevo está en la nota sobre el [precio oficial del Kaiyi X3 Pro](/blog/kaiyi-x3-pro-argentina-precio-oficial). También están las fichas del [Kaiyi X3](/marcas/kaiyi/x3), el [Kaiyi X7 Hybrid](/marcas/kaiyi/x7-hybrid) y el [Kaiyi X7 Pro](/marcas/kaiyi/x7-pro)."
         },
         {
           "type": "table",
@@ -418,7 +426,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "MG publica el precio de entrada de cada modelo y tiene el auto chino más barato del relevamiento. La gama está en la [página de MG](https://www.autoschinos.ar/marcas/mg); también están las fichas del [MG 3](https://www.autoschinos.ar/marcas/mg/new-mg-3), el [MG ZS](https://www.autoschinos.ar/marcas/mg/new-mg-zs) y el [MG Cyberster](https://www.autoschinos.ar/marcas/mg/mg-cyberster)."
+          "text": "MG publica el precio de entrada de cada modelo y tiene el auto chino más barato del relevamiento. La gama está en la [página de MG](/marcas/mg); también están las fichas del [MG 3](/marcas/mg/new-mg-3), el [MG ZS](/marcas/mg/new-mg-zs) y el [MG Cyberster](/marcas/mg/mg-cyberster)."
         },
         {
           "type": "table",
@@ -439,6 +447,10 @@
     {
       "heading": "Soueast",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Soueast tiene en su lista el S06 Comfort. La mecánica y el equipamiento están en la ficha del [Soueast S06](/marcas/soueast/s06)."
+        },
         {
           "type": "table",
           "caption": "Precio de Soueast en diciembre de 2026",
@@ -474,7 +486,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Otras notas de lanzamientos y precios están en el [blog de autos chinos](https://www.autoschinos.ar/blog)."
+          "text": "Otras notas de lanzamientos y precios están en el [blog de autos chinos](/blog)."
         }
       ]
     }

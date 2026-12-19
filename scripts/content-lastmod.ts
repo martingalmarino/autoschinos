@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { brandPath, getAllModels, getPublishedBrandNames, modelPath } from '../src/lib/models';
 import { STATIC_PAGE_SOURCES } from '../src/lib/page-sources';
-import { contentCommitIso } from './content-commit';
+import { contentCommitIso, cordobaCommitIso } from './content-commit';
 
 const root = process.cwd();
 
@@ -38,11 +38,14 @@ function gitDate(file: string): string | null {
   if (!committed) {
     throw new Error(`content-lastmod: ${file} no tiene un commit. No se inventa la hora.`);
   }
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(committed)) {
+  let normalized: string;
+  try {
+    normalized = cordobaCommitIso(committed);
+  } catch {
     throw new Error(`content-lastmod: ${file} no tiene una fecha de commit completa (${committed}).`);
   }
-  commitDates.set(file, committed);
-  return committed;
+  commitDates.set(file, normalized);
+  return normalized;
 }
 
 function latest(files: string[]): string | null {

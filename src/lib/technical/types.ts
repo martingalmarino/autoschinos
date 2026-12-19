@@ -3,8 +3,13 @@
 export const CONSULTA_FECHA = '2026-11-08' as const;
 /** Segunda consulta, para las fichas agregadas en diciembre. No refecha las anteriores. */
 export const CONSULTA_FECHA_DIC = '2026-12-16' as const;
+/** Consulta de potencia de carga sumada el 19/12/2026. */
+export const CONSULTA_FECHA_CARGA = '2026-12-19' as const;
 export const CONSULTA_ZONA = 'America/Argentina/Cordoba' as const;
-export type ConsultaFecha = typeof CONSULTA_FECHA | typeof CONSULTA_FECHA_DIC;
+export type ConsultaFecha =
+  | typeof CONSULTA_FECHA
+  | typeof CONSULTA_FECHA_DIC
+  | typeof CONSULTA_FECHA_CARGA;
 
 export type SourceKind = 'primaria' | 'secundaria' | 'historica' | 'prensa';
 

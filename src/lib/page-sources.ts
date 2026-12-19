@@ -10,8 +10,8 @@
  * Home: `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
  * El resto de `src/data/editorial` y los recortes de `public/home/slider` no entran.
  * /catalogo: su page. /marcas: su page y `src/data/editorial/marcas.ts`.
- * /calculadora-ahorro, /acerca-de, /contacto y las cuatro páginas legales:
- * solo su page.
+ * /calculadora-ahorro, /calculadora-tiempo-carga-auto-electrico, /acerca-de,
+ * /contacto y las cuatro páginas legales: solo su page.
  * /blog no está: el sitemap usa la nota publicada más reciente.
  */
 export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
@@ -19,6 +19,7 @@ export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
   '/catalogo': ['src/app/catalogo/page.tsx'],
   '/marcas': ['src/app/marcas/page.tsx', 'src/data/editorial/marcas.ts'],
   '/calculadora-ahorro': ['src/app/calculadora-ahorro/page.tsx'],
+  '/calculadora-tiempo-carga-auto-electrico': ['src/app/calculadora-tiempo-carga-auto-electrico/page.tsx'],
   '/acerca-de': ['src/app/acerca-de/page.tsx'],
   '/contacto': ['src/app/contacto/page.tsx'],
   '/terminos-condiciones': ['src/app/terminos-condiciones/page.tsx'],

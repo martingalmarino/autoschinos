@@ -10,7 +10,7 @@ export const brandDescriptions: Record<string, string> = {
   baic: 'BAIC vende en Argentina SUV como la X55 II, la X55 Plus, la BJ30 híbrida y los todoterreno BJ40 y BJ60, además de los sedanes U5 Plus y EU5, este último eléctrico.',
   foton:
     'Foton es representada en Argentina por Grupo Corven. Su gama incluye camiones livianos Aumark TM1, utilitarios Gratour T3 y Wonder, vans View y la pick-up diésel Tunland G7.',
-  mg: 'MG Motor Argentina vende el hatchback New MG 3, el SUV New MG ZS y el roadster eléctrico MG Cyberster, además de versiones híbridas del MG 3, el ZS y el HS.',
+  mg: 'MG Motor Argentina vende el hatchback New MG 3, el SUV New MG ZS, el MG ZS Hybrid+ y el roadster eléctrico MG Cyberster.',
   lifan:
     'Lifan tiene en Argentina el SUV X70, con motor 2.0 de 140 CV, y el MyWay, un SUV de siete plazas con motor de 1.794 cm³ y 132 CV.',
   dongfeng:

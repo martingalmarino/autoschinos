@@ -86,6 +86,7 @@ const INVENTARIO = [
   'changan/cs55-plus',
   'changan/eado-plus',
   'mg/new-mg-3',
+  'mg/mg-zs-hybrid',
   'mg/new-mg-zs',
   'mg/mg-4',
   'mg/mg-cyberster',
@@ -159,10 +160,10 @@ function ficha(model: CarModel): string {
 }
 
 describe('catálogo y rutas', () => {
-  it('conserva 104 modelos y las rutas, con redirects de marca o nombre', () => {
+  it('conserva 105 modelos y las rutas, con redirects de marca o nombre', () => {
     const models = getAllModels();
-    assert.equal(models.length, 104);
-    assert.equal(new Set(models.map((model) => model.id)).size, 104);
+    assert.equal(models.length, 105);
+    assert.equal(new Set(models.map((model) => model.id)).size, 105);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
     assert.equal(getBrandNames().length, 23);
     assert.equal(getPublishedBrandNames().length, 23);
@@ -196,7 +197,7 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/changan/m201-cargo-van')));
     assert.equal(urls.some((url) => url.includes('/marcas/haval/ora-3-good-cat')), false);
     assert.equal(urls.some((url) => url.includes('/marcas/lifan/mamut')), false);
-    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 100);
+    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 101);
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast/s06')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
@@ -348,8 +349,10 @@ describe('correcciones críticas', () => {
     assert.doesNotMatch(bj40, /7 airbags/);
 
     const zs = ficha(byId('mg-zs-2025'));
-    assert.match(zs, /114 CV/);
-    assert.match(zs, /168 CV/);
+    assert.match(zs, /114 HP/);
+    assert.match(zs, /168 HP/);
+    assert.match(zs, /CVT/);
+    assert.match(zs, /55 L/);
     assert.equal(byId('mg-zs-2025').combustible, 'Nafta');
     assert.doesNotMatch(byId('mg-zs-2025').especificaciones.potencia, /118/);
     assert.match(getSheet('mg-zs-2025')?.public.aviso || '', /no se mezclan con el ZS Hybrid\+/);
@@ -379,7 +382,7 @@ describe('correcciones críticas', () => {
 
 describe('fuentes, precios y datos pendientes', () => {
   it('fecha cada fuente con la consulta y no la usa como vigencia', () => {
-    assert.equal(getAllSheets().length, 104);
+    assert.equal(getAllSheets().length, 105);
     const ids = new Set(getAllModels().map((model) => model.id));
     for (const sheet of getAllSheets()) {
       assert.ok(ids.has(sheet.id), sheet.id);
@@ -401,7 +404,7 @@ describe('fuentes, precios y datos pendientes', () => {
       }
     }
     const counts = coverageCounts();
-    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 104);
+    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 105);
     for (const sheet of getAllSheets()) {
       if (/^(soueast|omoda|jetour|kaiyi)-/.test(sheet.id)) {
         assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-16'), sheet.id);

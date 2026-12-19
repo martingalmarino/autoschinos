@@ -18,7 +18,7 @@ it('el destacado enlaza a la ficha y carga su imagen con prioridad', () => {
 });
 
 it('el selector mensual excluye los resúmenes y conserva las tablas completas', () => {
-  for (const [month, count] of [['noviembre', 55], ['diciembre', 69]] as const) {
+  for (const [month, count] of [['noviembre', 55], ['diciembre', 70]] as const) {
     const slug = 'precios-autos-chinos-argentina-' + month + '-2026';
     const post = getAllPosts().find((item) => item.slug === slug);
     assert.ok(post);

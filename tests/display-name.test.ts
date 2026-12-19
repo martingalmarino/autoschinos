@@ -101,6 +101,7 @@ describe('displayName', () => {
       'mg-4-2025',
       'mg-cyberster-2025',
       'mg-zs-2025',
+      'mg-zs-hybrid-2026',
       'ora-3-2025',
       'tank-300-2026',
     ]);

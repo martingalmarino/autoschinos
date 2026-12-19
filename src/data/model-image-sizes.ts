@@ -78,6 +78,7 @@ export const modelImageSizes: Record<string, { width: number; height: number }> 
   '/images/models/mg/mg-4-2025.jpg': { width: 800, height: 600 },
   '/images/models/mg/mg-cyberster-2025.jpg': { width: 800, height: 600 },
   '/images/models/mg/mg-zs-2025.jpg': { width: 800, height: 600 },
+  '/images/models/mg/mg-zs-hybrid-2026.jpg': { width: 800, height: 600 },
   '/images/models/omoda/omoda-e5-2026.jpg': { width: 800, height: 600 },
   '/images/models/omoda/omoda-o5-2026.jpg': { width: 800, height: 600 },
   '/images/models/omoda/omoda-o7-2026.jpg': { width: 800, height: 600 },

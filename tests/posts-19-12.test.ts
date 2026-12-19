@@ -255,7 +255,7 @@ describe('Posts del 19/12', () => {
     assert.match(guiasHtml, new RegExp(`href="/blog/${POSTS[0].slug}"`));
     assert.match(guiasHtml, new RegExp(`href="/blog/${POSTS[2].slug}"`));
     assert.match(guiasHtml, />Guías de compra</);
-    assert.doesNotMatch(guiasHtml, /href="\/blog\/categoria\/guias-de-compra"/);
+    assert.match(guiasHtml, /href="\/blog\/categoria\/guias-de-compra"/);
     const guiasMeta18 = await withClock(at18, () =>
       categoryMetadata({ params: Promise.resolve({ category: 'guias-de-compra' }) })
     );

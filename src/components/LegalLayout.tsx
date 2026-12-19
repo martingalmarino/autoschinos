@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import SiteShell from '@/components/SiteShell';
-import { absoluteUrl, CONTACT_EMAIL } from '@/lib/site';
+import { absoluteUrl, CONTACT_EMAIL, ogImage } from '@/lib/site';
 
 interface LegalPageProps {
   title: string;
@@ -18,6 +18,10 @@ export function legalMetadata(
     title,
     description,
     alternates: { canonical: absoluteUrl(path) },
+    openGraph: {
+      url: absoluteUrl(path),
+      images: ogImage(),
+    },
   };
 }
 

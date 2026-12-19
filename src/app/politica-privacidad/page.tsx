@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata = legalMetadata(
   'Política de Privacidad del Sitio',
-  'Política de privacidad de autoschinos.ar, incluido el uso de Google AdSense y cookies.',
+  'Política de privacidad de autoschinos.ar: datos del formulario de contacto, uso de cookies y de Google AdSense, y cómo escribir al responsable del sitio.',
   '/politica-privacidad'
 );
 

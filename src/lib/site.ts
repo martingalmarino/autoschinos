@@ -15,9 +15,22 @@ export const CONTACT_EMAIL =
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP?.replace(/\D/g, '') || '';
 
+/** Imagen Open Graph cuando la página no tiene portada, foto o logo propio. */
+export const DEFAULT_OG_IMAGE = '/images/hero-bg.jpg';
+
 export function absoluteUrl(path: string = '/'): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${SITE_URL}${normalized === '/' ? '/' : normalized}`;
+}
+
+export function ogImage(path: string = DEFAULT_OG_IMAGE): { url: string; width?: number; height?: number }[] {
+  const normalized = path.startsWith('/') ? path : DEFAULT_OG_IMAGE;
+  const image: { url: string; width?: number; height?: number } = { url: absoluteUrl(normalized) };
+  if (normalized === DEFAULT_OG_IMAGE) {
+    image.width = 1200;
+    image.height = 630;
+  }
+  return [image];
 }
 
 export function pageTitle(title: string): string {

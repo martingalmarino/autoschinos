@@ -7,7 +7,7 @@ import {
   getCombustionModels,
   getElectrifiedModels,
 } from '@/lib/efficiency-catalog';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, ogImage } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Calculadora Ahorro Auto Eléctrico e Híbrido Argentina',
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     title:
       'Calculadora Ahorro Auto Eléctrico e Híbrido Argentina | autoschinos.ar',
     url: absoluteUrl('/calculadora-ahorro'),
+    images: ogImage(),
   },
 };
 

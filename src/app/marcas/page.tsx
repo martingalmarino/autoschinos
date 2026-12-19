@@ -10,7 +10,7 @@ import {
   marcasIntroParagraphs,
   brandDirectory,
 } from '@/data/editorial/marcas';
-import { absoluteUrl, pageTitle } from '@/lib/site';
+import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: MARCAS_TITLE,
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     title: pageTitle(MARCAS_TITLE),
     description: MARCAS_DESCRIPTION,
     url: absoluteUrl('/marcas'),
+    images: ogImage(),
   },
   twitter: {
     title: pageTitle(MARCAS_TITLE),

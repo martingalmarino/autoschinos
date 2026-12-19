@@ -1,0 +1,251 @@
+{
+  "slug": "byd-atto-2-dmi-vs-soueast-s06",
+  "title": "BYD Atto 2 DM-i vs Soueast S06: dos SUV enchufables compactos comparados",
+  "date": "2026-12-21",
+  "publishAt": "2026-12-21T19:00:00-03:00",
+  "description": "BYD Atto 2 DM-i vs Soueast S06: precios de US$ 33.990 y US$ 30.900, batería, autonomía eléctrica, carga, medidas, seguridad y garantía comparados.",
+  "category": "Comparativas",
+  "image": {
+    "src": "/blog/byd-atto-2-dmi-vs-soueast-s06/portada.webp",
+    "alt": "BYD Atto 2 DM-i celeste visto de perfil frente a un edificio con paneles de colores",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "BYD Argentina — BYD Atto 2 DM-i",
+      "url": "https://www.byd.com/ar/car/BYDATTO2DM-i"
+    },
+    {
+      "title": "BYD Argentina — Configurador Atto 2 DM-i",
+      "url": "https://www.byd.com/ar/order/order-atto2"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Atto 2 DM-i 2026 (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/atto-2-dmi/FICHA-TECNICA-ATTO2-DM-i-2026.pdf"
+    },
+    {
+      "title": "Soueast Argentina — Soueast S06",
+      "url": "https://soueast.com.ar/modelos/s06"
+    },
+    {
+      "title": "Soueast Argentina — Ficha técnica Soueast S06 (PDF)",
+      "url": "https://soueast.com.ar/pdfs/SOUEAST_S06_Ficha_Tecnica.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "BYD Atto 2 DM-i vs Soueast S06: la comparación",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BYD Atto 2 DM-i](/marcas/byd/atto-2-dm-i) y el [Soueast S06](/marcas/soueast/s06) son dos SUV híbridos enchufables compactos que se venden en Argentina. El Atto 2 DM-i, en versión GS, figura a US$ 33.990 en el configurador oficial de BYD Argentina, y el S06 Comfort, a US$ 30.900 en el sitio oficial de Soueast Argentina, los dos consultados el 18/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los dos combinan un motor naftero con uno eléctrico, tienen cinco plazas y tracción delantera. Las diferencias están en el tamaño, la batería, la autonomía eléctrica, la carga rápida y el equipamiento."
+        }
+      ]
+    },
+    {
+      "heading": "Precios del BYD Atto 2 DM-i y el Soueast S06",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios del BYD Atto 2 DM-i y el Soueast S06 en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Vigencia / consulta y fuente"
+          ],
+          "rows": [
+            [
+              "BYD Atto 2 DM-i",
+              "GS",
+              "US$ 33.990",
+              "Publicado en configurador",
+              "Consultado el 18/12/2026 (BYD Argentina)"
+            ],
+            [
+              "Soueast S06",
+              "Comfort",
+              "US$ 30.900",
+              "Precio publicado",
+              "Consultado el 18/12/2026 (Soueast Argentina)"
+            ]
+          ],
+          "note": "Precios en dólares estadounidenses publicados por cada marca. BYD indica que los precios del configurador están sujetos a cambios y remite al distribuidor. El resto de los precios de autos chinos está en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Ficha comparativa: motor, batería y autonomía",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "BYD Atto 2 DM-i vs Soueast S06: datos técnicos oficiales",
+          "headers": [
+            "Dato",
+            "BYD Atto 2 DM-i GS",
+            "Soueast S06"
+          ],
+          "rows": [
+            [
+              "Motor naftero",
+              "1.5, 72 kW (98 CV) y 122 Nm",
+              "1.5 turbo, 147 CV y 220 Nm"
+            ],
+            [
+              "Motor eléctrico",
+              "145 kW (197 CV) y 300 Nm",
+              "201 CV y 310 Nm"
+            ],
+            [
+              "Batería",
+              "Blade, 18,03 kWh",
+              "LFP, 19,5 kWh"
+            ],
+            [
+              "Autonomía eléctrica (NEDC)",
+              "110 km",
+              "120 km"
+            ],
+            [
+              "Autonomía combinada (NEDC)",
+              "1.100 km",
+              "Más de 1.300 km"
+            ],
+            [
+              "Consumo NEDC",
+              "4,3 L/100 km con batería baja",
+              "4,9 L/100 km combinado"
+            ],
+            [
+              "0 a 100 km/h",
+              "7,5 s",
+              "7,9 s"
+            ],
+            [
+              "Carga AC",
+              "6,6 kW, conector Tipo 2",
+              "Hasta 6,6 kW"
+            ],
+            [
+              "Largo x ancho x alto",
+              "4.330 x 1.830 x 1.670 mm",
+              "4.616 x 1.910 x 1.690 mm"
+            ],
+            [
+              "Baúl",
+              "435 L / 1.335 L",
+              "486 L / 977 L"
+            ]
+          ],
+          "note": "Datos de las fichas técnicas oficiales de BYD Argentina y Soueast Argentina, consultadas el 18/12/2026."
+        }
+      ]
+    },
+    {
+      "heading": "Tamaño y espacio",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Atto 2 DM-i es el más compacto: mide 4.330 mm de largo, con 2.620 mm de distancia entre ejes. BYD lo presenta como un SUV de ciudad, de 4,3 metros de largo. El S06 mide 4.616 mm de largo, 1.910 mm de ancho y 1.690 mm de alto, con 2.720 mm de distancia entre ejes."
+        },
+        {
+          "type": "paragraph",
+          "text": "En baúl, el S06 ofrece 486 litros, frente a 435 litros del Atto 2. Con los asientos traseros rebatidos, el Atto 2 llega a 1.335 litros y el S06, a 977 litros."
+        }
+      ]
+    },
+    {
+      "heading": "Batería, autonomía y carga",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Atto 2 DM-i usa una batería Blade de 18,03 kWh y declara hasta 110 km en modo eléctrico y 1.100 km combinados, según ciclo NEDC. Con batería baja, BYD informa un consumo de 4,3 L/100 km. Admite carga en corriente alterna de 6,6 kW con conector Tipo 2 y tiene función de descarga VTOL para alimentar equipos externos."
+        },
+        {
+          "type": "paragraph",
+          "text": "El S06 tiene una batería LFP de 19,5 kWh y declara 120 km en modo eléctrico y más de 1.300 km combinados, también en ciclo NEDC. Admite carga en corriente alterna de hasta 6,6 kW y carga rápida en corriente continua de hasta 40 kW, y suma función V2L con adaptador."
+        },
+        {
+          "type": "paragraph",
+          "text": "El S06 declara más autonomía eléctrica y combinada, y suma carga rápida en corriente continua. El Atto 2 declara un consumo menor con batería baja y acelera de 0 a 100 km/h en 7,5 segundos, contra 7,9 segundos del S06."
+        }
+      ]
+    },
+    {
+      "heading": "Seguridad y equipamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Atto 2 DM-i trae airbags de conductor, acompañante, laterales delanteros y de cortina, cámara 360°, control crucero adaptativo, frenado automático de emergencia, detección de punto ciego y control de descenso. Suma pantalla multimedia de 12,8 pulgadas con CarPlay y Android Auto inalámbricos, techo solar panorámico y carga inalámbrica de 50 W."
+        },
+        {
+          "type": "paragraph",
+          "text": "El S06 trae 6 airbags, cámara 540° con chasis transparente, control crucero adaptativo, frenado autónomo de emergencia, mantenimiento de carril y alerta de punto ciego. En confort suma techo panorámico eléctrico, climatizador bizona, asientos delanteros eléctricos con calefacción y ventilación, y pantalla multimedia de 12,8 o 15,6 pulgadas según versión."
+        },
+        {
+          "type": "paragraph",
+          "text": "[Soueast](/marcas/soueast) ofrece 7 años o 200.000 km de garantía para el S06. Otro SUV enchufable de [BYD](/marcas/byd) es el [BYD Song Pro DM-i](/marcas/byd/song-pro-dm-i), más grande, con 4.738 mm de largo."
+        }
+      ]
+    },
+    {
+      "heading": "Cuál elegir",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Si buscás el precio más bajo, el S06 Comfort cuesta US$ 30.900, frente a los US$ 33.990 del Atto 2 DM-i GS.",
+            "Si preferís un SUV más chico para la ciudad, el Atto 2 mide 4.330 mm de largo, contra 4.616 mm del S06.",
+            "Si priorizás la autonomía, el S06 declara 120 km eléctricos y más de 1.300 km combinados, contra 110 km y 1.100 km del Atto 2.",
+            "Si te importa la carga rápida, el S06 admite hasta 40 kW en corriente continua.",
+            "Otro enchufable compacto del segmento es el [Changan CS55 Plus](/marcas/changan/cs55-plus) PHEV."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuestan el BYD Atto 2 DM-i y el Soueast S06?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BYD Atto 2 DM-i GS figura a US$ 33.990 en el configurador oficial de BYD Argentina, y el Soueast S06 Comfort, a US$ 30.900 en el sitio oficial de Soueast, los dos consultados el 18/12/2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánta autonomía eléctrica tienen?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Atto 2 DM-i declara hasta 110 km y el S06, 120 km en modo eléctrico, los dos según ciclo NEDC."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuál es más grande?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Soueast S06, con 4.616 mm de largo, frente a los 4.330 mm del BYD Atto 2 DM-i."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El Soueast S06 tiene carga rápida?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. El S06 admite carga en corriente continua de hasta 40 kW, además de carga en corriente alterna de hasta 6,6 kW."
+        }
+      ]
+    }
+  ]
+}

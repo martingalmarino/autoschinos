@@ -11,6 +11,10 @@ export const BLOG_INDEX_H1 = 'Blog de autos chinos en Argentina';
 export const BLOG_INDEX_INTRO =
   'Lanzamientos, precios por marca y versión y novedades de los autos chinos que se venden en Argentina.';
 
+/** Meta description del índice. El párrafo visible sigue siendo `BLOG_INDEX_INTRO`. */
+export const BLOG_INDEX_DESCRIPTION =
+  'Lanzamientos, precios por versión, comparativas y novedades de los autos chinos que se venden en Argentina, con datos oficiales y fuentes citadas.';
+
 const CATEGORY_INTROS: Record<string, string> = {
   lanzamientos:
     'Lanzamientos de autos chinos en Argentina: versiones, equipamiento y precios.',

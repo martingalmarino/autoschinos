@@ -1,14 +1,32 @@
 {
   "actualizado": "18/12/2026",
   "periodo": "noviembre 2026",
-  "regla": "Doce fichas indexables, sin repetir slug y sin repetir un modelo del slider. Tres colas, intercaladas en este orden: vendido, lanzamiento, busqueda. Si una cola se agota, ese turno se salta. vendido: modelos con cifra de patentamientos de noviembre 2026 publicada por modelo en el informe ACARA/SIOMAA (Tablas 3, 8 o 10), de más a menos unidades, que no entraron al slider; solo si el nombre del informe corresponde a una sola ficha. lanzamiento: fichas cuyo primer commit en git cae entre el 19/10/2026 y el 18/12/2026 (no hay fecha de alta en los datos); la más nueva primero y, a igual instante, el id en orden alfabético. busqueda: solo URLs /marcas/{marca}/{modelo} del export de Search Console del 18/11/2026 al 16/12/2026, ordenadas por clics, luego impresiones y, si empatan, por la ruta. El slider toma los 6 modelos chinos con ficha única e indexable y cifra publicada, en ese orden. posicion cuenta también los modelos del ranking que se saltan.",
+  "regla": "Doce fichas indexables, sin repetir slug y sin repetir un modelo del slider. Tampoco entra un slug de excluidos: models.json no tiene un campo de estado del modelo, así que discontinuado, en revisión y no promocionar se listan ahí. Tres colas, intercaladas en este orden: vendido, lanzamiento, busqueda. Si una cola se agota, ese turno se salta. vendido: modelos con cifra de patentamientos de noviembre 2026 publicada por modelo en el informe ACARA/SIOMAA (Tablas 3, 8 o 10), de más a menos unidades, que no entraron al slider; solo si el nombre del informe corresponde a una sola ficha. lanzamiento: fichas cuyo primer commit en git cae entre el 19/10/2026 y el 18/12/2026 (no hay fecha de alta en los datos); la más nueva primero y, a igual instante, el id en orden alfabético. Las diez fichas del 18/12/2026 entran en esa ventana. busqueda: solo URLs /marcas/{marca}/{modelo} del export de Search Console del 18/11/2026 al 16/12/2026, ordenadas por clics, luego impresiones y, si empatan, por la ruta. El slider toma los 6 modelos chinos con ficha única e indexable y cifra publicada, en ese orden. posicion cuenta también los modelos del ranking que se saltan.",
   "slider": [
+    {
+      "slug": "chery-tiggo-7-pro-2026",
+      "posicion": 1,
+      "unidades": 451,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos) y Tabla 10 (híbridos). Las dos anotan 451, así que el total del Tiggo 7 es híbrido. En Argentina la única ficha es la Tiggo 7 Pro, que reúne el MHEV y el PHEV (CSH).",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
     {
       "slug": "byd-dolphin-mini-2025",
       "posicion": 2,
       "unidades": 337,
       "fuente": {
-        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos)",
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos) y Tabla 8 (eléctricos). Las dos anotan 337.",
+        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
+      }
+    },
+    {
+      "slug": "byd-atto-2-dm-i-2026",
+      "posicion": 3,
+      "unidades": 327,
+      "fuente": {
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos) y Tabla 10 (híbridos). Las dos anotan 327 y el Atto 2 no está en la Tabla 8 de eléctricos. En Argentina la única ficha es la Atto 2 DM-i.",
         "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
       }
     },
@@ -17,7 +35,7 @@
       "posicion": 4,
       "unidades": 232,
       "fuente": {
-        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos)",
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos) y Tabla 10 (híbridos). Las dos anotan 232.",
         "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
       }
     },
@@ -26,7 +44,7 @@
       "posicion": 5,
       "unidades": 226,
       "fuente": {
-        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos)",
+        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 3 (modelos livianos) y Tabla 10 (híbridos). Las dos anotan 226.",
         "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
       }
     },
@@ -38,39 +56,29 @@
         "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 8 (eléctricos). Los 463 eléctricos de BYD son Dolphin Mini 337 y Yuan Pro 126.",
         "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
       }
-    },
-    {
-      "slug": "chery-tiggo-4-pro-2025",
-      "posicion": 10,
-      "unidades": 112,
-      "fuente": {
-        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 10 (híbridos). Cifra de modelo publicada; el total de livianos no entra en el top 50.",
-        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
-      }
-    },
-    {
-      "slug": "haval-h6-hev-2025",
-      "posicion": 13,
-      "unidades": 95,
-      "fuente": {
-        "nombre": "ACARA y SIOMAA, Informe de mercado 4W, noviembre 2026, Tabla 10 (híbridos), línea HAVAL H6. La única ficha híbrida del H6 es la HEV.",
-        "url": "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf"
-      }
     }
   ],
   "destacados": [
-    { "slug": "baic-eu5-2025", "motivo": "vendido" },
-    { "slug": "kaiyi-x3-2026", "motivo": "lanzamiento" },
+    { "slug": "chery-tiggo-4-pro-2025", "motivo": "vendido" },
+    { "slug": "byd-seal-5-dm-i-2026", "motivo": "lanzamiento" },
     { "slug": "dongfeng-van-312-2025", "motivo": "busqueda" },
-    { "slug": "ora-3-2025", "motivo": "vendido" },
-    { "slug": "kaiyi-x3-pro-2026", "motivo": "lanzamiento" },
+    { "slug": "haval-h6-hev-2025", "motivo": "vendido" },
+    { "slug": "byd-seal-u-dm-i-2026", "motivo": "lanzamiento" },
     { "slug": "dongfeng-captain-w412-2025", "motivo": "busqueda" },
-    { "slug": "kaiyi-x7-hybrid-2026", "motivo": "lanzamiento" },
-    { "slug": "foton-gratour-t3-cd-2025", "motivo": "busqueda" },
-    { "slug": "kaiyi-x7-pro-2026", "motivo": "lanzamiento" },
+    { "slug": "baic-eu5-2025", "motivo": "vendido" },
+    { "slug": "byd-shark-2026", "motivo": "lanzamiento" },
     { "slug": "baic-bj60-2025", "motivo": "busqueda" },
-    { "slug": "jetour-dashing-2026", "motivo": "lanzamiento" },
-    { "slug": "haval-jolion-2025", "motivo": "busqueda" }
+    { "slug": "ora-3-2025", "motivo": "vendido" },
+    { "slug": "changan-cs55-plus-2026", "motivo": "lanzamiento" },
+    { "slug": "jac-t8-2024", "motivo": "busqueda" }
+  ],
+  "excluidos": [
+    { "slug": "haval-jolion-2025", "motivo": "no promocionar", "fecha": "18/12/2026" },
+    { "slug": "foton-gratour-t3-cd-2025", "motivo": "discontinuado", "fecha": "18/12/2026" },
+    { "slug": "foton-v9-2025", "motivo": "en revisión", "fecha": "18/12/2026" },
+    { "slug": "mg-4-2025", "motivo": "en revisión", "fecha": "18/12/2026" },
+    { "slug": "greatwall-wingle-7-2025", "motivo": "en revisión", "fecha": "18/12/2026" },
+    { "slug": "dongfeng-captain-d-2025", "motivo": "en revisión", "fecha": "18/12/2026" }
   ],
   "fuentes": [
     "https://autoexecutive.com.ar/wp-content/uploads/2026/12/2026.11-ACARA.-Informe-de-Mercado-4W_Instit.pdf",

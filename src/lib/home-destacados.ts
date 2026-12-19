@@ -26,6 +26,8 @@ const BLOCKED_IDS = new Set([
 ]);
 
 const MOTIVOS = new Set(['vendido', 'lanzamiento', 'busqueda']);
+const EXCLUSION_MOTIVOS = new Set(['discontinuado', 'en revisión', 'no promocionar']);
+const FECHA = /^\d{2}\/\d{2}\/\d{4}$/;
 
 export interface HomeFuente {
   nombre: string;
@@ -44,18 +46,31 @@ export interface HomeDestacadoPick {
   motivo: 'vendido' | 'lanzamiento' | 'busqueda';
 }
 
+export interface HomeExcluido {
+  slug: string;
+  motivo: 'discontinuado' | 'en revisión' | 'no promocionar';
+  fecha: string;
+}
+
 export interface HomeEditorial {
   actualizado: string;
   periodo: string;
   regla: string;
   slider: HomeSlidePick[];
   destacados: HomeDestacadoPick[];
+  excluidos: HomeExcluido[];
   fuentes: string[];
 }
 
-export function isHomeEligible(model: CarModel): boolean {
-  if (!isIndexableModel(model) || BLOCKED_IDS.has(model.id)) return false;
+export function isHomeEligible(model: CarModel, excluded: ReadonlySet<string> = new Set()): boolean {
+  if (!isIndexableModel(model) || BLOCKED_IDS.has(model.id) || excluded.has(model.id)) return false;
   return !`${model.id} ${model.brand} ${model.nombre}`.toLowerCase().includes('jaecoo');
+}
+
+function excludedIds(editorial: HomeEditorial | null): Set<string> {
+  const list = editorial?.excluidos;
+  if (!Array.isArray(list)) return new Set();
+  return new Set(list.map((item) => item.slug));
 }
 
 export function parseHomeEditorial(raw: string): HomeEditorial | null {
@@ -81,14 +96,14 @@ function modelsById(models: CarModel[]): Map<string, CarModel> {
   return new Map(models.map((model) => [model.id, model]));
 }
 
-function eligibleBySlug(models: CarModel[], slugs: string[]): CarModel[] {
+function eligibleBySlug(models: CarModel[], slugs: string[], excluded: ReadonlySet<string>): CarModel[] {
   const index = modelsById(models);
   const seen = new Set<string>();
   const picked: CarModel[] = [];
   for (const slug of slugs) {
     if (seen.has(slug)) continue;
     const model = index.get(slug);
-    if (!model || !isHomeEligible(model)) continue;
+    if (!model || !isHomeEligible(model, excluded)) continue;
     seen.add(slug);
     picked.push(model);
   }
@@ -96,15 +111,22 @@ function eligibleBySlug(models: CarModel[], slugs: string[]): CarModel[] {
 }
 
 export function selectHomeSlides(models: CarModel[], editorial: HomeEditorial | null): CarModel[] {
-  const picked = editorial ? eligibleBySlug(models, editorial.slider.map((item) => item.slug)) : [];
+  const excluded = excludedIds(editorial);
+  const picked = editorial
+    ? eligibleBySlug(models, editorial.slider.map((item) => item.slug), excluded)
+    : [];
   if (picked.length > 0) return picked;
-  return eligibleBySlug(models, [...FALLBACK_SLIDE_IDS]);
+  return eligibleBySlug(models, [...FALLBACK_SLIDE_IDS], excluded);
 }
 
 /** Pone los destacados primeros. El resto conserva el orden de `publishedModels`. */
 export function orderHomeFeatured(models: CarModel[], editorial: HomeEditorial | null): CarModel[] {
   const picked = editorial
-    ? eligibleBySlug(models, editorial.destacados.map((item) => item.slug))
+    ? eligibleBySlug(
+        models,
+        editorial.destacados.map((item) => item.slug),
+        excludedIds(editorial),
+      )
     : [];
   if (picked.length === 0) return models;
   const seen = new Set(picked.map((model) => model.id));
@@ -124,6 +146,21 @@ export function editorialIssues(editorial: HomeEditorial, models: CarModel[]): s
   if (!Array.isArray(editorial.fuentes) || editorial.fuentes.length === 0) issues.push('faltan fuentes');
   if (editorial.slider.length === 0) issues.push('slider vacío');
   if (editorial.destacados.length === 0) issues.push('destacados vacíos');
+  if (!Array.isArray(editorial.excluidos) || editorial.excluidos.length === 0) {
+    issues.push('faltan excluidos');
+  } else {
+    const excludedSeen = new Set<string>();
+    for (const item of editorial.excluidos) {
+      if (!item.slug) issues.push('excluido sin slug');
+      if (item.slug && excludedSeen.has(item.slug)) issues.push(`excluido repetido: ${item.slug}`);
+      if (item.slug) excludedSeen.add(item.slug);
+      if (!EXCLUSION_MOTIVOS.has(item.motivo)) issues.push(`motivo de exclusión inválido: ${item.slug}`);
+      if (!FECHA.test(item.fecha ?? '')) issues.push(`fecha de exclusión inválida: ${item.slug}`);
+      if (item.slug && !index.has(item.slug)) issues.push(`excluido inexistente: ${item.slug}`);
+    }
+  }
+
+  const excluded = excludedIds(editorial);
 
   for (const item of editorial.slider) {
     if (!item.fuente?.nombre || !item.fuente?.url) issues.push(`fuente incompleta: ${item.slug}`);
@@ -137,9 +174,10 @@ export function editorialIssues(editorial: HomeEditorial, models: CarModel[]): s
   for (const slug of entries) {
     if (seen.has(slug)) issues.push(`repetido: ${slug}`);
     seen.add(slug);
+    if (excluded.has(slug)) issues.push(`excluido: ${slug}`);
     const model = index.get(slug);
     if (!model) issues.push(`inexistente: ${slug}`);
-    else if (!isHomeEligible(model)) issues.push(`no elegible: ${slug}`);
+    else if (!isHomeEligible(model, excluded)) issues.push(`no elegible: ${slug}`);
   }
 
   return issues;

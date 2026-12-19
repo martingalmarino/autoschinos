@@ -19,26 +19,34 @@ import { getAllModels, modelPath, publishedModels } from '../src/lib/models';
 
 const FILE = new URL('../src/data/editorial/home-destacados.json', import.meta.url);
 const SLIDER = [
+  'chery-tiggo-7-pro-2026',
   'byd-dolphin-mini-2025',
+  'byd-atto-2-dm-i-2026',
   'byd-song-pro-dmi-2025',
   'baic-bj30-2025',
   'byd-yuan-pro-2025',
-  'chery-tiggo-4-pro-2025',
-  'haval-h6-hev-2025',
 ];
 const DESTACADOS = [
-  'baic-eu5-2025',
-  'kaiyi-x3-2026',
+  'chery-tiggo-4-pro-2025',
+  'byd-seal-5-dm-i-2026',
   'dongfeng-van-312-2025',
-  'ora-3-2025',
-  'kaiyi-x3-pro-2026',
+  'haval-h6-hev-2025',
+  'byd-seal-u-dm-i-2026',
   'dongfeng-captain-w412-2025',
-  'kaiyi-x7-hybrid-2026',
-  'foton-gratour-t3-cd-2025',
-  'kaiyi-x7-pro-2026',
+  'baic-eu5-2025',
+  'byd-shark-2026',
   'baic-bj60-2025',
-  'jetour-dashing-2026',
+  'ora-3-2025',
+  'changan-cs55-plus-2026',
+  'jac-t8-2024',
+];
+const EXCLUIDOS = [
   'haval-jolion-2025',
+  'foton-gratour-t3-cd-2025',
+  'foton-v9-2025',
+  'mg-4-2025',
+  'greatwall-wingle-7-2025',
+  'dongfeng-captain-d-2025',
 ];
 
 function editorial(): HomeEditorial {
@@ -54,6 +62,11 @@ describe('criterio mensual de la home', () => {
     assert.deepEqual(editorialIssues(current, models), []);
     assert.deepEqual(current.slider.map((item) => item.slug), SLIDER);
     assert.deepEqual(current.destacados.map((item) => item.slug), DESTACADOS);
+    assert.deepEqual(current.excluidos.map((item) => item.slug), EXCLUIDOS);
+    for (const slug of EXCLUIDOS) {
+      assert.equal(SLIDER.includes(slug), false, slug);
+      assert.equal(DESTACADOS.includes(slug), false, slug);
+    }
 
     const broken: HomeEditorial = {
       ...current,
@@ -88,6 +101,45 @@ describe('criterio mensual de la home', () => {
     assert.deepEqual(
       selectHomeSlides(models, loadHomeEditorial('/tmp/home-destacados-que-no-existe.json')).map((model) => model.id),
       [...FALLBACK_SLIDE_IDS],
+    );
+  });
+
+  it('deja afuera del slider y de los destacados a los excluidos', () => {
+    const models = publishedModels();
+    const current = editorial();
+    const blocked: HomeEditorial = {
+      ...current,
+      slider: [
+        { ...current.slider[0], slug: 'haval-jolion-2025' },
+        { ...current.slider[0], slug: 'foton-gratour-t3-cd-2025' },
+        ...current.slider,
+      ],
+      destacados: [
+        { slug: 'haval-jolion-2025', motivo: 'busqueda' },
+        { slug: 'foton-v9-2025', motivo: 'busqueda' },
+        { slug: 'mg-4-2025', motivo: 'busqueda' },
+        ...current.destacados,
+      ],
+      excluidos: [
+        ...current.excluidos,
+        { slug: 'haval-jolion-2025', motivo: 'no promocionar', fecha: '18/12/2026' },
+        { slug: 'no-esta', motivo: 'otro' as 'discontinuado', fecha: '18-12-2026' },
+      ],
+    };
+    const issues = editorialIssues(blocked, getAllModels());
+    assert.ok(issues.some((issue) => issue.includes('excluido: haval-jolion-2025')));
+    assert.ok(issues.some((issue) => issue.includes('excluido: foton-gratour-t3-cd-2025')));
+    assert.ok(issues.some((issue) => issue.includes('excluido: foton-v9-2025')));
+    assert.ok(issues.some((issue) => issue.includes('excluido: mg-4-2025')));
+    assert.ok(issues.some((issue) => issue.includes('excluido repetido: haval-jolion-2025')));
+    assert.ok(issues.some((issue) => issue.includes('motivo de exclusión inválido: no-esta')));
+    assert.ok(issues.some((issue) => issue.includes('fecha de exclusión inválida: no-esta')));
+    assert.ok(issues.some((issue) => issue.includes('excluido inexistente: no-esta')));
+    assert.deepEqual(selectHomeSlides(models, blocked).map((model) => model.id), SLIDER);
+    assert.deepEqual(orderHomeFeatured(models, blocked).slice(0, 12).map((model) => model.id), DESTACADOS);
+    assert.equal(
+      orderHomeFeatured(models, blocked).slice(0, 12).some((model) => EXCLUIDOS.includes(model.id)),
+      false,
     );
   });
 

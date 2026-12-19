@@ -46,6 +46,8 @@ export const metadata: Metadata = {
   },
   other: {
     'theme-color': '#DC2626',
+    // verificación de ChatGPT Business
+    'business-profile-verification': 'jEV-3JV2NT0dzah5_cHz2Vx3i8BGSt8yPdHbTdvsO8M',
   },
 };
 

@@ -160,6 +160,12 @@ export function categoryPageExists(slug: string, posts: BlogPost[] = getPosts())
   return posts.some((post) => slugify(post.category) === slug);
 }
 
+/** El enlace interno existe solo si la categoría es indexable (al menos 3 notas). */
+export function categoryIsLinked(slug: string, posts: BlogPost[] = getPosts()): boolean {
+  const count = posts.filter((post) => slugify(post.category) === slug).length;
+  return categoryIsIndexable(count);
+}
+
 export function categoryFacets(posts: BlogPost[]): CategoryFacet[] {
   const order = ['novedades', 'lanzamientos', 'precios'];
   const map = new Map<string, CategoryFacet>();
@@ -392,7 +398,7 @@ export function indexCrumbs(view: Pick<IndexView, 'category'>): BreadcrumbItem[]
   ];
   if (view.category) {
     const item: BreadcrumbItem = { name: view.category.name };
-    if (categoryPageExists(view.category.slug)) item.href = blogPath({ category: view.category.slug });
+    if (categoryIsLinked(view.category.slug)) item.href = blogPath({ category: view.category.slug });
     items.push(item);
   }
   return items;
@@ -401,7 +407,7 @@ export function indexCrumbs(view: Pick<IndexView, 'category'>): BreadcrumbItem[]
 export function articleCrumbs(post: BlogPost, path: string, posts: BlogPost[] = getPosts()): BreadcrumbItem[] {
   const category = slugify(post.category);
   const categoryItem: BreadcrumbItem = { name: post.category };
-  if (categoryPageExists(category, posts)) categoryItem.href = blogPath({ category });
+  if (categoryIsLinked(category, posts)) categoryItem.href = blogPath({ category });
   return [
     { name: 'Inicio', href: '/' },
     { name: 'Blog', href: blogPath() },

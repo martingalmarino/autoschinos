@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isIndexableModel, type CarModel } from '@/lib/models';
 
-/** Criterio mensual de la home. Si no está o queda vacío, la home usa el orden anterior. */
+/** Criterio mensual de la home. Sin el archivo, el slider toma modelos elegibles que tengan recorte en /home/slider. */
 export const HOME_EDITORIAL_FILE = path.join(
   process.cwd(),
   'src/data/editorial/home-destacados.json',
@@ -28,6 +28,8 @@ const BLOCKED_IDS = new Set([
 const MOTIVOS = new Set(['vendido', 'lanzamiento', 'busqueda']);
 const EXCLUSION_MOTIVOS = new Set(['discontinuado', 'en revisión', 'no promocionar']);
 const FECHA = /^\d{2}\/\d{2}\/\d{4}$/;
+const SLIDER_IMAGE = /^\/home\/slider\/[a-z0-9-]+\.(webp|png)$/;
+const SLIDER_SIZE = 6;
 
 export interface HomeFuente {
   nombre: string;
@@ -39,6 +41,8 @@ export interface HomeSlidePick {
   posicion: number;
   unidades: number;
   fuente: HomeFuente;
+  /** Recorte sin fondo, solo para el slider. La ficha conserva `imagen`. */
+  imagenSlider?: string;
 }
 
 export interface HomeDestacadoPick {
@@ -57,6 +61,8 @@ export interface HomeEditorial {
   periodo: string;
   regla: string;
   slider: HomeSlidePick[];
+  /** Siguientes chinos del mismo informe, por si un titular no tiene recorte. */
+  reservaSlider?: HomeSlidePick[];
   destacados: HomeDestacadoPick[];
   excluidos: HomeExcluido[];
   fuentes: string[];
@@ -64,7 +70,8 @@ export interface HomeEditorial {
 
 export function isHomeEligible(model: CarModel, excluded: ReadonlySet<string> = new Set()): boolean {
   if (!isIndexableModel(model) || BLOCKED_IDS.has(model.id) || excluded.has(model.id)) return false;
-  return !`${model.id} ${model.brand} ${model.nombre}`.toLowerCase().includes('jaecoo');
+  const label = `${model.id} ${model.brand} ${model.nombre}`.toLowerCase();
+  return !label.includes('jaecoo') && !label.includes('deepal');
 }
 
 function excludedIds(editorial: HomeEditorial | null): Set<string> {
@@ -110,13 +117,86 @@ function eligibleBySlug(models: CarModel[], slugs: string[], excluded: ReadonlyS
   return picked;
 }
 
-export function selectHomeSlides(models: CarModel[], editorial: HomeEditorial | null): CarModel[] {
+export function sliderImageFile(src: string, publicDir = path.join(process.cwd(), 'public')): string | null {
+  if (!SLIDER_IMAGE.test(src) || src.includes('..')) return null;
+  const file = path.join(publicDir, src.slice(1));
+  if (!file.startsWith(publicDir + path.sep)) return null;
+  return file;
+}
+
+/** Un slide sin recorte local no entra. La foto de la ficha no alcanza. */
+export function hasSliderCutout(
+  src: string | undefined,
+  publicDir = path.join(process.cwd(), 'public'),
+): boolean {
+  if (!src) return false;
+  const file = sliderImageFile(src, publicDir);
+  return Boolean(file && fs.existsSync(file));
+}
+
+function conventionalCutout(slug: string, publicDir: string): string | undefined {
+  for (const ext of ['webp', 'png'] as const) {
+    const src = `/home/slider/${slug}.${ext}`;
+    if (hasSliderCutout(src, publicDir)) return src;
+  }
+  return undefined;
+}
+
+function cutoutSrc(slug: string, imagenSlider: string | undefined, publicDir: string): string | undefined {
+  if (hasSliderCutout(imagenSlider, publicDir)) return imagenSlider;
+  return conventionalCutout(slug, publicDir);
+}
+
+function takeCutouts(
+  picked: CarModel[],
+  seen: Set<string>,
+  models: CarModel[],
+  items: { slug: string; imagenSlider?: string }[],
+  excluded: ReadonlySet<string>,
+  publicDir: string,
+): void {
+  const index = modelsById(models);
+  for (const item of items) {
+    if (picked.length >= SLIDER_SIZE) return;
+    if (seen.has(item.slug)) continue;
+    const src = cutoutSrc(item.slug, item.imagenSlider, publicDir);
+    if (!src) continue;
+    const model = index.get(item.slug);
+    if (!model || !isHomeEligible(model, excluded)) continue;
+    seen.add(item.slug);
+    picked.push({ ...model, imagen: src });
+  }
+}
+
+/**
+ * Arma hasta 6 slides, solo con recortes de /home/slider.
+ * Primero los más patentados del criterio, después la reserva y, si faltan,
+ * cualquier otro modelo elegible del catálogo que tenga recorte.
+ * Si no hay suficientes, devuelve menos. Si no hay ninguno, devuelve [].
+ */
+export function selectHomeSlides(
+  models: CarModel[],
+  editorial: HomeEditorial | null,
+  publicDir = path.join(process.cwd(), 'public'),
+): CarModel[] {
   const excluded = excludedIds(editorial);
-  const picked = editorial
-    ? eligibleBySlug(models, editorial.slider.map((item) => item.slug), excluded)
-    : [];
-  if (picked.length > 0) return picked;
-  return eligibleBySlug(models, [...FALLBACK_SLIDE_IDS], excluded);
+  const seen = new Set<string>();
+  const picked: CarModel[] = [];
+  if (editorial) {
+    takeCutouts(picked, seen, models, editorial.slider, excluded, publicDir);
+    takeCutouts(picked, seen, models, editorial.reservaSlider ?? [], excluded, publicDir);
+  }
+  if (picked.length < SLIDER_SIZE) {
+    takeCutouts(
+      picked,
+      seen,
+      models,
+      models.map((model) => ({ slug: model.id })),
+      excluded,
+      publicDir,
+    );
+  }
+  return picked;
 }
 
 /** Pone los destacados primeros. El resto conserva el orden de `publishedModels`. */
@@ -166,6 +246,20 @@ export function editorialIssues(editorial: HomeEditorial, models: CarModel[]): s
     if (!item.fuente?.nombre || !item.fuente?.url) issues.push(`fuente incompleta: ${item.slug}`);
     if (!Number.isInteger(item.unidades) || item.unidades < 0) issues.push(`unidades inválidas: ${item.slug}`);
     if (!Number.isInteger(item.posicion) || item.posicion < 1) issues.push(`posición inválida: ${item.slug}`);
+    if (!item.imagenSlider) issues.push(`sin imagen recortada: ${item.slug}`);
+    else if (!hasSliderCutout(item.imagenSlider)) issues.push(`recorte inexistente: ${item.slug}`);
+  }
+  for (const item of editorial.reservaSlider ?? []) {
+    if (!item.fuente?.nombre || !item.fuente?.url) issues.push(`fuente incompleta: ${item.slug}`);
+    if (!Number.isInteger(item.unidades) || item.unidades < 0) issues.push(`unidades inválidas: ${item.slug}`);
+    if (!Number.isInteger(item.posicion) || item.posicion < 1) issues.push(`posición inválida: ${item.slug}`);
+    if (item.slug && !index.has(item.slug)) issues.push(`inexistente: ${item.slug}`);
+    else if (item.slug && index.get(item.slug) && !isHomeEligible(index.get(item.slug)!, excluded)) {
+      issues.push(`no elegible: ${item.slug}`);
+    }
+    if (item.imagenSlider && !hasSliderCutout(item.imagenSlider)) {
+      issues.push(`recorte inexistente: ${item.slug}`);
+    }
   }
   for (const item of editorial.destacados) {
     if (!MOTIVOS.has(item.motivo)) issues.push(`motivo inválido: ${item.slug}`);

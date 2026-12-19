@@ -77,7 +77,9 @@ describe('MG ZS naftero y MG ZS Hybrid+', () => {
 
     assert.match(text, /US\$ 27\.500/);
     assert.match(text, /US\$ 29\.900/);
-    assert.match(text, /19\/12\/2026/);
+    assert.match(text, /18\/12\/2026/);
+    assert.doesNotMatch(text, new RegExp(`${19}/${12}/2026`));
+    assert.doesNotMatch(text, new RegExp(`${19} de diciembre`));
     assert.match(text, /Precio publicado por la marca/);
     assert.match(text, /191 HP/);
     assert.match(text, /AT3/);

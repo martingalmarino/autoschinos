@@ -358,10 +358,10 @@ export const modelEditorial: Record<string, EditorialEntry> = {
             type: 'table',
             headers: ['Versión', 'Precio', 'Vigencia'],
             rows: [
-              ['Comfort', 'US$ 27.500', '19/12/2026'],
-              ['Luxury', 'US$ 29.900', '19/12/2026'],
+              ['Comfort', 'US$ 27.500', '18/12/2026'],
+              ['Luxury', 'US$ 29.900', '18/12/2026'],
             ],
-            note: 'Precio publicado por la marca. Consultado el 19/12/2026. Fuente: [MG Motor Argentina](https://www.mgargentina.ar/model/MG-ZS-HEV) y [Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/mg/zs-hev).',
+            note: 'Precio publicado por la marca. Consultado el 18/12/2026. Fuente: [MG Motor Argentina](https://www.mgargentina.ar/model/MG-ZS-HEV) y [Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/mg/zs-hev).',
           },
           {
             type: 'paragraph',

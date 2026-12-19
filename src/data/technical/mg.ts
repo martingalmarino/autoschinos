@@ -51,7 +51,7 @@ const zsWeb = fuente(
   'MG Motor Argentina',
   'https://www.mgargentina.ar/model/NEW-MG-ZS',
   'primaria',
-  '19/12/2026',
+  '18/12/2026',
   'La página publica el precio desde, en dólares.',
   CONSULTA_FECHA_DIC
 );
@@ -71,7 +71,7 @@ const zsHevWeb = fuente(
   'MG Motor Argentina',
   'https://www.mgargentina.ar/model/MG-ZS-HEV',
   'primaria',
-  '19/12/2026',
+  '18/12/2026',
   'Comfort USD 27.500 y Luxury USD 29.900. Precios de lista, en dólares.',
   CONSULTA_FECHA_DIC
 );
@@ -81,7 +81,7 @@ const zsHevAutocosmos = fuente(
   'Autocosmos',
   'https://www.autocosmos.com.ar/catalogo/vigente/mg/zs-hev',
   'secundaria',
-  '19/12/2026',
+  '18/12/2026',
   'Catálogo vigente: Comfort u$s 27.500 y Luxury u$s 29.900.',
   CONSULTA_FECHA_DIC
 );
@@ -212,8 +212,8 @@ export const mgSheets = [
         version: 'MG ZS',
         lista: 24900,
         fechaLista: 'no explicitada',
-        vigencia: 'Consultado el 19 de diciembre de 2026. Precio desde, en dólares.',
-        exclusiones: 'Consultado el 19 de diciembre de 2026. Precio desde, en dólares.',
+        vigencia: 'Consultado el 18 de diciembre de 2026. Precio desde, en dólares.',
+        exclusiones: 'Consultado el 18 de diciembre de 2026. Precio desde, en dólares.',
         fuenteId: 'mg-zs-web',
         estado: 'observado-sin-vencimiento',
       }),
@@ -289,8 +289,8 @@ export const mgSheets = [
         version: 'Comfort',
         lista: 27500,
         fechaLista: 'no explicitada',
-        vigencia: 'Consultado el 19 de diciembre de 2026. Precio de lista, en dólares.',
-        exclusiones: 'Consultado el 19 de diciembre de 2026. Precio de lista, en dólares.',
+        vigencia: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
+        exclusiones: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
         fuenteId: 'mg-zs-hev-web',
         estado: 'observado-sin-vencimiento',
       }),
@@ -298,8 +298,8 @@ export const mgSheets = [
         version: 'Luxury',
         lista: 29900,
         fechaLista: 'no explicitada',
-        vigencia: 'Consultado el 19 de diciembre de 2026. Precio de lista, en dólares.',
-        exclusiones: 'Consultado el 19 de diciembre de 2026. Precio de lista, en dólares.',
+        vigencia: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
+        exclusiones: 'Consultado el 18 de diciembre de 2026. Precio de lista, en dólares.',
         fuenteId: 'mg-zs-hev-web',
         estado: 'observado-sin-vencimiento',
       }),

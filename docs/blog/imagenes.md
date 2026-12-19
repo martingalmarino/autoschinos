@@ -130,6 +130,14 @@ La foto de Soueast S06 vs JAC JS6 PHEV es el exterior oficial del Soueast S06 pu
 
 La foto de BYD Seal U DM-i en Argentina es el exterior oficial del BYD Seal U DM-i publicado en https://www.byd.com/material/byd-site/ar/sealudmi/detai-page/banner-ocean-exterior-adjust-pc.jpg. El archivo de origen medía 2880×1620. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BYD Argentina».
 
+La foto de BYD en Argentina: Dolphin Mini, Yuan Pro, Song Pro, Seal, Shark y Ti7 es el exterior oficial del BYD Dolphin Mini publicado en https://www.byd.com/material/byd-site/mx/product/dolphin-mini/_Dolphin-Mini.jpg (enlazado desde https://www.byd.com/ar/car/dolphin-mini). El archivo de origen medía 1920×1080. Se publicó en WebP, sin recorte, sin cambio de tamaño ni texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de Chery en Argentina: Tiggo, Arrizo 8 Hybrid y Himla es el exterior oficial de la Chery Himla publicado en https://chery.com.ar/storage/uploads/version_feature_slider/7336b0e1699ddd2f9.71954893.webp (página https://chery.com.ar/himla). El archivo de origen medía 1920×1080. Se publicó en WebP, sin recorte, sin cambio de tamaño ni texto encima. El crédito público es «Imagen: Chery Argentina».
+
+La foto de Changan CS55 Plus PHEV en Argentina es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/gal-1.webp (galería de https://changan.com.ar/modelos/cs55). El archivo de origen medía 1920×1080. Se publicó en WebP, sin recorte, sin cambio de tamaño ni texto encima. El crédito público es «Imagen: Changan Argentina».
+
+La foto de Foton Wonder, TM y Aumark es el exterior oficial de la Foton Wonder cabina simple incluido en la ficha técnica https://foton.com.ar/wp-content/uploads/2026/10/FT-Foton-Wonder-CS.pdf. La imagen de origen medía 2511×1677. Se extrajo con su máscara sobre fondo blanco, se recortó a 16:9 por arriba y por abajo, a 2511×1412, se redujo a 1920×1080 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: Foton Argentina».
+
 ## Logos y fichas de Jetour, Soueast y Omoda
 
 Las fotos de ficha se exportaron a JPEG de 800×600, el mismo tamaño que el resto del catálogo. Los logos son PNG de 192×192 con fondo transparente, como `public/images/brands/logos/`.

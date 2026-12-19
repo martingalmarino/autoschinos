@@ -53,6 +53,7 @@ const NUEVAS = [
   ['geely', 'ex5', '/images/models/geely/geely-ex5-2026.jpg'],
   ['lynk-co', '06', '/images/models/lynk-co/lynk-co-06-2026.jpg'],
   ['byd', 'ti7', '/images/models/byd/byd-ti7-2026.jpg'],
+  ['mg', 'mg-zs-hybrid', '/images/models/mg/mg-zs-hybrid-2026.jpg'],
 ] as const;
 
 function escapeHtml(value: string): string {
@@ -120,7 +121,7 @@ describe('imágenes publicadas', () => {
   });
 
   it('las fichas nuevas muestran la foto oficial, con alt y crédito', () => {
-    assert.equal(NUEVAS.length, 38);
+    assert.equal(NUEVAS.length, 39);
     for (const [brand, slug, src] of NUEVAS) {
       const model = getModelBySlugs(brand, slug);
       assert.ok(model, `${brand}/${slug}`);

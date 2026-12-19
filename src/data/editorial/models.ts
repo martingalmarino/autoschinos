@@ -68,7 +68,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'mg-3-2025':
     'Precio del MG 3 (New MG 3) en Argentina: US$ 21.900, precio oficial. Hatchback naftero Luxury de 1.498 cm³, 114 HP y caja CVT. Versiones y ficha técnica.',
   'mg-zs-2025':
-    'Precio del MG ZS (New MG ZS) en Argentina: US$ 24.900, precio oficial. SUV naftero en versiones Comfort de 114 CV y Luxury 1.5 turbo de 168 CV.',
+    'Precio del MG ZS (New MG ZS) en Argentina: US$ 24.900, precio oficial. SUV naftero Comfort de 114 HP y Luxury turbo de 168 HP, con caja CVT.',
   'mg-cyberster-2025':
     'Precio del MG Cyberster en Argentina: US$ 130.000, precio oficial. Roadster eléctrico de tracción integral, con 375 kW, 77 kWh y 446 km WLTP.',
   'faw-actis-box-2025':
@@ -327,6 +327,45 @@ export const modelEditorial: Record<string, EditorialEntry> = {
               'El [BYD Ti7](/blog/byd-ti7-argentina-precio-oficial), el SUV súper híbrido DM-p.',
               'Para estimar el ahorro frente a un naftero, usá la [calculadora de ahorro](/calculadora-ahorro).',
             ],
+          },
+        ],
+      },
+    ],
+  },
+  'mg-zs-2025': {
+    description: handwrittenDescriptions['mg-zs-2025']!,
+    sections: [
+      {
+        heading: 'Naftero e híbrido',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'El [MG ZS Hybrid+](/marcas/mg/mg-zs-hybrid) es otra ficha: híbrido, con caja AT3 y una mecánica distinta.',
+          },
+        ],
+      },
+    ],
+  },
+  'mg-zs-hybrid-2026': {
+    title: 'MG ZS Hybrid+: precio desde US$ 27.500 y ficha técnica',
+    description:
+      'Precio del MG ZS Hybrid+ en Argentina: desde US$ 27.500 (Comfort), precio oficial. Híbrido de 191 HP combinados, caja AT3 y batería de 1,83 kWh.',
+    sections: [
+      {
+        heading: 'Versiones del MG ZS Hybrid+',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Versión', 'Precio', 'Vigencia'],
+            rows: [
+              ['Comfort', 'US$ 27.500', '18/12/2026'],
+              ['Luxury', 'US$ 29.900', '18/12/2026'],
+            ],
+            note: 'Precio publicado por la marca. Consultado el 18/12/2026. Fuente: [MG Motor Argentina](https://www.mgargentina.ar/model/MG-ZS-HEV) y [Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/mg/zs-hev).',
+          },
+          {
+            type: 'paragraph',
+            text: 'El [New MG ZS](/marcas/mg/new-mg-zs) naftero es otra ficha, con caja CVT y motores de 114 HP o 168 HP según la versión.',
           },
         ],
       },

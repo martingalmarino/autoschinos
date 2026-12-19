@@ -35,6 +35,10 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | dongfeng-box-mage-huge-argentina-precios | `/blog/dongfeng-box-mage-huge-argentina-precios/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-desktop-BOX-1.jpg |
 | cargar-auto-electrico-chino-casa | `/blog/cargar-auto-electrico-chino-casa/portada.webp` | https://deepal.com.ar/s05/light-ring.jpg |
 | mg-hibridos-argentina-mg3-zs-hs | `/blog/mg-hibridos-argentina-mg3-zs-hs/portada.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf |
+| kaiyi-x7-hybrid-vs-kaiyi-x7-pro | `/blog/kaiyi-x7-hybrid-vs-kaiyi-x7-pro/portada.webp` | https://www.kaiyiauto.com.ar/assets/img/x7/x7_2.jpg |
+| byd-dolphin-mini-vs-byd-yuan-pro | `/blog/byd-dolphin-mini-vs-byd-yuan-pro/portada.webp` | https://www.byd.com/material/byd-site/ar/yuan-pro/pdp/Banner-pc_3.jpg |
+| dfsk-argentina-modelos-precios | `/blog/dfsk-argentina-modelos-precios/portada.webp` | https://dfsk.ar/wp-content/uploads/2026/08/hero-ok.jpg |
+| conviene-comprar-auto-chino-argentina | `/blog/conviene-comprar-auto-chino-argentina/portada.webp` | https://gwm.com.ar/ora5-banner.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -97,6 +101,14 @@ La foto del Dongfeng BOX, MAGE y HUGE es el exterior oficial del Dongfeng BOX pu
 La foto de la guía de carga es el puerto de carga del Deepal S05 publicado en https://deepal.com.ar/s05/light-ring.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Deepal Argentina».
 
 La foto de los MG híbridos es el exterior oficial del MG HS Hybrid+ de la portada del folleto oficial https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf, porque las fotos de la página del modelo tienen texto encima. El archivo de origen medía 2666×1499. Se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: MG Argentina».
+
+La foto de Kaiyi X7 Hybrid vs Kaiyi X7 Pro es el exterior oficial del Kaiyi X7 Pro publicado en https://www.kaiyiauto.com.ar/assets/img/x7/x7_2.jpg. El archivo de origen medía 4096×2731. Se recortó a 16:9 centrado, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Kaiyi Argentina».
+
+La foto de BYD Dolphin Mini vs BYD Yuan Pro es el exterior oficial del BYD Yuan Pro publicado en https://www.byd.com/material/byd-site/ar/yuan-pro/pdp/Banner-pc_3.jpg. El archivo de origen medía 2880×1620. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de DFSK en Argentina es el exterior oficial del DFSK Glory 600 publicado en https://dfsk.ar/wp-content/uploads/2026/08/hero-ok.jpg. El archivo de origen medía 1657×949. Se recortó a 16:9 y se publicó en WebP de 1657×932, sin texto encima. El crédito público es «Imagen: DFSK Argentina».
+
+La foto de ¿Conviene comprar un auto chino en Argentina? es el exterior oficial del ORA 5 publicado en https://gwm.com.ar/ora5-banner.jpg. El archivo de origen medía 1920×1280. Se recortó a 16:9 centrado y se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: GWM Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

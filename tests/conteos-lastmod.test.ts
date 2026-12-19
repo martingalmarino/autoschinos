@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import sitemap from '../src/app/sitemap';
+import FAQ from '../src/components/FAQ';
+import FeaturedCatalog from '../src/components/FeaturedCatalog';
+import contentLastmod from '../src/data/content-lastmod.json';
+import { homeDescription } from '../src/data/editorial/home';
+import { marcasIntroParagraphs } from '../src/data/editorial/marcas';
+import { editorialDateTime, getPosts } from '../src/lib/blog';
+import { categoryGroups, categoryPath } from '../src/lib/blog-seo';
+import { modelPath } from '../src/lib/catalog';
+import {
+  brandStamp,
+  calendarDay,
+  fichaStamp,
+  latestPostStamp,
+  todayKey,
+} from '../src/lib/content-dates';
+import { getTotalBrandCount, publishedModels } from '../src/lib/models';
+
+const COUNT_SOURCES = [
+  'src/app/page.tsx',
+  'src/app/catalogo/page.tsx',
+  'src/app/marcas/page.tsx',
+  'src/app/layout.tsx',
+  'src/components/FeaturedCatalog.tsx',
+  'src/components/BrandPills.tsx',
+  'src/components/FAQ.tsx',
+  'src/data/editorial/home.ts',
+  'src/data/editorial/marcas.ts',
+  'src/data/editorial/brands.ts',
+  'src/data/editorial/models.ts',
+];
+
+function countsIn(html: string, word: 'marcas' | 'modelos'): number[] {
+  return [...html.matchAll(new RegExp(`(\\d+)\\s+${word}\\b`, 'g'))].map((match) => Number(match[1]));
+}
+
+describe('cantidades publicadas', () => {
+  it('la home, el catálogo y /marcas usan el conteo de fichas indexables', async () => {
+    const brands = getTotalBrandCount();
+    const models = publishedModels();
+    assert.ok(brands > 0);
+    assert.ok(models.length > 0);
+    assert.equal(new Set(models.map((model) => model.brand)).size, brands);
+
+    const pills = fs.readFileSync(path.join(process.cwd(), 'src/components/BrandPills.tsx'), 'utf8');
+    assert.match(pills, /\{brands\.length\} marcas/);
+    const home = [
+      homeDescription(),
+      renderToStaticMarkup(createElement(FeaturedCatalog, { models })),
+      renderToStaticMarkup(createElement(FAQ, { modelCount: models.length })),
+    ].join('\n');
+    const homeBrands = countsIn(home, 'marcas');
+    const homeModels = countsIn(home, 'modelos');
+    assert.ok(homeBrands.length >= 2);
+    assert.ok(homeModels.length >= 1);
+    assert.ok(homeBrands.every((count) => count === brands));
+    assert.ok(homeModels.every((count) => count === models.length));
+
+    const catalog = fs.readFileSync(path.join(process.cwd(), 'src/app/catalogo/page.tsx'), 'utf8');
+    assert.match(catalog, /\{models\.length\} modelos/);
+
+    const intro = marcasIntroParagraphs().join('\n');
+    assert.deepEqual(countsIn(intro, 'marcas'), []);
+    assert.deepEqual(countsIn(intro, 'modelos'), []);
+
+    for (const file of COUNT_SOURCES) {
+      const source = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+      assert.doesNotMatch(source, /\d+\s+marcas\b/, file);
+      assert.doesNotMatch(source, /\d+\s+modelos\b/, file);
+    }
+  });
+});
+
+describe('lastmod del sitemap', () => {
+  it('no repite una sola fecha ni usa un día posterior a hoy', () => {
+    const items = sitemap();
+    const stamps = items.map((item) =>
+      item.lastModified ? new Date(item.lastModified).toISOString() : ''
+    );
+    assert.equal(stamps.some((stamp) => !stamp), false);
+    assert.ok(new Set(stamps).size > 1);
+    const today = todayKey();
+    for (const item of items) {
+      const at = new Date(item.lastModified || 0);
+      const day = [calendarDay(at, 'UTC'), calendarDay(at, 'America/Argentina/Cordoba')].sort()[0];
+      assert.ok(day <= today, `${item.url} ${at.toISOString()}`);
+    }
+
+    const future = 'autos-chinos-hibridos-enchufables-phev-argentina';
+    assert.equal(
+      items.some((item) => item.url.endsWith(`/blog/${future}`)),
+      false
+    );
+    const blog = items.find((item) => item.url.endsWith('/blog'));
+    assert.equal(
+      new Date(blog?.lastModified || 0).toISOString(),
+      latestPostStamp(getPosts()).at.toISOString()
+    );
+
+    const tiggo = publishedModels().find((model) => model.id === 'chery-tiggo-2-pro-2025');
+    const jac = publishedModels().find((model) => model.id === 'jac-s2-2025');
+    const shark = publishedModels().find((model) => model.id === 'byd-shark-2026');
+    const geely = publishedModels().find((model) => model.id === 'geely-emgrand-gs-2025');
+    assert.ok(tiggo && jac && shark && geely);
+
+    const byUrl = new Map(items.map((item) => [item.url, new Date(item.lastModified || 0).toISOString()]));
+    const site = 'https://www.autoschinos.ar';
+    assert.equal(byUrl.get(`${site}${modelPath(tiggo)}`), new Date(editorialDateTime('2026-12-04')).toISOString());
+    assert.equal(fichaStamp(tiggo).fuente, 'fecha de lista');
+    assert.equal(byUrl.get(`${site}${modelPath(jac)}`), new Date(editorialDateTime('2026-12-16')).toISOString());
+    assert.equal(fichaStamp(jac).fuente, 'vigencia del precio');
+    assert.equal(byUrl.get(`${site}${modelPath(shark)}`), new Date(editorialDateTime('2026-12-18')).toISOString());
+    assert.equal(fichaStamp(shark).fuente, 'fecha de lista');
+
+    const geelyGit = contentLastmod.routes[modelPath(geely) as keyof typeof contentLastmod.routes];
+    assert.equal(byUrl.get(`${site}${modelPath(geely)}`), new Date(geelyGit).toISOString());
+    assert.match(fichaStamp(geely).fuente, /^commit registrado/);
+
+    const chery = items.find((item) => item.url.endsWith('/marcas/chery'));
+    assert.equal(new Date(chery?.lastModified || 0).toISOString(), brandStamp('Chery').at.toISOString());
+    assert.match(brandStamp('Chery').fuente, /^máximo de /);
+
+    const precios = categoryGroups().find((group) => group.slug === 'precios');
+    assert.ok(precios);
+    const category = items.find((item) => item.url.endsWith(categoryPath('precios')));
+    assert.equal(
+      new Date(category?.lastModified || 0).toISOString(),
+      latestPostStamp(precios.posts).at.toISOString()
+    );
+  });
+});

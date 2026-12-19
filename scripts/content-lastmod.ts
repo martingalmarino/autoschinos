@@ -3,6 +3,12 @@
  * Un archivo con cambios sin commit usa la hora actual, para que el sitemap no
  * vuelva a poner la fecha del build en todas las URLs.
  *
+ * El sitemap ya no usa este archivo para fichas, marcas ni el blog: esas fechas
+ * salen de los datos. Acá queda el respaldo de las páginas estáticas y de las
+ * fichas que no traen una fecha de precio. Hay que correrlo en un clon completo.
+ * En el build de Vercel el clon es superficial y `git log` fecharía todo con
+ * el commit del deploy, así que el build no lo ejecuta.
+ *
  *   npm run lastmod
  */
 import { execSync } from 'node:child_process';

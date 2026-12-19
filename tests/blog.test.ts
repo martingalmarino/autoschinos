@@ -662,11 +662,11 @@ describe('blog', () => {
     assert.deepEqual(
       baicTable.rows.filter((row) => row[0] === 'X55 II'),
       [
-        ['X55 II', 'Luxury', 'US$ 36.900', 'Lista'],
-        ['X55 II', 'HEV', 'US$ 34.500', 'Lanzamiento'],
+        ['X55 II', 'Luxury', '36.900', 'Lista'],
+        ['X55 II', 'HEV', '34.500', 'Lanzamiento'],
       ]
     );
-    assert.equal(baicTable.headers[2], 'Precio');
+    assert.equal(baicTable.headers[2], 'Precio (US$)');
     const deepal = post.sections.find((section) => section.heading === 'Deepal');
     const deepalText = deepal?.blocks.find((block) => block.type === 'paragraph');
     assert.ok(deepalText && deepalText.type === 'paragraph');
@@ -719,8 +719,7 @@ describe('blog', () => {
     assert.doesNotMatch(html, /noindex/i);
     assert.equal((html.match(/data-block="table"/g) || []).length, tables);
     assert.match(html, /proposal-table/);
-    assert.match(html, /data-label="Precio"/);
-    assert.doesNotMatch(html, /data-label="Precio \(US\$\)"/);
+    assert.match(html, /data-label="Precio \(US\$\)"/);
     assert.match(html, /Redacción Autoschinos/);
     assert.match(html, /"@type":"Organization","name":"Autoschinos","url":"https:\/\/www\.autoschinos\.ar"/);
     assert.doesNotMatch(html, /"@type":"Person"/);
@@ -739,8 +738,8 @@ describe('blog', () => {
     assert.match(html, /height="1280"/);
     assert.match(html, /Imagen: Deepal Argentina/);
     assert.match(html, /href="\/marcas\/baic\/x55-ii"/);
-    assert.match(html, /<td[^>]*>US\$ 36\.900<\/td>/);
-    assert.match(html, /<td[^>]*>US\$ 34\.500<\/td>/);
+    assert.match(html, /<td[^>]*>36\.900<\/td>/);
+    assert.match(html, /<td[^>]*>34\.500<\/td>/);
     assert.match(html, /href="\/marcas\/jetour"/);
     assert.match(html, /href="\/marcas\/kaiyi\/x3"/);
     assert.match(html, /href="\/marcas\/kaiyi\/x7-hybrid"/);

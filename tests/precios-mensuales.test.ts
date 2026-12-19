@@ -132,7 +132,7 @@ describe('enlace al relevamiento mensual de precios', () => {
     assert.ok(table && table.type === 'table');
     assert.ok(
       table.rows.some(
-        (row) => row[0] === 'Haval Jolion HEV' && row[1] === 'Supreme' && row[2] === 'US$ 28.990'
+        (row) => row[0] === 'Haval Jolion HEV' && row[1] === 'Supreme' && row[2] === '28.990'
       )
     );
     assert.equal(

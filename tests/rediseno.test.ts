@@ -18,26 +18,16 @@ it('el destacado enlaza a la ficha y carga su imagen con prioridad', () => {
 });
 
 it('el selector mensual excluye los resúmenes y conserva las tablas completas', () => {
-  const noviembre = getAllPosts().find((item) => item.slug === 'precios-autos-chinos-argentina-noviembre-2026');
-  assert.ok(noviembre);
-  const noviembreHtml = renderToStaticMarkup(createElement(ProposalArticleBody, {
-    view: presentArticle(noviembre),
-    path: '/blog/' + noviembre.slug,
-  }));
-  assert.ok(noviembreHtml.includes('55 registros en dólares'));
-  assert.match(noviembreHtml, /<option>MG<\/option>/);
-  assert.doesNotMatch(noviembreHtml, /<option>Los /);
-  assert.match(noviembreHtml, /data-block="table"/);
-
-  // Diciembre lleva la moneda dentro de la celda y el encabezado «Precio».
-  // El selector solo lee «Precio (US$)» y un número pelado, así que no arma filas.
-  const diciembre = getAllPosts().find((item) => item.slug === 'precios-autos-chinos-argentina-diciembre-2026');
-  assert.ok(diciembre);
-  const diciembreHtml = renderToStaticMarkup(createElement(ProposalArticleBody, {
-    view: presentArticle(diciembre),
-    path: '/blog/' + diciembre.slug,
-  }));
-  assert.equal(diciembreHtml.includes('registros en dólares'), false);
-  assert.match(diciembreHtml, /data-block="table"/);
-  assert.match(diciembreHtml, /US\$ 34\.500/);
+  for (const [month, count] of [['noviembre', 55], ['diciembre', 69]] as const) {
+    const slug = 'precios-autos-chinos-argentina-' + month + '-2026';
+    const post = getAllPosts().find((item) => item.slug === slug);
+    assert.ok(post);
+    const html = renderToStaticMarkup(createElement(ProposalArticleBody, {
+      view: presentArticle(post), path: '/blog/' + slug,
+    }));
+    assert.ok(html.includes(count + ' registros en dólares'));
+    assert.match(html, /<option>MG<\/option>/);
+    assert.doesNotMatch(html, /<option>Los /);
+    assert.match(html, /data-block="table"/);
+  }
 });

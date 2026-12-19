@@ -35,6 +35,29 @@ describe('prioridad de la imagen LCP', () => {
     assert.doesNotMatch(images[0], /loading="lazy"/);
   });
 
+  it('precarga la imagen del slide renderizado aunque cambie la ruta', () => {
+    const slides = toListingCards(selectHomeSlides(publishedModels(), loadHomeEditorial()));
+    const first = slides[0];
+    assert.ok(first);
+    const renderedImage = '/home/slider/chery-tiggo-7-pro-2026.webp';
+    const html = renderToStaticMarkup(createElement(Hero, {
+      slides: [{ ...first, imagen: renderedImage }, ...slides.slice(1)],
+    }));
+    const encodedImage = encodeURIComponent(renderedImage);
+    const encodedPrevious = encodeURIComponent(first.imagen);
+    const preload = html.match(/<link\b[^>]*rel="preload"[^>]*>/)?.[0] ?? '';
+    assert.ok(preload.includes(renderedImage) || preload.includes(encodedImage));
+    assert.match(preload, /fetchpriority="high"/i);
+    if (first.imagen !== renderedImage) {
+      assert.equal(preload.includes(first.imagen) || preload.includes(encodedPrevious), false);
+    }
+    const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+    assert.equal(images.length, 1);
+    assert.ok(images[0].includes(renderedImage) || images[0].includes(encodedImage));
+    assert.match(images[0], /fetchpriority="high"/i);
+    assert.doesNotMatch(images[0], /loading="lazy"/);
+  });
+
   it('prioriza la foto principal de la ficha y deja el resto en lazy', () => {
     const model = getModelBySlugs('byd', 'dolphin-mini');
     assert.ok(model);

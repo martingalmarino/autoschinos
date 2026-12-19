@@ -1,4 +1,4 @@
-import { CONSULTA_FECHA_DIC } from '@/lib/technical/types';
+import { CONSULTA_FECHA_CARGA, CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
 const C = CONSULTA_FECHA_DIC;
@@ -175,9 +175,9 @@ const seal5Pdf = fuente(
   'Ficha técnica BYD Seal 5 DM-i',
   'https://www.byd.com/material/__CN/byd-site/ar/flyers_argentina/Ficha_Tecnica-SEAL_5_DM-i%20ARG.pdf',
   'primaria',
-  'Consultado el 18/12/2026',
-  undefined,
-  C
+  'Consultado el 19/12/2026',
+  'La ficha imprime 7,68 kWh y estándar de carga AC 3,3. La unidad de esa fila dice kWh; el valor es la potencia del cargador de a bordo.',
+  CONSULTA_FECHA_CARGA
 );
 const sealuNews = fuente(
   'byd-sealu-news',
@@ -202,9 +202,9 @@ const sealuPdf = fuente(
   'Ficha técnica BYD Seal U DM-i',
   'https://www.byd.com/material/byd-site/ar/sealudmi/2026%2006%20Ficha%20tenica%20-%20BYD%20SEAL%20U%20DM-i%20ARG.pdf',
   'primaria',
-  'Junio 2026',
-  undefined,
-  C
+  'Junio 2026, consultado el 19/12/2026',
+  'Publica batería de 18,3 kWh y estándar de carga AC 6,6 kW.',
+  CONSULTA_FECHA_CARGA
 );
 
 const cs55Web = fuente(
@@ -725,6 +725,8 @@ export const gama2026Sheets = [
         hecho('Autonomía combinada', 'Hasta 1.600 km NEDC', 'byd-seal5-news'),
         hecho('Consumo', '3,7 L/100 km', 'byd-seal5-news'),
         hecho('0–100', '8,3 s', 'byd-seal5-news'),
+        hecho('Batería', 'Blade de 7,68 kWh', 'byd-seal5-pdf'),
+        hecho('Carga AC', '3,3 kW', 'byd-seal5-pdf'),
       ]),
       seccion('dimensiones', 'Dimensiones', [
         hecho('Medidas', '4.780 × 1.837 × 1.515 mm', 'byd-seal5-news'),
@@ -768,6 +770,7 @@ export const gama2026Sheets = [
       caracteristicas: [
         'Hasta 1.600 km NEDC y 3,7 L/100 km',
         'Hasta 50 km eléctricos NEDC',
+        'Batería Blade de 7,68 kWh y carga AC de 3,3 kW',
         '6 airbags y cámara 360°',
         'Baúl de 522 litros',
       ],
@@ -787,6 +790,7 @@ export const gama2026Sheets = [
         hecho('Autonomía combinada', 'Hasta 1.105 km NEDC', 'byd-sealu-news'),
         hecho('Consumo', '5,1 L/100 km NEDC', 'byd-sealu-pdf'),
         hecho('Batería', 'Blade de 18,3 kWh', 'byd-sealu-web'),
+        hecho('Carga AC', '6,6 kW', 'byd-sealu-pdf'),
       ]),
       seccion('dimensiones', 'Dimensiones', [
         hecho('Largo', '4.775 mm', 'byd-sealu-news'),

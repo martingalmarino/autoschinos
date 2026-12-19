@@ -45,7 +45,13 @@ const DRAFT_IDS = [
 ];
 
 function knownPaths(): Set<string> {
-  const paths = new Set<string>(['/marcas', '/catalogo', '/calculadora-ahorro', '/blog']);
+  const paths = new Set<string>([
+    '/marcas',
+    '/catalogo',
+    '/calculadora-ahorro',
+    '/calculadora-tiempo-carga-auto-electrico',
+    '/blog',
+  ]);
   for (const model of getAllModels()) paths.add(modelPath(model));
   for (const brand of getBrandNames()) paths.add(brandPath(brand));
   for (const post of getPosts()) paths.add(`/blog/${post.slug}`);

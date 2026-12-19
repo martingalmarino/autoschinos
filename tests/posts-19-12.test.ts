@@ -403,9 +403,13 @@ describe('Posts del 19/12', () => {
           }
           continue;
         }
-        assert.equal(part.href, '/calculadora-ahorro', part.href);
         assert.equal(
-          urlsAt(AFTER).some((url) => url.endsWith('/calculadora-ahorro')),
+          part.href === '/calculadora-ahorro' || part.href === '/calculadora-tiempo-carga-auto-electrico',
+          true,
+          part.href
+        );
+        assert.equal(
+          urlsAt(AFTER).some((url) => url.endsWith(part.href)),
           true
         );
       }

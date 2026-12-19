@@ -8,6 +8,7 @@ const navigationLinks = [
   { name: 'Catálogo', href: '/catalogo' },
   { name: 'Marcas', href: '/marcas' },
   { name: 'Calculadora de ahorro', href: '/calculadora-ahorro' },
+  { name: 'Tiempo de carga', href: '/calculadora-tiempo-carga-auto-electrico' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contacto', href: '/contacto' },
 ];

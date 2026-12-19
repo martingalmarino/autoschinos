@@ -206,8 +206,16 @@ describe('blog', () => {
     const slug = 'baic-x55-ii-hybrid-argentina-lanzamiento-precio';
     const post = getPostBySlug(slug);
     assert.ok(post);
-    assert.equal(post.title, 'BAIC X55 II Hybrid en Argentina: precio 2026');
+    assert.equal(post.title, 'BAIC X55 II Hybrid: precio US$ 34.500, versiones y equipamiento');
+    assert.equal(post.title.length, 63);
     assert.equal(post.date, '2026-11-09');
+    assert.equal(post.updated, '2026-12-18');
+    assert.equal(
+      post.description,
+      'Precio del BAIC X55 II Hybrid en Argentina: US$ 34.500, lista del lanzamiento del 4/11/2026. Híbrido no enchufable REHEV de 215 HP, equipamiento y gama BAIC.'
+    );
+    assert.equal(post.description.length, 157);
+    assert.equal(post.sources.length, 4);
     assert.equal(getPosts().filter((item) => item.slug === slug).length, 1);
 
     const list = indexHtml(undefined, '2');
@@ -219,7 +227,7 @@ describe('blog', () => {
     assert.doesNotMatch(list, /Todavía no hay artículos publicados/);
 
     const html = articleHtml(post);
-    assert.match(html, /<h1[^>]*>BAIC X55 II Hybrid en Argentina: precio 2026<\/h1>/);
+    assert.match(html, /<h1[^>]*>BAIC X55 II Hybrid: precio US\$ 34\.500, versiones y equipamiento<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-09">9 de noviembre de 2026<\/time>/);
     assert.match(html, /US\$ 34\.500 en el lanzamiento del 4 de noviembre de 2026/);
     assert.match(html, /BAIC realizó el lanzamiento formal/);
@@ -229,9 +237,23 @@ describe('blog', () => {
       'Precio y lugar en la gama BAIC',
       'Equipamiento destacado',
       'Cómo encaja con el resto de la oferta BAIC',
+      'Preguntas frecuentes',
     ]) {
       assert.match(html, new RegExp(heading));
     }
+    assert.match(html, /¿Cuánto sale el BAIC X55 II Hybrid en Argentina\?/);
+    assert.match(html, /¿El BAIC X55 II Hybrid es enchufable\?/);
+    assert.match(html, /híbrida no enchufable de rango extendido/);
+    assert.match(html, /US\$ 25\.600/);
+    assert.match(html, /US\$ 28\.900/);
+    assert.match(html, /US\$ 36\.900/);
+    assert.match(html, /US\$ 42\.499/);
+    assert.match(html, /consultado el 18\/12\/2026/);
+    assert.match(html, /href="\/marcas\/baic\/x35"/);
+    assert.match(html, /href="\/marcas\/baic\/u5-plus"/);
+    assert.match(html, /href="\/marcas\/baic\/eu5"/);
+    assert.match(html, /href="\/marcas\/baic\/bj30"/);
+    assert.match(html, /href="\/blog\/precios-autos-chinos-argentina-diciembre-2026"/);
     assert.match(html, /US\$ 34\.500/);
     assert.match(html, /href="\/marcas\/baic"/);
     assert.match(html, /href="\/marcas\/baic\/x55-ii"/);
@@ -252,9 +274,15 @@ describe('blog', () => {
       /extracto|relevamiento|sin confirmar|no se publica|ficha hist|código interno|pendiente de confirmar/i
     );
 
-    const last = post.sections.at(-1)?.paragraphs.at(-1) || '';
+    const compare = post.sections.find((section) => section.heading === 'Cómo encaja con el resto de la oferta BAIC');
+    const last = compare?.paragraphs.at(-1) || '';
     const links = linkifyParagraph(last).flatMap((part) => (part.kind === 'text' ? [] : [part.href]));
-    assert.deepEqual(links, ['/marcas/baic', '/marcas/baic/x55-ii']);
+    assert.deepEqual(links, [
+      '/marcas/baic',
+      '/marcas/baic/x55-ii',
+      '/marcas/baic/bj30',
+      '/blog/precios-autos-chinos-argentina-diciembre-2026',
+    ]);
 
     const meta = await postMetadata({ params: Promise.resolve({ slug }) });
     assert.equal(meta.title, post.title);
@@ -277,7 +305,7 @@ describe('blog', () => {
     assert.equal(schema.author.name, 'Autoschinos');
     assert.equal(schema.author.url, 'https://www.autoschinos.ar');
     assert.equal(schema.publisher.logo.url, 'https://www.autoschinos.ar/icon-192.svg');
-    assert.equal(schema.dateModified, '2026-11-09T12:00:00-03:00');
+    assert.equal(schema.dateModified, '2026-12-18T12:00:00-03:00');
     assert.equal(schema.articleSection, 'Lanzamientos');
     assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar/blog/${slug}`);
   });
@@ -634,10 +662,17 @@ describe('blog', () => {
     assert.deepEqual(
       baicTable.rows.filter((row) => row[0] === 'X55 II'),
       [
-        ['X55 II', 'Luxury', '36.900', 'Lista'],
-        ['X55 II', 'HEV', '36.900', 'Lista'],
+        ['X55 II', 'Luxury', 'US$ 36.900', 'Lista'],
+        ['X55 II', 'HEV', 'US$ 34.500', 'Lanzamiento'],
       ]
     );
+    assert.equal(baicTable.headers[2], 'Precio');
+    const deepal = post.sections.find((section) => section.heading === 'Deepal');
+    const deepalText = deepal?.blocks.find((block) => block.type === 'paragraph');
+    assert.ok(deepalText && deepalText.type === 'paragraph');
+    assert.match(deepalText.text, /SUV híbrido enchufable \(PHEV\)/);
+    assert.match(deepalText.text, /motor naftero 1\.5 de 86 CV/);
+    assert.equal(post.updated, '2026-12-18');
 
     const links: string[] = [];
     for (const text of texts) {
@@ -684,7 +719,8 @@ describe('blog', () => {
     assert.doesNotMatch(html, /noindex/i);
     assert.equal((html.match(/data-block="table"/g) || []).length, tables);
     assert.match(html, /proposal-table/);
-    assert.match(html, /data-label="Precio \(US\$\)"/);
+    assert.match(html, /data-label="Precio"/);
+    assert.doesNotMatch(html, /data-label="Precio \(US\$\)"/);
     assert.match(html, /Redacción Autoschinos/);
     assert.match(html, /"@type":"Organization","name":"Autoschinos","url":"https:\/\/www\.autoschinos\.ar"/);
     assert.doesNotMatch(html, /"@type":"Person"/);
@@ -703,7 +739,14 @@ describe('blog', () => {
     assert.match(html, /height="1280"/);
     assert.match(html, /Imagen: Deepal Argentina/);
     assert.match(html, /href="\/marcas\/baic\/x55-ii"/);
-    assert.match(html, /<td[^>]*>36\.900<\/td>/);
+    assert.match(html, /<td[^>]*>US\$ 36\.900<\/td>/);
+    assert.match(html, /<td[^>]*>US\$ 34\.500<\/td>/);
+    assert.match(html, /href="\/marcas\/jetour"/);
+    assert.match(html, /href="\/marcas\/kaiyi\/x3"/);
+    assert.match(html, /href="\/marcas\/kaiyi\/x7-hybrid"/);
+    assert.match(html, /href="\/marcas\/kaiyi\/x7-pro"/);
+    assert.match(html, /href="\/marcas\/soueast\/s06"/);
+    assert.match(html, /href="https:\/\/deepal\.com\.ar\/s05\/DEEPAL-FT\.pdf"/);
     assert.doesNotMatch(html, /color-gris\.jpg/);
     assert.doesNotMatch(
       html,
@@ -749,7 +792,10 @@ describe('blog', () => {
       }
       if (refreshedPosts.has(published.slug)) {
         for (const section of published.sections) {
-          assert.ok(section.paragraphs.length > 0, published.slug);
+          const hasCopy =
+            section.paragraphs.length > 0 ||
+            section.blocks.some((block) => block.type === 'paragraph' || block.type === 'subheading');
+          assert.ok(hasCopy, `${published.slug} ${section.heading}`);
         }
         const tables = published.sections.flatMap((section) => section.blocks).filter((block) => block.type === 'table');
         assert.ok(tables.length > 0, published.slug);

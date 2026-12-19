@@ -103,9 +103,9 @@ describe('enlace al relevamiento mensual de precios', () => {
     const december = posts.find((post) => post.slug === DECEMBER_SLUG);
     assert.ok(december);
     assert.equal(december.date, '2026-12-16');
-    assert.equal(december.updated, '2026-12-17');
+    assert.equal(december.updated, '2026-12-18');
     assert.equal(editorialDateTime(december.date), '2026-12-16T12:00:00-03:00');
-    assert.equal(editorialDateTime(postModifiedDate(december)), '2026-12-17T12:00:00-03:00');
+    assert.equal(editorialDateTime(postModifiedDate(december)), '2026-12-18T12:00:00-03:00');
     assert.equal(latestMonthlyPricesPost(posts)?.slug, DECEMBER_SLUG);
     assert.equal(
       monthlyPricesLinkText(december),
@@ -132,7 +132,7 @@ describe('enlace al relevamiento mensual de precios', () => {
     assert.ok(table && table.type === 'table');
     assert.ok(
       table.rows.some(
-        (row) => row[0] === 'Haval Jolion HEV' && row[1] === 'Supreme' && row[2] === '28.990'
+        (row) => row[0] === 'Haval Jolion HEV' && row[1] === 'Supreme' && row[2] === 'US$ 28.990'
       )
     );
     assert.equal(

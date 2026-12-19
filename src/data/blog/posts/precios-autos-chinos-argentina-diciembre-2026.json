@@ -2,7 +2,7 @@
   "slug": "precios-autos-chinos-argentina-diciembre-2026",
   "title": "Precios de autos chinos en Argentina: diciembre 2026",
   "date": "2026-12-16",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "description": "Cuánto sale cada auto chino en Argentina en diciembre de 2026: precios por marca y versión, cambios frente a noviembre, qué incluye cada precio y los modelos más baratos.",
   "category": "Precios",
   "series": "precios-mensuales",
@@ -71,6 +71,10 @@
       "url": "https://deepal.com.ar/s05"
     },
     {
+      "title": "Deepal Argentina — Ficha técnica S05 (PDF)",
+      "url": "https://deepal.com.ar/s05/DEEPAL-FT.pdf"
+    },
+    {
       "title": "BYD Argentina — Comunicado de lanzamiento del Ti7 (16/10/2026)",
       "url": "https://www.byd.com/ar/news-list/byd-lanzo-Ti7-en-la-argentina"
     },
@@ -105,7 +109,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Los valores del mes anterior están en [los precios de autos chinos de noviembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-noviembre-2026). Las fichas de cada modelo están en el [catálogo de autos chinos](https://www.autoschinos.ar/catalogo)."
+          "text": "Los valores del mes anterior están en [los precios de autos chinos de noviembre de 2026](/blog/precios-autos-chinos-argentina-noviembre-2026). Las fichas de cada modelo están en el [catálogo de autos chinos](/catalogo)."
         }
       ]
     },
@@ -142,17 +146,17 @@
         {
           "type": "table",
           "caption": "Cambios de precios entre noviembre y diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Noviembre (US$)", "Diciembre (US$)", "Cambio"],
+          "headers": ["Modelo", "Versión", "Noviembre", "Diciembre", "Cambio"],
           "rows": [
-            ["Chery Tiggo 4 Pro", "1.5T CVT Luxury FL", "28.700", "29.200", "+500"],
-            ["Chery Tiggo 4 Hybrid", "1.5 L DHT HEV Premium", "32.000", "32.500", "+500"],
-            ["[Chery Tiggo 7 Pro](/marcas/chery/tiggo-7-pro)", "1.5T PHEV Premium", "37.500", "38.100", "+600"],
-            ["Ora", "Deluxe (con bonificación)", "29.900", "29.000", "−900"],
-            ["Poer Elite", "2WD", "28.730", "28.700", "−30"],
-            ["Poer Elite", "2WD (con bonificación)", "28.030", "28.000", "−30"],
-            ["Poer Elite", "4WD", "32.697", "32.700", "+3"],
-            ["Poer Elite", "4WD (con bonificación)", "30.697", "30.700", "+3"],
-            ["Deepal S05", "—", "—", "33.990", "Nuevo precio publicado"]
+            ["Chery Tiggo 4 Pro", "1.5T CVT Luxury FL", "US$ 28.700", "US$ 29.200", "+500"],
+            ["Chery Tiggo 4 Hybrid", "1.5 L DHT HEV Premium", "US$ 32.000", "US$ 32.500", "+500"],
+            ["[Chery Tiggo 7 Pro](/marcas/chery/tiggo-7-pro)", "1.5T PHEV Premium", "US$ 37.500", "US$ 38.100", "+600"],
+            ["Ora", "Deluxe (con bonificación)", "US$ 29.900", "US$ 29.000", "−900"],
+            ["Poer Elite", "2WD", "US$ 28.730", "US$ 28.700", "−30"],
+            ["Poer Elite", "2WD (con bonificación)", "US$ 28.030", "US$ 28.000", "−30"],
+            ["Poer Elite", "4WD", "US$ 32.697", "US$ 32.700", "+3"],
+            ["Poer Elite", "4WD (con bonificación)", "US$ 30.697", "US$ 30.700", "+3"],
+            ["Deepal S05", "—", "—", "US$ 33.990", "Nuevo precio publicado"]
           ],
           "note": "Precios sugeridos en dólares. En Chery, la lista N°15 del 4/11/2026 frente a la lista N°16 del 4/12/2026. En GWM, el sitio oficial consultado el 16/11/2026 y el 16/12/2026. El Ora mantiene el precio sugerido de US$ 31.000."
         },
@@ -174,30 +178,30 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Estos son los precios de lista de BAIC que figuran en el catálogo de Autocosmos. Fichas técnicas: [BAIC X55 II](https://www.autoschinos.ar/marcas/baic/x55-ii), [BAIC BJ30](https://www.autoschinos.ar/marcas/baic/bj30) y [BAIC U5 Plus](https://www.autoschinos.ar/marcas/baic/u5-plus)."
+          "text": "Estos son los precios de lista de BAIC que figuran en el catálogo de Autocosmos. La X55 II HEV figura con el precio de la lista difundida en su presentación del 4/11/2026. Fichas técnicas: [BAIC X55 II](/marcas/baic/x55-ii), [BAIC BJ30](/marcas/baic/bj30) y [BAIC U5 Plus](/marcas/baic/u5-plus)."
         },
         {
           "type": "table",
           "caption": "Precios de lista de BAIC",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["U5 Plus", "1.5T", "25.600", "Lista (desde)"],
-            ["X35", "1.5 Luxury Aut", "28.200", "Lista (desde)"],
-            ["EU5", "163HP", "28.900", "Lista (desde)"],
-            ["BJ30", "1.5T 4x2", "35.800", "Lista"],
-            ["BJ30", "1.5T 4x4", "42.499", "Lista"],
-            ["X55 II", "Luxury", "36.900", "Lista"],
-            ["X55 II", "HEV", "36.900", "Lista"],
-            ["X55 Plus", "1.5T", "42.500", "Lista (desde)"],
-            ["BJ40 Pro", "Pro", "54.500", "Lista (desde)"],
-            ["BJ40", "2.0T Plus", "63.900", "Lista (desde)"],
-            ["BJ60", "2.0L", "78.599", "Lista (desde)"]
+            ["U5 Plus", "1.5T", "US$ 25.600", "Lista (desde)"],
+            ["X35", "1.5 Luxury Aut", "US$ 28.200", "Lista (desde)"],
+            ["EU5", "163HP", "US$ 28.900", "Lista (desde)"],
+            ["BJ30", "1.5T 4x2", "US$ 35.800", "Lista"],
+            ["BJ30", "1.5T 4x4", "US$ 42.499", "Lista"],
+            ["X55 II", "Luxury", "US$ 36.900", "Lista"],
+            ["X55 II", "HEV", "US$ 34.500", "Lanzamiento"],
+            ["X55 Plus", "1.5T", "US$ 42.500", "Lista (desde)"],
+            ["BJ40 Pro", "Pro", "US$ 54.500", "Lista (desde)"],
+            ["BJ40", "2.0T Plus", "US$ 63.900", "Lista (desde)"],
+            ["BJ60", "2.0L", "US$ 78.599", "Lista (desde)"]
           ],
-          "note": "Catálogo de Autocosmos, consultado el 16/12/2026. Precios de lista en dólares."
+          "note": "Catálogo de Autocosmos, consultado el 16/12/2026. X55 II HEV: lista difundida en la presentación del 4/11/2026. Precios de lista en dólares."
         },
         {
           "type": "paragraph",
-          "text": "El lanzamiento de la versión híbrida está en la nota sobre la [BAIC X55 II Hybrid](https://www.autoschinos.ar/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio)."
+          "text": "El lanzamiento de la versión híbrida está en la nota sobre la [BAIC X55 II Hybrid](/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio)."
         }
       ]
     },
@@ -206,13 +210,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "BYD presentó el Ti7 el 16 de octubre con un precio de lanzamiento oficial. En la nota sobre el [lanzamiento del BYD Ti7 en Argentina](https://www.autoschinos.ar/blog/byd-ti7-argentina-precio-oficial) está el detalle de mecánica y equipamiento."
+          "text": "BYD presentó el Ti7 el 16 de octubre con un precio de lanzamiento oficial. En la nota sobre el [lanzamiento del BYD Ti7 en Argentina](/blog/byd-ti7-argentina-precio-oficial) está el detalle de mecánica y equipamiento."
         },
         {
           "type": "table",
           "caption": "Precio de lanzamiento del BYD Ti7",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
-          "rows": [["Ti7", "DM-p", "59.990 a 62.990", "Lanzamiento"]],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
+          "rows": [["Ti7", "DM-p", "US$ 59.990 a US$ 62.990", "Lanzamiento"]],
           "note": "Según el comunicado oficial de BYD Argentina del 16/10/2026, todavía publicado. También se puede pagar el equivalente en pesos a través de la red oficial."
         },
         {
@@ -222,10 +226,10 @@
         {
           "type": "table",
           "caption": "Precios de lista del BYD Seal U y la BYD Shark",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["Seal U", "GS PHEV", "47.990", "Lista (desde)"],
-            ["Shark", "6 DMO", "59.990", "Lista (desde)"]
+            ["Seal U", "GS PHEV", "US$ 47.990", "Lista (desde)"],
+            ["Shark", "6 DMO", "US$ 59.990", "Lista (desde)"]
           ],
           "note": "Catálogo de Autocosmos, consultado el 16/12/2026. Precios de lista en dólares."
         }
@@ -236,15 +240,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Changan ofrece dos híbridos enchufables: el [Changan CS55 Plus](/marcas/changan/cs55-plus) y el [Changan EADO Plus](/marcas/changan/eado-plus). Más información en la [página de Changan](https://www.autoschinos.ar/marcas/changan)."
+          "text": "Changan ofrece dos híbridos enchufables: el [Changan CS55 Plus](/marcas/changan/cs55-plus) y el Changan EADO Plus. Más información en la [página de Changan](/marcas/changan)."
         },
         {
           "type": "table",
           "caption": "Precios de Changan en diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["CS55 Plus", "PHEV", "31.990", "Sugerido (desde)"],
-            ["EADO Plus", "PHEV", "29.990", "Sugerido de lanzamiento"]
+            ["CS55 Plus", "PHEV", "US$ 31.990", "Sugerido (desde)"],
+            ["EADO Plus", "PHEV", "US$ 29.990", "Sugerido de lanzamiento"]
           ],
           "note": "Sitio oficial de Changan Argentina, consultado el 16/12/2026. Precios sugeridos de venta al público en dólares según la cotización oficial del BNA."
         }
@@ -255,24 +259,24 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Chery tiene la lista más amplia del relevamiento, con SUV, sedanes y pick-ups, y es la marca con más cambios este mes. La gama completa está en la [página de Chery](https://www.autoschinos.ar/marcas/chery); también están las fichas del [Chery Tiggo 2 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-2-pro), el [Chery Tiggo 4 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-4-pro), el [Chery Tiggo 7 Pro](/marcas/chery/tiggo-7-pro), el [Chery Tiggo 8 Pro](https://www.autoschinos.ar/marcas/chery/tiggo-8-pro) y la [Chery Himla](/marcas/chery/himla)."
+          "text": "Chery tiene la lista más amplia del relevamiento, con SUV, sedanes y pick-ups, y es la marca con más cambios este mes. La gama completa está en la [página de Chery](/marcas/chery); también están las fichas del [Chery Tiggo 2 Pro](/marcas/chery/tiggo-2-pro), el [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro), el Chery Tiggo 7 Pro, el [Chery Tiggo 8 Pro](/marcas/chery/tiggo-8-pro) y la [Chery Himla](/marcas/chery/himla)."
         },
         {
           "type": "table",
           "caption": "Lista de precios N°16 de Chery",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["Tiggo 2 Pro-Max", "1.5 L MT Comfort", "23.000", "Público sugerido"],
-            ["Tiggo 2 Pro-Max", "1.5 L CVT Comfort", "25.500", "Público sugerido"],
-            ["Tiggo 4 Pro", "1.5T CVT Luxury FL", "29.200", "Público sugerido"],
-            ["Tiggo 4 Hybrid", "1.5 L DHT HEV Premium", "32.500", "Público sugerido"],
-            ["Tiggo 7 Pro Hybrid", "1.5T MHEV Premium", "30.500", "Público sugerido"],
-            ["Tiggo 7 Pro Hybrid", "1.5T PHEV Premium", "38.100", "Público sugerido"],
-            ["Tiggo 8 Pro", "290T 1.6T 7DCT Luxury", "42.800", "Público sugerido"],
-            ["Arrizo 8 Hybrid", "1.5T PHEV Comfort", "34.600", "Público sugerido"],
-            ["Arrizo 8 Hybrid", "1.5T PHEV Luxury", "36.800", "Público sugerido"],
-            ["Himla", "2.3 TDI MT6 Comfort 4x2", "32.500", "Público sugerido"],
-            ["Himla", "2.3 TDI AT8 Luxury 4x4", "40.900", "Público sugerido"]
+            ["Tiggo 2 Pro-Max", "1.5 L MT Comfort", "US$ 23.000", "Público sugerido"],
+            ["Tiggo 2 Pro-Max", "1.5 L CVT Comfort", "US$ 25.500", "Público sugerido"],
+            ["Tiggo 4 Pro", "1.5T CVT Luxury FL", "US$ 29.200", "Público sugerido"],
+            ["Tiggo 4 Hybrid", "1.5 L DHT HEV Premium", "US$ 32.500", "Público sugerido"],
+            ["Tiggo 7 Pro Hybrid", "1.5T MHEV Premium", "US$ 30.500", "Público sugerido"],
+            ["Tiggo 7 Pro Hybrid", "1.5T PHEV Premium", "US$ 38.100", "Público sugerido"],
+            ["Tiggo 8 Pro", "290T 1.6T 7DCT Luxury", "US$ 42.800", "Público sugerido"],
+            ["Arrizo 8 Hybrid", "1.5T PHEV Comfort", "US$ 34.600", "Público sugerido"],
+            ["Arrizo 8 Hybrid", "1.5T PHEV Luxury", "US$ 36.800", "Público sugerido"],
+            ["Himla", "2.3 TDI MT6 Comfort 4x2", "US$ 32.500", "Público sugerido"],
+            ["Himla", "2.3 TDI AT8 Luxury 4x4", "US$ 40.900", "Público sugerido"]
           ],
           "note": "Lista del 4/12/2026, vigente hasta una nueva comunicación de la marca. Precios con impuestos, en dólares convertibles a pesos, para el continente. No incluyen gastos administrativos, patentamiento, seguro de transporte ni flete."
         }
@@ -283,13 +287,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Deepal publica el precio de lanzamiento del S05, su SUV eléctrico."
+          "text": "Deepal publica el precio de lanzamiento del S05, su SUV híbrido enchufable (PHEV). Según la ficha técnica oficial, combina un motor naftero 1.5 de 86 CV con un motor eléctrico de 218 CV y una batería de 18,4 kWh."
         },
         {
           "type": "table",
           "caption": "Precio de lanzamiento del Deepal S05",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
-          "rows": [["S05", "—", "33.990", "Lanzamiento sugerido"]],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
+          "rows": [["S05", "—", "US$ 33.990", "Lanzamiento sugerido"]],
           "note": "Sitio oficial de Deepal Argentina, consultado el 16/12/2026. Precio de lanzamiento sugerido al público, en dólares."
         }
       ]
@@ -299,16 +303,16 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Dongfeng ofrece el BOX eléctrico y dos SUV híbridos. Camiones y utilitarios de la marca: [Dongfeng en Argentina](https://www.autoschinos.ar/marcas/dongfeng)."
+          "text": "Dongfeng ofrece el BOX eléctrico y dos SUV híbridos. Camiones y utilitarios de la marca: [Dongfeng en Argentina](/marcas/dongfeng)."
         },
         {
           "type": "table",
           "caption": "Lista sugerida de Dongfeng",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["BOX", "430", "24.990", "Sugerido"],
-            ["MAGE", "HEV", "30.990", "Sugerido"],
-            ["HUGE", "HEV", "33.990", "Sugerido"]
+            ["BOX", "430", "US$ 24.990", "Sugerido"],
+            ["MAGE", "HEV", "US$ 30.990", "Sugerido"],
+            ["HUGE", "HEV", "US$ 33.990", "Sugerido"]
           ],
           "note": "Vigente hasta el 31/12/2026 inclusive, IVA incluido. Rige en todo el país excepto Tierra del Fuego. No incluye flete, formularios ni patentamiento."
         }
@@ -323,26 +327,26 @@
         },
         {
           "type": "paragraph",
-          "text": "Para ver cada gama están las páginas de [Haval](https://www.autoschinos.ar/marcas/haval) y de [Ora](https://www.autoschinos.ar/marcas/ora), y las fichas de la [Haval H6](https://www.autoschinos.ar/marcas/haval/h6), la [Haval H6 GT](https://www.autoschinos.ar/marcas/haval/h6gt), la [Haval Jolion Pro HEV](https://www.autoschinos.ar/marcas/haval/jolion-pro-hev), el [Ora 3](https://www.autoschinos.ar/marcas/ora/ora-3-good-cat), la [Great Wall Poer Elite](https://www.autoschinos.ar/marcas/great-wall/poer-elite) y la [Great Wall Poer Luxury](https://www.autoschinos.ar/marcas/great-wall/poer-luxury)."
+          "text": "Para ver cada gama están las páginas de [Haval](/marcas/haval) y de [Ora](/marcas/ora), y las fichas de la [Haval H6](/marcas/haval/h6), la [Haval H6 GT](/marcas/haval/h6gt), la [Haval Jolion Pro HEV](/marcas/haval/jolion-pro-hev), el [Ora 3](/marcas/ora/ora-3-good-cat), la [Great Wall Poer Elite](/marcas/great-wall/poer-elite) y la [Great Wall Poer Luxury](/marcas/great-wall/poer-luxury)."
         },
         {
           "type": "table",
           "caption": "Precios de GWM en diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Con bonificación (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Con bonificación", "Tipo de precio"],
           "rows": [
-            ["Haval H6", "4WD", "39.900", "—", "Sugerido"],
-            ["Haval H6 GT", "4WD", "44.400", "41.990", "Sugerido"],
-            ["Haval H6 Pro", "HEV", "35.500", "—", "Sugerido"],
-            ["Haval H7", "—", "37.900", "—", "Sugerido (desde)"],
-            ["Haval H7", "HEV", "37.900", "—", "Sugerido (desde)"],
-            ["Haval Jolion HEV", "Supreme", "28.990", "—", "Sugerido"],
-            ["Haval Jolion Pro", "HEV Supreme", "32.990", "30.990", "Sugerido"],
-            ["Ora", "Deluxe", "31.000", "29.000", "Sugerido"],
-            ["Ora 5", "HEV", "30.990", "—", "Sugerido"],
-            ["Poer Elite", "2WD", "28.700", "28.000", "Sugerido"],
-            ["Poer Elite", "4WD", "32.700", "30.700", "Sugerido"],
-            ["Poer", "4WD Super Luxury 8AT", "41.990", "39.990", "Sugerido"],
-            ["Tank 300", "—", "51.900", "49.900", "Sugerido"]
+            ["Haval H6", "4WD", "US$ 39.900", "—", "Sugerido"],
+            ["Haval H6 GT", "4WD", "US$ 44.400", "US$ 41.990", "Sugerido"],
+            ["Haval H6 Pro", "HEV", "US$ 35.500", "—", "Sugerido"],
+            ["Haval H7", "—", "US$ 37.900", "—", "Sugerido (desde)"],
+            ["Haval H7", "HEV", "US$ 37.900", "—", "Sugerido (desde)"],
+            ["Haval Jolion HEV", "Supreme", "US$ 28.990", "—", "Sugerido"],
+            ["Haval Jolion Pro", "HEV Supreme", "US$ 32.990", "US$ 30.990", "Sugerido"],
+            ["Ora", "Deluxe", "US$ 31.000", "US$ 29.000", "Sugerido"],
+            ["Ora 5", "HEV", "US$ 30.990", "—", "Sugerido"],
+            ["Poer Elite", "2WD", "US$ 28.700", "US$ 28.000", "Sugerido"],
+            ["Poer Elite", "4WD", "US$ 32.700", "US$ 30.700", "Sugerido"],
+            ["Poer", "4WD Super Luxury 8AT", "US$ 41.990", "US$ 39.990", "Sugerido"],
+            ["Tank 300", "—", "US$ 51.900", "US$ 49.900", "Sugerido"]
           ],
           "note": "Sitio oficial de GWM Argentina, consultado el 16/12/2026. Son precios sugeridos de venta al público en dólares, a la cotización oficial del BNA."
         }
@@ -353,17 +357,17 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La gama está en la [página de JAC](https://www.autoschinos.ar/marcas/jac); también están las fichas del [JAC S2](https://www.autoschinos.ar/marcas/jac/s2), la [JAC T8](https://www.autoschinos.ar/marcas/jac/t8) y la [JAC X200](https://www.autoschinos.ar/marcas/jac/x200)."
+          "text": "La gama está en la [página de JAC](/marcas/jac); también están las fichas del [JAC S2](/marcas/jac/s2), la [JAC T8](/marcas/jac/t8) y la [JAC X200](/marcas/jac/x200)."
         },
         {
           "type": "table",
           "caption": "Precios de JAC en diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["S2", "—", "23.900", "Sugerido"],
-            ["JS4", "—", "27.900", "Sugerido"],
-            ["X200", "—", "31.900", "Sugerido"],
-            ["T8", "—", "37.900", "Sugerido"]
+            ["S2", "—", "US$ 23.900", "Sugerido"],
+            ["JS4", "—", "US$ 27.900", "Sugerido"],
+            ["X200", "—", "US$ 31.900", "Sugerido"],
+            ["T8", "—", "US$ 37.900", "Sugerido"]
           ],
           "note": "Fichas del sitio oficial de JAC Motors Argentina, consultadas el 16/12/2026. Son precios sugeridos en dólares para la red de concesionarios, que pactan el precio final con el cliente."
         }
@@ -373,20 +377,24 @@
       "heading": "Jetour",
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "La gama de Jetour incluye el X50, el X70, el X70 Plus, el Dashing, el T1 y el T2, estos dos últimos con versión híbrida. El detalle de cada modelo está en la página de [Jetour en Argentina](/marcas/jetour)."
+        },
+        {
           "type": "table",
           "caption": "Lista sugerida de Jetour",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["X50", "—", "26.900", "Sugerido"],
-            ["X70", "FL", "31.900", "Sugerido"],
-            ["X70 Plus", "—", "37.900", "Sugerido"],
-            ["Dashing", "1.5T", "29.900", "Sugerido"],
-            ["Dashing", "1.5T +", "33.900", "Sugerido"],
-            ["Dashing", "1.6T", "38.500", "Sugerido"],
-            ["T1", "Híbrido", "35.800", "Sugerido"],
-            ["T1", "—", "47.900", "Sugerido"],
-            ["T2", "—", "56.500", "Sugerido"],
-            ["T2", "Híbrido", "66.500", "Sugerido"]
+            ["X50", "—", "US$ 26.900", "Sugerido"],
+            ["X70", "FL", "US$ 31.900", "Sugerido"],
+            ["X70 Plus", "—", "US$ 37.900", "Sugerido"],
+            ["Dashing", "1.5T", "US$ 29.900", "Sugerido"],
+            ["Dashing", "1.5T +", "US$ 33.900", "Sugerido"],
+            ["Dashing", "1.6T", "US$ 38.500", "Sugerido"],
+            ["T1", "Híbrido", "US$ 35.800", "Sugerido"],
+            ["T1", "—", "US$ 47.900", "Sugerido"],
+            ["T2", "—", "US$ 56.500", "Sugerido"],
+            ["T2", "Híbrido", "US$ 66.500", "Sugerido"]
           ],
           "note": "Vigente hasta el 31/12/2026 inclusive, IVA incluido. Rige en todo el país excepto Tierra del Fuego. No incluye flete, formularios ni patentamiento."
         }
@@ -397,17 +405,17 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El detalle del modelo más nuevo está en la nota sobre el [precio oficial del Kaiyi X3 Pro](https://www.autoschinos.ar/blog/kaiyi-x3-pro-argentina-precio-oficial)."
+          "text": "El detalle del modelo más nuevo está en la nota sobre el [precio oficial del Kaiyi X3 Pro](/blog/kaiyi-x3-pro-argentina-precio-oficial). También están las fichas del [Kaiyi X3](/marcas/kaiyi/x3), el [Kaiyi X7 Hybrid](/marcas/kaiyi/x7-hybrid) y el [Kaiyi X7 Pro](/marcas/kaiyi/x7-pro)."
         },
         {
           "type": "table",
           "caption": "Precios de Kaiyi en diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["X3", "1.5 CVT", "22.000", "Lista (desde)"],
-            ["X3 Pro", "1.5 turbo CVT", "26.000", "Lista (desde)"],
-            ["X7", "Hybrid", "34.500", "Lista (desde)"],
-            ["X7 Pro", "2.0 turbo DCT", "38.000", "Lista (desde)"]
+            ["X3", "1.5 CVT", "US$ 22.000", "Lista (desde)"],
+            ["X3 Pro", "1.5 turbo CVT", "US$ 26.000", "Lista (desde)"],
+            ["X7", "Hybrid", "US$ 34.500", "Lista (desde)"],
+            ["X7 Pro", "2.0 turbo DCT", "US$ 38.000", "Lista (desde)"]
           ],
           "note": "Sitio oficial de Kaiyi Argentina, consultado el 16/12/2026. IVA incluido."
         }
@@ -418,19 +426,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "MG publica el precio de entrada de cada modelo y tiene el auto chino más barato del relevamiento. La gama está en la [página de MG](https://www.autoschinos.ar/marcas/mg); también están las fichas del [MG 3](https://www.autoschinos.ar/marcas/mg/new-mg-3), el [MG ZS](https://www.autoschinos.ar/marcas/mg/new-mg-zs) y el [MG Cyberster](https://www.autoschinos.ar/marcas/mg/mg-cyberster)."
+          "text": "MG publica el precio de entrada de cada modelo y tiene el auto chino más barato del relevamiento. La gama está en la [página de MG](/marcas/mg); también están las fichas del [MG 3](/marcas/mg/new-mg-3), el [MG ZS](/marcas/mg/new-mg-zs) y el [MG Cyberster](/marcas/mg/mg-cyberster)."
         },
         {
           "type": "table",
           "caption": "Precios de MG en diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["New MG 3", "Versión de entrada", "21.900", "Lista (desde)"],
-            ["MG 3 Hybrid", "Versión de entrada", "23.500", "Lista (desde)"],
-            ["New MG ZS", "Versión de entrada", "24.900", "Lista (desde)"],
-            ["MG ZS Hybrid", "Versión de entrada", "27.500", "Lista (desde)"],
-            ["MG HS Hybrid", "Versión de entrada", "33.900", "Lista (desde)"],
-            ["MG Cyberster", "Versión de entrada", "130.000", "Lista (desde)"]
+            ["New MG 3", "Versión de entrada", "US$ 21.900", "Lista (desde)"],
+            ["MG 3 Hybrid", "Versión de entrada", "US$ 23.500", "Lista (desde)"],
+            ["New MG ZS", "Versión de entrada", "US$ 24.900", "Lista (desde)"],
+            ["MG ZS Hybrid", "Versión de entrada", "US$ 27.500", "Lista (desde)"],
+            ["MG HS Hybrid", "Versión de entrada", "US$ 33.900", "Lista (desde)"],
+            ["MG Cyberster", "Versión de entrada", "US$ 130.000", "Lista (desde)"]
           ],
           "note": "Sitio oficial de MG Motor Argentina, consultado el 16/12/2026. Precios desde, en dólares."
         }
@@ -440,10 +448,14 @@
       "heading": "Soueast",
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "Soueast tiene en su lista el S06 Comfort. La mecánica y el equipamiento están en la ficha del [Soueast S06](/marcas/soueast/s06)."
+        },
+        {
           "type": "table",
           "caption": "Precio de Soueast en diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
-          "rows": [["S06", "Comfort", "30.900", "Lista"]],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
+          "rows": [["S06", "Comfort", "US$ 30.900", "Lista"]],
           "note": "Sitio oficial de Soueast Argentina, consultado el 16/12/2026."
         }
       ]
@@ -458,13 +470,13 @@
         {
           "type": "table",
           "caption": "Las versiones más accesibles de diciembre de 2026",
-          "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+          "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
           "rows": [
-            ["New MG 3", "Versión de entrada", "21.900", "Lista (desde)"],
-            ["Kaiyi X3", "1.5 CVT", "22.000", "Lista (desde)"],
-            ["Chery Tiggo 2 Pro-Max", "1.5 L MT Comfort", "23.000", "Público sugerido"],
-            ["MG 3 Hybrid", "Versión de entrada", "23.500", "Lista (desde)"],
-            ["JAC S2", "—", "23.900", "Sugerido"]
+            ["New MG 3", "Versión de entrada", "US$ 21.900", "Lista (desde)"],
+            ["Kaiyi X3", "1.5 CVT", "US$ 22.000", "Lista (desde)"],
+            ["Chery Tiggo 2 Pro-Max", "1.5 L MT Comfort", "US$ 23.000", "Público sugerido"],
+            ["MG 3 Hybrid", "Versión de entrada", "US$ 23.500", "Lista (desde)"],
+            ["JAC S2", "—", "US$ 23.900", "Sugerido"]
           ],
           "note": "Cada marca usa un tipo de precio y condiciones distintas. Antes de comparar, revisá la nota de cada tabla."
         },
@@ -474,7 +486,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Otras notas de lanzamientos y precios están en el [blog de autos chinos](https://www.autoschinos.ar/blog)."
+          "text": "Otras notas de lanzamientos y precios están en el [blog de autos chinos](/blog)."
         }
       ]
     }

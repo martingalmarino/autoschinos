@@ -1,8 +1,9 @@
 {
   "slug": "baic-x55-ii-hybrid-argentina-lanzamiento-precio",
-  "title": "BAIC X55 II Hybrid en Argentina: precio 2026",
+  "title": "BAIC X55 II Hybrid: precio US$ 34.500, versiones y equipamiento",
   "date": "2026-11-09",
-  "description": "BAIC X55 II Hybrid: SUV híbrido no enchufable REHEV de 215 HP. Precio difundido en el lanzamiento del 4 de noviembre de 2026: US$ 34.500. Versiones y equipamiento.",
+  "updated": "2026-12-18",
+  "description": "Precio del BAIC X55 II Hybrid en Argentina: US$ 34.500, lista del lanzamiento del 4/11/2026. Híbrido no enchufable REHEV de 215 HP, equipamiento y gama BAIC.",
   "category": "Lanzamientos",
   "image": {
     "src": "/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio/portada.webp",
@@ -14,7 +15,8 @@
   "sources": [
     {"title": "BAIC Argentina — X55 Hybrid", "url": "https://baic.com.ar/baic-x55-hybrid/"},
     {"title": "Brochure BAIC X55 II Hybrid (PDF)", "url": "https://baic.com.ar/wp-content/uploads/2026/08/Brochure_BAIC_X55II_Hybrid_web-2.pdf"},
-    {"title": "AUTO X Arg — Presentación BAIC X55 Hybrid en MB Autos (4/11/2026)", "url": "https://autoxarg.com.ar/2026/11/04/la-baic-x55-hybrid-rehev-se-lanzo-oficialmente-en-argentina-la-concesionaria-mb-autos-realizo-un-evento-de-presentacion-del-nuevo-suv/"}
+    {"title": "AUTO X Arg — Presentación BAIC X55 Hybrid en MB Autos (4/11/2026)", "url": "https://autoxarg.com.ar/2026/11/04/la-baic-x55-hybrid-rehev-se-lanzo-oficialmente-en-argentina-la-concesionaria-mb-autos-realizo-un-evento-de-presentacion-del-nuevo-suv/"},
+    {"title": "Autocosmos — Catálogo BAIC", "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic"}
   ],
   "sections": [
     {"heading": "Presentación formal en la red BAIC", "paragraphs": [
@@ -28,17 +30,26 @@
     ]},
     {"heading": "Precio y lugar en la gama BAIC", "paragraphs": [
       "Según la lista difundida en la presentación cubierta el 4 de noviembre de 2026, la X55 II Hybrid figura a US$ 34.500. En esa misma lista, la X55 II Luxury naftera aparece a US$ 36.900 y la X55 II Plus a US$ 42.500. Así, la Hybrid queda por debajo de la Luxury dentro de la familia X55 II.",
-      "La cobertura del 4 de noviembre también publicó otros valores de la gama BAIC en la misma fecha, entre ellos X35 Luxury a US$ 28.200, BJ30 Hybrid 4×2 a US$ 35.800, BJ30 Hybrid 4×4 a US$ 39.500, U5 Plus a US$ 26.400 y EU5 EV a US$ 29.900. Los precios corresponden a esa difusión del evento; conviene contrastarlos en el concesionario al momento de la compra."
+      "Estos son los precios de la gama BAIC en Argentina:"
     ], "blocks": [
       {
         "type": "table",
-        "headers": ["Modelo", "Versión", "Precio (US$)", "Tipo de precio"],
+        "caption": "Precios de la gama BAIC",
+        "headers": ["Modelo", "Versión", "Precio", "Tipo de precio"],
         "rows": [
-          ["X55 II", "Hybrid", "34.500", "Lanzamiento"],
-          ["X55 II", "Luxury", "36.900", "Lanzamiento"],
-          ["X55 II", "Plus", "42.500", "Lanzamiento"]
+          ["U5 Plus", "1.5T", "US$ 25.600", "Lista (desde)"],
+          ["X35", "1.5 Luxury Aut", "US$ 28.200", "Lista (desde)"],
+          ["EU5", "163HP", "US$ 28.900", "Lista (desde)"],
+          ["X55 II", "Hybrid", "US$ 34.500", "Lanzamiento"],
+          ["BJ30", "1.5T 4x2", "US$ 35.800", "Lista"],
+          ["X55 II", "Luxury", "US$ 36.900", "Lista"],
+          ["BJ30", "1.5T 4x4", "US$ 42.499", "Lista"],
+          ["X55 Plus", "1.5T", "US$ 42.500", "Lista (desde)"],
+          ["BJ40 Pro", "Pro", "US$ 54.500", "Lista (desde)"],
+          ["BJ40", "2.0T Plus", "US$ 63.900", "Lista (desde)"],
+          ["BJ60", "2.0L", "US$ 78.599", "Lista (desde)"]
         ],
-        "note": "Lista difundida en la presentación del 4 de noviembre de 2026, según la cobertura de AUTO X Arg. Conviene contrastarlos en el concesionario al momento de la compra."
+        "note": "Catálogo de Autocosmos, consultado el 18/12/2026. X55 II Hybrid: lista difundida en la presentación del 4/11/2026. Precios de lista en dólares."
       }
     ]},
     {"heading": "Equipamiento destacado", "paragraphs": [
@@ -46,8 +57,50 @@
       "El brochure oficial suma, entre otros ítems, techo panorámico, carga inalámbrica, heladera en el apoyabrazos central, asientos delanteros calefaccionados, llantas de aleación de 19 pulgadas, portón trasero con apertura por sensor, cámara de visión periférica 360° y un paquete de asistencias que incluye, entre otras, control de crucero adaptativo, frenado automático de emergencia con detección de vehículos y peatones, detección de punto ciego y mantenimiento de carril. También indica ocho airbags."
     ]},
     {"heading": "Cómo encaja con el resto de la oferta BAIC", "paragraphs": [
-      "La X55 II Hybrid se suma a la oferta electrificada y SUV de BAIC en Argentina, junto a la X55 II naftera.",
-      "Para comparar, mirá todos los modelos de [BAIC](/marcas/baic) y la ficha de la [BAIC X55 II](/marcas/baic/x55-ii) naftera."
+      "La X55 II Hybrid se suma a la oferta electrificada de BAIC en Argentina, junto a la BJ30, que se ofrece en versiones 4x2 y 4x4. La gama también incluye el SUV [BAIC X35](/marcas/baic/x35), el [BAIC U5 Plus](/marcas/baic/u5-plus), el sedán naftero de la marca, y el [BAIC EU5](/marcas/baic/eu5), el sedán eléctrico.",
+      "Para comparar, mirá todos los modelos de [BAIC](/marcas/baic), la ficha de la [BAIC X55 II](/marcas/baic/x55-ii) naftera y la de la [BAIC BJ30](/marcas/baic/bj30). Los precios de todas las marcas chinas están en [los precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+    ]},
+    {"heading": "Preguntas frecuentes", "blocks": [
+      {
+        "type": "subheading",
+        "text": "¿Cuánto sale el BAIC X55 II Hybrid en Argentina?"
+      },
+      {
+        "type": "paragraph",
+        "text": "El BAIC X55 II Hybrid figura a US$ 34.500 en la lista difundida en su presentación del 4/11/2026. En esa lista, la X55 II Luxury naftera figura a US$ 36.900 y la X55 II Plus a US$ 42.500."
+      },
+      {
+        "type": "subheading",
+        "text": "¿El BAIC X55 II Hybrid es enchufable?"
+      },
+      {
+        "type": "paragraph",
+        "text": "No. BAIC Argentina lo presenta como una híbrida no enchufable de rango extendido, con tecnología REHEV."
+      },
+      {
+        "type": "subheading",
+        "text": "¿Qué potencia tiene el BAIC X55 II Hybrid?"
+      },
+      {
+        "type": "paragraph",
+        "text": "BAIC declara una potencia máxima de tracción de 215 HP. El brochure oficial detalla una potencia pico del motor de tracción de 160 kW (215 HP) y un par pico de 310 Nm."
+      },
+      {
+        "type": "subheading",
+        "text": "¿Cuánto consume el BAIC X55 II Hybrid?"
+      },
+      {
+        "type": "paragraph",
+        "text": "El brochure oficial informa un consumo combinado de combustible declarado de 5,8 L/100 km y una batería de 1,83 kWh. BAIC declara una autonomía de más de 900 km."
+      },
+      {
+        "type": "subheading",
+        "text": "¿Qué equipamiento trae el BAIC X55 II Hybrid?"
+      },
+      {
+        "type": "paragraph",
+        "text": "BAIC publica pantallas multimedia de 12,3 pulgadas, instrumental LCD de 10,25 pulgadas, Apple CarPlay, sonido de ocho parlantes y climatizador automático de dos zonas. El brochure suma techo panorámico, cámara 360°, ocho airbags y asistencias como control de crucero adaptativo y frenado automático de emergencia."
+      }
     ]}
   ]
 }

@@ -1,0 +1,262 @@
+{
+  "slug": "kyc-argentina-mamut-furgon-v7",
+  "title": "KYC en Argentina: Mamut cabina simple, doble y box, y furgón V7",
+  "date": "2026-12-27",
+  "publishAt": "2026-12-27T13:00:00-03:00",
+  "description": "KYC en Argentina: utilitarios Mamut cabina simple, cabina doble y box refrigerado, y furgón V7, con carga útil, volumen, motor, medidas y precios en pesos.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/kyc-argentina-mamut-furgon-v7/portada.webp",
+    "alt": "KYC Mamut cabina simple blanco con caja de carga, visto de perfil en un depósito con paredes de ladrillo",
+    "credit": "Imagen: KYC Argentina",
+    "width": 1200,
+    "height": 675
+  },
+  "sources": [
+    {
+      "title": "KYC Argentina — Inicio y precios",
+      "url": "https://kyc.com.ar/"
+    },
+    {
+      "title": "KYC Argentina — Mamut Cabina Simple Dual",
+      "url": "https://kyc.com.ar/modelos/mamut-cabina-simple-dual/"
+    },
+    {
+      "title": "KYC Argentina — Mamut Cabina Doble",
+      "url": "https://kyc.com.ar/modelos/mamut-cabina-doble/"
+    },
+    {
+      "title": "KYC Argentina — Mamut Box Refrigerado Dual",
+      "url": "https://kyc.com.ar/modelos/mamut-box-refrigerado-dual/"
+    },
+    {
+      "title": "KYC Argentina — Furgón V7",
+      "url": "https://kyc.com.ar/furgon-v7/"
+    },
+    {
+      "title": "KYC Argentina — Legales",
+      "url": "https://kyc.com.ar/legales/"
+    },
+    {
+      "title": "Autocosmos — Precios y versiones KYC",
+      "url": "https://www.autocosmos.com.ar/catalogo/vigente/kyc"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "KYC en Argentina: utilitarios para trabajar",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "KYC vende en Argentina utilitarios de trabajo a través de su importador, Lifcar S.A.: el [KYC Mamut](/marcas/kyc/mamut), en versiones cabina simple dual, cabina doble y box refrigerado dual, y el furgón V7. Todos usan un motor naftero 1.6, de 122 CV en los Mamut y de 116 CV en el V7."
+        },
+        {
+          "type": "paragraph",
+          "text": "KYC publica los precios sugeridos en pesos. Según su sitio oficial, consultado el 19 de diciembre de 2026, el Mamut Cabina Simple Dual cuesta $ 36.600.000, el Furgón V7 $ 37.900.000, el Mamut Cabina Doble $ 38.200.000 y el Mamut Box Refrigerado Dual $ 52.700.000."
+        }
+      ]
+    },
+    {
+      "heading": "Precios de KYC en Argentina",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios sugeridos de KYC en Argentina",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y consulta"
+          ],
+          "rows": [
+            [
+              "KYC Mamut",
+              "Cabina Simple Dual",
+              "$ 36.600.000",
+              "Sugerido no vinculante",
+              "19/12/2026 (KYC Argentina)"
+            ],
+            [
+              "KYC",
+              "Furgón V7",
+              "$ 37.900.000",
+              "Sugerido no vinculante",
+              "19/12/2026 (KYC Argentina)"
+            ],
+            [
+              "KYC Mamut",
+              "Cabina Doble",
+              "$ 38.200.000",
+              "Sugerido no vinculante",
+              "19/12/2026 (KYC Argentina)"
+            ],
+            [
+              "KYC Mamut",
+              "Box Refrigerado Dual",
+              "$ 52.700.000",
+              "Sugerido no vinculante",
+              "19/12/2026 (KYC Argentina)"
+            ]
+          ],
+          "note": "Precios sugeridos en pesos argentinos publicados por KYC Argentina, consultados el 19/12/2026. Incluyen IVA, pero no flete, formularios ni patentamiento, y rigen en todo el país excepto Tierra del Fuego. Son valores orientativos para la red de concesionarios oficiales, que fija el precio final."
+        }
+      ]
+    },
+    {
+      "heading": "KYC Mamut y furgón V7: datos comparados",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Utilitarios KYC en Argentina: carga, motor y medidas",
+          "headers": [
+            "Dato",
+            "Mamut Cabina Simple Dual",
+            "Mamut Cabina Doble",
+            "Mamut Box Refrigerado Dual",
+            "Furgón V7"
+          ],
+          "rows": [
+            [
+              "Carga útil",
+              "1.800 kg",
+              "1.300 kg",
+              "1.500 kg",
+              "1.005 kg"
+            ],
+            [
+              "Volumen de carga",
+              "9,5 m³",
+              "9,5 m³",
+              "9,5 m³",
+              "5,9 m³"
+            ],
+            [
+              "Motor",
+              "1.6 nafta, 122 CV",
+              "1.6 nafta, 122 CV",
+              "1.6 nafta, 122 CV",
+              "1.6 naftero, 116 CV"
+            ],
+            [
+              "Largo x ancho x alto",
+              "5.280 x 1.780 x 2.070 mm",
+              "5.475 x 1.780 x 2.080 mm",
+              "5.280 x 1.780 x 2.660 mm",
+              "4.800 x 1.680 x 1.990 mm"
+            ],
+            [
+              "Espacio de carga (largo x ancho x alto)",
+              "3.200 x 1.680 x 360 mm",
+              "2.550 x 1.600 x 360 mm",
+              "3.190 x 1.700 x 1.750 mm",
+              "2.905 x 1.505 x 1.340 mm"
+            ],
+            [
+              "Pasajeros",
+              "2",
+              "4",
+              "2",
+              "2"
+            ]
+          ],
+          "note": "Páginas oficiales de cada modelo en KYC Argentina, consultadas el 19/12/2026."
+        }
+      ]
+    },
+    {
+      "heading": "KYC Mamut Cabina Simple Dual: hasta 1.800 kg de carga",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Mamut Cabina Simple Dual es la versión con mayor carga útil: 1.800 kg en una caja de 3.200 x 1.680 x 360 mm, a la que se accede por los tres laterales rebatibles. Tiene motor 1.6 naftero de 122 CV, caja manual de 5 marchas, dirección eléctrica, ruedas traseras duales, suspensión delantera de eje rígido y trasera de ballestas, y frenos ABS con control de estabilidad."
+        }
+      ]
+    },
+    {
+      "heading": "KYC Mamut Cabina Doble: cuatro pasajeros",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Mamut Cabina Doble lleva hasta cuatro pasajeros y 1.300 kg de carga, con una caja de 2.550 x 1.600 x 360 mm. Usa el mismo motor 1.6 de 122 CV y la caja manual de 5 marchas, con ruedas traseras simples y suspensión delantera McPherson. Suma aire acondicionado, levantavidrios eléctricos, cierre centralizado con comando a distancia, luces diurnas LED y radio AM/FM."
+        }
+      ]
+    },
+    {
+      "heading": "KYC Mamut Box Refrigerado Dual: frío hasta -18 °C",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Mamut Box Refrigerado Dual tiene una caja cerrada con refrigeración de hasta -18 °C, pensada para transportar productos que necesitan frío. Lleva hasta 1.500 kg, con un interior de carga de 3.190 x 1.700 x 1.750 mm al que se accede por una doble puerta trasera y una lateral. Tiene ruedas traseras duales y el motor 1.6 de 122 CV. KYC también ofrece una versión con un equipo de GNC de 100 litros de quinta generación, homologado e instalado en origen."
+        }
+      ]
+    },
+    {
+      "heading": "KYC Furgón V7: furgón cerrado de 5,9 m³",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Furgón V7 es el más compacto de la gama: mide 4.800 x 1.680 x 1.990 mm, con 3.135 mm entre ejes. Tiene un motor 1.6 naftero de 116 CV, carga útil máxima de 1.005 kg, volumen de carga de 5,9 m³ y un área de carga de 2.905 x 1.505 x 1.340 mm. Su peso bruto total es de 2.490 kg y usa neumáticos 195/65 R15."
+        },
+        {
+          "type": "paragraph",
+          "text": "Otros utilitarios chinos de carga están en las fichas del [FAW Actis Box](/marcas/faw/actis-box), la [Dongfeng Van 312](/marcas/dongfeng/van-312) y el [Changan MD201 Cargo Box](/marcas/changan/md201-cargo-box)."
+        }
+      ]
+    },
+    {
+      "heading": "Garantía de KYC",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "KYC ofrece en Argentina una garantía de 3 años o 100.000 km para el tren de fuerza y de 3 años o 60.000 km para el resto del vehículo, salvo las piezas de desgaste. Los plazos de las demás marcas están en la nota sobre la [garantía de los autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca), y el resto de los modelos de la marca, en la página de [KYC](/marcas/kyc)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta un KYC Mamut en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Según el sitio oficial de KYC Argentina, consultado el 19 de diciembre de 2026, el Mamut Cabina Simple Dual tiene un precio sugerido de $ 36.600.000, el Mamut Cabina Doble de $ 38.200.000 y el Mamut Box Refrigerado Dual de $ 52.700.000."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto cuesta el KYC Furgón V7?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Furgón V7 tiene un precio sugerido de $ 37.900.000, según el sitio oficial de KYC Argentina consultado el 19 de diciembre de 2026."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto carga el KYC Mamut?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La carga útil es de 1.800 kg en el Mamut Cabina Simple Dual, 1.300 kg en el Mamut Cabina Doble y 1.500 kg en el Mamut Box Refrigerado Dual. El Furgón V7 lleva hasta 1.005 kg."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué motor tienen los utilitarios KYC?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los Mamut tienen un motor 1.6 naftero de 122 CV con caja manual de 5 marchas. El Furgón V7 tiene un motor 1.6 naftero de 116 CV."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tienen los KYC?"
+        },
+        {
+          "type": "paragraph",
+          "text": "3 años o 100.000 km para el tren de fuerza y 3 años o 60.000 km para el resto del vehículo, según los legales de KYC Argentina."
+        }
+      ]
+    }
+  ]
+}

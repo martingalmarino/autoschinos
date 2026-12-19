@@ -1,0 +1,393 @@
+{
+  "slug": "mejores-autos-chinos-argentina",
+  "title": "Mejores autos chinos en Argentina: criterios oficiales por segmento y precio",
+  "date": "2026-12-27",
+  "publishAt": "2026-12-27T16:00:00-03:00",
+  "description": "Mejores autos chinos en Argentina: cómo elegir por segmento con criterios verificables, precios oficiales por rango y qué equipamiento suma cada modelo.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/mejores-autos-chinos-argentina/portada.webp",
+    "alt": "Chery Tiggo 4 Pro gris plata, visto de perfil, sobre un fondo de estudio gris y azul",
+    "credit": "Imagen: Chery Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "MG Motor Argentina — Modelos y precios",
+      "url": "https://www.mgargentina.ar/"
+    },
+    {
+      "title": "Kaiyi Argentina — Modelos y precios",
+      "url": "https://www.kaiyiauto.com.ar/"
+    },
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (4 de diciembre de 2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC S2",
+      "url": "https://jacargentina.com.ar/modelos/jacs2/"
+    },
+    {
+      "title": "Dongfeng Argentina — BOX",
+      "url": "https://www.dongfengmotors.com.ar/box/"
+    },
+    {
+      "title": "Dongfeng Argentina — Legales",
+      "url": "https://www.dongfengmotors.com.ar/legales/"
+    },
+    {
+      "title": "Jetour Argentina — Legales y lista de precios sugerida (vigencia 31 de diciembre de 2026)",
+      "url": "https://jetour.com.ar/legales-modelos/"
+    },
+    {
+      "title": "Jetour Argentina — Ficha técnica Dashing (PDF)",
+      "url": "https://jetour.com.ar/wp-content/uploads/2026/04/Ficha-Tecnica-Dashing.pdf"
+    },
+    {
+      "title": "Dongfeng Argentina — MAGE",
+      "url": "https://www.dongfengmotors.com.ar/mage/"
+    },
+    {
+      "title": "Chery Argentina — Tiggo 4 Pro",
+      "url": "https://chery.com.ar/tiggo4pro"
+    },
+    {
+      "title": "Jetour Argentina — X50",
+      "url": "https://jetour.com.ar/x50/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Mejores autos chinos en Argentina: cómo elegir",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "No hay un único mejor auto chino en Argentina: la elección depende del segmento, del uso y del presupuesto, y se puede hacer con datos que publican las marcas, como el precio, el motor, los airbags, las asistencias a la conducción y la garantía. En diciembre de 2026, el auto chino más accesible con precio publicado es el New MG 3, desde US$ 21.900, según el sitio oficial de MG Motor Argentina consultado el 19 de diciembre de 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las fichas de cada modelo están en el [catálogo de autos chinos](/catalogo), y las marcas que venden en el país, en la página de [marcas](/marcas)."
+        }
+      ]
+    },
+    {
+      "heading": "Criterios verificables para comparar",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Antes de comparar modelos, conviene definir qué se necesita y revisar los datos que cada marca publica:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Segmento y uso:** un hatchback urbano, un SUV compacto, un SUV mediano, un sedán o una pick-up responden a necesidades distintas de espacio, carga y tipo de recorrido.",
+            "**Motorización:** nafta, híbrido no enchufable (HEV), híbrido enchufable (PHEV) o eléctrico. Los híbridos y eléctricos convienen más a quien hace muchos kilómetros urbanos o puede cargar en casa.",
+            "**Precio y tipo de precio:** las marcas publican precios de lista, sugeridos o de lanzamiento, y no todas incluyen los mismos gastos. Hay que comparar precios del mismo tipo.",
+            "**Seguridad:** cantidad de airbags, control de estabilidad y asistencias como el frenado autónomo de emergencia o el control de crucero adaptativo.",
+            "**Equipamiento:** tamaño de la pantalla, cámaras, climatizador y confort, que suelen cambiar entre versiones del mismo modelo.",
+            "**Garantía:** plazo en años o kilómetros del vehículo, del tren de potencia y, en híbridos y eléctricos, de la batería."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Autos chinos por segmento",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Ejemplos de autos chinos por segmento en Argentina",
+          "headers": [
+            "Segmento",
+            "Modelos",
+            "Motorización"
+          ],
+          "rows": [
+            [
+              "Hatchback",
+              "New MG 3, MG 3 Hybrid",
+              "Nafta; híbrido"
+            ],
+            [
+              "SUV compacto",
+              "Kaiyi X3, Chery Tiggo 2 Pro-Max, JAC S2, Kaiyi X3 Pro, Jetour X50, Chery Tiggo 4 Pro",
+              "Nafta"
+            ],
+            [
+              "SUV híbrido",
+              "Chery Tiggo 4 Hybrid, Dongfeng MAGE HEV, Dongfeng HUGE HEV",
+              "Híbrido no enchufable"
+            ],
+            [
+              "SUV mediano",
+              "Jetour Dashing, Chery Tiggo 8 Pro, Haval H6",
+              "Nafta"
+            ],
+            [
+              "SUV eléctrico",
+              "Dongfeng BOX",
+              "Eléctrico"
+            ],
+            [
+              "Sedán",
+              "Chery Arrizo 8 Hybrid",
+              "Híbrido enchufable"
+            ],
+            [
+              "Pick-up",
+              "Chery Himla",
+              "Diésel"
+            ]
+          ],
+          "note": "Segmentos según el tipo de carrocería y la motorización que informa cada marca en su sitio oficial o en su lista de precios, consultados el 19/12/2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "En el segmento de entrada, la [JAC S2](/marcas/jac/s2) y el [Chery Tiggo 2 Pro](/marcas/chery/tiggo-2-pro) son dos SUV compactos nafteros con precios cercanos. El New MG 3 es el hatchback más accesible con precio publicado."
+        }
+      ]
+    },
+    {
+      "heading": "Precios oficiales por rango",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Estos son los precios publicados por las marcas, ordenados de menor a mayor, con el tipo de precio que informa cada una:"
+        },
+        {
+          "type": "table",
+          "caption": "Precios de autos chinos en Argentina por rango",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "New MG 3",
+              "Versión de entrada",
+              "US$ 21.900",
+              "Lista (desde)",
+              "19/12/2026 (MG Motor Argentina)"
+            ],
+            [
+              "Kaiyi X3",
+              "1.5 CVT",
+              "US$ 22.000",
+              "Lista (desde)",
+              "19/12/2026 (Kaiyi Argentina)"
+            ],
+            [
+              "Chery Tiggo 2 Pro-Max",
+              "1.5L MT Comfort",
+              "US$ 23.000",
+              "Público sugerido",
+              "Lista N°16, 04/12/2026 (Chery Argentina)"
+            ],
+            [
+              "MG 3 Hybrid",
+              "Versión de entrada",
+              "US$ 23.500",
+              "Lista (desde)",
+              "19/12/2026 (MG Motor Argentina)"
+            ],
+            [
+              "JAC S2",
+              "FL Intelligent y FL Luxury",
+              "US$ 23.900",
+              "Sugerido",
+              "19/12/2026 (JAC Motors Argentina)"
+            ],
+            [
+              "New MG ZS",
+              "Versión de entrada",
+              "US$ 24.900",
+              "Lista (desde)",
+              "19/12/2026 (MG Motor Argentina)"
+            ],
+            [
+              "Dongfeng BOX",
+              "430",
+              "US$ 24.990",
+              "Sugerido",
+              "19/12/2026 (Dongfeng Argentina)"
+            ],
+            [
+              "Chery Tiggo 2 Pro-Max",
+              "1.5L CVT Comfort",
+              "US$ 25.500",
+              "Público sugerido",
+              "Lista N°16, 04/12/2026 (Chery Argentina)"
+            ],
+            [
+              "Kaiyi X3 Pro",
+              "1.5 turbo CVT",
+              "US$ 26.000",
+              "Lista (desde)",
+              "19/12/2026 (Kaiyi Argentina)"
+            ],
+            [
+              "Jetour X50",
+              "Única",
+              "US$ 26.900",
+              "Sugerido",
+              "Hasta 31/12/2026 (Jetour Argentina)"
+            ],
+            [
+              "Dongfeng MAGE HEV",
+              "HEV",
+              "US$ 30.990",
+              "Sugerido",
+              "19/12/2026 (Dongfeng Argentina)"
+            ],
+            [
+              "Chery Tiggo 4 Hybrid",
+              "1.5L DHT HEV Premium",
+              "US$ 32.500",
+              "Público sugerido",
+              "Lista N°16, 04/12/2026 (Chery Argentina)"
+            ]
+          ],
+          "note": "Precios en dólares publicados por cada marca en su sitio oficial o en su lista de precios. Los precios de Chery corresponden a la lista N°16 del 04/12/2026, incluyen impuestos y no incluyen gastos administrativos, patentamiento, seguro de transporte ni flete. Los de Jetour rigen hasta el 31/12/2026 inclusive."
+        },
+        {
+          "type": "paragraph",
+          "text": "La tabla está ordenada por precio, pero el orden no indica cuál es mejor: un híbrido de US$ 32.500 y un naftero de US$ 22.000 pertenecen a propuestas distintas. El detalle por marca está en el relevamiento de [precios de autos chinos en Argentina de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026)."
+        }
+      ]
+    },
+    {
+      "heading": "Mejor auto chino precio-calidad: equipamiento por precio",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Para comparar la relación entre precio y equipamiento, lo más útil es mirar qué suma cada modelo en seguridad y tecnología según lo que publica la marca. Estos son algunos ejemplos con datos oficiales:"
+        },
+        {
+          "type": "table",
+          "caption": "Equipamiento publicado por modelo y precio",
+          "headers": [
+            "Modelo",
+            "Precio",
+            "Motor y caja",
+            "Airbags",
+            "Equipamiento destacado"
+          ],
+          "rows": [
+            [
+              "Kaiyi X3",
+              "US$ 22.000",
+              "1.5 de 114 HP, CVT",
+              "2 delanteros",
+              "ESP, control de tracción, baúl de 342 litros"
+            ],
+            [
+              "Chery Tiggo 2 Pro-Max",
+              "US$ 23.000",
+              "1.5 de 116 CV, manual",
+              "4",
+              "Multimedia de 9\", cámara de retroceso y sensores, llantas de 16\""
+            ],
+            [
+              "JAC S2",
+              "US$ 23.900",
+              "1.5 de 105 CV, manual o CVT",
+              "2 frontales",
+              "Pantalla táctil de 9\", cámara de retroceso, ESP"
+            ],
+            [
+              "Kaiyi X3 Pro",
+              "US$ 26.000",
+              "1.5 turbo de 145 HP, CVT",
+              "Delanteros y laterales",
+              "Cámara 360°, ESP"
+            ],
+            [
+              "Jetour X50",
+              "US$ 26.900",
+              "1.5 turbo de 156 CV, DCT de 6",
+              "6",
+              "Doble pantalla de 10,25\", cámara panorámica"
+            ],
+            [
+              "Chery Tiggo 4 Pro",
+              "US$ 29.200",
+              "1.5 turbo de 147 CV, CVT",
+              "6",
+              "Cámara 360°, multimedia de 10,25\", cargador inalámbrico, ADAS (ACC, AEB, LDW)"
+            ],
+            [
+              "Chery Tiggo 4 Hybrid",
+              "US$ 32.500",
+              "1.5 híbrido de 160 CV combinados, DHT",
+              "7",
+              "Techo solar, cámara 360°, ADAS (ACC, AEB, BSD)"
+            ]
+          ],
+          "note": "Datos de los sitios oficiales de Kaiyi, Chery, JAC y Jetour y de la lista de precios N°16 de Chery, consultados el 19/12/2026. El equipamiento puede variar según la versión."
+        },
+        {
+          "type": "paragraph",
+          "text": "En este rango, los modelos más accesibles traen pantalla táctil y cámara de retroceso, y a partir de unos US$ 26.000 aparecen con más frecuencia los 6 airbags, la cámara 360° y las asistencias a la conducción. Por eso conviene comparar versiones concretas y no solo modelos."
+        }
+      ]
+    },
+    {
+      "heading": "Garantía como criterio de elección",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La garantía también cambia entre marcas. Dongfeng, por ejemplo, ofrece 8 años o 200.000 km para el tren de fuerza y 5 años o 150.000 km para el resto del vehículo, mientras que Jetour ofrece 5 años o 150.000 km para el tren de potencia y 3 años o 60.000 km para el resto del vehículo. JAC informa para la S2 una garantía de 7 años o 150.000 km. Los plazos de cada marca están en la nota sobre la [garantía de los autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuál es el mejor auto chino en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depende del segmento, del uso y del presupuesto. Para elegir, conviene comparar modelos del mismo segmento con datos oficiales: precio y tipo de precio, motor, airbags, asistencias a la conducción, equipamiento y garantía."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuál es el auto chino más barato en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El New MG 3, desde US$ 21.900, según el sitio oficial de MG Motor Argentina consultado el 19 de diciembre de 2026. Le siguen el Kaiyi X3 1.5 CVT, desde US$ 22.000, y el Chery Tiggo 2 Pro-Max manual, a US$ 23.000."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué auto chino conviene por precio-calidad?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Conviene comparar el equipamiento que publica cada marca para cada precio. Por ejemplo, el Chery Tiggo 4 Pro, a US$ 29.200, suma 6 airbags, cámara 360° y asistencias como el frenado autónomo de emergencia, mientras que los modelos de alrededor de US$ 22.000 a US$ 23.000 traen menos airbags y cámara de retroceso."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué auto chino híbrido hay por menos de US$ 33.000?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El MG 3 Hybrid, desde US$ 23.500, el Dongfeng MAGE HEV, a US$ 30.990, y el Chery Tiggo 4 Hybrid, a US$ 32.500, según los precios publicados por cada marca."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Los precios publicados incluyen patentamiento?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No siempre. Chery, por ejemplo, aclara que sus precios no incluyen gastos administrativos, patentamiento, seguro de transporte ni flete, y Jetour, que no incluyen flete, formularios ni patentamiento. El valor final se confirma en el concesionario."
+        }
+      ]
+    }
+  ]
+}

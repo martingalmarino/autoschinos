@@ -3,7 +3,7 @@ import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 
 export const metadata = legalMetadata(
   'Política de Cookies del Sitio',
-  'Cookies de autoschinos.ar, incluida publicidad con Google AdSense.',
+  'Política de cookies de autoschinos.ar: archivos técnicos del navegador y cookies de publicidad de Google AdSense, y para qué se usan en el sitio.',
   '/politica-cookies'
 );
 

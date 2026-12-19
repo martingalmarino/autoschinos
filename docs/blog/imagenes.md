@@ -43,6 +43,10 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | haval-h6-h6-gt-h6-pro-hev-diferencias | `/blog/haval-h6-h6-gt-h6-pro-hev-diferencias/portada.webp` | https://gwm.com.ar/h6gt-gal3.webp |
 | repuestos-autos-chinos-argentina | `/blog/repuestos-autos-chinos-argentina/portada.webp` | https://api.wbsuite.app/public/557896504bce0b1-compressed.webp |
 | foton-tunland-v7-mild-hybrid-argentina | `/blog/foton-tunland-v7-mild-hybrid-argentina/portada.webp` | https://foton.com.ar/wp-content/uploads/2026/09/FTN-005-Ficha-Tecnica-Tunland-V7-4x4-AT-Ultimate-Mild-Hybrid.pdf |
+| jetour-dashing-t1-t2-argentina | `/blog/jetour-dashing-t1-t2-argentina/portada.webp` | https://jetour.com.ar/wp-content/uploads/2024/08/Jetour-Dashing-exterio-modelo-m.jpg |
+| kyc-argentina-mamut-furgon-v7 | `/blog/kyc-argentina-mamut-furgon-v7/portada.webp` | https://kyc.com.ar/wp-content/uploads/2025/05/mamut-cabina-simple-perfil.jpg |
+| mejores-autos-chinos-argentina | `/blog/mejores-autos-chinos-argentina/portada.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/1466b0dbeb3563457.48305656.webp |
+| baic-x55-ii-vs-baic-x55-plus | `/blog/baic-x55-ii-vs-baic-x55-plus/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/X55-Plus_BAIC-Argentina-23-scaled.jpg |
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 
@@ -121,6 +125,14 @@ La foto de Haval H6, H6 GT y H6 Pro HEV es el exterior oficial del Haval H6 GT p
 La foto de Repuestos de autos chinos en Argentina es la imagen oficial de posventa de Geely Argentina, con un técnico revisando un Geely EX5 en el taller, publicada en https://api.wbsuite.app/public/557896504bce0b1-compressed.webp (página https://geelyargentina.com.ar/posventa/). El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Geely Argentina».
 
 La foto de la Foton Tunland V7 es el exterior oficial de la Tunland V7 de la página 2 de su ficha técnica oficial, publicada en https://foton.com.ar/wp-content/uploads/2026/09/FTN-005-Ficha-Tecnica-Tunland-V7-4x4-AT-Ultimate-Mild-Hybrid.pdf. El archivo de origen medía 2101×1182. Se recortó a 16:9 centrado, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Foton Argentina».
+
+La foto de Jetour Dashing, T1 y T2 es el exterior oficial del Jetour Dashing publicado en https://jetour.com.ar/wp-content/uploads/2024/08/Jetour-Dashing-exterio-modelo-m.jpg. El archivo de origen medía 1920×928. Se recortó a 16:9 por los laterales, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
+
+La foto de KYC en Argentina es el exterior oficial del KYC Mamut cabina simple publicado en https://kyc.com.ar/wp-content/uploads/2025/05/mamut-cabina-simple-perfil.jpg. El archivo de origen medía 1200×686. Se recortó a 16:9 (1200×675) y se publicó en WebP, sin texto encima. El crédito público es «Imagen: KYC Argentina».
+
+La foto de Mejores autos chinos en Argentina es el exterior oficial del Chery Tiggo 4 Pro publicado en https://chery.com.ar/storage/uploads/version_feature_slider/1466b0dbeb3563457.48305656.webp (página https://chery.com.ar/tiggo4pro). El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Chery Argentina».
+
+La foto de BAIC X55 II vs BAIC X55 Plus es el exterior oficial del BAIC X55 Plus publicado en https://baic.com.ar/wp-content/uploads/2025/01/X55-Plus_BAIC-Argentina-23-scaled.jpg. El archivo de origen medía 2560×1440. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BAIC Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

@@ -1,0 +1,223 @@
+{
+  "slug": "cargar-auto-electrico-chino-casa",
+  "title": "Cargar un auto eléctrico chino en casa: conectores, tiempos de carga y autonomía",
+  "date": "2026-12-24",
+  "publishAt": "2026-12-24T16:00:00-03:00",
+  "description": "Cómo cargar un auto eléctrico chino en casa: conectores Tipo 2 y CCS2, cargadores de 6,6 y 11 kW, tiempos de carga en AC y DC y autonomía.",
+  "category": "Guías de compra",
+  "image": {
+    "src": "/blog/cargar-auto-electrico-chino-casa/portada.webp",
+    "alt": "Puerto de carga del Deepal S05 con el conector enchufado y el anillo de luz verde encendido",
+    "credit": "Imagen: Deepal Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "GWM Argentina — Ora 03",
+      "url": "https://gwm.com.ar/modelos/ora"
+    },
+    {
+      "title": "GWM Argentina — Ficha técnica Ora 03 (PDF)",
+      "url": "https://gwm.com.ar/FT-ORA-03.pdf"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC E30X",
+      "url": "https://jacargentina.com.ar/modelos/jacev-30x/"
+    },
+    {
+      "title": "JAC Motors Argentina — Ficha técnica JAC E30X (PDF)",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/11/20250922_jac_ev30x_fichatecnica.pdf"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — BOX",
+      "url": "https://www.dongfengmotors.com.ar/box/"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Ficha técnica BOX (PDF)",
+      "url": "https://www.dongfengmotors.com.ar/wp-content/uploads/2026/04/Ficha-te%CC%81cnica-Dongfeng-BOX.pdf"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Dolphin Mini (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-DOLPHIN-MINI-20250829.pdf"
+    },
+    {
+      "title": "BYD Argentina — BYD Dolphin Mini",
+      "url": "https://www.byd.com/ar/car/dolphin-mini"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Yuan Pro GL (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-YUAN-PRO-GL-20250828.pdf"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Song Pro DM-i (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-SONG-PRO-20250903.pdf"
+    },
+    {
+      "title": "Deepal Argentina — Ficha técnica S05 (PDF)",
+      "url": "https://deepal.com.ar/s05/DEEPAL-FT.pdf"
+    },
+    {
+      "title": "Chery Argentina — Chery Q",
+      "url": "https://chery.com.ar/q"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Cargar un auto eléctrico chino en casa: lo básico",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Un auto eléctrico o un híbrido enchufable se puede cargar en casa con corriente alterna (AC), ya sea desde un cargador de pared (wallbox) o con el cargador portátil que ofrecen algunas marcas. La carga rápida en corriente continua (DC) se usa sobre todo en cargadores públicos y permite recuperar buena parte de la batería en menos de una hora."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los [autos chinos eléctricos que se venden en Argentina](/blog/autos-chinos-electricos-argentina) usan en su mayoría el estándar europeo: conector Tipo 2 para corriente alterna y CCS2 (Combo 2) para corriente continua. Por eso, al elegir un cargador para casa conviene revisar qué conector tiene el modelo."
+        }
+      ]
+    },
+    {
+      "heading": "Conectores: Tipo 2 y CCS2",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El conector CCS2 combina la parte del Tipo 2 con dos contactos adicionales para la carga rápida en corriente continua. Así, un mismo puerto del auto sirve para cargar en casa en AC y en un cargador rápido en DC."
+        },
+        {
+          "type": "list",
+          "items": [
+            "El Ora 03 tiene toma de carga CCS2, de tipo europeo, según GWM.",
+            "El JAC E30X tiene conector de carga CCS Combo 2, según su ficha técnica.",
+            "El Dongfeng BOX tiene toma de carga AC/DC Tipo 2/CCS2.",
+            "El BYD Dolphin Mini tiene puerto de carga CCS Combo 2.",
+            "El BYD Yuan Pro y el BYD Song Pro DM-i tienen puerto de carga AC Tipo 2."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Tiempos de carga y autonomía por modelo",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cada marca publica los tiempos de carga con una potencia de referencia y un rango de batería. Por eso, los tiempos solo se pueden comparar teniendo en cuenta esas condiciones:"
+        },
+        {
+          "type": "table",
+          "caption": "Carga y autonomía de autos chinos eléctricos y enchufables",
+          "headers": [
+            "Modelo",
+            "Batería",
+            "Carga en AC",
+            "Carga en DC",
+            "Autonomía"
+          ],
+          "rows": [
+            [
+              "[Ora 03](/marcas/ora/ora-3-good-cat)",
+              "48 kWh",
+              "15 % al 80 % en 5,5 h (máx. 11 kW)",
+              "10 % al 80 % en 40 min (máx. 60 kW)",
+              "310 km (WLTP)"
+            ],
+            [
+              "JAC E30X",
+              "41 kWh",
+              "0 % al 100 % en 7,5 h (ref. 6,6 kW)",
+              "30 % al 80 % en 30 min (ref. 41 kW)",
+              "293 km (WLTP)"
+            ],
+            [
+              "Dongfeng BOX",
+              "43,9 kWh",
+              "Cargador de a bordo de 6,6 kW",
+              "30 % al 80 % en 30 min",
+              "310 km (WLTC)"
+            ],
+            [
+              "[BYD Dolphin Mini](/marcas/byd/dolphin-mini)",
+              "30,08 o 43,2 kWh",
+              "Cargador de a bordo de 11 kW",
+              "Carga DC de 65 u 85 kW; 10 % al 80 % en 30 min",
+              "280 o 380 km (NEDC)"
+            ],
+            [
+              "[BYD Yuan Pro](/marcas/byd/yuan-pro)",
+              "45,12 kWh",
+              "Puerto AC de 7 kW",
+              "Puerto DC de 65 kW",
+              "380 km (NEDC)"
+            ],
+            [
+              "Deepal S05 (enchufable)",
+              "18,4 kWh",
+              "6,6 kW, 6 horas o menos",
+              "—",
+              "100 km o más en modo eléctrico (LEV2)"
+            ]
+          ],
+          "note": "Datos de las fichas técnicas y los sitios oficiales de cada marca, consultados el 19/12/2026. Los tiempos y la autonomía dependen de la potencia del cargador, la temperatura y el estado de la batería."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Chery Q, que está en preventa, anuncia carga rápida hasta el 80 % en 17 minutos y hasta 400 km de autonomía NEDC, según Chery Argentina."
+        }
+      ]
+    },
+    {
+      "heading": "Qué mirar antes de instalar un cargador en casa",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Potencia del cargador de a bordo.** Es el límite de la carga en AC. El Dongfeng BOX y el JAC E30X cargan en AC con 6,6 kW de referencia, mientras que el Ora 03 y el BYD Dolphin Mini admiten hasta 11 kW.",
+            "**Conector.** Si el auto usa Tipo 2, el cargador de pared tiene que ser compatible con ese estándar.",
+            "**Instalación eléctrica.** Conviene que un electricista matriculado revise la instalación y defina el circuito para el cargador.",
+            "**Cargador portátil.** BYD incluye en sus fichas la función de carga portátil de 3 a 7 amperios, útil para cargas ocasionales."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Para estimar cuánto podés ahorrar frente a un auto naftero, podés usar la [calculadora de ahorro](/calculadora-ahorro). Y si estás comparando opciones eléctricas de otras marcas, mirá el [BAIC EU5](/marcas/baic/eu5)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Se puede cargar un auto eléctrico chino en casa?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. Los autos eléctricos y los híbridos enchufables se pueden cargar en casa con corriente alterna, desde un cargador de pared o con un cargador portátil."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué conector usan los autos eléctricos chinos en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La mayoría usa el estándar europeo: Tipo 2 para corriente alterna y CCS2 para corriente continua, como el Ora 03, el JAC E30X, el Dongfeng BOX y el BYD Dolphin Mini."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto tarda en cargar un auto eléctrico en casa?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depende del modelo y de la potencia. El Ora 03 pasa del 15 % al 80 % en 5,5 horas en AC, y el JAC E30X, del 0 % al 100 % en 7,5 horas con 6,6 kW."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuánto tarda una carga rápida?"
+        },
+        {
+          "type": "paragraph",
+          "text": "En corriente continua, el JAC E30X y el Dongfeng BOX pasan del 30 % al 80 % en 30 minutos, y el Ora 03, del 10 % al 80 % en 40 minutos."
+        }
+      ]
+    }
+  ]
+}

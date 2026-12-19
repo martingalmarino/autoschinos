@@ -31,6 +31,18 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | suv-chinos-7-plazas-argentina | `/blog/suv-chinos-7-plazas-argentina/portada.webp` | https://jetour.com.ar/wp-content/uploads/2024/08/JetourPlus-7-asientos.jpg |
 | jetour-argentina-precios-vigentes-diciembre-2026 | `/blog/jetour-argentina-precios-vigentes-diciembre-2026/portada.webp` | https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg |
 | byd-seal-5-dmi-vs-changan-eado-plus-phev | `/blog/byd-seal-5-dmi-vs-changan-eado-plus-phev/portada.webp` | https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg |
+| deepal-s05-argentina-precio-lanzamiento | `/blog/deepal-s05-argentina-precio-lanzamiento/portada.webp` | https://deepal.com.ar/s05/banner-presentation.jpg |
+| chery-q-preventa-argentina | `/blog/chery-q-preventa-argentina/portada.webp` | https://www.cheryinternational.com/global/data/tms/website/html/images/cheryQ/transition_pic2.jpg |
+| todoterrenos-chinos-argentina-tank-300-baic-bj40 | `/blog/todoterrenos-chinos-argentina-tank-300-baic-bj40/portada.webp` | https://gwm.com.ar/tank300-1.webp |
+| haval-h7-h7-hev-argentina | `/blog/haval-h7-h7-hev-argentina/portada.webp` | https://gwm.com.ar/h7-hev/h7-hev-hero-v2-poster.jpg |
+| autos-chinos-argentina-balance-2026 | `/blog/autos-chinos-argentina-balance-2026/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-Desktop-HUGE-1.jpg |
+| dongfeng-box-mage-huge-argentina-precios | `/blog/dongfeng-box-mage-huge-argentina-precios/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-desktop-BOX-1.jpg |
+| cargar-auto-electrico-chino-casa | `/blog/cargar-auto-electrico-chino-casa/portada.webp` | https://deepal.com.ar/s05/light-ring.jpg |
+| mg-hibridos-argentina-mg3-zs-hs | `/blog/mg-hibridos-argentina-mg3-zs-hs/portada.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf |
+| kaiyi-x7-hybrid-vs-kaiyi-x7-pro | `/blog/kaiyi-x7-hybrid-vs-kaiyi-x7-pro/portada.webp` | https://www.kaiyiauto.com.ar/assets/img/x7/x7_2.jpg |
+| byd-dolphin-mini-vs-byd-yuan-pro | `/blog/byd-dolphin-mini-vs-byd-yuan-pro/portada.webp` | https://www.byd.com/material/byd-site/ar/yuan-pro/pdp/Banner-pc_3.jpg |
+| dfsk-argentina-modelos-precios | `/blog/dfsk-argentina-modelos-precios/portada.webp` | https://dfsk.ar/wp-content/uploads/2026/08/hero-ok.jpg |
+| conviene-comprar-auto-chino-argentina | `/blog/conviene-comprar-auto-chino-argentina/portada.webp` | https://gwm.com.ar/ora5-banner.jpg |
 | changan-cs55-plus-phev-vs-deepal-s05 | `/blog/changan-cs55-plus-phev-vs-deepal-s05/portada.webp` | https://changan.com.ar/cs55-video-inicio-poster.jpg |
 | haval-h6-h6-gt-h6-pro-hev-diferencias | `/blog/haval-h6-h6-gt-h6-pro-hev-diferencias/portada.webp` | https://gwm.com.ar/h6gt-gal3.webp |
 | repuestos-autos-chinos-argentina | `/blog/repuestos-autos-chinos-argentina/portada.webp` | https://api.wbsuite.app/public/557896504bce0b1-compressed.webp |
@@ -97,6 +109,30 @@ La foto de los SUV de 7 plazas es el Jetour X70 Plus con sus siete asientos, pub
 La foto de los precios de Jetour es el exterior oficial del Jetour T2 publicado en https://jetour.com.ar/wp-content/uploads/2025/09/Divisor-2-T2-.jpg. Se publicó en WebP de 1825×1027, recorte 16:9, sin texto encima. El crédito público es «Imagen: Jetour Argentina».
 
 La foto de la comparativa del Seal 5 DM-i y el EADO Plus PHEV es el exterior oficial del BYD Seal 5 DM-i publicado en https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/productpage/1-pc.jpg. Se publicó en WebP de 2880×1620, sin texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto del Deepal S05 es el exterior oficial publicado en https://deepal.com.ar/s05/banner-presentation.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El alt es «Deepal S05 plateado, visto de atrás en tres cuartos, frente a una pared con luces azules». El crédito público es «Imagen: Deepal Argentina».
+
+La foto del Chery Q es el exterior oficial publicado en https://www.cheryinternational.com/global/data/tms/website/html/images/cheryQ/transition_pic2.jpg, del sitio global de Chery, porque las fotos del Chery Q en chery.com.ar tienen texto encima. El archivo de origen medía 1920×960. Se recortó al centro a 16:9 y se publicó en WebP de 1706×960, sin texto encima. El alt es «Chery Q plateado, visto de frente en tres cuartos, circulando por una ruta costera con la ciudad de fondo». El crédito público es «Imagen: Chery».
+
+La foto de los todoterrenos es el exterior oficial del Tank 300 publicado en https://gwm.com.ar/tank300-1.webp (página del modelo: https://gwm.com.ar/modelos/tank). El archivo de origen medía 2560×1706 (3:2). Se recortó al centro a 16:9 y se publicó en WebP de 1920×1080, sin texto encima. El alt es «Tank 300 naranja circulando por una ruta de montaña, visto de frente en tres cuartos». El crédito público es «Imagen: GWM Argentina».
+
+La foto del Haval H7 y H7 HEV es el exterior oficial del Haval H7 publicado en https://gwm.com.ar/h7-hev/h7-hev-hero-v2-poster.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El alt es «Haval H7 gris mate, visto de costado, estacionado frente a una casa moderna con grandes ventanales». El crédito público es «Imagen: GWM Argentina».
+
+La foto del balance 2026 es el exterior oficial del Dongfeng HUGE publicado en https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-Desktop-HUGE-1.jpg. El archivo de origen medía 1920×850. Se recortó a 16:9 alineado a la derecha y se publicó en WebP de 1511×850, sin texto encima. El crédito público es «Imagen: Dongfeng Argentina».
+
+La foto del Dongfeng BOX, MAGE y HUGE es el exterior oficial del Dongfeng BOX publicado en https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Hero-desktop-BOX-1.jpg. El archivo de origen medía 1920×850. Se recortó a 16:9 alineado a la derecha y se publicó en WebP de 1511×850, sin texto encima. El crédito público es «Imagen: Dongfeng Argentina».
+
+La foto de la guía de carga es el puerto de carga del Deepal S05 publicado en https://deepal.com.ar/s05/light-ring.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Deepal Argentina».
+
+La foto de los MG híbridos es el exterior oficial del MG HS Hybrid+ de la portada del folleto oficial https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf, porque las fotos de la página del modelo tienen texto encima. El archivo de origen medía 2666×1499. Se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: MG Argentina».
+
+La foto de Kaiyi X7 Hybrid vs Kaiyi X7 Pro es el exterior oficial del Kaiyi X7 Pro publicado en https://www.kaiyiauto.com.ar/assets/img/x7/x7_2.jpg. El archivo de origen medía 4096×2731. Se recortó a 16:9 centrado, se redimensionó a 1920×1080 y se publicó en WebP, sin texto encima. El crédito público es «Imagen: Kaiyi Argentina».
+
+La foto de BYD Dolphin Mini vs BYD Yuan Pro es el exterior oficial del BYD Yuan Pro publicado en https://www.byd.com/material/byd-site/ar/yuan-pro/pdp/Banner-pc_3.jpg. El archivo de origen medía 2880×1620. Se redimensionó a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: BYD Argentina».
+
+La foto de DFSK en Argentina es el exterior oficial del DFSK Glory 600 publicado en https://dfsk.ar/wp-content/uploads/2026/08/hero-ok.jpg. El archivo de origen medía 1657×949. Se recortó a 16:9 y se publicó en WebP de 1657×932, sin texto encima. El crédito público es «Imagen: DFSK Argentina».
+
+La foto de ¿Conviene comprar un auto chino en Argentina? es el exterior oficial del ORA 5 publicado en https://gwm.com.ar/ora5-banner.jpg. El archivo de origen medía 1920×1280. Se recortó a 16:9 centrado y se publicó en WebP de 1920×1080, sin texto encima. El crédito público es «Imagen: GWM Argentina».
 
 La foto de Changan CS55 Plus PHEV vs Deepal S05 es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/cs55-video-inicio-poster.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP con las mismas dimensiones, sin recorte ni texto encima. El crédito público es «Imagen: Changan Argentina».
 

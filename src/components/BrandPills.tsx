@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from 'next/link';
 import { getBrands } from '@/lib/models';
 import { getBrandLogo } from '@/lib/logo-utils';

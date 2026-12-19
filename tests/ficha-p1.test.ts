@@ -127,7 +127,7 @@ describe('P1 de fichas: descriptions, leyendas, H2 y nombres', () => {
     const fromLd = faqPage.mainEntity.find((item) => item.name === answer.question);
     assert.equal(fromLd?.acceptedAnswer.text, answer.answer);
 
-    const home = fs.readFileSync(path.join(process.cwd(), 'src/components/HomeMain.tsx'), 'utf8');
+    const home = fs.readFileSync(path.join(process.cwd(), 'src/app/page.tsx'), 'utf8');
     const catalog = fs.readFileSync(path.join(process.cwd(), 'src/app/catalogo/page.tsx'), 'utf8');
     assert.match(home, /const models = publishedModels\(\)/);
     assert.match(home, /<FAQ modelCount=\{models\.length\} \/>/);

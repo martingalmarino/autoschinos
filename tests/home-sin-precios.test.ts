@@ -9,11 +9,11 @@ import {
   type AppRouterInstance,
 } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime';
+import HomePage from '../src/app/page';
 import BlogTeaser from '../src/components/BlogTeaser';
 import FAQ from '../src/components/FAQ';
 import FilterableCatalog from '../src/components/FilterableCatalog';
 import Hero from '../src/components/Hero';
-import HomeMain from '../src/components/HomeMain';
 import Navbar from '../src/components/Navbar';
 import SearchBlock from '../src/components/SearchBlock';
 import { ProposalArticleBody } from '../src/components/blog-proposal/ProposalArticle';
@@ -118,10 +118,21 @@ function walk(node: ReactNode, parts: string[]): void {
   }
 }
 
+/** La página llama a connection() si queda una nota futura. Después de la última, el test puede armarla. */
+async function renderHome(): Promise<ReactElement> {
+  const previous = process.env.BLOG_AS_OF;
+  process.env.BLOG_AS_OF = '2026-12-22T00:00:00-03:00';
+  try {
+    return await HomePage();
+  } finally {
+    if (previous == null) delete process.env.BLOG_AS_OF;
+    else process.env.BLOG_AS_OF = previous;
+  }
+}
+
 /** Texto y props que cruzan al cliente. Las props del teaser entran porque viajan en el RSC si el límite es de cliente. */
-function homeRscPayload(): string {
+function homeRscPayload(tree: ReactElement): string {
   const parts: string[] = [];
-  const tree = createElement(HomeMain);
   walk(tree, parts);
   const teaser = findElement(tree, BlogTeaser);
   assert.ok(teaser, 'la home no arma el teaser');
@@ -179,9 +190,10 @@ describe('precios en la home', () => {
     }
   });
 
-  it('la home no publica US$ ni USD en el HTML ni en el RSC', () => {
-    const html = renderToStaticMarkup(withRouter(createElement(HomeMain)));
-    const rsc = homeRscPayload();
+  it('la home no publica US$ ni USD en el HTML ni en el RSC', async () => {
+    const tree = await renderHome();
+    const html = renderToStaticMarkup(withRouter(tree));
+    const rsc = homeRscPayload(tree);
     assert.ok(html.includes('Actualidad'));
     assertNoCurrency('HTML', html);
     assertNoCurrency('RSC', rsc);

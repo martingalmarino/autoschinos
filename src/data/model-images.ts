@@ -163,6 +163,30 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'MG ZS Hybrid+ rojo, de tres cuartos delanteros, en un estudio',
     credit: 'Imagen: MG Motor Argentina',
   },
+  'mg-3-hybrid-2026': {
+    alt: 'MG 3 Hybrid azul, visto de frente en tres cuartos, en un espacio moderno con paredes curvas terracota y celestes',
+    credit: 'Imagen: MG Motor Argentina',
+  },
+  'mg-hs-hybrid-2026': {
+    alt: 'MG HS Hybrid gris, visto de frente en tres cuartos, en una explanada frente a un edificio con fachada de vidrio',
+    credit: 'Imagen: MG Motor Argentina',
+  },
+  'dongfeng-box-430-2026': {
+    alt: 'Dongfeng BOX 430 celeste, visto de frente en tres cuartos, circulando por una avenida entre edificios antiguos',
+    credit: 'Imagen: Dongfeng Argentina',
+  },
+  'ora-5-hev-2026': {
+    alt: 'ORA 5 HEV gris, visto desde arriba en tres cuartos, sobre una terraza frente al mar',
+    credit: 'Imagen: GWM Argentina',
+  },
+  'jac-e30x-2026': {
+    alt: 'JAC E30X blanco con techo negro, visto de frente, sobre un escenario con luces circulares de colores',
+    credit: 'Imagen: JAC Argentina',
+  },
+  'jmev-easy-3-2026': {
+    alt: 'JMEV Easy 3 celeste, visto de frente en tres cuartos, circulando por una calle urbana junto a un edificio',
+    credit: 'Imagen: JMEV Argentina',
+  },
 };
 
 export function modelPhotoAlt(model: { id: string; brand: string; nombre: string }): string {

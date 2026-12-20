@@ -136,6 +136,7 @@ export const jacSheets = [
       transmision: 'Manual (Intelligent) o CVT (Luxury)',
       precio:
         'USD 23.900 sugerido, fichas de JAC Motors Argentina consultadas el 16/12/2026. La lista del 1/5/2026 (Intelligent MT USD 20.900 y Luxury CVT USD 22.900) queda histórica.',
+      precioOrden: { moneda: 'USD', monto: 23900 },
       especificaciones: {
         motor: '1.499 cm³',
         potencia: 'Sin cifra única',
@@ -224,6 +225,7 @@ export const jacSheets = [
       transmision: 'Manual 6 velocidades',
       precio:
         'USD 37.900 sugerido, fichas de JAC Motors Argentina consultadas el 16/12/2026. La lista del 1/5/2026 (Intelligent 4x4 MT USD 34.900) queda histórica.',
+      precioOrden: { moneda: 'USD', monto: 37900 },
       especificaciones: {
         motor: '2.0 diésel turbo',
         potencia: '136 CV / 100 kW a 3.600 rpm',
@@ -320,6 +322,7 @@ export const jacSheets = [
       transmision: 'MT6 diésel o MT5 nafta, según versión',
       precio:
         'USD 31.900 sugerido, fichas de JAC Motors Argentina consultadas el 16/12/2026. La lista del 1/5/2026 queda histórica.',
+      precioOrden: { moneda: 'USD', monto: 31900 },
       especificaciones: {
         motor: 'Diésel 2.0 o nafta 2.0, según versión',
         potencia: '136 CV diésel / 150 CV nafta',

@@ -13,6 +13,7 @@ const LOGO_FILES = new Set([
   'great-wall',
   'haval',
   'jac',
+  'jmev',
   'jetour',
   'kaiyi',
   'kyc',
@@ -34,6 +35,7 @@ const BRAND_LOGO_CREDIT: Record<string, string> = {
   kaiyi: 'Imagen: Kaiyi Argentina',
   kyc: 'Imagen: KYC',
   omoda: 'Imagen: OMODA',
+  jmev: 'Imagen: JMEV Argentina',
   ora: 'Imagen: ORA',
   soueast: 'Imagen: SOUEAST Argentina',
 };

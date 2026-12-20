@@ -23,7 +23,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   dongfeng: {
     description:
-      'Dongfeng en Argentina: camiones de la línea Captain y vans 312, 312L y U-Van 414, de carga y minibús, con fichas técnicas.',
+      'Dongfeng en Argentina: el hatchback eléctrico BOX 430, camiones Captain y vans 312, 312L y U-Van 414, de carga y minibús, con fichas técnicas.',
   },
   faw: {
     description:
@@ -43,7 +43,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   jac: {
     description:
-      'JAC en Argentina: SUV S2 y JS6 PHEV, pick-ups T8 y T9, y el utilitario X200, con fichas técnicas de versiones y medidas.',
+      'JAC en Argentina: SUV S2 y JS6 PHEV, el hatchback eléctrico E30X, pick-ups T8 y T9, y el utilitario X200, con fichas técnicas.',
   },
   jetour: {
     description:
@@ -71,7 +71,44 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   mg: {
     description:
-      'MG en Argentina: el hatchback New MG 3, el SUV New MG ZS, el MG ZS Hybrid+ y el roadster MG Cyberster, con fichas técnicas.',
+      'MG en Argentina: el hatchback New MG 3, el MG 3 Hybrid, el SUV New MG ZS, el MG ZS Hybrid+, el MG HS Hybrid y el roadster MG Cyberster, con fichas técnicas.',
+  },
+  jmev: {
+    title: 'JMEV Argentina: Modelos y Ficha Técnica',
+    description:
+      'JMEV en Argentina: el Easy 3, city car 100 % eléctrico de 68 CV con hasta 330 km CLTC, versiones y ficha técnica del modelo.',
+    h1: 'Modelos JMEV',
+    sections: [
+      {
+        heading: 'JMEV en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'JMEV es una marca dedicada exclusivamente a la movilidad eléctrica. En Argentina tiene [JMEV Argentina](https://jmevargentina.com.ar/) y una red de concesionarios oficiales en Buenos Aires, Córdoba, Santa Fe, Mendoza y otras provincias. El sitio es operado por Chan-One S.A.',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos JMEV en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [['[JMEV Easy 3](/marcas/jmev/easy-3)', 'City car', '100 % eléctrico']],
+            note: 'Fuente: [JMEV Argentina](https://jmevargentina.com.ar/modelos/easy-3), consultado el 20/12/2026.',
+          },
+        ],
+      },
+      {
+        heading: 'Otros autos eléctricos',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Para comparar autonomías y tiempos de carga, mirá la nota sobre [autos chinos eléctricos en Argentina](/blog/autos-chinos-electricos-argentina).',
+          },
+        ],
+      },
+    ],
   },
   omoda: {
     description:
@@ -79,7 +116,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   ora: {
     description:
-      'ORA en Argentina, la marca eléctrica de GWM: el hatchback ORA 3 (Good Cat), con ficha técnica de batería, potencia y autonomía.',
+      'ORA en Argentina, la marca de GWM: el hatchback eléctrico ORA 3 (Good Cat) y el SUV híbrido ORA 5 HEV, con fichas técnicas.',
   },
   soueast: {
     description:

@@ -25,11 +25,17 @@ export interface ContentSection {
   blocks: ContentBlock[];
 }
 
+export interface EditorialFaq {
+  question: string;
+  answer: string;
+}
+
 export interface EditorialEntry {
   title?: string;
   description?: string;
   h1?: string;
   sections?: ContentSection[];
+  faqs?: EditorialFaq[];
 }
 
 export function contentStrings(sections: ContentSection[]): string[] {

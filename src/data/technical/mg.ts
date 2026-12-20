@@ -3,11 +3,12 @@ import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion, SIN_TA
 
 const mg3 = fuente(
   'mg3-ice',
-  'Ficha MG3 ICE de concesionario',
-  'https://www.mgdrive.com.ar/wp-content/uploads/2026/06/Ficha-tecnica-MG3-ICE.pdf',
-  'secundaria',
-  'PDF de ruta junio 2026, versión Luxury naftera',
-  'No es dominio del importador. Hay errores en el diagrama de ancho y alto: se usa la tabla. No confirma un MY2025 ni un híbrido.'
+  'Ficha técnica New MG 3',
+  'https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf',
+  'primaria',
+  'PDF oficial enlazado desde MG Motor Argentina, consultado el 20/12/2026',
+  'Luxury naftera: 1.498 cm³, 114 HP, CVT y 4.120 × 1.799 × 1.501 mm. El diagrama rotula mal ancho y alto: se usa la tabla.',
+  '2026-12-20'
 );
 const zs = fuente(
   'mg-zs-prensa',
@@ -95,7 +96,7 @@ export const mgSheets = [
     id: 'mg-3-2025',
     cobertura: 'integrada',
     correspondencia:
-      'La ficha local encontrada es Luxury naftera de 2026, no una confirmación MY2025 ni un híbrido. 114 HP y CVT. El diagrama de medidas se descarta frente a la tabla.',
+      'PDF oficial de MG Motor Argentina, Luxury naftera: 1.498 cm³, 114 HP, 142 Nm, CVT y 4.120 × 1.799 × 1.501 mm. No es el MG 3 Hybrid.',
     fuentes: [mg3, zs, mgWeb],
     secciones: [
       seccion('motor', 'Motor', [
@@ -113,7 +114,7 @@ export const mgSheets = [
         hecho('Distancia entre ejes', '2.570 mm', 'mg3-ice'),
         hecho('Baúl', '241 L', 'mg3-ice'),
         hecho('Peso', '1.237 kg', 'mg3-ice'),
-        hecho('Neumáticos', '195/65 R16', 'mg3-ice'),
+        hecho('Neumáticos', '195/55 R16', 'mg3-ice'),
       ]),
       seccion('seguridad', 'Seguridad', [
         hecho('Airbags y ESP', '6 airbags y ESP', 'mg3-ice'),
@@ -155,6 +156,7 @@ export const mgSheets = [
       transmision: 'CVT',
       precio:
         'USD 21.900 desde, MG Motor Argentina, consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 21900 },
       especificaciones: {
         motor: '1.498 cm³ (Luxury ICE 2026)',
         potencia: '114 HP',
@@ -167,8 +169,8 @@ export const mgSheets = [
         'Pantalla de 10,25 pulgadas, cámara 360° y techo solar',
         'Garantía: 6 años o 120.000 km',
       ],
-      anioNota: anioDe('ficha Luxury ICE de junio 2026, que no confirma un MY2025'),
-      avisoCorto: 'Naftero Luxury 2026. No usar datos híbridos.',
+      anioNota: anioDe('PDF oficial New MG 3, Luxury naftera'),
+      avisoCorto: 'Naftero Luxury. No usar datos del MG 3 Hybrid.',
     }),
   }),
   ficha({
@@ -419,6 +421,7 @@ export const mgSheets = [
       transmision: 'AWD',
       precio:
         'USD 130.000 desde, MG Motor Argentina, consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 130000 },
       especificaciones: {
         motor: 'Eléctrico, GT AWD',
         potencia: '375 kW',

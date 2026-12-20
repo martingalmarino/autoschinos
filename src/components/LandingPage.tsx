@@ -6,6 +6,8 @@ import ExternalLink from '@/components/ExternalLink';
 import SourceList from '@/components/SourceList';
 import ModelCard from '@/components/ModelCard';
 import RichText from '@/components/blog-proposal/RichText';
+import { TableScroll } from '@/components/blog-proposal/TableScroll';
+import { tableCellTone } from '@/lib/blog-table';
 import {
   breadcrumbJsonLd,
   collectionPageJsonLd,
@@ -43,6 +45,20 @@ function titleWithoutSuffix(title: string): string {
   return title.replace(/\s*\|\s*autoschinos\.ar$/, '');
 }
 
+function wideCellClass(header: string, value?: string): string {
+  const tone = tableCellTone(header, value);
+  return [tone === 'nowrap' ? 'is-nowrap' : 'is-text', /^precio$/i.test(header.trim()) ? 'is-price' : '']
+    .filter(Boolean)
+    .join(' ');
+}
+
+function WideCellText({ header, value, children }: { header: string; value: string; children?: React.ReactNode }) {
+  if (tableCellTone(header, value) === 'text') {
+    return <div className="proposal-table-text">{children ?? value}</div>;
+  }
+  return children ?? value;
+}
+
 function RankingTable({
   label,
   rows,
@@ -54,49 +70,120 @@ function RankingTable({
   kind: 'baratos' | 'electricos' | 'hibridos' | 'chicos';
   numbered: boolean;
 }) {
+  const headers = [
+    'Modelo',
+    kind === 'hibridos' ? 'Tipo de sistema' : null,
+    kind === 'chicos' ? 'Largo × ancho × alto' : null,
+    kind === 'chicos' ? 'Carrocería' : null,
+    kind !== 'chicos' ? 'Versión de entrada' : null,
+    'Precio',
+    kind === 'baratos' ? 'Tipo de precio' : null,
+    kind === 'electricos' ? 'Autonomía declarada' : null,
+    kind === 'electricos' ? 'Batería' : null,
+    kind === 'baratos' || kind === 'chicos' ? 'Motorización' : null,
+    kind === 'baratos' ? 'Fuente y vigencia' : null,
+  ].filter((header): header is string => header != null);
+
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 min-w-0">
-      <div className="proposal-table-scroll overflow-x-auto overscroll-x-contain">
-        <table className="proposal-table" aria-label={label}>
-          <thead>
-            <tr>
-              {numbered ? <th>#</th> : null}
-              <th>Modelo</th>
-              {kind === 'hibridos' ? <th>Tipo de sistema</th> : null}
-              {kind === 'chicos' ? <th>Largo × ancho × alto</th> : null}
-              {kind === 'chicos' ? <th>Carrocería</th> : null}
-              {kind !== 'chicos' ? <th>Versión de entrada</th> : null}
-              <th>Precio</th>
-              {kind === 'baratos' ? <th>Tipo de precio</th> : null}
-              {kind === 'electricos' ? <th>Autonomía declarada</th> : null}
-              {kind === 'electricos' ? <th>Batería</th> : null}
-              {kind === 'baratos' || kind === 'chicos' ? <th>Motorización</th> : null}
-              {kind === 'baratos' ? <th>Fuente y vigencia</th> : null}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, index) => (
-              <tr key={row.id}>
-                {numbered ? <td>{index + 1}</td> : null}
-                <td>
-                  <Link href={row.href} className="text-primary-600 font-semibold underline">
-                    {row.name}
-                  </Link>
-                </td>
-                {kind === 'hibridos' ? <td>{row.system}</td> : null}
-                {kind === 'chicos' ? <td>{row.measures}</td> : null}
-                {kind === 'chicos' ? <td>{row.body}</td> : null}
-                {kind !== 'chicos' ? <td>{row.version}</td> : null}
-                <td>{row.priceLabel}</td>
-                {kind === 'baratos' ? <td>{row.priceKind}</td> : null}
-                {kind === 'electricos' ? <td>{row.autonomy}</td> : null}
-                {kind === 'electricos' ? <td>{row.battery}</td> : null}
-                {kind === 'baratos' || kind === 'chicos' ? <td>{row.fuel}</td> : null}
-                {kind === 'baratos' ? <td>{row.priceNote}</td> : null}
+      <div className="lg:hidden">
+        <TableScroll label={label}>
+          <table className="proposal-table" data-layout="wide" aria-label={label}>
+            <thead>
+              <tr>
+                {headers.map((header) => (
+                  <th key={header} scope="col" className={wideCellClass(header)}>
+                    <WideCellText header={header} value={header}>{header}</WideCellText>
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => {
+                const modelLabel = numbered ? `${index + 1}. ${row.name}` : row.name;
+                const values = [
+                  modelLabel,
+                  kind === 'hibridos' ? row.system : null,
+                  kind === 'chicos' ? row.measures : null,
+                  kind === 'chicos' ? row.body : null,
+                  kind !== 'chicos' ? row.version : null,
+                  row.priceLabel,
+                  kind === 'baratos' ? row.priceKind : null,
+                  kind === 'electricos' ? row.autonomy : null,
+                  kind === 'electricos' ? row.battery : null,
+                  kind === 'baratos' || kind === 'chicos' ? row.fuel : null,
+                  kind === 'baratos' ? row.priceNote : null,
+                ].filter((value): value is string => value != null);
+                return (
+                  <tr key={row.id}>
+                    {values.map((value, cellIndex) => {
+                      const header = headers[cellIndex] ?? '';
+                      const Cell = cellIndex === 0 ? 'th' : 'td';
+                      const content = header === 'Modelo' ? (
+                        <Link href={row.href} className="text-primary-600 font-semibold underline">
+                          {modelLabel}
+                        </Link>
+                      ) : value;
+                      return (
+                        <Cell
+                          key={`${header}-${cellIndex}`}
+                          scope={cellIndex === 0 ? 'row' : undefined}
+                          className={wideCellClass(header, value)}
+                        >
+                          <WideCellText header={header} value={value}>{content}</WideCellText>
+                        </Cell>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </TableScroll>
+      </div>
+      <div className="hidden lg:block">
+        <div className="proposal-table-scroll overflow-x-auto overscroll-x-contain">
+          <table className="proposal-table" aria-label={label}>
+            <thead>
+              <tr>
+                {numbered ? <th>#</th> : null}
+                <th>Modelo</th>
+                {kind === 'hibridos' ? <th>Tipo de sistema</th> : null}
+                {kind === 'chicos' ? <th>Largo × ancho × alto</th> : null}
+                {kind === 'chicos' ? <th>Carrocería</th> : null}
+                {kind !== 'chicos' ? <th>Versión de entrada</th> : null}
+                <th>Precio</th>
+                {kind === 'baratos' ? <th>Tipo de precio</th> : null}
+                {kind === 'electricos' ? <th>Autonomía declarada</th> : null}
+                {kind === 'electricos' ? <th>Batería</th> : null}
+                {kind === 'baratos' || kind === 'chicos' ? <th>Motorización</th> : null}
+                {kind === 'baratos' ? <th>Fuente y vigencia</th> : null}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={row.id}>
+                  {numbered ? <td>{index + 1}</td> : null}
+                  <td>
+                    <Link href={row.href} className="text-primary-600 font-semibold underline">
+                      {row.name}
+                    </Link>
+                  </td>
+                  {kind === 'hibridos' ? <td>{row.system}</td> : null}
+                  {kind === 'chicos' ? <td>{row.measures}</td> : null}
+                  {kind === 'chicos' ? <td>{row.body}</td> : null}
+                  {kind !== 'chicos' ? <td>{row.version}</td> : null}
+                  <td>{row.priceLabel}</td>
+                  {kind === 'baratos' ? <td>{row.priceKind}</td> : null}
+                  {kind === 'electricos' ? <td>{row.autonomy}</td> : null}
+                  {kind === 'electricos' ? <td>{row.battery}</td> : null}
+                  {kind === 'baratos' || kind === 'chicos' ? <td>{row.fuel}</td> : null}
+                  {kind === 'baratos' ? <td>{row.priceNote}</td> : null}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

@@ -90,6 +90,7 @@ export interface LandingRow {
   priceAmount: number | null;
   priceKind: string;
   priceNote: string;
+  priceDetail: string;
   fuel: string;
   system: string;
   body: string;
@@ -167,19 +168,39 @@ function formatPrice(price: PublicPrice): string {
 
 function priceKind(price: PublicPrice): string {
   const blob = `${price.condiciones ?? ''} ${price.fuente ?? ''} ${price.note}`;
-  if (/concesionaria oficial/i.test(blob)) return 'Precio de concesionaria oficial';
-  if (/sugerido/i.test(blob)) return 'Precio sugerido';
-  if (price.secundaria || price.listaFechada) return 'Precio de lista';
-  return 'Precio publicado por la marca';
+  if (/concesionaria oficial/i.test(blob)) return 'Concesionaria oficial';
+  if (/sugerido/i.test(blob)) return 'Sugerido';
+  if (price.secundaria || price.listaFechada) return 'Lista';
+  return 'Publicado por la marca';
+}
+
+function shortSource(fuente: string): string {
+  if (/lista pública chery argentina n°16/i.test(fuente)) return 'Lista Chery N°16';
+  if (/autocosmos/i.test(fuente)) return 'Autocosmos';
+  if (/byd argendre/i.test(fuente)) return 'BYD ArgenDreams';
+  if (/dongfeng/i.test(fuente)) return 'Dongfeng Argentina';
+  return fuente.split('—')[0]?.trim() || fuente;
+}
+
+function formatValidUntil(value: string): string {
+  const [year, month, day] = value.split('-');
+  return `válido hasta el ${day}/${month}/${year}`;
 }
 
 function priceNote(price: PublicPrice): string {
-  const parts = [price.fuente, price.note].filter(Boolean);
-  if (price.validoHasta) {
-    const [year, month, day] = price.validoHasta.split('-');
-    parts.push(`válido hasta el ${day}/${month}/${year}`);
-  }
-  return parts.join(' · ');
+  const source = price.fuente ? shortSource(price.fuente) : '';
+  if (price.validoHasta) return [source, formatValidUntil(price.validoHasta)].filter(Boolean).join(' · ');
+  return source;
+}
+
+function priceDetail(price: PublicPrice): string {
+  const parts = [price.fuente, price.note].filter((part): part is string => Boolean(part));
+  const consulted = `${price.note} ${price.condiciones ?? ''}`.match(
+    /Consultado el \d{1,2} de [a-záéíóúñ]+ de \d{4}/i
+  )?.[0];
+  if (consulted && !parts.some((part) => part.includes(consulted))) parts.push(consulted);
+  if (price.validoHasta) parts.push(formatValidUntil(price.validoHasta));
+  return parts.join('. ');
 }
 
 function quotesFor(model: CarModel): PublicPrice[] {
@@ -357,6 +378,7 @@ function toRow(model: CarModel): LandingRow {
     priceAmount: amount,
     priceKind: amount != null && quote ? priceKind(quote) : '',
     priceNote: amount != null && quote ? priceNote(quote) : '',
+    priceDetail: amount != null && quote ? priceDetail(quote) : '',
     fuel: model.combustible,
     system: systemLabel(model),
     body: model.categoria,

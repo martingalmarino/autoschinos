@@ -70,13 +70,15 @@ function RankingTable({
   kind: 'baratos' | 'electricos' | 'hibridos' | 'chicos';
   numbered: boolean;
 }) {
+  const priceSecond = kind !== 'chicos';
   const headers = [
     'Modelo',
+    priceSecond ? 'Precio' : null,
     kind === 'hibridos' ? 'Tipo de sistema' : null,
     kind === 'chicos' ? 'Largo × ancho × alto' : null,
     kind === 'chicos' ? 'Carrocería' : null,
     kind !== 'chicos' ? 'Versión de entrada' : null,
-    'Precio',
+    priceSecond ? null : 'Precio',
     kind === 'baratos' ? 'Tipo de precio' : null,
     kind === 'electricos' ? 'Autonomía declarada' : null,
     kind === 'electricos' ? 'Batería' : null,
@@ -103,11 +105,12 @@ function RankingTable({
                 const modelLabel = numbered ? `${index + 1}. ${row.name}` : row.name;
                 const values = [
                   modelLabel,
+                  priceSecond ? row.priceLabel : null,
                   kind === 'hibridos' ? row.system : null,
                   kind === 'chicos' ? row.measures : null,
                   kind === 'chicos' ? row.body : null,
                   kind !== 'chicos' ? row.version : null,
-                  row.priceLabel,
+                  priceSecond ? null : row.priceLabel,
                   kind === 'baratos' ? row.priceKind : null,
                   kind === 'electricos' ? row.autonomy : null,
                   kind === 'electricos' ? row.battery : null,
@@ -148,11 +151,12 @@ function RankingTable({
               <tr>
                 {numbered ? <th>#</th> : null}
                 <th>Modelo</th>
+                {kind !== 'chicos' ? <th>Precio</th> : null}
                 {kind === 'hibridos' ? <th>Tipo de sistema</th> : null}
                 {kind === 'chicos' ? <th>Largo × ancho × alto</th> : null}
                 {kind === 'chicos' ? <th>Carrocería</th> : null}
                 {kind !== 'chicos' ? <th>Versión de entrada</th> : null}
-                <th>Precio</th>
+                {kind === 'chicos' ? <th>Precio</th> : null}
                 {kind === 'baratos' ? <th>Tipo de precio</th> : null}
                 {kind === 'electricos' ? <th>Autonomía declarada</th> : null}
                 {kind === 'electricos' ? <th>Batería</th> : null}
@@ -169,11 +173,12 @@ function RankingTable({
                       {row.name}
                     </Link>
                   </td>
+                  {kind !== 'chicos' ? <td>{row.priceLabel}</td> : null}
                   {kind === 'hibridos' ? <td>{row.system}</td> : null}
                   {kind === 'chicos' ? <td>{row.measures}</td> : null}
                   {kind === 'chicos' ? <td>{row.body}</td> : null}
                   {kind !== 'chicos' ? <td>{row.version}</td> : null}
-                  <td>{row.priceLabel}</td>
+                  {kind === 'chicos' ? <td>{row.priceLabel}</td> : null}
                   {kind === 'baratos' ? <td>{row.priceKind}</td> : null}
                   {kind === 'electricos' ? <td>{row.autonomy}</td> : null}
                   {kind === 'electricos' ? <td>{row.battery}</td> : null}
@@ -185,6 +190,14 @@ function RankingTable({
           </table>
         </div>
       </div>
+      {kind === 'baratos' ? (
+        <p className="mt-2 max-w-[42rem] text-sm leading-6 text-gray-600">
+          {rows
+            .filter((row) => row.priceDetail)
+            .map((row) => `${row.name}: ${row.priceDetail}.`)
+            .join(' ')}
+        </p>
+      ) : null}
     </div>
   );
 }

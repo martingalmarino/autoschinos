@@ -270,6 +270,69 @@ describe('landings del footer', () => {
     }
   });
 
+  it('pone el precio junto al modelo y acorta fuente y tipo en baratos', () => {
+    const html = renderPage('/autos-chinos-mas-baratos-argentina', BaratosPage);
+    const desktop = html.slice(html.indexOf('hidden lg:block'));
+    const header = desktop.slice(desktop.indexOf('<thead>'), desktop.indexOf('</thead>'));
+    assert.match(header, /<th>#<\/th><th>Modelo<\/th><th>Precio<\/th><th>Versión de entrada<\/th>/);
+
+    const electricos = renderPage('/autos-chinos-electricos-argentina', ElectricosPage);
+    const electricHeader = electricos.slice(electricos.indexOf('hidden lg:block'));
+    assert.match(
+      electricHeader.slice(electricHeader.indexOf('<thead>'), electricHeader.indexOf('</thead>')),
+      /<th>Modelo<\/th><th>Precio<\/th><th>Versión de entrada<\/th>/
+    );
+
+    const hibridos = renderPage('/autos-chinos-hibridos-argentina', HibridosPage);
+    const hybridDesktop = hibridos.slice(hibridos.indexOf('hidden lg:block'));
+    assert.match(
+      hybridDesktop.slice(hybridDesktop.indexOf('<thead>'), hybridDesktop.indexOf('</thead>')),
+      /<th>Modelo<\/th><th>Precio<\/th><th>Tipo de sistema<\/th>/
+    );
+
+    const chicos = renderPage('/autos-chinos-chicos-argentina', ChicosPage);
+    const chicosDesktop = chicos.slice(chicos.indexOf('hidden lg:block'));
+    assert.match(
+      chicosDesktop.slice(chicosDesktop.indexOf('<thead>'), chicosDesktop.indexOf('</thead>')),
+      /<th>Modelo<\/th><th>Largo × ancho × alto<\/th>/
+    );
+
+    const rows = baratosRows();
+    const expected = [
+      ['jmev-easy-3-2026', 'Sugerido', 'JMEV Argentina'],
+      ['mg-3-2025', 'Publicado por la marca', 'MG Motor Argentina'],
+      ['kaiyi-x3-2026', 'Publicado por la marca', 'Kaiyi Argentina'],
+      ['chery-tiggo-2-pro-2025', 'Lista', 'Lista Chery N°16'],
+      ['mg-3-hybrid-2026', 'Publicado por la marca', 'MG Motor Argentina'],
+      ['jac-s2-2025', 'Sugerido', 'JAC Motors Argentina'],
+      ['byd-dolphin-mini-2025', 'Concesionaria oficial', 'BYD ArgenDreams'],
+      ['mg-zs-2025', 'Publicado por la marca', 'MG Motor Argentina'],
+      ['dongfeng-box-430-2026', 'Publicado por la marca', 'Dongfeng Argentina · válido hasta el 31/12/2026'],
+      ['baic-u5-plus-2025', 'Lista', 'Autocosmos'],
+    ] as const;
+    assert.equal(rows.length, expected.length);
+    for (const [id, kind, source] of expected) {
+      const row = rows.find((item) => item.id === id);
+      assert.ok(row, id);
+      assert.equal(row.priceKind, kind, id);
+      assert.equal(row.priceNote, source, id);
+      assert.match(html, new RegExp(row.priceDetail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    }
+    assert.match(html, /Consultado el 16 de diciembre de 2026/);
+    assert.match(html, /Consultado el 19 de diciembre de 2026/);
+    assert.match(html, /Consultado el 20 de diciembre de 2026/);
+    assert.match(html, /Consultado el 18 de diciembre de 2026/);
+    assert.match(html, /Lista del 4 de diciembre de 2026/);
+    assert.match(html, /Lista pública Chery Argentina N°16/);
+    assert.match(html, /Legales de modelos Dongfeng Argentina/);
+    const tables = [...html.matchAll(/<table[\s\S]*?<\/table>/g)].map((match) => match[0]).join('\n');
+    assert.doesNotMatch(tables, /Precio sugerido|Precio de lista|Precio de concesionaria oficial|Precio publicado por la marca/);
+    assert.match(tables, />Sugerido</);
+    assert.match(tables, />Lista</);
+    assert.match(tables, />Concesionaria oficial</);
+    assert.match(tables, />Publicado por la marca</);
+  });
+
   it('formatea la autonomía eléctrica en km y con la norma entre paréntesis', () => {
     const electricos = electricosRows();
     const dolphin = electricos.find((row) => row.id === 'byd-dolphin-mini-2025');

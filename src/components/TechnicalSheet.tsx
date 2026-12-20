@@ -130,14 +130,18 @@ export default function TechnicalSheet({ model, sheet }: TechnicalSheetProps) {
                     const edition = quietEdition(source);
                     return (
                       <li key={source.id} className="text-sm text-gray-700">
-                        <ExternalLink
-                          href={source.url}
-                          className="font-medium text-primary-600 underline break-all"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {sourceLabel(source)}
-                        </ExternalLink>
+                        {source.url ? (
+                          <ExternalLink
+                            href={source.url}
+                            className="font-medium text-primary-600 underline break-all"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {sourceLabel(source)}
+                          </ExternalLink>
+                        ) : (
+                          sourceLabel(source)
+                        )}
                         {edition && <span className="block text-gray-500">{edition}</span>}
                       </li>
                     );

@@ -132,6 +132,7 @@ export function displayFactValue(value: string): string | undefined {
 export function sourceLabel(source: Source): string {
   const softened = softenHistorical(source.titulo).replace(/^[,.\s]+/, '').trim();
   if (softened.length >= 3 && !isAuditCopy(softened)) return softened;
+  if (!source.url) return 'Documento';
   try {
     return new URL(source.url).hostname.replace(/^www\./, '');
   } catch {

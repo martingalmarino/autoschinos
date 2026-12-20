@@ -401,7 +401,8 @@ describe('fuentes, precios y datos pendientes', () => {
             fuente.consulta === '2026-12-19' ||
             fuente.consulta === '2026-12-20'
         );
-        assert.ok(fuente.url.startsWith('http'));
+        if (fuente.url) assert.ok(fuente.url.startsWith('http'));
+        else assert.match(fuente.titulo, /Autocosmos/);
         assert.doesNotMatch(fuente.edicion, /vigente en noviembre/i);
       }
       for (const seccion of sheet.secciones) {

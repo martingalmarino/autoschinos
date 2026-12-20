@@ -134,7 +134,7 @@ describe('fichas sumadas en diciembre', () => {
     const largo = mg3?.secciones.flatMap((section) => section.hechos).find((fact) => fact.etiqueta === 'Medidas');
     assert.equal(largo?.valor, '4.120 × 1.799 × 1.501 mm');
     assert.equal(largo?.fuenteId, 'mg3-ice');
-    assert.equal(mg3?.fuentes.find((source) => source.id === 'mg3-ice')?.url.includes('new-mg-3_2025.pdf'), true);
+    assert.equal(mg3?.fuentes.find((source) => source.id === 'mg3-ice')?.url?.includes('new-mg-3_2025.pdf'), true);
   });
 
   it('la página de marca JMEV no publica precios', () => {

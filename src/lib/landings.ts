@@ -55,7 +55,7 @@ export interface LandingFaq {
 
 export interface LandingSource {
   title: string;
-  url: string;
+  url?: string;
 }
 
 export interface LandingLink {

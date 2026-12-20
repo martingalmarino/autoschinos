@@ -191,11 +191,14 @@ describe('nofollow en enlaces externos', () => {
       'el post de diciembre no muestra enlaces internos'
     );
 
-    const inText = decemberExternal.find(
-      (link) => link.href === 'https://www.autocosmos.com.ar/catalogo/vigente/baic'
+    const decemberHtml = articleHtml(december);
+    assert.match(decemberHtml, /catálogo de Autocosmos/);
+    assert.doesNotMatch(decemberHtml, /href="[^"]*autocosmos\.com\.ar/i);
+    assert.equal(
+      decemberExternal.some((link) => /autocosmos\.com\.ar/i.test(link.href)),
+      false,
+      'el post de diciembre no debe enlazar Autocosmos'
     );
-    assert.ok(inText, 'falta el enlace de Autocosmos en el texto de diciembre');
-    assert.equal(inText.rel, 'noopener noreferrer nofollow');
 
     const sourceUrl = december.sources.find((source) => source.url)?.url;
     assert.ok(sourceUrl);

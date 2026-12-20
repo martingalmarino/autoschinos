@@ -408,11 +408,11 @@ describe('Posts del 20/12', () => {
       }
       for (const source of item.sources) {
         if (!source.url) {
+          assert.equal(html.includes(source.title), true, `${spec.slug} ${source.title}`);
           assert.match(html, new RegExp(`<li>${source.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</li>`), spec.slug);
           assert.equal(html.includes('href=""'), false, spec.slug);
           continue;
         }
-        assert.ok(source.url, spec.slug);
         const link = rendered.find((entry) => entry.href === source.url);
         assert.ok(link, `${spec.slug} ${source.url}`);
         assert.equal(link.rel, 'noopener noreferrer nofollow', source.url);

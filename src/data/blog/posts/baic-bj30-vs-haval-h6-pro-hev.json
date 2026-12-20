@@ -23,8 +23,7 @@
       "url": "https://baic.com.ar/baic-bj30/"
     },
     {
-      "title": "Autocosmos — Catálogo vigente BAIC BJ30",
-      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic/bj30"
+      "title": "Autocosmos — Catálogo vigente BAIC BJ30"
     },
     {
       "title": "GWM Argentina — Haval H6 Pro HEV",
@@ -80,7 +79,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "GWM publica el precio sugerido oficial del Haval H6 Pro HEV en su sitio web para Argentina. Los valores del BJ30 4x2 y 4x4 corresponden al [catálogo vigente de BAIC en Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/baic/bj30) como referencia de mercado."
+          "text": "GWM publica el precio sugerido oficial del Haval H6 Pro HEV en su sitio web para Argentina. Los valores del BJ30 4x2 y 4x4 corresponden al catálogo vigente de BAIC en Autocosmos como referencia de mercado."
         },
         {
           "type": "table",

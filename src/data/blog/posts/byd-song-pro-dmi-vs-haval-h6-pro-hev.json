@@ -35,8 +35,7 @@
       "url": "https://gwm.com.ar/FT-H6-Pro-HEV.pdf"
     },
     {
-      "title": "Autocosmos — Catálogo BYD",
-      "url": "https://www.autocosmos.com.ar/catalogo/vigente/byd"
+      "title": "Autocosmos — Catálogo BYD"
     }
   ],
   "sections": [
@@ -216,7 +215,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Dentro de sus mismas marcas hay alternativas de otro tamaño o silueta, como el [Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev), el [Haval H6GT](/marcas/haval/h6gt) o el eléctrico [BYD Yuan Pro](/marcas/byd/yuan-pro). Los valores de referencia de BYD también figuran en el [catálogo de Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/byd)."
+          "text": "Dentro de sus mismas marcas hay alternativas de otro tamaño o silueta, como el [Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev), el [Haval H6GT](/marcas/haval/h6gt) o el eléctrico [BYD Yuan Pro](/marcas/byd/yuan-pro). Los valores de referencia de BYD también figuran en el catálogo de Autocosmos."
         },
         {
           "type": "table",

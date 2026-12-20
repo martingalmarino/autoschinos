@@ -79,16 +79,13 @@
       "url": "https://www.byd.com/ar/news-list/byd-lanzo-Ti7-en-la-argentina"
     },
     {
-      "title": "Autocosmos — Catálogo BAIC",
-      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic"
+      "title": "Autocosmos — Catálogo BAIC"
     },
     {
-      "title": "Autocosmos — Catálogo BYD",
-      "url": "https://www.autocosmos.com.ar/catalogo/vigente/byd"
+      "title": "Autocosmos — Catálogo BYD"
     },
     {
-      "title": "Autocosmos — Marcas chinas en Argentina",
-      "url": "https://www.autocosmos.com.ar/autos/chinos-argentina"
+      "title": "Autocosmos — Marcas chinas en Argentina"
     }
   ],
   "sections": [
@@ -101,7 +98,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Este relevamiento reúne los precios que las marcas chinas publican en sus sitios oficiales en Argentina, consultados el 16 de diciembre de 2026. Para BAIC y para el [BYD Seal U DM-i](/marcas/byd/seal-u-dm-i) y la [BYD Shark](/marcas/byd/shark), sumamos los precios de lista del [catálogo de Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/baic), consultados en la misma fecha."
+          "text": "Este relevamiento reúne los precios que las marcas chinas publican en sus sitios oficiales en Argentina, consultados el 16 de diciembre de 2026. Para BAIC y para el [BYD Seal U DM-i](/marcas/byd/seal-u-dm-i) y la [BYD Shark](/marcas/byd/shark), sumamos los precios de lista del catálogo de Autocosmos, consultados en la misma fecha."
         },
         {
           "type": "paragraph",

@@ -202,9 +202,9 @@ describe('lastmod del sitemap', () => {
     const seal5 = byUrl.get(`${site}/marcas/byd/seal-5-dm-i`);
     const sealU = byUrl.get(`${site}/marcas/byd/seal-u-dm-i`);
     assert.equal(seal5, sealU);
-    assert.equal(seal5, new Date('2026-12-19T12:13:07-03:00').toISOString());
-    assert.equal(contentLastmod.routes['/marcas/byd/seal-5-dm-i'], '2026-12-19T12:13:07-03:00');
-    assert.equal(contentLastmod.routes['/marcas/byd/seal-u-dm-i'], '2026-12-19T12:13:07-03:00');
+    assert.equal(seal5, new Date('2026-12-20T19:05:11-03:00').toISOString());
+    assert.equal(contentLastmod.routes['/marcas/byd/seal-5-dm-i'], '2026-12-20T19:05:11-03:00');
+    assert.equal(contentLastmod.routes['/marcas/byd/seal-u-dm-i'], '2026-12-20T19:05:11-03:00');
   });
 
   it('pasa fechas de commit en Z o UTC a hora de Córdoba', () => {

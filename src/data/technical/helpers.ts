@@ -23,13 +23,15 @@ export function anioDe(documento: string): string {
 export function fuente(
   id: string,
   titulo: string,
-  url: string,
+  url: string | undefined,
   tipo: SourceKind,
   edicion: string,
   nota?: string,
   consulta: ConsultaFecha = CONSULTA_FECHA
 ): Source {
-  return { id, titulo, url, tipo, edicion, consulta, nota };
+  return url
+    ? { id, titulo, url, tipo, edicion, consulta, nota }
+    : { id, titulo, tipo, edicion, consulta, nota };
 }
 
 export function hecho(

@@ -401,10 +401,14 @@ export default function LandingPage({ path }: { path: LandingPath }) {
               <SourceList count={copy.fuentes.length}>
                 <ul className="space-y-2 text-sm text-gray-700">
                   {copy.fuentes.map((source) => (
-                    <li key={source.url}>
-                      <ExternalLink href={source.url} className="underline">
-                        {source.title}
-                      </ExternalLink>
+                    <li key={`${source.title}-${source.url ?? ''}`}>
+                      {source.url ? (
+                        <ExternalLink href={source.url} className="underline">
+                          {source.title}
+                        </ExternalLink>
+                      ) : (
+                        source.title
+                      )}
                     </li>
                   ))}
                 </ul>

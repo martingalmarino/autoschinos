@@ -42,7 +42,7 @@ const glory = fuente(
 const catalogo = fuente(
   'dfsk-autocosmos',
   'Catálogo secundario Autocosmos',
-  'https://www.autocosmos.com.ar/catalogo/segmentos/dfsk',
+  undefined,
   'secundaria',
   'Página abierta en la consulta, sin fecha de lista demostrable',
   'No prueba actualidad ni que el precio corresponda al lote de los PDF nuevos.'

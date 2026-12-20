@@ -77,7 +77,7 @@ const x35 = fuente(
 const autocosmos = fuente(
   'baic-autocosmos',
   'Catálogo de Autocosmos',
-  'https://www.autocosmos.com.ar/catalogo/vigente/baic',
+  undefined,
   'secundaria',
   'Consultado el 16/12/2026',
   'Precios de lista en dólares del catálogo vigente de BAIC.',
@@ -96,7 +96,7 @@ const x55Lanzamiento = fuente(
 const x55Autocosmos = fuente(
   'baic-x55-ii-autocosmos',
   'Catálogo de Autocosmos — BAIC X55 II',
-  'https://www.autocosmos.com.ar/catalogo/vigente/baic/x55-ii',
+  undefined,
   'secundaria',
   'Consultado el 19/12/2026',
   'Precios de lista oficiales de la Luxury y la HEV.',

@@ -152,7 +152,10 @@ describe('lista de fuentes plegable', () => {
     assertSummary(longHtml, diciembre.sources.length);
     assertStartsOpen(longHtml, false);
     for (const source of diciembre.sources) {
-      assert.ok(source.url);
+      if (!source.url) {
+        assert.equal(longHtml.includes(source.title), true, source.title);
+        continue;
+      }
       assert.equal(longHtml.includes(`href="${source.url}"`), true, source.url);
       assert.match(
         longHtml,
@@ -198,6 +201,7 @@ describe('lista de fuentes plegable', () => {
     assertSummary(html, visible.length);
     assertStartsOpen(html, true);
     for (const source of visible) {
+      assert.ok(source.url);
       assert.match(
         html,
         new RegExp(
@@ -216,6 +220,7 @@ describe('lista de fuentes plegable', () => {
       assertSummary(expandedHtml, total);
       assertStartsOpen(expandedHtml, total <= 5);
       for (const source of sources) {
+        assert.ok(source.url);
         assert.equal(expandedHtml.includes(`href="${source.url}"`), true, source.url);
       }
     }

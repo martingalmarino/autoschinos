@@ -9,6 +9,7 @@ import { slugify } from '@/lib/catalog';
 import {
   articleCrumbs,
   blogPath,
+  blocksInArticleBody,
   crumbSchema,
   imageFit,
   proposalArticleSchema,
@@ -147,7 +148,7 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
                       <RichText text={paragraph} />
                     </p>
                   ))}
-                  {section.blocks.map((block, blockIndex) => (
+                  {blocksInArticleBody(section.blocks, view.leadKeyfacts).map((block, blockIndex) => (
                     <BlockView key={blockIndex} block={block} />
                   ))}
                 </section>

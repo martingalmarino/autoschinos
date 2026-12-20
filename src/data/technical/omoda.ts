@@ -17,7 +17,7 @@ const o5Pdf = fuente(
   'Ficha técnica OMODA 5 HEV',
   'https://www.omodajaecoo.com.ar/omoda5.pdf',
   'primaria',
-  'PDF oficial enlazado desde la home',
+  '20/12/2026',
   'Híbrido autorrecargable, 224 HP combinados, 4.447 mm de largo y batería de 1,83 kWh.',
   alta
 );
@@ -26,7 +26,7 @@ const e5Pdf = fuente(
   'Ficha técnica OMODA E5',
   'https://www.omodajaecoo.com.ar/omoda5-ev.pdf',
   'primaria',
-  'PDF oficial enlazado desde la home',
+  '20/12/2026',
   '100% eléctrico, 208 HP, batería de 58,9 kWh y 505 km NEDC.',
   alta
 );

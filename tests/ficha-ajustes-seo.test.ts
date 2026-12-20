@@ -287,6 +287,9 @@ describe('fechas de consulta y comparar con', () => {
     const soueast = getSheet('soueast-s06-2026');
     assert.equal(soueast?.fuentes.find((source) => source.id === 'soueast-s06-web')?.edicion, '18/12/2026');
     assert.equal(htmlOf('soueast-s06-2026').includes('17/12/2026'), false);
+    for (const id of ['omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+      assert.equal(getSheet(id)?.fuentes.every((source) => source.consulta === '2026-12-20'), true, id);
+    }
   });
 
   it('no enlaza noindex, no cruza segmento y no repite los parecidos', () => {

@@ -1,5 +1,5 @@
 export const brandDescriptions: Record<string, string> = {
-  jac: 'JAC Motors vende en Argentina el SUV S2, la pick-up T8 y el utilitario X200, que tiene versiones diésel y naftera.',
+  jac: 'JAC Motors vende en Argentina el SUV S2, el hatchback eléctrico E30X, las pick-ups T8 y T9, el JS6 PHEV y el utilitario X200.',
   chery:
     'Chery ofrece en Argentina SUV, sedanes y pick-ups. Entre sus SUV están el Tiggo 2 Pro, el Tiggo 4 Pro, el Tiggo 4 Hybrid, el Tiggo 7 Pro y el Tiggo 8 Pro, de tres filas.',
   geely:
@@ -10,11 +10,11 @@ export const brandDescriptions: Record<string, string> = {
   baic: 'BAIC vende en Argentina SUV como la X55 II, la X55 Plus, la BJ30 híbrida y los todoterreno BJ40 y BJ60, además de los sedanes U5 Plus y EU5, este último eléctrico.',
   foton:
     'Foton es representada en Argentina por Grupo Corven. Su gama incluye camiones livianos Aumark TM1, utilitarios Gratour T3 y Wonder, vans View y la pick-up diésel Tunland G7.',
-  mg: 'MG Motor Argentina vende el hatchback New MG 3, el SUV New MG ZS, el MG ZS Hybrid+ y el roadster eléctrico MG Cyberster.',
+  mg: 'MG Motor Argentina vende el hatchback New MG 3, el MG 3 Hybrid, el SUV New MG ZS, el MG ZS Hybrid+, el MG HS Hybrid y el roadster eléctrico MG Cyberster.',
   lifan:
     'Lifan tiene en Argentina el SUV X70, con motor 2.0 de 140 CV, y el MyWay, un SUV de siete plazas con motor de 1.794 cm³ y 132 CV.',
   dongfeng:
-    'Dongfeng ofrece en Argentina camiones livianos, medianos y pesados de la línea Captain, además de vans y minibuses como la Van 312 y la U-Van 414.',
+    'Dongfeng ofrece en Argentina el hatchback eléctrico BOX 430, camiones de la línea Captain y vans y minibuses como la Van 312 y la U-Van 414.',
   'great-wall':
     'Great Wall, de GWM (Great Wall Motors), vende en Argentina las pick-ups medianas Poer Elite y Poer Luxury, diésel, en versiones de tracción simple y 4x4.',
   changan:
@@ -26,7 +26,8 @@ export const brandDescriptions: Record<string, string> = {
   'lynk-co':
     'Lynk & Co vende en Argentina el 06, un SUV híbrido enchufable de 299 CV y 445 Nm, con batería de 19,09 kWh.',
   faw: 'FAW (First Automotive Works) vende en Argentina el furgón Actis Box, el mini truck Actis Truck y el SUV T33, con motor 1.2 turbo y caja DCT de 7 marchas.',
-  ora: 'ORA es la marca eléctrica de GWM (Great Wall Motors). En Argentina ofrece el ORA 3 (Good Cat), con 126 kW, batería LFP de 48 kWh y 370 km de autonomía NEDC, y el Ora 5 HEV, un SUV híbrido.',
+  ora: 'ORA es una marca de GWM (Great Wall Motors). En Argentina ofrece el ORA 3 (Good Cat), eléctrico, y el ORA 5 HEV, un SUV híbrido autorrecargable.',
+  jmev: 'JMEV es una marca dedicada a la movilidad eléctrica y tiene representación en Argentina, con concesionarios oficiales en varias provincias. En el país ofrece el Easy 3, un city car 100 % eléctrico.',
   kyc: 'KYC vende en Argentina el utilitario Mamut, con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera, en versiones de cabina simple, doble cabina y box.',
   soueast:
     'Soueast volvió a la Argentina con el Grupo Antelo como importador y distribuidor exclusivo. La gama publicada arranca con el S06, un SUV híbrido enchufable.',

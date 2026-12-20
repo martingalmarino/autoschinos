@@ -105,6 +105,13 @@ export const modelImageSizes: Record<string, { width: number; height: number }> 
   '/images/models/geely/geely-ex5-2026.jpg': { width: 800, height: 600 },
   '/images/models/lynk-co/lynk-co-06-2026.jpg': { width: 800, height: 600 },
   '/images/models/byd/byd-ti7-2026.jpg': { width: 800, height: 600 },
+  '/images/models/mg/mg-3-hybrid-2026.jpg': { width: 800, height: 600 },
+  '/images/models/mg/mg-hs-hybrid-2026.jpg': { width: 800, height: 600 },
+  '/images/models/dongfeng/dongfeng-box-430-2026.jpg': { width: 800, height: 600 },
+  '/images/models/haval/ora-5-hev-2026.jpg': { width: 800, height: 600 },
+  '/images/models/jac/jac-e30x-2026.jpg': { width: 800, height: 600 },
+  '/images/models/jmev/jmev-easy-3-2026.jpg': { width: 800, height: 600 },
+  '/images/models/placeholder.svg': { width: 640, height: 360 },
 };
 
 export function modelImageSize(src: string): { width: number; height: number } | undefined {

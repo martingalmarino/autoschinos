@@ -1,3 +1,4 @@
+import { modelEditorial } from '@/data/editorial/models';
 import type { CarModel } from '@/lib/catalog';
 import { displayName } from '@/lib/display-name';
 import { isAuditCopy, publicPrices, publicSections, visibleMoney } from '@/lib/technical/editorial';
@@ -59,7 +60,36 @@ export function modelFaqs(model: CarModel, sheet?: ModelSheet): ModelFaq[] {
     });
   }
 
-  return faqs.filter(
+  const generated = faqs.filter(
     (item) => item.question.trim() && item.answer.trim() && !isAuditCopy(item.question) && !isAuditCopy(item.answer)
   );
+  const editorial = (modelEditorial[model.id]?.faqs ?? [])
+    .map((item) => ({
+      question: item.question.trim(),
+      answer: plainFaqText(item.answer),
+    }))
+    .filter(
+      (item) => item.question && item.answer && !isAuditCopy(item.question) && !isAuditCopy(item.answer)
+    );
+  if (!editorial.length) return generated;
+
+  const seen = new Set(editorial.map((item) => faqTopic(item.question)));
+  return [...editorial, ...generated.filter((item) => !seen.has(faqTopic(item.question)))];
+}
+
+function plainFaqText(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim();
+}
+
+function faqTopic(question: string): string {
+  const normalized = question
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[¿?]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (/\bcuanto sale\b/.test(normalized)) return 'precio';
+  if (/\bmedidas\b/.test(normalized)) return 'medidas';
+  return normalized;
 }

@@ -502,6 +502,27 @@
           "Pantalla de 12,3 pulgadas con CarPlay y Android Auto",
           "Garantía de 5 años o 100.000 km, y 8 años o 150.000 km para la batería"
         ]
+      },
+      {
+        "id": "jac-e30x-2026",
+        "nombre": "E30X",
+        "año": "2026",
+        "categoria": "Hatchback eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Relación del motor eléctrico",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/jac/jac-e30x-2026.jpg",
+        "descripcion": "Hatchback eléctrico de 135 CV.",
+        "especificaciones": {
+          "motor": "Eléctrico",
+          "potencia": "135 CV",
+          "traccion": "",
+          "capacidad_tanque": "No aplica (eléctrico)",
+          "peso": "1.365 kg"
+        },
+        "caracteristicas": [
+          "Batería de 41 kWh"
+        ]
       }
     ]
   },
@@ -1405,6 +1426,48 @@
         ]
       },
       {
+        "id": "mg-3-hybrid-2026",
+        "nombre": "MG 3 Hybrid",
+        "año": "2026",
+        "categoria": "Hatchback compacto",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "AT3",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/mg/mg-3-hybrid-2026.jpg",
+        "descripcion": "Hatchback híbrido de 191 HP combinados.",
+        "especificaciones": {
+          "motor": "1.495 cm³ nafta e híbrido",
+          "potencia": "191 HP combinados",
+          "traccion": "Delantera",
+          "capacidad_tanque": "36 L",
+          "peso": "1.298 kg"
+        },
+        "caracteristicas": [
+          "Híbrido de 191 HP combinados"
+        ]
+      },
+      {
+        "id": "mg-hs-hybrid-2026",
+        "nombre": "MG HS Hybrid",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "Automática",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/mg/mg-hs-hybrid-2026.jpg",
+        "descripcion": "SUV híbrido de 221 HP combinados.",
+        "especificaciones": {
+          "motor": "1.496 cm³ turbo e híbrido",
+          "potencia": "221 HP combinados",
+          "traccion": "Delantera",
+          "capacidad_tanque": "55 L",
+          "peso": "1.690 kg"
+        },
+        "caracteristicas": [
+          "Híbrido de 221 HP combinados"
+        ]
+      },
+      {
         "id": "mg-zs-2025",
         "nombre": "New MG ZS",
         "año": "2025",
@@ -1878,6 +1941,27 @@
           "Airbag conductor",
           "Aire acondicionado trasero"
         ]
+      },
+      {
+        "id": "dongfeng-box-430-2026",
+        "nombre": "BOX 430",
+        "año": "2026",
+        "categoria": "Hatchback eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Relación del motor eléctrico",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dongfeng/dongfeng-box-430-2026.jpg",
+        "descripcion": "Hatchback eléctrico de 95 CV.",
+        "especificaciones": {
+          "motor": "Eléctrico",
+          "potencia": "95 CV",
+          "traccion": "Delantera",
+          "capacidad_tanque": "No aplica (eléctrico)",
+          "peso": "1.582 kg"
+        },
+        "caracteristicas": [
+          "310 km WLTC"
+        ]
       }
     ]
   },
@@ -2166,6 +2250,27 @@
           "Control de crucero adaptativo",
           "Alerta de cambio de carril"
         ]
+      },
+      {
+        "id": "ora-5-hev-2026",
+        "nombre": "ORA 5 HEV",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "Automática híbrida",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/haval/ora-5-hev-2026.jpg",
+        "descripcion": "SUV híbrido autorrecargable de 223 CV.",
+        "especificaciones": {
+          "motor": "1.5 turbo nafta e híbrido",
+          "potencia": "223 CV combinados",
+          "traccion": "Delantera",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": [
+          "Híbrido de 223 CV combinados"
+        ]
       }
     ]
   },
@@ -2219,7 +2324,10 @@
           "capacidad_tanque": "Por especificar",
           "peso": "1.512 kg"
         },
-        "caracteristicas": ["Batería LFP de 19,5 kWh", "120 km eléctricos NEDC"]
+        "caracteristicas": [
+          "Batería LFP de 19,5 kWh",
+          "120 km eléctricos NEDC"
+        ]
       }
     ]
   },
@@ -2243,7 +2351,9 @@
           "capacidad_tanque": "Por especificar",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["Línea local junto con el E5 y el O7"]
+        "caracteristicas": [
+          "Línea local junto con el E5 y el O7"
+        ]
       },
       {
         "id": "omoda-e5-2026",
@@ -2262,7 +2372,9 @@
           "capacidad_tanque": "Por especificar",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["Nombrado junto con el O5 y el O7"]
+        "caracteristicas": [
+          "Nombrado junto con el O5 y el O7"
+        ]
       },
       {
         "id": "omoda-o7-2026",
@@ -2281,7 +2393,9 @@
           "capacidad_tanque": "Por especificar",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["Nombrado junto con el O5 y el E5"]
+        "caracteristicas": [
+          "Nombrado junto con el O5 y el E5"
+        ]
       }
     ]
   },
@@ -2305,7 +2419,10 @@
           "capacidad_tanque": "45 L",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["6 airbags", "Pantalla de 10,25 pulgadas"]
+        "caracteristicas": [
+          "6 airbags",
+          "Pantalla de 10,25 pulgadas"
+        ]
       },
       {
         "id": "jetour-x70-fl-2026",
@@ -2324,7 +2441,10 @@
           "capacidad_tanque": "57 L",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["7 plazas", "6 airbags"]
+        "caracteristicas": [
+          "7 plazas",
+          "6 airbags"
+        ]
       },
       {
         "id": "jetour-x70-plus-2025",
@@ -2343,7 +2463,10 @@
           "capacidad_tanque": "57 L",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["7 plazas", "6 airbags"]
+        "caracteristicas": [
+          "7 plazas",
+          "6 airbags"
+        ]
       },
       {
         "id": "jetour-dashing-2026",
@@ -2362,7 +2485,9 @@
           "capacidad_tanque": "57 L",
           "peso": "1.616 a 1.655 kg"
         },
-        "caracteristicas": ["Versiones 1.5T, 1.5T+ y 1.6T"]
+        "caracteristicas": [
+          "Versiones 1.5T, 1.5T+ y 1.6T"
+        ]
       },
       {
         "id": "jetour-t1-2025",
@@ -2381,7 +2506,10 @@
           "capacidad_tanque": "70 L",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["Despeje de 190 mm", "6 airbags"]
+        "caracteristicas": [
+          "Despeje de 190 mm",
+          "6 airbags"
+        ]
       },
       {
         "id": "jetour-t1-hibrido-2026",
@@ -2400,7 +2528,9 @@
           "capacidad_tanque": "70 L",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["Batería de 26,7 kWh"]
+        "caracteristicas": [
+          "Batería de 26,7 kWh"
+        ]
       },
       {
         "id": "jetour-t2-2025",
@@ -2419,7 +2549,9 @@
           "capacidad_tanque": "70 L",
           "peso": "Por especificar"
         },
-        "caracteristicas": ["Despeje de 220 mm"]
+        "caracteristicas": [
+          "Despeje de 220 mm"
+        ]
       },
       {
         "id": "jetour-t2-hibrido-2026",
@@ -2438,7 +2570,10 @@
           "capacidad_tanque": "70 L",
           "peso": "2.362 kg en 4WD"
         },
-        "caracteristicas": ["4WD con 600 CV combinados", "Batería de 43,24 kWh en 4WD"]
+        "caracteristicas": [
+          "4WD con 600 CV combinados",
+          "Batería de 43,24 kWh en 4WD"
+        ]
       }
     ]
   },
@@ -2462,7 +2597,9 @@
           "capacidad_tanque": "51 L",
           "peso": ""
         },
-        "caracteristicas": ["Doble airbag delantero, ESP y cámara de retroceso"]
+        "caracteristicas": [
+          "Doble airbag delantero, ESP y cámara de retroceso"
+        ]
       },
       {
         "id": "kaiyi-x3-pro-2026",
@@ -2481,7 +2618,9 @@
           "capacidad_tanque": "51 L",
           "peso": ""
         },
-        "caracteristicas": ["Techo panorámico, cámara 360° y llantas de 18 pulgadas"]
+        "caracteristicas": [
+          "Techo panorámico, cámara 360° y llantas de 18 pulgadas"
+        ]
       },
       {
         "id": "kaiyi-x7-pro-2026",
@@ -2500,7 +2639,9 @@
           "capacidad_tanque": "60 L",
           "peso": ""
         },
-        "caracteristicas": ["Siete plazas, pantalla de 14,6 pulgadas y cámara 360°"]
+        "caracteristicas": [
+          "Siete plazas, pantalla de 14,6 pulgadas y cámara 360°"
+        ]
       },
       {
         "id": "kaiyi-x7-hybrid-2026",
@@ -2519,7 +2660,9 @@
           "capacidad_tanque": "60 L",
           "peso": ""
         },
-        "caracteristicas": ["Hasta 80 km WLTC en modo eléctrico y batería de 18,67 kWh"]
+        "caracteristicas": [
+          "Hasta 80 km WLTC en modo eléctrico y batería de 18,67 kWh"
+        ]
       }
     ]
   },
@@ -2626,6 +2769,32 @@
           "Híbrido enchufable de 299 CV y 445 Nm",
           "Batería de 19,09 kWh y 105 km eléctricos NEDC",
           "6 airbags y pantalla de 14,6 pulgadas"
+        ]
+      }
+    ]
+  },
+  "JMEV": {
+    "marca": "JMEV",
+    "modelos": [
+      {
+        "id": "jmev-easy-3-2026",
+        "nombre": "Easy 3",
+        "año": "2026",
+        "categoria": "Hatchback eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Relación del motor eléctrico",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/jmev/jmev-easy-3-2026.jpg",
+        "descripcion": "Hatchback eléctrico de 68 CV.",
+        "especificaciones": {
+          "motor": "Eléctrico",
+          "potencia": "68 CV",
+          "traccion": "",
+          "capacidad_tanque": "No aplica (eléctrico)",
+          "peso": "1.060 kg"
+        },
+        "caracteristicas": [
+          "330 km CLTC"
         ]
       }
     ]

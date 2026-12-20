@@ -12,6 +12,7 @@ import { gwmSheets } from './gwm';
 import { jacSheets } from './jac';
 import { jetourSheets } from './jetour';
 import { gama2026Sheets } from './gama-2026';
+import { altaDiciembreSheets } from './alta-diciembre';
 import { kaiyiSheets } from './kaiyi';
 import { lifanSheets } from './lifan';
 import { mgSheets } from './mg';
@@ -39,6 +40,7 @@ export const technicalSheets: ModelSheet[] = [
   ...kaiyiSheets,
   ...gama2026Sheets,
   ...diciembreSheets,
+  ...altaDiciembreSheets,
 ];
 
 const byId = new Map(technicalSheets.map((sheet) => [sheet.id, sheet]));

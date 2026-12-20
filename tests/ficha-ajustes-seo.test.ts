@@ -10,7 +10,7 @@ import { BlockView, ModelCards } from '../src/components/blog-proposal/Blocks';
 import { modelEditorial } from '../src/data/editorial/models';
 import { modelImageSize } from '../src/data/model-image-sizes';
 import { getSheet } from '../src/data/technical';
-import { getPostBySlug, getPosts, latestMonthlyPricesPost } from '../src/lib/blog';
+import { getAllPosts, getPosts, latestMonthlyPricesPost } from '../src/lib/blog';
 import { presentArticle } from '../src/lib/blog-proposal';
 import { catalogPageData, parseCatalogQuery } from '../src/lib/catalog';
 import { compareWith } from '../src/lib/compare-with';
@@ -102,7 +102,10 @@ function knownInternal(path: string): boolean {
     const parts = clean.split('/');
     return Boolean(getModelBySlugs(parts[2], parts[3]));
   }
-  if (clean.startsWith('/blog/')) return Boolean(getPostBySlug(clean.slice('/blog/'.length)));
+  if (clean.startsWith('/blog/')) {
+    const slug = clean.slice('/blog/'.length);
+    return getAllPosts().some((post) => post.slug === slug);
+  }
   return false;
 }
 
@@ -268,12 +271,16 @@ describe('BAIC X55 II HEV', () => {
 });
 
 describe('fechas de consulta y comparar con', () => {
-  it('usa el 16/12/2026 en ORA, Omoda y Soueast', () => {
+  it('usa el 16/12/2026 en ORA y el 20/12/2026 en Omoda', () => {
     assert.equal(CONSULTA_FECHA_DIC, '2026-12-16');
-    for (const id of ['ora-3-2025', 'omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+    for (const id of ['ora-3-2025']) {
       const html = htmlOf(id);
       assert.match(html, /16\/12\/2026/, id);
       assert.doesNotMatch(html, /17\/12\/2026/, id);
+    }
+    for (const id of ['omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+      const html = htmlOf(id);
+      assert.match(html, /20\/12\/2026/, id);
     }
     const oraSheet = getSheet('ora-3-2025');
     assert.equal(
@@ -283,6 +290,9 @@ describe('fechas de consulta y comparar con', () => {
     const soueast = getSheet('soueast-s06-2026');
     assert.equal(soueast?.fuentes.find((source) => source.id === 'soueast-s06-web')?.edicion, '18/12/2026');
     assert.equal(htmlOf('soueast-s06-2026').includes('17/12/2026'), false);
+    for (const id of ['omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+      assert.equal(getSheet(id)?.fuentes.every((source) => source.consulta === '2026-12-20'), true, id);
+    }
   });
 
   it('no enlaza noindex, no cruza segmento y no repite los parecidos', () => {
@@ -437,7 +447,7 @@ describe('faq, titles, vigencia e imágenes', () => {
     assert.equal(jetour?.precios[0]?.validoHasta, '2026-12-31');
   });
 
-  it('las fotos de ficha declaran el ancho y el alto del archivo, sin placeholder', () => {
+  it('las fotos de ficha declaran el ancho y el alto del archivo', () => {
     for (const model of getAllModels()) {
       assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
       const size = modelImageSize(model.imagen);

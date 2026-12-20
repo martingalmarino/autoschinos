@@ -187,6 +187,7 @@ export const baicSheets = [
       transmision: 'DCT 7',
       precio:
         'USD 36.900 — Luxury, precio de lista del catálogo de Autocosmos consultado el 16/12/2026. USD 36.900 — HEV, precio de lista del catálogo de Autocosmos consultado el 19/12/2026. Precio de lanzamiento de la HEV del 4/11/2026: USD 34.500.',
+      precioOrden: { moneda: 'USD', monto: 36900 },
       especificaciones: {
         motor: '1.498 cm³ A156T2H',
         potencia: 'Sin cifra única',
@@ -249,6 +250,7 @@ export const baicSheets = [
       transmision: 'DCT 7',
       precio:
         'USD 42.500 — 1.5T, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 42500 },
       especificaciones: {
         motor: '1.5T A156T2H',
         potencia: '185 HP',
@@ -315,6 +317,7 @@ export const baicSheets = [
       categoria: 'SUV híbrido',
       precio:
         'USD 35.800 el 1.5T 4x2 y USD 42.499 el 1.5T 4x4, precio de lista del catálogo de Autocosmos consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 35800 },
       especificaciones: {
         motor: 'HEV nafta + batería (BJ30 4x4)',
         potencia: '404 HP y 685 Nm combinados; eléctricos 174 HP y 74 HP',
@@ -382,6 +385,7 @@ export const baicSheets = [
       transmision: '2WD/4WD seleccionable',
       precio:
         'USD 54.500 el Pro y USD 63.900 el 2.0T Plus, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 54500 },
       especificaciones: {
         motor: '2.0 turbo (BJ40 PLUS)',
         potencia: '221 HP',
@@ -450,6 +454,7 @@ export const baicSheets = [
       transmision: 'AT8, 2WD/4WD seleccionable',
       precio:
         'USD 78.599 — 2.0L, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 78599 },
       especificaciones: {
         motor: '2.0 turbo mild hybrid 48 V',
         potencia: '263 HP',
@@ -519,6 +524,7 @@ export const baicSheets = [
       transmision: 'Una marcha',
       precio:
         'USD 28.900 — 163HP, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 28900 },
       especificaciones: {
         motor: 'Eléctrico',
         potencia: '120 kW / 163 HP',
@@ -585,6 +591,7 @@ export const baicSheets = [
       transmision: 'CVT',
       precio:
         'USD 25.600 — 1.5T, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 25600 },
       especificaciones: {
         motor: '1.499 cm³',
         potencia: '111 HP',
@@ -649,6 +656,7 @@ export const baicSheets = [
       transmision: 'CVT',
       precio:
         'USD 28.200 — 1.5 Luxury Aut, lista desde del catálogo de Autocosmos consultado el 16/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 28200 },
       especificaciones: {
         motor: '1.499 cm³ turbo',
         potencia: 'Sin cifra única',

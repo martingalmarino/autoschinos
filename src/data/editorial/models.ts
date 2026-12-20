@@ -1,4 +1,5 @@
 import type { EditorialEntry } from '@/lib/content-blocks';
+import { fichasDiciembreEditorial } from './fichas-diciembre';
 
 const JOLION_FACELIFT = 'https://gwm.com.ar/FT-Jolion-FACELIFT.pdf';
 const JOLION_HEV = 'https://gwm.com.ar/modelos/jolion-hev';
@@ -87,12 +88,6 @@ const handwrittenDescriptions: Record<string, string> = {
     'Dongfeng U-Van 414 Bus en Argentina: minibús con motor Renault 2.3 diésel de 136 HP y 14+1 plazas. Medidas y ficha técnica.',
   'lifan-mamut-2025':
     'KYC Mamut en Argentina: utilitario con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera. Medidas y ficha técnica.',
-  'omoda-o5-2026':
-    'Omoda O5 en Argentina: SUV de la línea Omoda equipado con Super Hybrid System. Versiones, medidas y ficha técnica del modelo.',
-  'omoda-e5-2026':
-    'Omoda E5 en Argentina: SUV de la marca Omoda. Conocé sus versiones, medidas y ficha técnica, y comparalo con otros SUV chinos del catálogo.',
-  'omoda-o7-2026':
-    'Omoda O7 en Argentina: SUV de la marca Omoda. Conocé sus versiones, medidas y ficha técnica, y comparalo con otros SUV chinos del catálogo.',
   'byd-dolphin-mini-2025':
     'Precio del BYD Dolphin Mini en Argentina: desde US$ 23.990 (GL), dato de la concesionaria oficial BYD ArgenDreams. Hatchback eléctrico de 65 kW.',
   'byd-yuan-pro-2025':
@@ -143,6 +138,24 @@ const handwrittenDescriptions: Record<string, string> = {
     'Precio del BYD Ti7 en Argentina: desde US$ 59.990, precio oficial. SUV híbrido enchufable DM-p, con 354 CV, tracción integral y batería de 26,6 kWh.',
   'soueast-s06-2026':
     'Precio del Soueast S06 en Argentina: US$ 30.900 (Comfort), precio oficial. SUV híbrido enchufable de 265 CV combinados y batería LFP de 19,5 kWh.',
+  'mg-3-hybrid-2026':
+    'Precio del MG 3 Hybrid en Argentina: desde US$ 23.500 (Comfort), precio oficial. Hatchback híbrido de 191 HP combinados, caja AT3 y consumo de 4,4 L/100 km.',
+  'mg-hs-hybrid-2026':
+    'Precio del MG HS Hybrid en Argentina: US$ 33.900, precio oficial. SUV híbrido de 221 HP combinados, con motor 1.5 turbo, batería de 1,8 kWh y 5,5 L/100 km.',
+  'dongfeng-box-430-2026':
+    'Precio del Dongfeng BOX 430 en Argentina: US$ 24.990 sugerido, vigente hasta el 31/12/2026. Hatchback eléctrico de 95 CV, batería de 43,9 kWh y 310 km WLTC.',
+  'ora-5-hev-2026':
+    'Precio del ORA 5 HEV en Argentina: US$ 30.990, precio oficial. SUV híbrido de GWM con 223 CV combinados, motor 1.5 turbo, 7 airbags y garantía de 8 años.',
+  'jac-e30x-2026':
+    'JAC E30X en Argentina: hatchback 100 % eléctrico de 135 CV, con batería LFP de 41 kWh y hasta 356 km NEDC. Carga, medidas, equipamiento y garantía de JAC.',
+  'jmev-easy-3-2026':
+    'Precio del JMEV Easy 3 en Argentina: US$ 17.900, precio sugerido oficial. City car 100 % eléctrico de 68 CV, con batería de 30,24 kWh y hasta 330 km CLTC.',
+  'omoda-o5-2026':
+    'Omoda O5 en Argentina: SUV híbrido autorrecargable de 224 HP combinados, consumo mixto de 5,1 L/100 km y baúl de 372 litros.',
+  'omoda-e5-2026':
+    'Omoda E5 en Argentina: SUV 100% eléctrico de 208 HP, batería de 58,9 kWh, 505 km NEDC y carga del 20 al 80 % en 26 minutos.',
+  'omoda-o7-2026':
+    'Omoda O7 en Argentina: SUV híbrido enchufable de 275 CV combinados, con 60 km de autonomía eléctrica y baúl de 590 litros.',
 };
 
 export const modelEditorial: Record<string, EditorialEntry> = {
@@ -158,6 +171,7 @@ export const modelEditorial: Record<string, EditorialEntry> = {
     description:
       'Foton View CS2 en Argentina: van de la gama de utilitarios Foton. Comparte catálogo con las pickups Tunland y los Aumark.',
   },
+  ...fichasDiciembreEditorial,
   'haval-jolion-2025': {
     title: 'Haval Jolion: ficha técnica, versiones y medidas',
     description:

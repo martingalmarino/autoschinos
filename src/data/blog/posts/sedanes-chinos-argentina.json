@@ -47,8 +47,7 @@
       "url": "https://baic.com.ar/baic-eu5/"
     },
     {
-      "title": "Autocosmos — Catálogo BAIC",
-      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic"
+      "title": "Autocosmos — Catálogo BAIC"
     }
   ],
   "sections": [
@@ -92,7 +91,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Changan, BYD y Chery publican valores oficiales en dólares para sus sedanes híbridos enchufables. Como BAIC Argentina no informa lista de precios en su sitio web, para el U5 Plus y el EU5 se consignan los precios de lista relevados en el [catálogo vigente de BAIC en Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/baic)."
+          "text": "Changan, BYD y Chery publican valores oficiales en dólares para sus sedanes híbridos enchufables. Como BAIC Argentina no informa lista de precios en su sitio web, para el U5 Plus y el EU5 se consignan los precios de lista relevados en el catálogo vigente de BAIC en Autocosmos."
         },
         {
           "type": "table",

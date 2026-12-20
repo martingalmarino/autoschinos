@@ -28,6 +28,13 @@ const legalLinks = [
   { name: 'Aviso Legal', href: '/aviso-legal' },
 ];
 
+const landingLinks = [
+  { name: 'Autos chinos más baratos', href: '/autos-chinos-mas-baratos-argentina' },
+  { name: 'Autos chinos chicos', href: '/autos-chinos-chicos-argentina' },
+  { name: 'Autos chinos eléctricos', href: '/autos-chinos-electricos-argentina' },
+  { name: 'Autos chinos híbridos', href: '/autos-chinos-hibridos-argentina' },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -129,6 +136,22 @@ export default function Footer() {
                 Motos Chinas en Argentina
               </ExternalLink>
             </li>
+          </ul>
+        </div>
+
+        <div className="mt-10">
+          <h4 className="text-sm tracking-wider uppercase font-semibold text-white mb-4">Guías de autos chinos</h4>
+          <ul className="space-y-2">
+            {landingLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-gray-300 hover:text-white transition-colors hover:underline"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

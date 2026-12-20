@@ -44,11 +44,13 @@ export function websiteJsonLd() {
 }
 
 export function breadcrumbJsonLd(
-  items: { name: string; path?: string }[]
+  items: { name: string; path?: string }[],
+  id?: string
 ) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    ...(id ? { '@id': id } : {}),
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -168,17 +170,53 @@ function offerFromAmount(amount: string, name: string, validUntil?: string): Veh
 }
 
 
-export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+export function itemListJsonLd(
+  name: string,
+  items: { name: string; path: string }[],
+  extra?: { id?: string; itemListOrder?: string }
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    ...(extra?.id ? { '@id': extra.id } : {}),
     name,
+    ...(extra?.itemListOrder
+      ? { itemListOrder: extra.itemListOrder, numberOfItems: items.length }
+      : {}),
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
       url: absoluteUrl(item.path),
     })),
+  };
+}
+
+export function collectionPageJsonLd(input: {
+  path: string;
+  name: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+}) {
+  const url = absoluteUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: 'es-AR',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    datePublished: schemaDate(input.datePublished),
+    dateModified: schemaDate(input.dateModified),
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    mainEntity: { '@id': `${url}#itemlist` },
   };
 }
 

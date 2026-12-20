@@ -22,6 +22,7 @@ import type { PriceQuote } from '@/lib/technical/types';
  * de la ruta, listados en `page-sources.ts` y guardados en el mismo JSON.
  * La home usa `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
  * /patentamientos-autos-chinos usa su page y `src/data/patentamientos-chinos.json`.
+ * Las landings del footer usan la fecha `actualizado` de su JSON editorial.
  * No entran layout, componentes compartidos, CSS, lib, configuración ni merges.
  */
 

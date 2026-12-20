@@ -13,6 +13,8 @@
  * /calculadora-ahorro, /calculadora-tiempo-carga-auto-electrico, /acerca-de,
  * /contacto y las cuatro páginas legales: solo su page.
  * /patentamientos-autos-chinos: su page y `src/data/patentamientos-chinos.json`.
+ * Las 4 landings del footer: su page y el JSON editorial de esa landing.
+ * El lastmod de cada landing es la fecha `actualizado` de ese JSON.
  * /blog no está: el sitemap usa la nota publicada más reciente.
  */
 export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
@@ -24,6 +26,22 @@ export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
   '/patentamientos-autos-chinos': [
     'src/app/patentamientos-autos-chinos/page.tsx',
     'src/data/patentamientos-chinos.json',
+  ],
+  '/autos-chinos-mas-baratos-argentina': [
+    'src/app/autos-chinos-mas-baratos-argentina/page.tsx',
+    'src/data/editorial/landings/autos-chinos-mas-baratos-argentina.json',
+  ],
+  '/autos-chinos-electricos-argentina': [
+    'src/app/autos-chinos-electricos-argentina/page.tsx',
+    'src/data/editorial/landings/autos-chinos-electricos-argentina.json',
+  ],
+  '/autos-chinos-hibridos-argentina': [
+    'src/app/autos-chinos-hibridos-argentina/page.tsx',
+    'src/data/editorial/landings/autos-chinos-hibridos-argentina.json',
+  ],
+  '/autos-chinos-chicos-argentina': [
+    'src/app/autos-chinos-chicos-argentina/page.tsx',
+    'src/data/editorial/landings/autos-chinos-chicos-argentina.json',
   ],
   '/acerca-de': ['src/app/acerca-de/page.tsx'],
   '/contacto': ['src/app/contacto/page.tsx'],

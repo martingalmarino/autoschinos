@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProposalArticle from '@/components/blog-proposal/ProposalArticle';
-import { getAllPosts, getPostBySlug, postModifiedDateTime, postPublishedDateTime } from '@/lib/blog';
+import { getAllPosts, getPostBySlug, postModifiedDateTime, postPublishedDateTime, postSeoTitle } from '@/lib/blog';
 import { blogPath, presentArticle } from '@/lib/blog-proposal';
 import { syncPublishClock } from '@/lib/publish-clock';
 import { absoluteUrl, SITE_NAME } from '@/lib/site';
@@ -23,13 +23,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const url = absoluteUrl(blogPath({ slug: post.slug }));
   const image = absoluteUrl(post.image.src);
+  const seoTitle = postSeoTitle(post);
   return {
-    title: post.title,
+    title: seoTitle,
     description: post.description,
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
-      title: `${post.title} | ${SITE_NAME}`,
+      title: `${seoTitle} | ${SITE_NAME}`,
       description: post.description,
       url,
       publishedTime: postPublishedDateTime(post),

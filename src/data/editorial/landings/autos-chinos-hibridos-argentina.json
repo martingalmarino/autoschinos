@@ -1,0 +1,154 @@
+{
+  "slug": "autos-chinos-hibridos-argentina",
+  "path": "/autos-chinos-hibridos-argentina",
+  "anioVigente": 2026,
+  "actualizado": "2026-12-20",
+  "seo": {
+    "title": "Autos chinos híbridos en Argentina 2026: modelos y precios | autoschinos.ar",
+    "h1": "Autos chinos híbridos en Argentina",
+    "description": "Autos chinos híbridos en Argentina: autorrecargables (HEV), enchufables (PHEV) y REEV, ordenados por precio de lista, con enlace a la ficha de cada modelo."
+  },
+  "fechaVisible": "20/12/2026",
+  "intro": "Los autos chinos híbridos que se venden en Argentina se dividen en autorrecargables (HEV), que no se enchufan, y enchufables (PHEV), que incluyen los de autonomía extendida (REEV). En diciembre de 2026, el HEV más accesible con precio oficial es el MG 3 Hybrid y el enchufable más accesible es el Changan EADO Plus. Cada grupo está ordenado por precio.",
+  "metodologia": {
+    "tipo": "FIJO",
+    "heading": "Cómo armamos la lista",
+    "texto": "La lista se divide en dos grupos. Los híbridos autorrecargables (HEV) combinan un motor naftero y uno eléctrico, y no se enchufan. Los híbridos enchufables (PHEV) tienen una batería más grande que se carga desde la red, y en este grupo entran también los de autonomía extendida (REEV), en los que el motor naftero funciona como generador. Los mild hybrid (MHEV) no forman parte de la lista. Dentro de cada grupo, los modelos se ordenan por el precio de su versión de entrada, sin bonificaciones."
+  },
+  "faq": [
+    {
+      "pregunta": "¿Cuál es el auto chino híbrido más barato en Argentina?",
+      "respuesta": "En diciembre de 2026, el híbrido autorrecargable más accesible con precio oficial es el MG 3 Hybrid, y el enchufable más accesible es el Changan EADO Plus PHEV."
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre un híbrido HEV y uno enchufable?",
+      "respuesta": "El HEV recarga su batería con el motor y el frenado, y no se enchufa. El enchufable tiene una batería más grande que se carga desde la red y puede recorrer más kilómetros solo en modo eléctrico."
+    },
+    {
+      "pregunta": "¿Hay que enchufar un híbrido HEV?",
+      "respuesta": "No. El HEV recarga su batería durante la marcha, con el motor naftero y la recuperación de energía al frenar."
+    },
+    {
+      "pregunta": "¿Qué es un híbrido de autonomía extendida (REEV)?",
+      "respuesta": "Es un híbrido enchufable en el que el motor eléctrico mueve las ruedas y el motor naftero funciona principalmente como generador para recargar la batería. También se carga desde la red."
+    },
+    {
+      "pregunta": "¿Cuáles son los híbridos enchufables chinos en Argentina?",
+      "respuesta": "La sección de enchufables reúne sedanes, SUV y una pick-up PHEV de Changan, Deepal, Soueast, BYD, Chery, Kaiyi, Jetour, JAC, Lynk & Co y Leapmotor, ordenados por precio."
+    }
+  ],
+  "fuentes": [
+    {
+      "title": "MG Motor Argentina — MG 3 Hybrid",
+      "url": "https://www.mgargentina.ar/model/MG-3-HEV"
+    },
+    {
+      "title": "MG Motor Argentina — MG HS Hybrid",
+      "url": "https://www.mgargentina.ar/model/MG-HS-HEV"
+    },
+    {
+      "title": "GWM Argentina — Ora 5",
+      "url": "https://gwm.com.ar/modelos/ora-5"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Legales de modelos",
+      "url": "https://www.dongfengmotors.com.ar/legales-modelos/"
+    },
+    {
+      "title": "Lista pública Chery Argentina",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "GWM Argentina — Modelos",
+      "url": "https://gwm.com.ar/modelos"
+    },
+    {
+      "title": "Autocosmos — Catálogo BAIC"
+    },
+    {
+      "title": "Changan Argentina",
+      "url": "https://changan.com.ar/"
+    },
+    {
+      "title": "Deepal Argentina — S05",
+      "url": "https://deepal.com.ar/s05"
+    },
+    {
+      "title": "Soueast Argentina — S06",
+      "url": "https://soueast.com.ar/modelos/s06"
+    },
+    {
+      "title": "BYD Argentina — Shark",
+      "url": "https://www.byd.com/ar/byd-shark"
+    },
+    {
+      "title": "BYD Argentina — Lanzamiento del Ti7",
+      "url": "https://www.byd.com/ar/news-list/byd-lanzo-Ti7-en-la-argentina"
+    },
+    {
+      "title": "Jetour Argentina — Legales de precios",
+      "url": "https://jetour.com.ar/legales-modelos/"
+    },
+    {
+      "title": "Kaiyi Argentina",
+      "url": "https://www.kaiyiauto.com.ar/"
+    }
+  ],
+  "otrasLandings": [
+    {
+      "texto": "Autos chinos más baratos",
+      "url": "/autos-chinos-mas-baratos-argentina"
+    },
+    {
+      "texto": "Autos chinos eléctricos",
+      "url": "/autos-chinos-electricos-argentina"
+    },
+    {
+      "texto": "Autos chinos chicos",
+      "url": "/autos-chinos-chicos-argentina"
+    }
+  ],
+  "textos": {
+    "mg-3-hybrid-2026": "El [MG 3 Hybrid](/marcas/mg/mg-3-hybrid) es el hatchback híbrido autorrecargable de MG. Declara 194 CV de potencia combinada, con una batería de 1,83 kWh, y mide 4.113 mm de largo, según la ficha técnica de MG Motor Argentina.",
+    "mg-zs-hybrid-2026": "El [MG ZS Hybrid+](/marcas/mg/mg-zs-hybrid) es un SUV híbrido autorrecargable con 194 CV combinados, caja AT3 y una batería de 1,83 kWh. Tiene tracción delantera y un baúl de 443 litros, y la batería tiene 7 años o 150.000 km de garantía.",
+    "haval-jolion-hev-2026": "El [Haval Jolion HEV](/marcas/haval/jolion-hev) es un SUV híbrido autorrecargable en versión Supreme, con un naftero 1.5 de 95 CV, un motor eléctrico de 156 CV y caja DHT. Tiene tracción 2WD y un tanque de 55 litros.",
+    "ora-5-hev-2026": "El [ORA 5 HEV](/marcas/ora/ora-5-hev) es un SUV híbrido autorrecargable de GWM, de 4.471 mm de largo, con 223 CV de potencia combinada. Su garantía oficial es de 8 años o 150.000 km, según GWM Argentina.",
+    "chery-tiggo-4-hybrid-2026": "El [Chery Tiggo 4 Hybrid](/marcas/chery/tiggo-4-hybrid) es un SUV híbrido autorrecargable de 4.320 mm de largo, con un sistema 1.5 de 160 CV combinados, transmisión DHT y 7 airbags. Su baúl es de 460 litros.",
+    "haval-jolion-pro-hev-2025": "El [Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev) es un SUV híbrido autorrecargable con motor 1.5 atmosférico y 191 CV combinados, caja DHT y una batería de 1,76 kWh. Tiene tracción 2WD y mide 4.470 mm de largo.",
+    "mg-hs-hybrid-2026": "El [MG HS Hybrid](/marcas/mg/mg-hs-hybrid) es un SUV híbrido autorrecargable de 4.670 mm de largo, con 224 CV de potencia combinada y una batería de 1,8 kWh, según la ficha técnica de MG Motor Argentina.",
+    "baic-bj30-2025": "El [BAIC BJ30](/marcas/baic/bj30) es un SUV híbrido autorrecargable con caja DHT, disponible con tracción 4x2 o integral. Mide 4.730 mm de largo y declara 410 CV de potencia combinada, según BAIC Argentina.",
+    "baic-x55-ii-2025": "El [BAIC X55 II](/marcas/baic/x55-ii) tiene una versión HEV, híbrida autorrecargable, junto a la versión naftera Luxury. Es un SUV de 4.620 mm de largo con tracción delantera, según la ficha de BAIC.",
+    "haval-h7-hev-2026": "El [Haval H7 HEV](/marcas/haval/h7-hev) es un SUV híbrido autorrecargable con motor 1.5 turbo, 247 CV y 540 Nm combinados y caja DHT. Declara un consumo mixto de 5,3 L/100 km y mide 4.800 mm de largo.",
+    "haval-h6-hev-2025": "El [Haval H6 HEV](/marcas/haval/h6-hev) es un SUV híbrido autorrecargable con motor 1.5 turbo y 246 CV combinados, caja DHT y un tanque de 61 litros. Mide 4.683 mm de largo y tiene una batería de 1,76 kWh.",
+    "changan-eado-plus-2026": "El [Changan EADO Plus](/marcas/changan/eado-plus) es un sedán híbrido enchufable con batería LFP de 18,4 kWh y un motor eléctrico de 215 CV. Declara 132 km de autonomía eléctrica en ciclo NEDC y mide 4.770 mm de largo.",
+    "soueast-s06-2026": "El [Soueast S06](/marcas/soueast/s06) es un SUV híbrido enchufable de cinco plazas, con 265 CV combinados, batería LFP de 19,5 kWh y transmisión 1-DHT. Declara 120 km eléctricos NEDC y tiene 7 años o 200.000 km de garantía.",
+    "byd-seal-5-dm-i-2026": "El [BYD Seal 5 DM-i](/marcas/byd/seal-5-dm-i) es un sedán híbrido enchufable con batería Blade de 7,68 kWh y hasta 50 km eléctricos NEDC. Declara hasta 1.600 km de autonomía combinada NEDC y tiene un baúl de 522 litros.",
+    "changan-cs55-plus-2026": "El [Changan CS55 Plus](/marcas/changan/cs55-plus) es un SUV híbrido enchufable con motor eléctrico de 215 CV, motor térmico de 111 CV y caja DHT. Declara hasta 1.215 km de autonomía combinada en ciclo CLTC.",
+    "byd-atto-2-dm-i-2026": "El [BYD Atto 2 DM-i](/marcas/byd/atto-2-dm-i) es un SUV compacto híbrido enchufable de 4.330 mm de largo, con batería Blade de 18,03 kWh. Declara 110 km eléctricos y 1.100 km combinados en ciclo NEDC.",
+    "deepal-s05-2026": "El [Deepal S05](/marcas/changan/deepal-s05) es un SUV híbrido enchufable (PHEV), con un motor eléctrico de 218 CV y una batería LFP de 18,4 kWh. Declara 100 km eléctricos o más y tiene 7 años o 200.000 km de garantía.",
+    "kaiyi-x7-hybrid-2026": "El [Kaiyi X7 Hybrid](/marcas/kaiyi/x7-hybrid) es un SUV híbrido enchufable de siete plazas, con motor 1.5 turbo, caja DHT y tracción delantera. Su batería LFP es de 18,67 kWh y declara 80 km eléctricos en ciclo WLTC.",
+    "byd-song-pro-dmi-2025": "El [BYD Song Pro DM-i](/marcas/byd/song-pro-dm-i) es un SUV híbrido enchufable de cinco plazas, en versiones GL y GS. Combina un motor naftero 1.5 de 106 CV con uno eléctrico de 197 CV y mide 4.738 mm de largo.",
+    "jetour-t1-hibrido-2026": "El [Jetour T1 Híbrido](/marcas/jetour/t1-hibrido) es un SUV híbrido enchufable con un naftero 1.5 turbo de 140 CV y un motor eléctrico de 204 CV, con tracción delantera. Su batería LFP es de 26,7 kWh.",
+    "chery-tiggo-7-pro-2026": "El [Chery Tiggo 7 Pro](/marcas/chery/tiggo-7-pro) tiene una versión PHEV 1.5T de 278 CV combinados con transmisión DHT, además de una versión mild hybrid. La versión enchufable declara 93 km eléctricos en ciclo NEDC.",
+    "jac-js6-phev-2026": "El [JAC JS6 PHEV](/marcas/jac/js6-phev) es un SUV híbrido enchufable con batería NCM de 21,62 kWh y caja DHT. Declara hasta 120 km eléctricos y hasta 1.150 km combinados en ciclo NEDC.",
+    "lynk-co-06-2026": "El [Lynk & Co 06](/marcas/lynk-co/06) es un SUV compacto híbrido enchufable de 4.350 mm de largo, con 299 CV y 445 Nm, batería LFP de 19,09 kWh y transmisión 3DHT Evo. Declara 105 km eléctricos NEDC.",
+    "leapmotor-b10-2026": "El [Leapmotor B10](/marcas/leapmotor/b10) es un SUV de autonomía extendida (REEV) con motor eléctrico de 215 CV, tracción trasera y batería LFP de 18,8 kWh. Declara 95 km eléctricos y 900 km combinados en ciclo NEDC.",
+    "leapmotor-c10-2026": "El [Leapmotor C10](/marcas/leapmotor/c10) es un SUV de autonomía extendida (REEV) de 215 CV, con tracción trasera, batería LFP de 28,4 kWh y 7 airbags. Declara 170 km eléctricos y 1.150 km combinados en ciclo NEDC.",
+    "byd-seal-u-dm-i-2026": "El [BYD Seal U DM-i](/marcas/byd/seal-u-dm-i) es un SUV híbrido enchufable con batería Blade de 18,3 kWh. Declara hasta 105 km eléctricos y hasta 1.105 km combinados en ciclo NEDC, y su baúl llega a 1.440 litros.",
+    "byd-shark-2026": "La [BYD Shark](/marcas/byd/shark) es una pick-up híbrida enchufable con plataforma DMO, 436 CV combinados y tracción 4WD. Tiene una batería LFP Blade de 29,58 kWh y declara 100 km eléctricos y 840 km combinados en ciclo NEDC.",
+    "byd-ti7-2026": "El [BYD Ti7](/marcas/byd/ti7) es un SUV híbrido enchufable DM-p con un naftero 1.5 turbo y dos motores eléctricos, 354 CV y tracción integral. Tiene una batería de 26,6 kWh y declara 115 km eléctricos y 1.015 km combinados en ciclo NEDC.",
+    "jetour-t2-hibrido-2026": "El [Jetour T2 Híbrido](/marcas/jetour/t2-hibrido) es un SUV híbrido enchufable con caja DHT y batería LFP de 43,24 kWh. La versión delantera tiene un naftero de 156 CV y la 4WD declara 600 CV combinados.",
+    "omoda-o5-2026": "El [Omoda O5](/marcas/omoda/o5) es un SUV híbrido autorrecargable con Super Hybrid System, 224 HP combinados y una batería de 1,83 kWh, según la ficha técnica de Omoda.",
+    "omoda-o7-2026": "El [Omoda O7](/marcas/omoda/o7) es un SUV híbrido enchufable con 275 CV combinados, más de 1.200 km de autonomía combinada y 60 km eléctricos, según Omoda."
+  },
+  "secciones": [
+    {
+      "id": "hev",
+      "heading": "Híbridos autorrecargables (HEV)"
+    },
+    {
+      "id": "phev",
+      "heading": "Híbridos enchufables (PHEV)"
+    }
+  ]
+}

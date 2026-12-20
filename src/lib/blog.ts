@@ -5,7 +5,8 @@ import path from 'node:path';
  * Artículos del blog. Cada nota es un JSON en src/data/blog/posts/{slug}.json.
  * Sin archivos, el blog queda vacío. No hay notas de ejemplo.
  *
- * Campos: slug, title, shortTitle opcional (el teaser de la home, sin importes),
+ * Campos: slug, title, seoTitle opcional (el title de la pestaña, si no coincide con el H1),
+ * shortTitle opcional (el teaser de la home, sin importes),
  * date (YYYY-MM-DD), publishAt opcional (YYYY-MM-DDTHH:mm:ss-03:00),
  * updated opcional (YYYY-MM-DD), description, category,
  * series? (precios-mensuales marca el relevamiento mensual; la home
@@ -15,7 +16,7 @@ import path from 'node:path';
  * sections[{ heading, paragraphs[]?, blocks[]? }].
  * Un bloque es paragraph, subheading, list, table, keyfacts, callout o models.
  * paragraphs sigue siendo válido. Una sección nueva puede usar solo blocks.
- * shortTitle, author, series (precios-mensuales | radar | balance-anual) y updated son opcionales.
+ * seoTitle, shortTitle, author, series (precios-mensuales | radar | balance-anual) y updated son opcionales.
  * image.src es local, bajo /public/blog/{slug}/, y el archivo tiene que existir.
  * El nombre del archivo tiene que coincidir con el slug.
  */
@@ -113,6 +114,8 @@ export const MIN_COVER_WIDTH = 1200;
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Title de metadata. Si no está, la metadata usa `title`, que también es el H1. */
+  seoTitle?: string;
   /** Título del teaser de la home, sin importes. Si no está, la home usa `title`. */
   shortTitle?: string;
   date: string;
@@ -157,6 +160,10 @@ export const HOME_TEASER_LIMIT = 3;
 
 export function homeTeaserTitle(post: Pick<BlogPost, 'title' | 'shortTitle'>): string {
   return post.shortTitle ?? post.title;
+}
+
+export function postSeoTitle(post: Pick<BlogPost, 'title' | 'seoTitle'>): string {
+  return post.seoTitle ?? post.title;
 }
 
 export function toHomeTeaserPosts(posts: readonly BlogPost[]): HomeTeaserPost[] {
@@ -467,11 +474,13 @@ export function parsePost(raw: unknown, file: string): BlogPost {
   const sections = raw.sections.map((section, index) => parseSection(section, file, index));
 
   const postTitle = requiredString(raw.title, 'title', file);
+  const seoTitle = optionalString(raw.seoTitle, 'seoTitle', file);
   const shortTitle = optionalString(raw.shortTitle, 'shortTitle', file);
 
   return {
     slug,
     title: postTitle,
+    ...(seoTitle ? { seoTitle } : {}),
     ...(shortTitle ? { shortTitle } : {}),
     date,
     publishAt,

@@ -409,6 +409,8 @@ describe('Posts del 20/12', () => {
       for (const source of item.sources) {
         if (!source.url) {
           assert.equal(html.includes(source.title), true, `${spec.slug} ${source.title}`);
+          assert.match(html, new RegExp(`<li>${source.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</li>`), spec.slug);
+          assert.equal(html.includes('href=""'), false, spec.slug);
           continue;
         }
         const link = rendered.find((entry) => entry.href === source.url);

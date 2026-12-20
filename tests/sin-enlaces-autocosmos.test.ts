@@ -30,6 +30,14 @@ describe('Autocosmos sin enlace', () => {
       true,
       'el recorrido tiene que incluir src/data'
     );
+    const landingsDir = path.join(ROOT, 'src/data/editorial/landings');
+    if (fs.existsSync(landingsDir)) {
+      assert.equal(
+        files.some((file) => file.startsWith('src/data/editorial/landings/')),
+        true,
+        'el recorrido tiene que incluir src/data/editorial/landings'
+      );
+    }
 
     const hits: string[] = [];
     for (const file of files) {

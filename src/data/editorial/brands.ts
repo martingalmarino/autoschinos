@@ -76,7 +76,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   jmev: {
     title: 'JMEV Argentina: Modelos y Ficha Técnica',
     description:
-      'JMEV en Argentina: el Easy 3, city car 100 % eléctrico de 68 CV con hasta 330 km CLTC, con precio sugerido y ficha técnica.',
+      'JMEV en Argentina: el Easy 3, city car 100 % eléctrico de 68 CV con hasta 330 km CLTC, versiones y ficha técnica del modelo.',
     h1: 'Modelos JMEV',
     sections: [
       {
@@ -84,7 +84,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'JMEV es una marca dedicada exclusivamente a la movilidad eléctrica. En Argentina tiene un [sitio oficial](https://jmevargentina.com.ar/) y una red de concesionarios oficiales en Buenos Aires, Córdoba, Santa Fe, Mendoza y otras provincias. El sitio es operado por Chan-One S.A.',
+            text: 'JMEV es una marca dedicada exclusivamente a la movilidad eléctrica. En Argentina tiene [JMEV Argentina](https://jmevargentina.com.ar/) y una red de concesionarios oficiales en Buenos Aires, Córdoba, Santa Fe, Mendoza y otras provincias. El sitio es operado por Chan-One S.A.',
           },
         ],
       },

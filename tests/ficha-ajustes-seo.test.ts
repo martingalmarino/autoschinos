@@ -10,7 +10,7 @@ import { BlockView, ModelCards } from '../src/components/blog-proposal/Blocks';
 import { modelEditorial } from '../src/data/editorial/models';
 import { modelImageSize } from '../src/data/model-image-sizes';
 import { getSheet } from '../src/data/technical';
-import { getPostBySlug, getPosts, latestMonthlyPricesPost } from '../src/lib/blog';
+import { getAllPosts, getPosts, latestMonthlyPricesPost } from '../src/lib/blog';
 import { presentArticle } from '../src/lib/blog-proposal';
 import { catalogPageData, parseCatalogQuery } from '../src/lib/catalog';
 import { compareWith } from '../src/lib/compare-with';
@@ -102,7 +102,10 @@ function knownInternal(path: string): boolean {
     const parts = clean.split('/');
     return Boolean(getModelBySlugs(parts[2], parts[3]));
   }
-  if (clean.startsWith('/blog/')) return Boolean(getPostBySlug(clean.slice('/blog/'.length)));
+  if (clean.startsWith('/blog/')) {
+    const slug = clean.slice('/blog/'.length);
+    return getAllPosts().some((post) => post.slug === slug);
+  }
   return false;
 }
 

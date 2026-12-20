@@ -480,7 +480,7 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'El JMEV Easy 3 es el city car 100 % eléctrico que JMEV vende en Argentina a un precio sugerido de US$ 17.900, según el sitio oficial de JMEV Argentina consultado el 20/12/2026.',
+            text: 'El JMEV Easy 3 es el city car 100 % eléctrico que JMEV vende en Argentina a un precio sugerido de US$ 17.900, según JMEV Argentina, consultado el 20/12/2026.',
           },
           {
             type: 'table',

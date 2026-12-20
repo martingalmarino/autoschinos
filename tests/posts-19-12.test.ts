@@ -41,7 +41,7 @@ const POSTS = [
     origin: 'https://www.byd.com/material/byd-site/ar/dolphin-mini-argentina/pdp/pc/banner01.jpg',
     width: 1920,
     height: 1080,
-    sources: 14,
+    sources: 15,
   },
   {
     slug: 'jac-s2-vs-chery-tiggo-2-pro',
@@ -221,7 +221,7 @@ describe('Posts del 19/12', () => {
       const shown = await withClock(spec.publishAt, () =>
         postMetadata({ params: Promise.resolve({ slug: spec.slug }) })
       );
-      assert.equal(shown.title, bySlug(spec.slug).title);
+      assert.equal(shown.title, bySlug(spec.slug).seoTitle ?? bySlug(spec.slug).title);
       assert.equal(shown.description, bySlug(spec.slug).description);
     }
 
@@ -404,7 +404,9 @@ describe('Posts del 19/12', () => {
           continue;
         }
         assert.equal(
-          part.href === '/calculadora-ahorro' || part.href === '/calculadora-tiempo-carga-auto-electrico',
+          part.href === '/calculadora-ahorro' ||
+            part.href === '/calculadora-tiempo-carga-auto-electrico' ||
+            part.href === '/autos-chinos-electricos-argentina',
           true,
           part.href
         );

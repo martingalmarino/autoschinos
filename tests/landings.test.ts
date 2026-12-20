@@ -1,0 +1,268 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import {
+  AppRouterContext,
+  type AppRouterInstance,
+} from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime';
+import sitemap from '../src/app/sitemap';
+import BaratosPage, { metadata as baratosMeta } from '../src/app/autos-chinos-mas-baratos-argentina/page';
+import ElectricosPage, { metadata as electricosMeta } from '../src/app/autos-chinos-electricos-argentina/page';
+import HibridosPage, { metadata as hibridosMeta } from '../src/app/autos-chinos-hibridos-argentina/page';
+import ChicosPage, { metadata as chicosMeta } from '../src/app/autos-chinos-chicos-argentina/page';
+import Footer from '../src/components/Footer';
+import {
+  LANDING_PATHS,
+  baratosRows,
+  chicosRows,
+  electricosRows,
+  hibridosHevRows,
+  hibridosPhevRows,
+  landingCopy,
+  landingLastmodIso,
+  landingView,
+} from '../src/lib/landings';
+import { getAllModels, isIndexableModel, modelPath } from '../src/lib/models';
+import { linkifyParagraph } from '../src/lib/blog-links';
+
+const BANNED = [
+  '/marcas/foton/v9',
+  '/marcas/mg/mg-4',
+  '/marcas/great-wall/wingle-7',
+  '/marcas/dongfeng/captain-d',
+  '/marcas/haval/jolion',
+  '/marcas/deepal',
+  '/marcas/jaecoo',
+];
+
+const FORBIDDEN_COPY =
+  /sin confirmar|a confirmar|pendiente|sin stock|nota interna|cada semana|todos los meses actualiz/i;
+
+const router: AppRouterInstance = {
+  back() {},
+  forward() {},
+  refresh() {},
+  push() {},
+  replace() {},
+  prefetch() {},
+};
+
+const PAGES = [
+  {
+    path: '/autos-chinos-mas-baratos-argentina' as const,
+    Page: BaratosPage,
+    metadata: baratosMeta,
+    title: 'Autos chinos más baratos en Argentina 2026: ranking de precios | autoschinos.ar',
+    h1: 'Autos chinos más baratos en Argentina',
+    description:
+      'Ranking de los autos chinos más baratos en Argentina en diciembre de 2026, por precio de lista oficial, con la versión de entrada y enlace a cada ficha.',
+  },
+  {
+    path: '/autos-chinos-electricos-argentina' as const,
+    Page: ElectricosPage,
+    metadata: electricosMeta,
+    title: 'Autos chinos eléctricos en Argentina 2026: modelos y precios | autoschinos.ar',
+    h1: 'Autos chinos eléctricos en Argentina',
+    description:
+      'Autos chinos 100% eléctricos en Argentina, ordenados por precio de lista: autonomía declarada, batería y enlace a la ficha técnica de cada modelo.',
+  },
+  {
+    path: '/autos-chinos-hibridos-argentina' as const,
+    Page: HibridosPage,
+    metadata: hibridosMeta,
+    title: 'Autos chinos híbridos en Argentina 2026: modelos y precios | autoschinos.ar',
+    h1: 'Autos chinos híbridos en Argentina',
+    description:
+      'Autos chinos híbridos en Argentina: autorrecargables (HEV), enchufables (PHEV) y REEV, ordenados por precio de lista, con enlace a la ficha de cada modelo.',
+  },
+  {
+    path: '/autos-chinos-chicos-argentina' as const,
+    Page: ChicosPage,
+    metadata: chicosMeta,
+    title: 'Autos chinos chicos en Argentina 2026: modelos y precios | autoschinos.ar',
+    h1: 'Autos chinos chicos en Argentina',
+    description:
+      'Autos chinos chicos en Argentina: hatchbacks y SUV de hasta 4,35 m de largo, con medidas oficiales, motorización y precio de lista de cada modelo.',
+  },
+];
+
+function renderPage(path: string, Page: () => React.ReactElement) {
+  return renderToStaticMarkup(
+    createElement(
+      AppRouterContext.Provider,
+      { value: router },
+      createElement(PathnameContext.Provider, { value: path }, createElement(Page))
+    )
+  );
+}
+
+function cardsHtml(html: string): string {
+  const start = html.indexOf('Modelos de la lista');
+  const end = html.indexOf('uno por uno', start);
+  const hybridEnd = html.indexOf('Cómo armamos', start);
+  const stop = end === -1 ? hybridEnd : end;
+  assert.ok(start >= 0 && stop > start);
+  return html.slice(start, stop);
+}
+
+function hrefs(html: string): string[] {
+  return [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1] ?? '');
+}
+
+describe('landings del footer', () => {
+  it('renderiza cada landing con title, H1, fecha y schema', () => {
+    for (const spec of PAGES) {
+      const html = renderPage(spec.path, spec.Page);
+      assert.deepEqual(spec.metadata.title, { absolute: spec.title });
+      assert.equal(spec.metadata.description, spec.description);
+      assert.match(html, new RegExp(`<h1[^>]*>${spec.h1}</h1>`));
+      assert.equal(spec.h1.includes('2026'), false);
+      assert.match(html, /Precios actualizados al 20\/12\/2026/);
+      assert.match(html, /"@type":"CollectionPage"/);
+      assert.match(html, /"@type":"ItemList"/);
+      assert.match(html, /"@type":"FAQPage"/);
+      assert.match(html, /"@type":"BreadcrumbList"/);
+      assert.doesNotMatch(html, /"@type":"Product"|"@type":"Offer"/);
+      assert.doesNotMatch(html, FORBIDDEN_COPY);
+      assert.doesNotMatch(html, /\bUSD\b|\bARS\b/);
+      const copy = landingCopy(spec.path);
+      const cuales = landingView(spec.path).faq.find((item) => /cuáles son|qué autos chinos eléctricos se venden/i.test(item.pregunta));
+      assert.ok(cuales, spec.path);
+      assert.match(html, new RegExp(cuales.pregunta.replace(/[¿?]/g, '\\$&')));
+      const view = landingView(spec.path);
+      const expectedCount =
+        spec.path === '/autos-chinos-hibridos-argentina' ? view.phev.length : view.rows.length;
+      assert.match(cuales.respuesta, new RegExp(String(expectedCount)));
+      assert.equal(copy.seo.title, spec.title);
+    }
+  });
+
+  it('muestra precios solo en la tabla y no en las cards', () => {
+    for (const spec of PAGES) {
+      const html = renderPage(spec.path, spec.Page);
+      const cards = cardsHtml(html);
+      assert.doesNotMatch(cards, /US\$|\$\s?\d/);
+      assert.match(html, /proposal-table/);
+      const view = landingView(spec.path);
+      for (const row of view.rows) {
+        if (row.priceLabel) assert.match(html, new RegExp(row.priceLabel.replace('$', '\\$')));
+      }
+    }
+  });
+
+  it('arma las listas desde las fichas con los criterios pedidos', () => {
+    const baratos = baratosRows();
+    assert.equal(baratos.length, 10);
+    assert.equal(baratos[0]?.id, 'jmev-easy-3-2026');
+    assert.equal(baratos[0]?.priceLabel, 'US$ 17.900');
+    assert.ok(baratos.every((row) => row.priceAmount != null));
+    for (let index = 1; index < baratos.length; index += 1) {
+      assert.ok((baratos[index - 1]?.priceAmount ?? 0) <= (baratos[index]?.priceAmount ?? 0));
+    }
+
+    const electricos = electricosRows();
+    assert.ok(electricos.length > 0);
+    assert.ok(electricos.every((row) => /el[eé]ctrico/i.test(row.fuel)));
+    assert.ok(electricos.every((row) => !/h[ií]brido|phev|hev|reev|mhev/i.test(row.fuel)));
+    assert.equal(electricos.some((row) => row.id === 'jmev-easy-3-2026'), true);
+    assert.equal(electricos.some((row) => row.href === '/marcas/jmev/easy-3'), true);
+
+    const hev = hibridosHevRows();
+    const phev = hibridosPhevRows();
+    assert.ok(hev.every((row) => row.system === 'HEV'));
+    assert.equal(hev.some((row) => /mhev/i.test(row.fuel)), false);
+    assert.equal(phev.some((row) => /mhev/i.test(row.fuel) && !/phev/i.test(row.fuel)), false);
+    const deepal = phev.find((row) => row.id === 'deepal-s05-2026');
+    assert.ok(deepal);
+    assert.equal(deepal.system, 'PHEV');
+    assert.equal(deepal.priceLabel, '');
+    assert.equal(deepal.priceAmount, null);
+    assert.equal(phev.some((row) => row.id === 'byd-shark-2026'), true);
+    assert.equal(phev.some((row) => row.id === 'byd-ti7-2026'), true);
+    const leap = phev.filter((row) => row.id === 'leapmotor-b10-2026' || row.id === 'leapmotor-c10-2026');
+    assert.equal(leap.length, 2);
+    assert.ok(leap.every((row) => row.system === 'REEV'));
+    const tiggo7 = phev.find((row) => row.id === 'chery-tiggo-7-pro-2026');
+    assert.equal(tiggo7?.priceLabel, 'US$ 38.100');
+    const x55 = hev.find((row) => row.id === 'baic-x55-ii-2025');
+    assert.equal(x55?.priceLabel, 'US$ 36.900');
+
+    const chicos = chicosRows();
+    assert.ok(chicos.length > 0);
+    assert.ok(chicos.every((row) => row.lengthMm != null && row.lengthMm <= 4350));
+    assert.equal(chicos.some((row) => row.id === 'jmev-easy-3-2026'), true);
+    assert.equal(chicos.some((row) => /van|furg|pick-?up|carga/i.test(`${row.body} ${row.name}`)), false);
+    for (let index = 1; index < chicos.length; index += 1) {
+      assert.ok((chicos[index - 1]?.lengthMm ?? 0) <= (chicos[index]?.lengthMm ?? 0));
+    }
+
+    const html = renderPage('/autos-chinos-hibridos-argentina', HibridosPage);
+    assert.match(html, /id="hev"/);
+    assert.match(html, /id="phev"/);
+    assert.doesNotMatch(html, /US\$ 33\.990/);
+    assert.match(html, /Deepal S05/);
+  });
+
+  it('no enlaza fichas prohibidas ni páginas no indexables', () => {
+    const models = getAllModels();
+    const indexable = new Set(models.filter(isIndexableModel).map((model) => modelPath(model)));
+    for (const spec of PAGES) {
+      const html = renderPage(spec.path, spec.Page);
+      const links = hrefs(html);
+      for (const banned of BANNED) {
+        assert.equal(
+          links.some((href) => href === banned || href.startsWith(`${banned}/`) || href.startsWith(`${banned}#`)),
+          false,
+          `${spec.path} ${banned}`
+        );
+      }
+      assert.doesNotMatch(html, /\/marcas\/jaecoo|\/marcas\/deepal/);
+      for (const href of links) {
+        if (!href.startsWith('/marcas/')) continue;
+        const path = href.split('#')[0] ?? href;
+        if (path.split('/').filter(Boolean).length < 3) continue;
+        assert.equal(indexable.has(path), true, `${spec.path} ${path}`);
+      }
+      const view = landingView(spec.path);
+      const texts = [
+        view.intro,
+        view.copy.metodologia.texto,
+        ...view.faq.map((item) => item.respuesta),
+        ...Object.values(view.copy.textos),
+      ];
+      for (const text of texts) {
+        assert.doesNotMatch(text, /https?:\/\/(?:www\.)?autoschinos\.ar/);
+        for (const part of linkifyParagraph(text)) {
+          if (part.kind === 'internal') {
+            assert.equal(part.href.includes('nofollow'), false);
+            for (const banned of BANNED) {
+              assert.equal(part.href === banned || part.href.startsWith(`${banned}/`), false, part.href);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('suma las 4 rutas al sitemap, el footer y el lastmod del JSON', () => {
+    const urls = sitemap().map((item) => item.url);
+    const footer = renderToStaticMarkup(createElement(Footer));
+    assert.match(footer, /Guías de autos chinos/);
+    assert.match(footer, /Sitios relacionados/);
+    for (const path of LANDING_PATHS) {
+      const item = sitemap().find((entry) => entry.url.endsWith(path));
+      assert.ok(item, path);
+      assert.equal(item.changeFrequency, 'monthly');
+      assert.equal(item.priority, 0.85);
+      assert.equal(new Date(item.lastModified || 0).toISOString(), new Date(landingLastmodIso(path)).toISOString());
+      assert.equal(urls.filter((url) => url.endsWith(path)).length, 1);
+      assert.match(footer, new RegExp(`href="${path}"`));
+    }
+    assert.match(footer, />Autos chinos más baratos</);
+    assert.match(footer, />Autos chinos chicos</);
+    assert.match(footer, />Autos chinos eléctricos</);
+    assert.match(footer, />Autos chinos híbridos</);
+  });
+});

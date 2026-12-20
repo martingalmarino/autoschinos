@@ -18,6 +18,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { LANDING_JSON_FILES, LANDING_PATHS, landingLastmodIso } from '../src/lib/landings';
 import { brandPath, getAllModels, getPublishedBrandNames, modelPath } from '../src/lib/models';
 import { STATIC_PAGE_SOURCES } from '../src/lib/page-sources';
 import { contentCommitIso, cordobaCommitIso } from './content-commit';
@@ -73,7 +74,17 @@ function fileForModel(id: string): string {
 
 const routes: Record<string, string> = {};
 
+const landingRoutes = new Set<string>(LANDING_PATHS);
+
 for (const [route, files] of Object.entries(STATIC_PAGE_SOURCES)) {
+  if (landingRoutes.has(route)) {
+    const jsonFile = LANDING_JSON_FILES[route as (typeof LANDING_PATHS)[number]];
+    if (!files.includes(jsonFile)) {
+      throw new Error(`content-lastmod: ${route} no lista ${jsonFile}`);
+    }
+    routes[route] = landingLastmodIso(route as (typeof LANDING_PATHS)[number]);
+    continue;
+  }
   routes[route] = contentCommitIso(files);
 }
 

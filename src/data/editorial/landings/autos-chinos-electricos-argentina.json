@@ -1,0 +1,108 @@
+{
+  "slug": "autos-chinos-electricos-argentina",
+  "path": "/autos-chinos-electricos-argentina",
+  "anioVigente": 2026,
+  "actualizado": "2026-12-20",
+  "seo": {
+    "title": "Autos chinos eléctricos en Argentina 2026: modelos y precios | autoschinos.ar",
+    "h1": "Autos chinos eléctricos en Argentina",
+    "description": "Autos chinos 100% eléctricos en Argentina, ordenados por precio de lista: autonomía declarada, batería y enlace a la ficha técnica de cada modelo."
+  },
+  "fechaVisible": "20/12/2026",
+  "intro": "Los autos chinos 100 % eléctricos que se venden en Argentina incluyen city cars, hatchbacks, SUV, un sedán y un roadster. En diciembre de 2026, el más accesible con precio oficial es el JMEV Easy 3, y le sigue el BYD Dolphin Mini. La lista ordena los modelos por precio, con la autonomía declarada y la batería de cada uno.",
+  "metodologia": {
+    "tipo": "FIJO",
+    "heading": "Cómo armamos la lista",
+    "texto": "La lista incluye solo autos 100 % eléctricos (BEV) de marcas chinas. No entran los híbridos enchufables, los de autonomía extendida ni los híbridos autorrecargables. Los modelos se ordenan por el precio de su versión de entrada, sin bonificaciones, y los que no tienen precio oficial publicado van al final. La autonomía es la que declara cada marca, con su ciclo de homologación: solo se comparan cifras medidas con el mismo ciclo."
+  },
+  "faq": [
+    {
+      "pregunta": "¿Cuál es el auto eléctrico chino más barato en Argentina?",
+      "respuesta": "En diciembre de 2026, el auto chino 100 % eléctrico más barato con precio oficial es el JMEV Easy 3. Le sigue el BYD Dolphin Mini. La lista muestra la versión y el tipo de precio de cada uno."
+    },
+    {
+      "pregunta": "¿Qué autos chinos eléctricos se venden en Argentina?",
+      "respuesta": "En diciembre de 2026, la lista reúne city cars, hatchbacks, SUV, un sedán y un roadster 100 % eléctricos de JMEV, BYD, Dongfeng, JAC, BAIC, GWM, Geely, Omoda y MG."
+    },
+    {
+      "pregunta": "¿Qué auto eléctrico chino tiene más autonomía?",
+      "respuesta": "Depende del ciclo de homologación. El Omoda E5 Luxury EV declara hasta 505 km NEDC; en WLTP, el MG Cyberster declara 446 km y el Geely EX5, 430 km."
+    },
+    {
+      "pregunta": "¿Cuánto tarda en cargarse un auto eléctrico chino?",
+      "respuesta": "En carga rápida, los tiempos declarados van de 17 a 38 minutos según el modelo y el tramo. Para estimar un caso concreto está la [calculadora de tiempo de carga](/calculadora-tiempo-carga-auto-electrico)."
+    },
+    {
+      "pregunta": "¿Dónde se explican la autonomía y la carga de cada modelo?",
+      "respuesta": "La [guía de autonomía, carga y precios de los autos chinos eléctricos](/blog/autos-chinos-electricos-argentina) explica los ciclos de homologación, los tiempos de carga y la garantía de la batería."
+    }
+  ],
+  "fuentes": [
+    {
+      "title": "JMEV Argentina — Easy 3",
+      "url": "https://jmevargentina.com.ar/modelos/easy-3"
+    },
+    {
+      "title": "BYD ArgenDreams, concesionaria oficial BYD — Dolphin Mini",
+      "url": "https://bydargendreams.com.ar/modelos/dolphinmini/"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Legales de modelos",
+      "url": "https://www.dongfengmotors.com.ar/legales-modelos/"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC E30X",
+      "url": "https://jacargentina.com.ar/modelos/jacev-30x/"
+    },
+    {
+      "title": "Autocosmos — Catálogo BAIC",
+      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic"
+    },
+    {
+      "title": "BYD Argentina — Configurador Yuan Pro",
+      "url": "https://www.byd.com/ar/order/order-yuan-pro"
+    },
+    {
+      "title": "GWM Argentina — Ora",
+      "url": "https://gwm.com.ar/modelos/ora"
+    },
+    {
+      "title": "Geely Argentina — EX5",
+      "url": "https://geelyargentina.com.ar/modelos/ex5/"
+    },
+    {
+      "title": "Omoda & Jaecoo Argentina — Ficha técnica Omoda E5 (PDF)",
+      "url": "https://www.omodajaecoo.com.ar/omoda5-ev.pdf"
+    },
+    {
+      "title": "MG Motor Argentina — MG Cyberster",
+      "url": "https://www.mgargentina.ar/model/MG-CYBERSTER"
+    }
+  ],
+  "otrasLandings": [
+    {
+      "texto": "Autos chinos más baratos",
+      "url": "/autos-chinos-mas-baratos-argentina"
+    },
+    {
+      "texto": "Autos chinos híbridos",
+      "url": "/autos-chinos-hibridos-argentina"
+    },
+    {
+      "texto": "Autos chinos chicos",
+      "url": "/autos-chinos-chicos-argentina"
+    }
+  ],
+  "textos": {
+    "jmev-easy-3-2026": "El [JMEV Easy 3](/marcas/jmev/easy-3) es un city car 100 % eléctrico de 3.720 mm de largo, con un motor de 68 CV y una batería de litio de 30,24 kWh. Declara hasta 330 km de autonomía en ciclo CLTC y admite carga rápida CCS2.",
+    "byd-dolphin-mini-2025": "El [BYD Dolphin Mini](/marcas/byd/dolphin-mini) es un hatchback 100 % eléctrico de 3.990 mm de largo, con un motor de 88 CV en las versiones GL y GS. Usa batería Blade, declara hasta 380 km NEDC y carga del 10 % al 80 % en 30 minutos.",
+    "dongfeng-box-430-2026": "El [Dongfeng BOX 430](/marcas/dongfeng/box-430) es un hatchback 100 % eléctrico de 4.020 mm de largo, con un motor de 95 CV y tracción delantera. Su batería LFP es de 43,9 kWh, declara 310 km WLTC y carga del 30 % al 80 % en 30 minutos.",
+    "jac-e30x-2026": "El [JAC E30X](/marcas/jac/e30x) es un hatchback 100 % eléctrico de 4.025 mm de largo, con un motor de 135 CV y una batería de 41 kWh. Declara 356 km NEDC, 405 km CLTC y 293 km WLTP, según JAC Argentina.",
+    "baic-eu5-2025": "El [BAIC EU5](/marcas/baic/eu5) es un sedán 100 % eléctrico de 4.650 mm de largo, con un motor de 163 CV y una batería de 49,6 kWh. Declara 416 km de autonomía en ciclo NEDC y tiene un baúl de 430 litros.",
+    "byd-yuan-pro-2025": "El [BYD Yuan Pro](/marcas/byd/yuan-pro) es un SUV compacto 100 % eléctrico de 4.310 mm de largo. En la versión GS tiene un motor de 177 CV y una batería de 45,12 kWh, y declara 380 km de autonomía en ciclo NEDC.",
+    "ora-3-2025": "El [ORA 3 (Good Cat)](/marcas/ora/ora-3-good-cat) es un hatchback 100 % eléctrico de GWM, de 4.235 mm de largo, con un motor de 171 CV y una batería LFP de 48 kWh. Declara 370 km NEDC o 310 km WLTP.",
+    "geely-ex5-2026": "El [Geely EX5](/marcas/geely/ex5) es un SUV mediano 100 % eléctrico de 4.615 mm de largo, con un motor de 217 CV y una batería de 60,2 kWh. Declara 430 km de autonomía combinada en ciclo WLTP, según Geely Argentina.",
+    "omoda-e5-2026": "El [Omoda E5](/marcas/omoda/e5) es el SUV 100 % eléctrico de Omoda. En versión Luxury EV declara 211 CV, una batería de 58,9 kWh y hasta 505 km NEDC, y carga del 20 % al 80 % en 26 minutos, según su ficha técnica oficial.",
+    "mg-cyberster-2025": "El [MG Cyberster](/marcas/mg/mg-cyberster) es un roadster 100 % eléctrico con dos motores y tracción integral, que suman 510 CV. Tiene una batería de 77 kWh, declara 446 km WLTP y acelera de 0 a 100 km/h en 3,7 segundos."
+  }
+}

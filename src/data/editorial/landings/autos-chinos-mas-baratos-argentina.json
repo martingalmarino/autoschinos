@@ -1,0 +1,107 @@
+{
+  "slug": "autos-chinos-mas-baratos-argentina",
+  "path": "/autos-chinos-mas-baratos-argentina",
+  "anioVigente": 2026,
+  "actualizado": "2026-12-20",
+  "seo": {
+    "title": "Autos chinos más baratos en Argentina 2026: ranking de precios | autoschinos.ar",
+    "h1": "Autos chinos más baratos en Argentina",
+    "description": "Ranking de los autos chinos más baratos en Argentina en diciembre de 2026, por precio de lista oficial, con la versión de entrada y enlace a cada ficha."
+  },
+  "fechaVisible": "20/12/2026",
+  "intro": "En diciembre de 2026, el auto chino más barato entre los autos de pasajeros con precio de lista oficial es el JMEV Easy 3, un city car 100 % eléctrico. Le siguen el MG 3, el Kaiyi X3 y el Chery Tiggo 2 Pro. El ranking ordena los 10 autos de pasajeros de marcas chinas con el precio más bajo, tomando la versión de entrada de cada modelo.",
+  "metodologia": {
+    "tipo": "FIJO",
+    "heading": "Cómo armamos el ranking",
+    "texto": "El ranking incluye autos de pasajeros de marcas chinas: hatchbacks, sedanes y SUV. Quedan afuera las pick-ups, los utilitarios, los furgones y los camiones. Cada modelo aparece una sola vez, con el precio de su versión de entrada, y el orden va del precio más bajo al más alto. Se usa el precio de lista o sugerido publicado por la marca, sin bonificaciones. Si dos modelos tienen el mismo precio, se ordenan por marca y modelo."
+  },
+  "faq": [
+    {
+      "pregunta": "¿Cuál es el auto chino más barato en Argentina?",
+      "respuesta": "En diciembre de 2026, el auto chino de pasajeros más barato con precio oficial es el JMEV Easy 3, un city car 100 % eléctrico. El ranking muestra su versión y el tipo de precio publicado."
+    },
+    {
+      "pregunta": "¿Cuáles son los autos chinos más baratos en Argentina?",
+      "respuesta": "Son los 10 autos de pasajeros de marcas chinas con el precio de lista oficial más bajo. El orden completo, con la versión de entrada de cada modelo, figura en el ranking."
+    },
+    {
+      "pregunta": "¿Los precios incluyen flete y patentamiento?",
+      "respuesta": "No siempre. Varias marcas aclaran que sus precios de lista no incluyen flete, formularios ni patentamiento, y cada fuente indica qué queda afuera. Conviene confirmar el costo final con el concesionario."
+    },
+    {
+      "pregunta": "¿Hay autos chinos baratos eléctricos o híbridos?",
+      "respuesta": "Sí. Entre los más baratos hay modelos 100 % eléctricos y híbridos autorrecargables. Las listas completas están en [autos chinos eléctricos](/autos-chinos-electricos-argentina) y [autos chinos híbridos](/autos-chinos-hibridos-argentina)."
+    },
+    {
+      "pregunta": "¿Qué tipo de precio publica cada marca?",
+      "respuesta": "Algunas marcas publican precio de lista y otras, precio sugerido para su red de concesionarios. La columna de tipo de precio indica cuál corresponde a cada modelo."
+    }
+  ],
+  "fuentes": [
+    {
+      "title": "JMEV Argentina — Easy 3",
+      "url": "https://jmevargentina.com.ar/modelos/easy-3"
+    },
+    {
+      "title": "MG Motor Argentina — MG 3 Hybrid",
+      "url": "https://www.mgargentina.ar/model/MG-3-HEV"
+    },
+    {
+      "title": "Kaiyi Argentina",
+      "url": "https://www.kaiyiauto.com.ar/"
+    },
+    {
+      "title": "Lista pública Chery Argentina",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "JAC Motors Argentina — Modelos",
+      "url": "https://jacargentina.com.ar/modelos/"
+    },
+    {
+      "title": "BYD ArgenDreams, concesionaria oficial BYD — Dolphin Mini",
+      "url": "https://bydargendreams.com.ar/modelos/dolphinmini/"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Legales de modelos",
+      "url": "https://www.dongfengmotors.com.ar/legales-modelos/"
+    },
+    {
+      "title": "Autocosmos — Catálogo BAIC",
+      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic"
+    },
+    {
+      "title": "Jetour Argentina — Legales de precios",
+      "url": "https://jetour.com.ar/legales-modelos/"
+    }
+  ],
+  "otrasLandings": [
+    {
+      "texto": "Autos chinos eléctricos",
+      "url": "/autos-chinos-electricos-argentina"
+    },
+    {
+      "texto": "Autos chinos híbridos",
+      "url": "/autos-chinos-hibridos-argentina"
+    },
+    {
+      "texto": "Autos chinos chicos",
+      "url": "/autos-chinos-chicos-argentina"
+    }
+  ],
+  "textos": {
+    "jmev-easy-3-2026": "El [JMEV Easy 3](/marcas/jmev/easy-3) es un city car 100 % eléctrico de 3.720 mm de largo, con un motor de 68 CV y una batería de litio de 30,24 kWh. Declara hasta 330 km de autonomía en ciclo CLTC, según JMEV Argentina.",
+    "mg-3-2025": "El [MG 3](/marcas/mg/new-mg-3) es un hatchback naftero de 4.120 mm de largo, con motor 1.5 de 116 CV y caja CVT. Tiene tracción delantera y un baúl de 241 litros, según la ficha técnica de MG Motor Argentina.",
+    "kaiyi-x3-2026": "El [Kaiyi X3](/marcas/kaiyi/x3) es un SUV naftero de cinco plazas y 4.400 mm de largo, con motor 1.5 de 116 CV y caja CVT. Su baúl es de 342 litros y la garantía es de 5 años o 150.000 km, según Kaiyi Argentina.",
+    "chery-tiggo-2-pro-2025": "El [Chery Tiggo 2 Pro](/marcas/chery/tiggo-2-pro) es un SUV naftero de 4.200 mm de largo, con motor 1.5 de 116 CV y caja manual de 5 marchas o CVT, según la versión. Tiene 4 airbags, control de estabilidad y un baúl de 420 litros.",
+    "mg-3-hybrid-2026": "El [MG 3 Hybrid](/marcas/mg/mg-3-hybrid) es la versión híbrida autorrecargable del hatchback de MG. Declara 194 CV de potencia combinada, con una batería de 1,83 kWh, y mide 4.113 mm de largo, según la ficha técnica de MG Motor Argentina.",
+    "jac-s2-2025": "El [JAC S2](/marcas/jac/s2) es un SUV naftero de 4.153 mm de largo, con motor 1.5 y caja manual en la versión Intelligent o CVT en la Luxury. Tiene tracción delantera y un baúl de 450 litros, según JAC Argentina.",
+    "byd-dolphin-mini-2025": "El [BYD Dolphin Mini](/marcas/byd/dolphin-mini) es un hatchback 100 % eléctrico de 3.990 mm de largo, con un motor de 88 CV en las versiones GL y GS. Usa batería Blade y declara hasta 380 km de autonomía en ciclo NEDC.",
+    "mg-zs-2025": "El [MG ZS](/marcas/mg/new-mg-zs) es un SUV naftero de 4.430 mm de largo con caja CVT. La versión Comfort tiene un motor 1.5 de 116 CV y la Luxury, un 1.5 turbo de 170 CV. Su baúl es de 443 litros.",
+    "dongfeng-box-430-2026": "El [Dongfeng BOX 430](/marcas/dongfeng/box-430) es un hatchback 100 % eléctrico de 4.020 mm de largo, con un motor de 95 CV y tracción delantera. Su batería LFP es de 43,9 kWh y declara 310 km de autonomía en ciclo WLTC, según Dongfeng Argentina.",
+    "baic-u5-plus-2025": "El [BAIC U5 Plus](/marcas/baic/u5-plus) es un sedán naftero de 4.660 mm de largo, con motor 1.5 de 113 CV, caja CVT y tracción delantera. Su baúl es de 430 litros, según la ficha técnica de BAIC Argentina.",
+    "kaiyi-x3-pro-2026": "El [Kaiyi X3 Pro](/marcas/kaiyi/x3-pro) es un SUV naftero de cinco plazas y 4.400 mm de largo, con motor 1.5 turbo de 147 CV y caja CVT. Su baúl es de 342 litros y la garantía es de 5 años o 150.000 km.",
+    "jetour-x50-2025": "El [Jetour X50](/marcas/jetour/x50) es un SUV naftero de 4.397 mm de largo, con motor 1.5 turbo de 156 CV, caja de doble embrague de 6 marchas y tracción delantera, según la ficha técnica de Jetour Argentina.",
+    "mg-zs-hybrid-2026": "El [MG ZS Hybrid+](/marcas/mg/mg-zs-hybrid) es un SUV híbrido autorrecargable de 4.430 mm de largo, con 194 CV combinados, caja AT3 y una batería de 1,83 kWh. Tiene tracción delantera y un baúl de 443 litros."
+  }
+}

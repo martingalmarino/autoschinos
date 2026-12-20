@@ -1,0 +1,102 @@
+{
+  "slug": "autos-chinos-chicos-argentina",
+  "path": "/autos-chinos-chicos-argentina",
+  "anioVigente": 2026,
+  "actualizado": "2026-12-20",
+  "seo": {
+    "title": "Autos chinos chicos en Argentina 2026: modelos y precios | autoschinos.ar",
+    "h1": "Autos chinos chicos en Argentina",
+    "description": "Autos chinos chicos en Argentina: hatchbacks y SUV de hasta 4,35 m de largo, con medidas oficiales, motorización y precio de lista de cada modelo."
+  },
+  "fechaVisible": "20/12/2026",
+  "intro": "Los autos chinos chicos son los de pasajeros de hasta 4.350 mm de largo. En diciembre de 2026, la lista va del JMEV Easy 3, de 3.720 mm, al Geely ICON y al Lynk & Co 06, de 4.350 mm, y reúne city cars, hatchbacks y SUV nafteros, eléctricos e híbridos. El orden es por largo, del más corto al más largo.",
+  "metodologia": {
+    "tipo": "FIJO",
+    "heading": "Cómo armamos la lista",
+    "texto": "La lista incluye autos de pasajeros de marcas chinas con un largo total de hasta 4.350 mm, según la medida publicada en la ficha técnica oficial de cada modelo. Quedan afuera los utilitarios, los furgones y las pick-ups, aunque sean cortos. El orden es por largo, del más corto al más largo; si dos modelos miden lo mismo, se ordenan por marca y modelo. Los precios son los de lista o sugeridos de la versión de entrada, sin bonificaciones."
+  },
+  "faq": [
+    {
+      "pregunta": "¿Cuáles son los autos chinos más chicos en Argentina?",
+      "respuesta": "En diciembre de 2026, el más corto es el JMEV Easy 3, de 3.720 mm, seguido por el BYD Dolphin Mini, de 3.990 mm. La lista completa está ordenada por largo, del más corto al más largo."
+    },
+    {
+      "pregunta": "¿Qué se considera un auto chino chico?",
+      "respuesta": "Un auto de pasajeros de marca china con un largo total de hasta 4.350 mm, según la ficha técnica oficial. El criterio no incluye utilitarios ni pick-ups."
+    },
+    {
+      "pregunta": "¿Cuál es el auto chino chico más barato?",
+      "respuesta": "En diciembre de 2026, el auto chino chico más barato con precio oficial es el JMEV Easy 3. El ranking general de precios está en la lista de autos chinos más baratos."
+    },
+    {
+      "pregunta": "¿Hay autos chinos chicos eléctricos o híbridos?",
+      "respuesta": "Sí. La lista incluye city cars y hatchbacks 100 % eléctricos, SUV eléctricos y modelos híbridos autorrecargables y enchufables, además de nafteros."
+    }
+  ],
+  "fuentes": [
+    {
+      "title": "JMEV Argentina — Ficha técnica Easy 3 (PDF)",
+      "url": "https://jmevargentina.com.ar/FT-Easy-3.pdf"
+    },
+    {
+      "title": "BYD Argentina — BYD Dolphin Mini",
+      "url": "https://www.byd.com/ar/car/dolphin-mini"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Ficha técnica BOX (PDF)",
+      "url": "https://www.dongfengmotors.com.ar/wp-content/uploads/2026/04/Ficha-te%CC%81cnica-Dongfeng-BOX.pdf"
+    },
+    {
+      "title": "JAC Motors Argentina — Ficha técnica E30X (PDF)",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/11/20250922_jac_ev30x_fichatecnica.pdf"
+    },
+    {
+      "title": "MG Motor Argentina — Brochure MG 3 Hybrid (PDF)",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-3-hev.pdf"
+    },
+    {
+      "title": "Chery Argentina — Ficha técnica Tiggo 2 Pro Max",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo2promax"
+    },
+    {
+      "title": "GWM Argentina — Ora",
+      "url": "https://gwm.com.ar/modelos/ora"
+    },
+    {
+      "title": "Geely Argentina — ICON",
+      "url": "https://geelyargentina.com.ar/modelos/icon/"
+    }
+  ],
+  "otrasLandings": [
+    {
+      "texto": "Autos chinos más baratos",
+      "url": "/autos-chinos-mas-baratos-argentina"
+    },
+    {
+      "texto": "Autos chinos eléctricos",
+      "url": "/autos-chinos-electricos-argentina"
+    },
+    {
+      "texto": "Autos chinos híbridos",
+      "url": "/autos-chinos-hibridos-argentina"
+    }
+  ],
+  "textos": {
+    "jmev-easy-3-2026": "El [JMEV Easy 3](/marcas/jmev/easy-3) es un city car 100 % eléctrico de 3.720 mm de largo, 1.640 mm de ancho y 1.535 mm de alto. Tiene un motor de 68 CV, una batería de 30,24 kWh y declara hasta 330 km en ciclo CLTC.",
+    "byd-dolphin-mini-2025": "El [BYD Dolphin Mini](/marcas/byd/dolphin-mini) es un hatchback 100 % eléctrico de 3.990 mm de largo, 1.720 mm de ancho y 1.590 mm de alto. Tiene un motor de 88 CV, batería Blade y un baúl de 308 litros.",
+    "dongfeng-box-430-2026": "El [Dongfeng BOX 430](/marcas/dongfeng/box-430) es un hatchback 100 % eléctrico de 4.020 mm de largo, 1.810 mm de ancho y 1.570 mm de alto, con un motor de 95 CV y una batería LFP de 43,9 kWh. Declara 310 km de autonomía en ciclo WLTC.",
+    "jac-e30x-2026": "El [JAC E30X](/marcas/jac/e30x) es un hatchback 100 % eléctrico de 4.025 mm de largo y 1.770 mm de ancho, con un motor de 135 CV y una batería de 41 kWh. Declara 356 km NEDC, 405 km CLTC y 293 km WLTP.",
+    "mg-3-hybrid-2026": "El [MG 3 Hybrid](/marcas/mg/mg-3-hybrid) es un hatchback híbrido autorrecargable de 4.113 mm de largo, 1.797 mm de ancho y 1.502 mm de alto, con 194 CV de potencia combinada y una batería de 1,83 kWh, según MG Motor Argentina.",
+    "mg-3-2025": "El [MG 3](/marcas/mg/new-mg-3) es un hatchback naftero de 4.120 mm de largo, 1.799 mm de ancho y 1.501 mm de alto, con motor 1.5 de 116 CV y caja CVT. Tiene tracción delantera y un baúl de 241 litros.",
+    "jac-s2-2025": "El [JAC S2](/marcas/jac/s2) es un SUV naftero de 4.153 mm de largo, 1.750 mm de ancho y 1.568 mm de alto, con motor 1.5 y caja manual o CVT según la versión. Su baúl es de 450 litros.",
+    "chery-tiggo-2-pro-2025": "El [Chery Tiggo 2 Pro](/marcas/chery/tiggo-2-pro) es un SUV naftero de 4.200 mm de largo, 1.760 mm de ancho y 1.570 mm de alto, con motor 1.5 de 116 CV y caja manual o CVT. Su baúl es de 420 litros.",
+    "ora-3-2025": "El [ORA 3 (Good Cat)](/marcas/ora/ora-3-good-cat) es un hatchback 100 % eléctrico de 4.235 mm de largo, 1.825 mm de ancho y 1.603 mm de alto, con un motor de 171 CV y una batería LFP de 48 kWh.",
+    "byd-yuan-pro-2025": "El [BYD Yuan Pro](/marcas/byd/yuan-pro) es un SUV compacto 100 % eléctrico de 4.310 mm de largo, 1.830 mm de ancho y 1.675 mm de alto. Declara 380 km de autonomía NEDC y su baúl llega a 1.210 litros con los asientos rebatidos.",
+    "chery-tiggo-4-pro-2025": "El [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro) es un SUV naftero de 4.320 mm de largo, 1.831 mm de ancho y 1.652 mm de alto, con motor 1.5 turbo de 147 CV y caja CVT. Tiene seis airbags y un baúl de 340 litros.",
+    "chery-tiggo-4-hybrid-2026": "El [Chery Tiggo 4 Hybrid](/marcas/chery/tiggo-4-hybrid) es un SUV híbrido autorrecargable de 4.320 mm de largo, 1.831 mm de ancho y 1.652 mm de alto, con 160 CV combinados, transmisión DHT y un baúl de 460 litros.",
+    "baic-x35-2025": "El [BAIC X35](/marcas/baic/x35) es un SUV naftero de 4.325 mm de largo, 1.830 mm de ancho y 1.640 mm de alto, con motor 1.5 turbo, caja CVT y tracción delantera. Su baúl es de 390 litros.",
+    "byd-atto-2-dm-i-2026": "El [BYD Atto 2 DM-i](/marcas/byd/atto-2-dm-i) es un SUV compacto híbrido enchufable de 4.330 mm de largo, 1.830 mm de ancho y 1.670 mm de alto, con batería Blade de 18,03 kWh y 110 km eléctricos NEDC.",
+    "geely-icon-2026": "El [Geely ICON](/marcas/geely/icon) es un SUV naftero de 4.350 mm de largo, 1.815 mm de ancho y 1.620 mm de alto, con motor turbo 1.5 de 181 CV y caja de doble embrague de 7 marchas.",
+    "lynk-co-06-2026": "El [Lynk & Co 06](/marcas/lynk-co/06) es un SUV compacto híbrido enchufable de 4.350 mm de largo, 1.820 mm de ancho y 1.625 mm de alto, con 299 CV y una batería LFP de 19,09 kWh."
+  }
+}

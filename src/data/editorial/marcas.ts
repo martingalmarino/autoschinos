@@ -24,7 +24,7 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Great Wall', grupo: 'Great Wall Motors (GWM)' },
   { brand: 'Haval', grupo: 'Great Wall Motors (GWM)' },
   { brand: 'JAC', grupo: 'JAC' },
-  { brand: 'JMEV', grupo: 'JMEV' },
+  { brand: 'JMEV', grupo: 'Chan-One S.A. (JMEV Argentina)' },
   { brand: 'KYC', grupo: 'KYC' },
   { brand: 'Leapmotor', grupo: 'Stellantis' },
   { brand: 'Lifan', grupo: 'Lifan' },

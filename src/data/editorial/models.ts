@@ -1,4 +1,5 @@
 import type { EditorialEntry } from '@/lib/content-blocks';
+import { fichasDiciembreEditorial } from './fichas-diciembre';
 
 const JOLION_FACELIFT = 'https://gwm.com.ar/FT-Jolion-FACELIFT.pdf';
 const JOLION_HEV = 'https://gwm.com.ar/modelos/jolion-hev';
@@ -138,17 +139,17 @@ const handwrittenDescriptions: Record<string, string> = {
   'soueast-s06-2026':
     'Precio del Soueast S06 en Argentina: US$ 30.900 (Comfort), precio oficial. SUV híbrido enchufable de 265 CV combinados y batería LFP de 19,5 kWh.',
   'mg-3-hybrid-2026':
-    'Precio del MG 3 Hybrid en Argentina: desde US$ 23.500 (Comfort), precio oficial. Híbrido de 191 HP combinados, caja AT3 y baúl de 293 litros.',
+    'Precio del MG 3 Hybrid en Argentina: desde US$ 23.500 (Comfort), precio oficial. Hatchback híbrido de 191 HP combinados, caja AT3 y consumo de 4,4 L/100 km.',
   'mg-hs-hybrid-2026':
-    'Precio del MG HS Hybrid en Argentina: US$ 33.900, precio oficial. SUV híbrido de 221 HP combinados, batería de 1,8 kWh y baúl de 441 litros.',
+    'Precio del MG HS Hybrid en Argentina: US$ 33.900, precio oficial. SUV híbrido de 221 HP combinados, con motor 1.5 turbo, batería de 1,8 kWh y 5,5 L/100 km.',
   'dongfeng-box-430-2026':
-    'Precio del Dongfeng BOX 430 en Argentina: US$ 24.990, precio oficial. Eléctrico de 95 CV, batería LFP de 43,9 kWh y 310 km de autonomía WLTC.',
+    'Precio del Dongfeng BOX 430 en Argentina: US$ 24.990 sugerido, vigente hasta el 31/12/2026. Hatchback eléctrico de 95 CV, batería de 43,9 kWh y 310 km WLTC.',
   'ora-5-hev-2026':
-    'Precio del ORA 5 HEV en Argentina: US$ 30.990, precio oficial. SUV híbrido autorrecargable de 223 CV combinados, con baúl de 272 litros.',
+    'Precio del ORA 5 HEV en Argentina: US$ 30.990, precio oficial. SUV híbrido de GWM con 223 CV combinados, motor 1.5 turbo, 7 airbags y garantía de 8 años.',
   'jac-e30x-2026':
-    'JAC E30X en Argentina: hatchback 100% eléctrico de 135 CV, batería de 41 kWh y hasta 405 km CLTC, 356 km NEDC o 293 km WLTP.',
+    'JAC E30X en Argentina: hatchback 100 % eléctrico de 135 CV, con batería LFP de 41 kWh y hasta 356 km NEDC. Carga, medidas, equipamiento y garantía de JAC.',
   'jmev-easy-3-2026':
-    'Precio del JMEV Easy 3 en Argentina: US$ 17.900, precio oficial. Eléctrico de 68 CV, batería de litio de 30,24 kWh y 330 km de autonomía CLTC.',
+    'Precio del JMEV Easy 3 en Argentina: US$ 17.900, precio sugerido oficial. City car 100 % eléctrico de 68 CV, con batería de 30,24 kWh y hasta 330 km CLTC.',
   'omoda-o5-2026':
     'Omoda O5 en Argentina: SUV híbrido autorrecargable de 224 HP combinados, consumo mixto de 5,1 L/100 km y baúl de 372 litros.',
   'omoda-e5-2026':
@@ -170,6 +171,7 @@ export const modelEditorial: Record<string, EditorialEntry> = {
     description:
       'Foton View CS2 en Argentina: van de la gama de utilitarios Foton. Comparte catálogo con las pickups Tunland y los Aumark.',
   },
+  ...fichasDiciembreEditorial,
   'haval-jolion-2025': {
     title: 'Haval Jolion: ficha técnica, versiones y medidas',
     description:

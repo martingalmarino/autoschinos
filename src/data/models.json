@@ -511,7 +511,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Relación del motor eléctrico",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jac/jac-e30x-2026.jpg",
         "descripcion": "Hatchback eléctrico de 135 CV.",
         "especificaciones": {
           "motor": "Eléctrico",
@@ -1433,7 +1433,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "AT3",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/mg/mg-3-hybrid-2026.jpg",
         "descripcion": "Hatchback híbrido de 191 HP combinados.",
         "especificaciones": {
           "motor": "1.495 cm³ nafta e híbrido",
@@ -1454,7 +1454,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/mg/mg-hs-hybrid-2026.jpg",
         "descripcion": "SUV híbrido de 221 HP combinados.",
         "especificaciones": {
           "motor": "1.496 cm³ turbo e híbrido",
@@ -1950,7 +1950,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Relación del motor eléctrico",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/dongfeng/dongfeng-box-430-2026.jpg",
         "descripcion": "Hatchback eléctrico de 95 CV.",
         "especificaciones": {
           "motor": "Eléctrico",
@@ -2259,7 +2259,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "Automática híbrida",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/haval/ora-5-hev-2026.jpg",
         "descripcion": "SUV híbrido autorrecargable de 223 CV.",
         "especificaciones": {
           "motor": "1.5 turbo nafta e híbrido",
@@ -2784,7 +2784,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Relación del motor eléctrico",
         "precio": "Consultar precio",
-        "imagen": "/images/models/placeholder.svg",
+        "imagen": "/images/models/jmev/jmev-easy-3-2026.jpg",
         "descripcion": "Hatchback eléctrico de 68 CV.",
         "especificaciones": {
           "motor": "Eléctrico",

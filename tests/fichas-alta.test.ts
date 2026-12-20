@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import sitemap from '../src/app/sitemap';
+import { brandDirectory } from '../src/data/editorial/marcas';
 import { getSheet } from '../src/data/technical';
 import { displayName } from '../src/lib/display-name';
-import { getModelBySlugs, modelPath } from '../src/lib/models';
+import { getBrands, getModelBySlugs, modelPath } from '../src/lib/models';
 import { modelPageSeo } from '../src/lib/page-seo';
 import { publicPrices, publicProfile } from '../src/lib/technical/editorial';
 
@@ -78,7 +80,8 @@ describe('fichas sumadas en diciembre', () => {
       assert.equal(model.nombre, item.nombre);
       assert.equal(modelPath(model), `/marcas/${item.brand}/${item.slug}`);
       assert.equal(model.combustible, item.fuel);
-      assert.equal(model.imagen, '/images/models/placeholder.svg');
+      assert.notEqual(model.imagen, '/images/models/placeholder.svg');
+      assert.match(model.imagen, /^\/images\/models\/.+\.jpg$/);
 
       const sheet = getSheet(item.id);
       assert.ok(sheet, item.id);
@@ -106,6 +109,18 @@ describe('fichas sumadas en diciembre', () => {
 
     assert.equal(getModelBySlugs('deepal', 'deepal-s05'), null);
     assert.equal(getModelBySlugs('changan', 'deepal-s05')?.combustible, 'Híbrido enchufable (PHEV)');
+
+    const jmev = getBrands().find((brand) => brand.slug === 'jmev');
+    assert.ok(jmev);
+    assert.ok(jmev.modelCount > 0);
+    assert.equal(getModelBySlugs('jmev', 'easy-3')?.id, 'jmev-easy-3-2026');
+    const directory = brandDirectory().find((brand) => brand.slug === 'jmev');
+    assert.ok(directory);
+    assert.equal(directory.group, 'Chan-One S.A. (JMEV Argentina)');
+    assert.equal(directory.models.length > 0, true);
+    const urls = sitemap().map((item) => item.url);
+    assert.equal(urls.some((url) => url.endsWith('/marcas/jmev')), true);
+    assert.equal(urls.some((url) => url.endsWith('/marcas/jmev/easy-3')), true);
 
     const mg3 = getSheet('mg-3-2025');
     const largo = mg3?.secciones.flatMap((section) => section.hechos).find((fact) => fact.etiqueta === 'Medidas');

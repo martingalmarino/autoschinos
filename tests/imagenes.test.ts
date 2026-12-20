@@ -11,14 +11,7 @@ import { getAllModels, getBrands, getModelBySlugs } from '../src/lib/models';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
-const SIN_FOTO = new Set([
-  'mg-3-hybrid-2026',
-  'mg-hs-hybrid-2026',
-  'dongfeng-box-430-2026',
-  'ora-5-hev-2026',
-  'jac-e30x-2026',
-  'jmev-easy-3-2026',
-]);
+const SIN_FOTO = new Set<string>([]);
 
 /** Una URL remota solo pasa si está listada acá. El catálogo publicado usa archivos locales. */
 const ALLOWED_REMOTE_IMAGES = new Set<string>([]);
@@ -63,6 +56,12 @@ const NUEVAS = [
   ['lynk-co', '06', '/images/models/lynk-co/lynk-co-06-2026.jpg'],
   ['byd', 'ti7', '/images/models/byd/byd-ti7-2026.jpg'],
   ['mg', 'mg-zs-hybrid', '/images/models/mg/mg-zs-hybrid-2026.jpg'],
+  ['mg', 'mg-3-hybrid', '/images/models/mg/mg-3-hybrid-2026.jpg'],
+  ['mg', 'mg-hs-hybrid', '/images/models/mg/mg-hs-hybrid-2026.jpg'],
+  ['dongfeng', 'box-430', '/images/models/dongfeng/dongfeng-box-430-2026.jpg'],
+  ['ora', 'ora-5-hev', '/images/models/haval/ora-5-hev-2026.jpg'],
+  ['jac', 'e30x', '/images/models/jac/jac-e30x-2026.jpg'],
+  ['jmev', 'easy-3', '/images/models/jmev/jmev-easy-3-2026.jpg'],
 ] as const;
 
 function escapeHtml(value: string): string {
@@ -134,7 +133,7 @@ describe('imágenes publicadas', () => {
   });
 
   it('las fichas nuevas muestran la foto oficial, con alt y crédito', () => {
-    assert.equal(NUEVAS.length, 39);
+    assert.equal(NUEVAS.length, 45);
     for (const [brand, slug, src] of NUEVAS) {
       const model = getModelBySlugs(brand, slug);
       assert.ok(model, `${brand}/${slug}`);

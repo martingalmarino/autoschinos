@@ -74,8 +74,52 @@ export const brandEditorial: Record<string, EditorialEntry> = {
       'MG en Argentina: el hatchback New MG 3, el MG 3 Hybrid, el SUV New MG ZS, el MG ZS Hybrid+, el MG HS Hybrid y el roadster MG Cyberster, con fichas técnicas.',
   },
   jmev: {
+    title: 'JMEV Argentina: Modelos y Ficha Técnica',
     description:
-      'JMEV en Argentina: el hatchback eléctrico Easy 3, con ficha técnica de batería de litio, potencia, autonomía CLTC y medidas.',
+      'JMEV en Argentina: el Easy 3, city car 100 % eléctrico de 68 CV con hasta 330 km CLTC, con precio sugerido y ficha técnica.',
+    h1: 'Modelos JMEV',
+    sections: [
+      {
+        heading: 'JMEV en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'JMEV es una marca dedicada exclusivamente a la movilidad eléctrica. En Argentina tiene un [sitio oficial](https://jmevargentina.com.ar/) y una red de concesionarios oficiales en Buenos Aires, Córdoba, Santa Fe, Mendoza y otras provincias. El sitio es operado por Chan-One S.A.',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos JMEV en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [['[JMEV Easy 3](/marcas/jmev/easy-3)', 'City car', '100 % eléctrico']],
+            note: 'Fuente: [JMEV Argentina](https://jmevargentina.com.ar/modelos/easy-3), consultado el 20/12/2026.',
+          },
+        ],
+      },
+      {
+        heading: 'Precio del JMEV Easy 3',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Versión', 'Precio', 'Tipo de precio', 'Fuente y fecha'],
+            rows: [['Easy 3', 'US$ 17.900', 'Precio sugerido', 'JMEV Argentina, consultado el 20/12/2026']],
+            note: 'Precio sugerido de venta al público, en dólares según la cotización oficial del BNA.',
+          },
+        ],
+      },
+      {
+        heading: 'Otros autos eléctricos',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Para comparar autonomías y tiempos de carga, mirá la nota sobre [autos chinos eléctricos en Argentina](/blog/autos-chinos-electricos-argentina).',
+          },
+        ],
+      },
+    ],
   },
   omoda: {
     description:

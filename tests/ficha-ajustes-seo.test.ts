@@ -445,20 +445,8 @@ describe('faq, titles, vigencia e imágenes', () => {
   });
 
   it('las fotos de ficha declaran el ancho y el alto del archivo', () => {
-    const sinFoto = new Set([
-      'mg-3-hybrid-2026',
-      'mg-hs-hybrid-2026',
-      'dongfeng-box-430-2026',
-      'ora-5-hev-2026',
-      'jac-e30x-2026',
-      'jmev-easy-3-2026',
-    ]);
     for (const model of getAllModels()) {
-      if (sinFoto.has(model.id)) {
-        assert.equal(model.imagen, '/images/models/placeholder.svg', model.id);
-      } else {
-        assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
-      }
+      assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
       const size = modelImageSize(model.imagen);
       assert.ok(size, model.imagen);
       const html = htmlOf(model.id);

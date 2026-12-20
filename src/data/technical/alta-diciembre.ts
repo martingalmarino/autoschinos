@@ -10,7 +10,7 @@ const mg3HevPdf = fuente(
   'https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-3-hev.pdf',
   'primaria',
   'PDF oficial enlazado desde MG Motor Argentina',
-  'Nafta 1.495 cm³ de 100 HP, combinado 191 HP, caja AT3, tanque de 36 L y batería de 1,83 kWh. La ficha rotula 134 la potencia eléctrica.',
+  'Nafta 1.495 cm³ de 100 HP, combinado 191 HP, caja AT3, tanque de 36 L y batería de 1,83 kWh. El folleto publica las potencias en HP y kW.',
   C
 );
 const mg3HevWeb = fuente(
@@ -28,7 +28,7 @@ const mgHsPdf = fuente(
   'https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf',
   'primaria',
   'PDF oficial enlazado desde MG Motor Argentina',
-  '1.496 cm³ turbo de 140 HP, combinado 221 HP y 340 Nm, tanque de 55 L y batería de 1,8 kWh.',
+  '1.496 cm³ turbo de 140 HP, combinado 221 HP y 340 Nm, tanque de 55 L y batería de 1,8 kWh. El folleto publica garantía de 6 años o 120.000 km y de batería HEV de 7 años o 140.000 km.',
   C
 );
 const mgHsWeb = fuente(
@@ -46,7 +46,7 @@ const boxWeb = fuente(
   'https://www.dongfengmotors.com.ar/box/',
   'primaria',
   '20/12/2026',
-  'Precio sugerido USD 24.990, 310 km y 6 airbags.',
+  'Precio sugerido USD 24.990, 310 km WLTC y carga del 30 % al 80 % en 30 minutos.',
   C
 );
 const boxPdf = fuente(
@@ -129,12 +129,12 @@ export const altaDiciembreSheets = [
     id: 'mg-3-hybrid-2026',
     cobertura: 'integrada',
     correspondencia:
-      'PDF oficial MG3 Hybrid+: nafta 1.495 cm³ de 100 HP y 128 Nm, combinado 191 HP, AT3, tanque de 36 L y batería de 1,83 kWh. La página publica Comfort USD 23.500 y Luxury USD 25.900.',
+      'PDF oficial MG3 Hybrid+: nafta 1.495 cm³ de 100 HP y 128 Nm, eléctrico de 134 kW y 250 Nm, combinado 191 HP, AT3, tanque de 36 L y batería de 1,83 kWh. La página publica Comfort USD 23.500 y Luxury USD 25.900.',
     fuentes: [mg3HevPdf, mg3HevWeb],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Nafta', '1.495 cm³, 4 cilindros, 100 HP / 75 kW y 128 Nm', 'mg-3-hev-pdf'),
-        hecho('Eléctrico', '134 y 250 Nm, según la ficha', 'mg-3-hev-pdf'),
+        hecho('Eléctrico', '134 kW y 250 Nm', 'mg-3-hev-pdf'),
         hecho('Combinado', '191 HP', 'mg-3-hev-pdf'),
         hecho('Torque combinado', '425 Nm', 'mg-3-hev-web'),
         hecho('Batería', '1,83 kWh', 'mg-3-hev-pdf'),
@@ -158,7 +158,9 @@ export const altaDiciembreSheets = [
       ]),
       seccion('seguridad', 'Seguridad y equipamiento', [
         hecho('Airbags', '6 en la ficha técnica; la página del modelo publica 7', 'mg-3-hev-pdf'),
-        hecho('Pantallas', 'Instrumental de 7 pulgadas y multimedia de 10,25', 'mg-3-hev-pdf'),
+        hecho('Asistencias', 'ESP, AEB, FCW, ACC, LKA, LDWS, ELK, TJA y SAS; LCA, RCTA y BLIS en Luxury', 'mg-3-hev-pdf'),
+        hecho('Pantallas', 'Instrumental de 7 pulgadas y multimedia de 10,25 con Android Auto y Apple CarPlay', 'mg-3-hev-pdf'),
+        hecho('Cámara', 'Trasera en Comfort y 360° en Luxury', 'mg-3-hev-pdf'),
       ]),
       seccion('garantia', 'Garantía', [
         hecho('Vehículo', '6 años o 120.000 km', 'mg-3-hev-pdf'),
@@ -214,11 +216,11 @@ export const altaDiciembreSheets = [
     id: 'mg-hs-hybrid-2026',
     cobertura: 'integrada',
     correspondencia:
-      'PDF oficial MG HS Hybrid+: 1.496 cm³ turbo de 140 HP y 230 Nm, combinado 221 HP y 340 Nm, tanque de 55 L y batería de 1,8 kWh. La página publica desde USD 33.900.',
+      'PDF oficial MG HS Hybrid+: 1.496 cm³ turbo de 140 HP y 230 Nm, eléctrico de 135 kW, combinado 221 HP y 340 Nm, tanque de 55 L y batería de 1,8 kWh. La página publica desde USD 33.900.',
     fuentes: [mgHsPdf, mgHsWeb],
     secciones: [
       seccion('motor', 'Motor', [
-        hecho('Nafta', '1.496 cm³ turbo, 140 HP y 230 Nm', 'mg-hs-hev-pdf'),
+        hecho('Nafta', '1.496 cm³ turbo, 4 cilindros, 140 HP y 230 Nm', 'mg-hs-hev-pdf'),
         hecho('Eléctrico', '135 kW', 'mg-hs-hev-pdf'),
         hecho('Combinado', '221 HP y 340 Nm', 'mg-hs-hev-pdf'),
         hecho('Batería', '1,8 kWh', 'mg-hs-hev-pdf'),
@@ -241,8 +243,14 @@ export const altaDiciembreSheets = [
         hecho('Velocidad máxima', '190 km/h', 'mg-hs-hev-pdf'),
       ]),
       seccion('seguridad', 'Seguridad y equipamiento', [
-        hecho('Airbags', '6', 'mg-hs-hev-pdf'),
-        hecho('Pantallas', 'Instrumental y multimedia de 12,3 pulgadas', 'mg-hs-hev-pdf'),
+        hecho('Airbags', '6: 2 frontales, 2 laterales y 2 de cortina', 'mg-hs-hev-pdf'),
+        hecho('Asistencias', 'MG Pilot: FCW, RCW, LDWS, BLIS, TJA, ACC con Stop & Go, IHC, AEB, ELKA, SAS y LKA', 'mg-hs-hev-pdf'),
+        hecho('Pantallas', 'Instrumental y multimedia de 12,3 pulgadas, con Android Auto y Apple CarPlay inalámbricos', 'mg-hs-hev-pdf'),
+        hecho('Otros', 'Cámara 360°, techo panorámico, portón trasero eléctrico y cargador inalámbrico', 'mg-hs-hev-pdf'),
+      ]),
+      seccion('garantia', 'Garantía', [
+        hecho('Vehículo', '6 años o 120.000 km', 'mg-hs-hev-pdf'),
+        hecho('Batería HEV', '7 años o 140.000 km', 'mg-hs-hev-pdf'),
       ]),
     ],
     conflictos: [],
@@ -289,8 +297,9 @@ export const altaDiciembreSheets = [
     fuentes: [boxPdf, boxWeb, boxLegales],
     secciones: [
       seccion('motor', 'Motor', [
-        hecho('Motor', 'Sincrónico de imanes permanentes, 70 kW / 95 CV', 'dongfeng-box-pdf'),
+        hecho('Motor', 'Sincrónico de imanes permanentes, delantero, 70 kW / 95 CV', 'dongfeng-box-pdf'),
         hecho('Tracción', 'Delantera', 'dongfeng-box-pdf'),
+        hecho('Modos de conducción', 'Sport, Economy y Comfort', 'dongfeng-box-pdf'),
       ]),
       seccion('ev', 'Batería y carga', [
         hecho('Batería', 'LFP de 43,9 kWh, refrigerada por aire', 'dongfeng-box-pdf'),
@@ -304,9 +313,11 @@ export const altaDiciembreSheets = [
         hecho('Peso', '1.582 kg', 'dongfeng-box-pdf'),
         hecho('Neumáticos', '215/55 R17', 'dongfeng-box-pdf'),
       ]),
-      seccion('seguridad', 'Seguridad', [
-        hecho('Airbags', '6', 'dongfeng-box-web'),
-        hecho('Frenos', 'Discos', 'dongfeng-box-pdf'),
+      seccion('seguridad', 'Seguridad y equipamiento', [
+        hecho('Airbags', 'Frontales, laterales delanteros y de cortina', 'dongfeng-box-pdf'),
+        hecho('Asistencias', 'FCW, AEB, ACC, LDW, LKA, TJA, HWA, DMS e IHBC', 'dongfeng-box-pdf'),
+        hecho('Cámaras', 'Vista panorámica 360° y radar trasero', 'dongfeng-box-pdf'),
+        hecho('Pantallas', 'Multimedia de 12 pulgadas y cuadro digital de 5 pulgadas', 'dongfeng-box-pdf'),
       ]),
       seccion('garantia', 'Garantía', [
         hecho('Vehículo', '5 años o 150.000 km', 'dongfeng-box-legales'),
@@ -346,7 +357,7 @@ export const altaDiciembreSheets = [
       caracteristicas: [
         '310 km WLTC y batería LFP de 43,9 kWh',
         'Carga alterna de 6,6 kW, Type 2 y CCS2',
-        '6 airbags y medidas de 4.020 × 1.810 × 1.570 mm',
+        'Medidas de 4.020 × 1.810 × 1.570 mm',
       ],
       anioNota: anio,
     }),
@@ -367,17 +378,20 @@ export const altaDiciembreSheets = [
       seccion('transmision', 'Transmisión y tracción', [
         hecho('Caja', 'Automática híbrida', 'ora-5-pdf'),
         hecho('Tracción', 'Delantera', 'ora-5-pdf'),
+        hecho('Modos de conducción', 'Eco, City, Standard y Sport', 'ora-5-pdf'),
       ]),
       seccion('dimensiones', 'Dimensiones', [
         hecho('Medidas', '4.471 × 1.833 × 1.641 mm', 'ora-5-pdf'),
         hecho('Distancia entre ejes', '2.720 mm', 'ora-5-pdf'),
         hecho('Baúl', '272 L', 'ora-5-pdf'),
-        hecho('Neumáticos', '225/60 R18', 'ora-5-pdf'),
+        hecho('Neumáticos', '225/60 R18, con auxilio temporal', 'ora-5-pdf'),
         hecho('Plazas', '5', 'ora-5-pdf'),
       ]),
       seccion('seguridad', 'Seguridad y equipamiento', [
-        hecho('Airbags', '7', 'ora-5-pdf'),
-        hecho('Pantallas', 'Instrumental de 10,25 pulgadas y multimedia de 14,6', 'ora-5-pdf'),
+        hecho('Airbags', '7 de serie', 'ora-5-pdf'),
+        hecho('Asistencias', 'ACC, FCW, AEB, LKA, LDW, LKC, BSD, LCA, RCTA con frenado, RCW y DOW', 'ora-5-pdf'),
+        hecho('Cámaras', 'Visión periférica 360° y sensores traseros', 'ora-5-pdf'),
+        hecho('Pantallas', 'Instrumental de 10,25 pulgadas y multimedia de 14,6, con Apple CarPlay y Android Auto inalámbricos', 'ora-5-pdf'),
       ]),
       seccion('garantia', 'Garantía', [
         hecho('Vehículo', '8 años o 150.000 km', 'ora-5-web'),
@@ -430,7 +444,7 @@ export const altaDiciembreSheets = [
         hecho('Motor', 'Sincrónico de imanes permanentes, 100 kW / 135 CV y 175 Nm', 'jac-e30x-pdf'),
       ]),
       seccion('ev', 'Batería y carga', [
-        hecho('Batería', 'LFP de 41 kWh', 'jac-e30x-pdf'),
+        hecho('Batería', 'LFP de 41 kWh, refrigerada por líquido', 'jac-e30x-pdf'),
         hecho('Autonomía', '405 km CLTC, 356 km NEDC o 293 km WLTP', 'jac-e30x-pdf'),
         hecho('Carga alterna', '6,6 kW, de 0 a 100 % en 7,5 h', 'jac-e30x-pdf'),
         hecho('Carga continua', '41 kW, de 30 a 80 % en 30 min, conector CCS combo 2', 'jac-e30x-pdf'),
@@ -438,7 +452,14 @@ export const altaDiciembreSheets = [
       seccion('dimensiones', 'Dimensiones', [
         hecho('Medidas', '4.025 × 1.770 × 1.560 mm', 'jac-e30x-pdf'),
         hecho('Distancia entre ejes', '2.620 mm', 'jac-e30x-pdf'),
-        hecho('Peso', '1.365 kg en vacío', 'jac-e30x-pdf'),
+        hecho('Peso', '1.365 kg en vacío y 1.740 kg bruto', 'jac-e30x-pdf'),
+        hecho('Neumáticos', '205/50 R17', 'jac-e30x-pdf'),
+      ]),
+      seccion('seguridad', 'Seguridad y equipamiento', [
+        hecho('Airbags', 'Conductor, acompañante, laterales delanteros y de cortina', 'jac-e30x-pdf'),
+        hecho('Asistencias', 'ACC, AEB, FCW, BSD, DOW, CTA y LDW/LKA', 'jac-e30x-pdf'),
+        hecho('Cámaras', 'Imágenes panorámicas de 360° y 540°, y sensores traseros', 'jac-e30x-pdf'),
+        hecho('Pantallas', 'Multimedia de 15,6 pulgadas con Apple CarPlay y Android Auto inalámbricos, y tablero de 6,2 pulgadas', 'jac-e30x-pdf'),
       ]),
       seccion('garantia', 'Garantía', [
         hecho('Vehículo', '6 años o 150.000 km', 'jac-e30x-web'),
@@ -478,10 +499,10 @@ export const altaDiciembreSheets = [
     fuentes: [jmevPdf, jmevWeb],
     secciones: [
       seccion('motor', 'Motor', [
-        hecho('Motor', 'Eléctrico, 50 kW / 68 CV y 125 Nm', 'jmev-easy-3-pdf'),
+        hecho('Motor', 'Eléctrico con componentes IGBT, refrigeración líquida, 50 kW / 68 CV y 125 Nm', 'jmev-easy-3-pdf'),
       ]),
       seccion('ev', 'Batería y carga', [
-        hecho('Batería', 'Litio de 30,24 kWh', 'jmev-easy-3-pdf'),
+        hecho('Batería', 'Litio de 30,24 kWh, con optimización de temperatura', 'jmev-easy-3-pdf'),
         hecho('Autonomía', '330 km CLTC', 'jmev-easy-3-pdf'),
         hecho('Carga', 'AC y DC, conector CCS2', 'jmev-easy-3-pdf'),
       ]),
@@ -494,9 +515,11 @@ export const altaDiciembreSheets = [
       seccion('prestaciones', 'Prestaciones', [
         hecho('0-50 km/h', '4,5 s', 'jmev-easy-3-pdf'),
       ]),
-      seccion('seguridad', 'Seguridad', [
+      seccion('seguridad', 'Seguridad y equipamiento', [
         hecho('Airbags', 'Conductor y acompañante', 'jmev-easy-3-pdf'),
-        hecho('Estabilidad', 'ABS, EBD y ESC', 'jmev-easy-3-pdf'),
+        hecho('Seguridad', 'ABS+EBD, ESC, HSA, TPMS, ISOFIX y alerta acústica para peatones', 'jmev-easy-3-pdf'),
+        hecho('Cámaras', 'Cámara 360° y radar trasero', 'jmev-easy-3-pdf'),
+        hecho('Pantalla', 'Táctil de 10,1 pulgadas con Mirror Link inalámbrico', 'jmev-easy-3-pdf'),
       ]),
       seccion('garantia', 'Garantía', [
         hecho('Vehículo', '3 años o 100.000 km', 'jmev-easy-3-pdf'),

@@ -27,7 +27,7 @@ export const brandDescriptions: Record<string, string> = {
     'Lynk & Co vende en Argentina el 06, un SUV híbrido enchufable de 299 CV y 445 Nm, con batería de 19,09 kWh.',
   faw: 'FAW (First Automotive Works) vende en Argentina el furgón Actis Box, el mini truck Actis Truck y el SUV T33, con motor 1.2 turbo y caja DCT de 7 marchas.',
   ora: 'ORA es una marca de GWM (Great Wall Motors). En Argentina ofrece el ORA 3 (Good Cat), eléctrico, y el ORA 5 HEV, un SUV híbrido autorrecargable.',
-  jmev: 'JMEV vende en Argentina el Easy 3, un hatchback eléctrico con batería de litio de 30,24 kWh y 330 km de autonomía CLTC.',
+  jmev: 'JMEV es una marca dedicada a la movilidad eléctrica y tiene sitio oficial en Argentina, con concesionarios oficiales en varias provincias. En el país ofrece el Easy 3, un city car 100 % eléctrico.',
   kyc: 'KYC vende en Argentina el utilitario Mamut, con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera, en versiones de cabina simple, doble cabina y box.',
   soueast:
     'Soueast volvió a la Argentina con el Grupo Antelo como importador y distribuidor exclusivo. La gama publicada arranca con el S06, un SUV híbrido enchufable.',

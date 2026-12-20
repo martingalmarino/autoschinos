@@ -368,6 +368,18 @@ export function relatedPosts(post: BlogPost, posts: BlogPost[], limit = 3): Blog
   return [...same, ...others].slice(0, limit);
 }
 
+/**
+ * El primer `keyfacts` se muestra arriba del cuerpo, después del índice.
+ * El cuerpo no lo vuelve a pintar, aunque el bloque esté anidado en una sección.
+ */
+export function blocksInArticleBody(
+  blocks: BlogBlock[],
+  leadKeyfacts: BlogKeyFactsBlock | null
+): BlogBlock[] {
+  if (!leadKeyfacts) return blocks;
+  return blocks.filter((block) => block.type !== 'keyfacts');
+}
+
 export function presentArticle(post: BlogPost): ArticleView {
   const ownKeyfacts = firstBlock(post, 'keyfacts');
   const ownCallout = firstBlock(post, 'callout');

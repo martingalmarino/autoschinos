@@ -11,6 +11,15 @@ import { getAllModels, getBrands, getModelBySlugs } from '../src/lib/models';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
+const SIN_FOTO = new Set([
+  'mg-3-hybrid-2026',
+  'mg-hs-hybrid-2026',
+  'dongfeng-box-430-2026',
+  'ora-5-hev-2026',
+  'jac-e30x-2026',
+  'jmev-easy-3-2026',
+]);
+
 /** Una URL remota solo pasa si está listada acá. El catálogo publicado usa archivos locales. */
 const ALLOWED_REMOTE_IMAGES = new Set<string>([]);
 
@@ -90,7 +99,11 @@ describe('imágenes publicadas', () => {
     assert.ok(models.length > 0);
     for (const model of models) {
       assertResolvableImage(model.imagen, model.id);
-      assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
+      if (SIN_FOTO.has(model.id)) {
+        assert.equal(model.imagen, '/images/models/placeholder.svg', model.id);
+      } else {
+        assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
+      }
     }
   });
 

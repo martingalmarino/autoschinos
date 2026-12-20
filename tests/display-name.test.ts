@@ -98,11 +98,14 @@ describe('displayName', () => {
     assert.deepEqual(changed, [
       'deepal-s05-2026',
       'mg-3-2025',
+      'mg-3-hybrid-2026',
       'mg-4-2025',
       'mg-cyberster-2025',
+      'mg-hs-hybrid-2026',
       'mg-zs-2025',
       'mg-zs-hybrid-2026',
       'ora-3-2025',
+      'ora-5-hev-2026',
       'tank-300-2026',
     ]);
   });

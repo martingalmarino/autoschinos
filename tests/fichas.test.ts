@@ -51,11 +51,13 @@ const INVENTARIO = [
   'jac/t9',
   'jac/js6-phev',
   'jac/x200',
+  'jac/e30x',
   'haval/h6',
   'haval/h6-hev',
   'haval/h6gt',
   'haval/jolion',
   'ora/ora-3-good-cat',
+  'ora/ora-5-hev',
   'haval/jolion-pro-hev',
   'haval/h7',
   'haval/h7-hev',
@@ -86,6 +88,8 @@ const INVENTARIO = [
   'changan/cs55-plus',
   'changan/eado-plus',
   'mg/new-mg-3',
+  'mg/mg-3-hybrid',
+  'mg/mg-hs-hybrid',
   'mg/mg-zs-hybrid',
   'mg/new-mg-zs',
   'mg/mg-4',
@@ -105,6 +109,7 @@ const INVENTARIO = [
   'dongfeng/van-312l-bus',
   'dongfeng/u-van-414-cargo',
   'dongfeng/u-van-414-bus',
+  'dongfeng/box-430',
   'byd/song-pro-dm-i',
   'byd/dolphin-mini',
   'byd/yuan-pro',
@@ -137,6 +142,7 @@ const INVENTARIO = [
   'leapmotor/c10',
   'tank/tank-300',
   'lynk-co/06',
+  'jmev/easy-3',
 ];
 
 function byId(id: string): CarModel {
@@ -160,13 +166,13 @@ function ficha(model: CarModel): string {
 }
 
 describe('catálogo y rutas', () => {
-  it('conserva 105 modelos y las rutas, con redirects de marca o nombre', () => {
+  it('conserva 111 modelos y las rutas, con redirects de marca o nombre', () => {
     const models = getAllModels();
-    assert.equal(models.length, 105);
-    assert.equal(new Set(models.map((model) => model.id)).size, 105);
+    assert.equal(models.length, 111);
+    assert.equal(new Set(models.map((model) => model.id)).size, 111);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
-    assert.equal(getBrandNames().length, 23);
-    assert.equal(getPublishedBrandNames().length, 23);
+    assert.equal(getBrandNames().length, 24);
+    assert.equal(getPublishedBrandNames().length, 24);
     assert.equal(getBrandNames().includes('Jaecoo'), false);
     assert.ok(getModelBySlugs('soueast', 's06'));
     assert.ok(getModelBySlugs('omoda', 'o5'));
@@ -187,8 +193,8 @@ describe('catálogo y rutas', () => {
   it('mantiene filtros, sitemap y orden de precios sin convertir monedas', () => {
     const models = getAllModels();
     assert.equal(filterModels(models, { marca: 'Chery' }).length, 6);
-    assert.equal(filterModels(models, { marca: 'Dongfeng' }).length, 12);
-    assert.equal(filterModels(models, { marca: 'ORA' }).length, 1);
+    assert.equal(filterModels(models, { marca: 'Dongfeng' }).length, 13);
+    assert.equal(filterModels(models, { marca: 'ORA' }).length, 2);
     assert.equal(filterModels(models, { combustible: 'Híbrido (HEV)' }).some((m) => m.id === 'baic-bj30-2025'), true);
 
     const urls = sitemap().map((item) => item.url);
@@ -197,7 +203,7 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/changan/m201-cargo-van')));
     assert.equal(urls.some((url) => url.includes('/marcas/haval/ora-3-good-cat')), false);
     assert.equal(urls.some((url) => url.includes('/marcas/lifan/mamut')), false);
-    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 101);
+    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 107);
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast/s06')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
@@ -382,7 +388,7 @@ describe('correcciones críticas', () => {
 
 describe('fuentes, precios y datos pendientes', () => {
   it('fecha cada fuente con la consulta y no la usa como vigencia', () => {
-    assert.equal(getAllSheets().length, 105);
+    assert.equal(getAllSheets().length, 111);
     const ids = new Set(getAllModels().map((model) => model.id));
     for (const sheet of getAllSheets()) {
       assert.ok(ids.has(sheet.id), sheet.id);
@@ -392,7 +398,8 @@ describe('fuentes, precios y datos pendientes', () => {
         assert.ok(
           fuente.consulta === '2026-11-08' ||
             fuente.consulta === '2026-12-16' ||
-            fuente.consulta === '2026-12-19'
+            fuente.consulta === '2026-12-19' ||
+            fuente.consulta === '2026-12-20'
         );
         assert.ok(fuente.url.startsWith('http'));
         assert.doesNotMatch(fuente.edicion, /vigente en noviembre/i);
@@ -408,10 +415,13 @@ describe('fuentes, precios y datos pendientes', () => {
       }
     }
     const counts = coverageCounts();
-    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 105);
+    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 111);
     for (const sheet of getAllSheets()) {
-      if (/^(soueast|omoda|jetour|kaiyi)-/.test(sheet.id)) {
+      if (/^(soueast|jetour|kaiyi)-/.test(sheet.id)) {
         assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-16'), sheet.id);
+      }
+      if (/^omoda-/.test(sheet.id)) {
+        assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-20'), sheet.id);
       }
     }
     assert.equal(counts.retiro, 2);
@@ -747,9 +757,11 @@ describe('fuentes, precios y datos pendientes', () => {
     assert.ok(dashing.every((price) => price.condiciones?.includes('31/12/2026')));
     assert.match(ficha(byId('jetour-t2-hibrido-2026')), /600 CV/);
     assert.match(ficha(byId('jetour-t2-hibrido-2026')), /43,24 kWh/);
-    assert.doesNotMatch(ficha(byId('omoda-o5-2026')), /174|224|346|208|USD/);
+    assert.match(ficha(byId('omoda-o5-2026')), /224 HP/);
     assert.match(ficha(byId('omoda-o5-2026')), /Super Hybrid/);
-    assert.equal(byId('omoda-e5-2026').combustible, '');
+    assert.equal(byId('omoda-o5-2026').combustible, 'Híbrido (HEV)');
+    assert.equal(byId('omoda-e5-2026').combustible, '100% Eléctrico');
+    assert.equal(byId('omoda-o7-2026').combustible, 'Híbrido enchufable (PHEV)');
     for (const id of ['omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
       assert.equal(publicPrices(getSheet(id)).length, 0, id);
       assert.equal(byId(id).precio, '', id);

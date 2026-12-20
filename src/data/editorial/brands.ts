@@ -23,7 +23,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   dongfeng: {
     description:
-      'Dongfeng en Argentina: camiones de la línea Captain y vans 312, 312L y U-Van 414, de carga y minibús, con fichas técnicas.',
+      'Dongfeng en Argentina: el hatchback eléctrico BOX 430, camiones Captain y vans 312, 312L y U-Van 414, de carga y minibús, con fichas técnicas.',
   },
   faw: {
     description:
@@ -43,7 +43,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   jac: {
     description:
-      'JAC en Argentina: SUV S2 y JS6 PHEV, pick-ups T8 y T9, y el utilitario X200, con fichas técnicas de versiones y medidas.',
+      'JAC en Argentina: SUV S2 y JS6 PHEV, el hatchback eléctrico E30X, pick-ups T8 y T9, y el utilitario X200, con fichas técnicas.',
   },
   jetour: {
     description:
@@ -71,7 +71,11 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   mg: {
     description:
-      'MG en Argentina: el hatchback New MG 3, el SUV New MG ZS, el MG ZS Hybrid+ y el roadster MG Cyberster, con fichas técnicas.',
+      'MG en Argentina: el hatchback New MG 3, el MG 3 Hybrid, el SUV New MG ZS, el MG ZS Hybrid+, el MG HS Hybrid y el roadster MG Cyberster, con fichas técnicas.',
+  },
+  jmev: {
+    description:
+      'JMEV en Argentina: el hatchback eléctrico Easy 3, con ficha técnica de batería de litio, potencia, autonomía CLTC y medidas.',
   },
   omoda: {
     description:
@@ -79,7 +83,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   ora: {
     description:
-      'ORA en Argentina, la marca eléctrica de GWM: el hatchback ORA 3 (Good Cat), con ficha técnica de batería, potencia y autonomía.',
+      'ORA en Argentina, la marca de GWM: el hatchback eléctrico ORA 3 (Good Cat) y el SUV híbrido ORA 5 HEV, con fichas técnicas.',
   },
   soueast: {
     description:

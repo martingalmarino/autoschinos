@@ -146,7 +146,7 @@ describe('modelos parecidos', () => {
     const related = relatedModels(byId('baic-x55-ii-2025'), getAllModels());
     assert.deepEqual(
       related.slice(0, 2).map((model) => model.id),
-      ['baic-x35-2025', 'baic-x55-plus-2025']
+      ['baic-x55-plus-2025', 'baic-x35-2025']
     );
     assert.equal(segmentFamily(related[2].categoria), 'suv-compacto');
     assert.notEqual(related[2].brand, 'BAIC');

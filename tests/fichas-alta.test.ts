@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { getSheet } from '../src/data/technical';
+import { displayName } from '../src/lib/display-name';
+import { getModelBySlugs, modelPath } from '../src/lib/models';
+import { modelPageSeo } from '../src/lib/page-seo';
+import { publicPrices, publicProfile } from '../src/lib/technical/editorial';
+
+const FICHAS = [
+  {
+    brand: 'mg',
+    slug: 'mg-3-hybrid',
+    id: 'mg-3-hybrid-2026',
+    nombre: 'MG 3 Hybrid',
+    title: 'MG 3 Hybrid: desde US$ 23.500 y ficha técnica',
+    fuel: 'Híbrido (HEV)',
+    length: '4.113',
+    price: 23500,
+  },
+  {
+    brand: 'mg',
+    slug: 'mg-hs-hybrid',
+    id: 'mg-hs-hybrid-2026',
+    nombre: 'MG HS Hybrid',
+    title: 'MG HS Hybrid: precio US$ 33.900 y ficha técnica',
+    fuel: 'Híbrido (HEV)',
+    length: '4.670',
+    price: 33900,
+  },
+  {
+    brand: 'dongfeng',
+    slug: 'box-430',
+    id: 'dongfeng-box-430-2026',
+    nombre: 'BOX 430',
+    title: 'Dongfeng BOX 430: precio US$ 24.990 y ficha técnica',
+    fuel: '100% Eléctrico',
+    length: '4.020',
+    price: 24990,
+  },
+  {
+    brand: 'ora',
+    slug: 'ora-5-hev',
+    id: 'ora-5-hev-2026',
+    nombre: 'ORA 5 HEV',
+    title: 'ORA 5 HEV: precio US$ 30.990 y ficha técnica',
+    fuel: 'Híbrido (HEV)',
+    length: '4.471',
+    price: 30990,
+  },
+  {
+    brand: 'jac',
+    slug: 'e30x',
+    id: 'jac-e30x-2026',
+    nombre: 'E30X',
+    title: 'JAC E30X: ficha técnica, versiones y medidas',
+    fuel: '100% Eléctrico',
+    length: '4.025',
+    price: null,
+  },
+  {
+    brand: 'jmev',
+    slug: 'easy-3',
+    id: 'jmev-easy-3-2026',
+    nombre: 'Easy 3',
+    title: 'JMEV Easy 3: precio US$ 17.900 y ficha técnica',
+    fuel: '100% Eléctrico',
+    length: '3.720',
+    price: 17900,
+  },
+] as const;
+
+describe('fichas sumadas en diciembre', () => {
+  it('publica las fichas nuevas con largo, combustible y precio oficial o sin precio', () => {
+    for (const item of FICHAS) {
+      const model = getModelBySlugs(item.brand, item.slug);
+      assert.ok(model, item.id);
+      assert.equal(model.id, item.id);
+      assert.equal(model.nombre, item.nombre);
+      assert.equal(modelPath(model), `/marcas/${item.brand}/${item.slug}`);
+      assert.equal(model.combustible, item.fuel);
+      assert.equal(model.imagen, '/images/models/placeholder.svg');
+
+      const sheet = getSheet(item.id);
+      assert.ok(sheet, item.id);
+      const medidas = sheet.secciones
+        .flatMap((section) => section.hechos)
+        .find((fact) => fact.etiqueta === 'Medidas');
+      assert.ok(medidas?.valor.startsWith(item.length), item.id);
+      assert.equal(medidas?.fuenteId.endsWith('pdf') || medidas?.fuenteId.includes('pdf'), true, item.id);
+
+      const prices = publicPrices(sheet);
+      if (item.price == null) {
+        assert.equal(prices.length, 0, item.id);
+        assert.equal(model.precioOrden, null);
+      } else {
+        assert.ok(prices.length >= 1, item.id);
+        assert.equal(prices.every((price) => price.note === 'Precio publicado por la marca'), true, item.id);
+        assert.equal(model.precioOrden?.monto, item.price);
+      }
+
+      const seo = modelPageSeo(model, publicProfile(model, sheet));
+      assert.equal(seo.title, item.title, item.id);
+      assert.ok(seo.description.length >= 120 && seo.description.length <= 160, seo.description);
+      assert.equal(displayName(model.brand, model.nombre).includes(model.brand) || item.nombre.startsWith(model.brand), true);
+    }
+
+    assert.equal(getModelBySlugs('deepal', 'deepal-s05'), null);
+    assert.equal(getModelBySlugs('changan', 'deepal-s05')?.combustible, 'Híbrido enchufable (PHEV)');
+
+    const mg3 = getSheet('mg-3-2025');
+    const largo = mg3?.secciones.flatMap((section) => section.hechos).find((fact) => fact.etiqueta === 'Medidas');
+    assert.equal(largo?.valor, '4.120 × 1.799 × 1.501 mm');
+    assert.equal(largo?.fuenteId, 'mg3-ice');
+    assert.equal(mg3?.fuentes.find((source) => source.id === 'mg3-ice')?.url.includes('new-mg-3_2025.pdf'), true);
+  });
+});

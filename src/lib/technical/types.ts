@@ -5,11 +5,14 @@ export const CONSULTA_FECHA = '2026-11-08' as const;
 export const CONSULTA_FECHA_DIC = '2026-12-16' as const;
 /** Consulta de potencia de carga sumada el 19/12/2026. */
 export const CONSULTA_FECHA_CARGA = '2026-12-19' as const;
+/** Alta de fichas y contraste de fuentes del 20/12/2026. */
+export const CONSULTA_FECHA_ALTA = '2026-12-20' as const;
 export const CONSULTA_ZONA = 'America/Argentina/Cordoba' as const;
 export type ConsultaFecha =
   | typeof CONSULTA_FECHA
   | typeof CONSULTA_FECHA_DIC
-  | typeof CONSULTA_FECHA_CARGA;
+  | typeof CONSULTA_FECHA_CARGA
+  | typeof CONSULTA_FECHA_ALTA;
 
 export type SourceKind = 'primaria' | 'secundaria' | 'historica' | 'prensa';
 

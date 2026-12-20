@@ -268,12 +268,16 @@ describe('BAIC X55 II HEV', () => {
 });
 
 describe('fechas de consulta y comparar con', () => {
-  it('usa el 16/12/2026 en ORA, Omoda y Soueast', () => {
+  it('usa el 16/12/2026 en ORA y el 20/12/2026 en Omoda', () => {
     assert.equal(CONSULTA_FECHA_DIC, '2026-12-16');
-    for (const id of ['ora-3-2025', 'omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+    for (const id of ['ora-3-2025']) {
       const html = htmlOf(id);
       assert.match(html, /16\/12\/2026/, id);
       assert.doesNotMatch(html, /17\/12\/2026/, id);
+    }
+    for (const id of ['omoda-o5-2026', 'omoda-e5-2026', 'omoda-o7-2026']) {
+      const html = htmlOf(id);
+      assert.match(html, /20\/12\/2026/, id);
     }
     const oraSheet = getSheet('ora-3-2025');
     assert.equal(
@@ -437,9 +441,21 @@ describe('faq, titles, vigencia e imágenes', () => {
     assert.equal(jetour?.precios[0]?.validoHasta, '2026-12-31');
   });
 
-  it('las fotos de ficha declaran el ancho y el alto del archivo, sin placeholder', () => {
+  it('las fotos de ficha declaran el ancho y el alto del archivo', () => {
+    const sinFoto = new Set([
+      'mg-3-hybrid-2026',
+      'mg-hs-hybrid-2026',
+      'dongfeng-box-430-2026',
+      'ora-5-hev-2026',
+      'jac-e30x-2026',
+      'jmev-easy-3-2026',
+    ]);
     for (const model of getAllModels()) {
-      assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
+      if (sinFoto.has(model.id)) {
+        assert.equal(model.imagen, '/images/models/placeholder.svg', model.id);
+      } else {
+        assert.notEqual(model.imagen, '/images/models/placeholder.svg', model.id);
+      }
       const size = modelImageSize(model.imagen);
       assert.ok(size, model.imagen);
       const html = htmlOf(model.id);

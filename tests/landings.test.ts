@@ -246,6 +246,45 @@ describe('landings del footer', () => {
     }
   });
 
+  it('muestra en la card el mismo combustible que la tabla', () => {
+    for (const spec of PAGES) {
+      const html = renderPage(spec.path, spec.Page);
+      const view = landingView(spec.path);
+      const cards = cardsHtml(html);
+      for (const [index, row] of view.rows.entries()) {
+        const card = view.cards[index];
+        assert.ok(card, row.id);
+        const tableFuel =
+          spec.path === '/autos-chinos-hibridos-argentina' ? row.system : row.fuel;
+        const cardFuel = (card.detalle ?? '').split(' · ')[0] ?? '';
+        assert.equal(cardFuel, tableFuel, `${spec.path} ${row.id}`);
+        assert.match(cards, new RegExp(tableFuel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      }
+      if (spec.path === '/autos-chinos-hibridos-argentina') {
+        const x55 = view.cards.find((card) => card.id === 'baic-x55-ii-2025');
+        assert.ok(x55);
+        assert.match(x55.detalle ?? '', /^HEV\b/);
+        assert.doesNotMatch(x55.detalle ?? '', /Nafta/);
+        assert.match(html, /<td>HEV<\/td>/);
+      }
+    }
+  });
+
+  it('formatea la autonomía eléctrica en km y con la norma entre paréntesis', () => {
+    const electricos = electricosRows();
+    const dolphin = electricos.find((row) => row.id === 'byd-dolphin-mini-2025');
+    assert.equal(dolphin?.autonomy, '280 km (NEDC)');
+    assert.equal(dolphin?.battery, '30,08 kWh');
+    for (const row of electricos) {
+      assert.doesNotMatch(row.autonomy, /kWh/i, row.id);
+      assert.match(row.autonomy, /\d[\d.]* km(?: combinados)? \((?:NEDC|WLTP|WLTC|CLTC|LEV)\)/, row.id);
+      assert.doesNotMatch(row.autonomy, /\d+\s*km\s+(?:NEDC|WLTP|WLTC|CLTC|LEV)\b/, row.id);
+    }
+    const html = renderPage('/autos-chinos-electricos-argentina', ElectricosPage);
+    assert.match(html, /280 km \(NEDC\)/);
+    assert.doesNotMatch(html, /30,08 kWh y 280 km NEDC/);
+  });
+
   it('suma las 4 rutas al sitemap, el footer y el lastmod del JSON', () => {
     const urls = sitemap().map((item) => item.url);
     const footer = renderToStaticMarkup(createElement(Footer));

@@ -41,7 +41,7 @@ const POSTS = [
     origin: 'https://www.byd.com/material/byd-site/ar/dolphin-mini-argentina/pdp/pc/banner01.jpg',
     width: 1920,
     height: 1080,
-    sources: 15,
+    sources: 16,
   },
   {
     slug: 'jac-s2-vs-chery-tiggo-2-pro',

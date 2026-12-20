@@ -7,7 +7,12 @@ import { getSheet } from '@/data/technical';
 import { displayName } from '@/lib/display-name';
 import { toListingCard, type ListingCard } from '@/lib/listing-card';
 import { getAllModels, modelPath, type CarModel } from '@/lib/models';
-import { publicPrices, visibleMoney, type PublicPrice } from '@/lib/technical/editorial';
+import {
+  publicPrices,
+  publicTransmission,
+  visibleMoney,
+  type PublicPrice,
+} from '@/lib/technical/editorial';
 import type { ModelSheet } from '@/lib/technical/types';
 
 export const LANDING_PATHS = [
@@ -269,11 +274,37 @@ function autonomyOf(sheet: ModelSheet | undefined, version: string): string {
     (fact) =>
       fact.etiqueta.toLowerCase() === versionKey.split(' ').at(-1) && /\bkm\b/i.test(fact.valor)
   );
-  if (versionFact) return versionFact.valor;
+  if (versionFact) return formatAutonomy(versionFact.valor);
   const named = facts.find((fact) => /autonom/i.test(fact.etiqueta));
-  if (named) return named.valor;
+  if (named) return formatAutonomy(named.valor);
   const any = facts.find((fact) => /\d+\s*km\b/i.test(fact.valor) && /nedc|wltp|wltc|cltc|lev/i.test(fact.valor));
-  return any?.valor ?? '';
+  return formatAutonomy(any?.valor ?? '');
+}
+
+/** Autonomía de la landing: kilómetros y norma entre paréntesis, sin la batería. */
+function formatAutonomy(raw: string): string {
+  const withoutBattery = raw.replace(/[\d.,]+\s*kWh\s+y\s+/i, '');
+  return withoutBattery.replace(
+    /(\d[\d.]*)\s*km(\s+combinados)?\s+(NEDC|WLTP|WLTC|CLTC|LEV)/gi,
+    (_match, km: string, combinados: string | undefined, cycle: string) =>
+      `${km} km${combinados ?? ''} (${cycle.toUpperCase()})`
+  );
+}
+
+function landingFuel(path: LandingPath, row: LandingRow): string {
+  if (path === '/autos-chinos-hibridos-argentina') return row.system;
+  return row.fuel;
+}
+
+function landingCard(path: LandingPath, row: LandingRow): ListingCard {
+  const card = toListingCard(row.model);
+  const fuel = landingFuel(path, row);
+  const transmission = publicTransmission(row.model);
+  const detalle = [fuel, transmission].filter(Boolean).join(' · ');
+  return {
+    ...card,
+    ...(detalle ? { detalle } : {}),
+  };
 }
 
 function systemLabel(model: CarModel): string {
@@ -453,7 +484,7 @@ export function landingView(path: LandingPath): LandingView {
 
   const intro = fillIntro(copy, rows, hev, phev);
   const faq = fillFaq(copy, { rows, hev, phev, intro });
-  const cards = rows.map((row) => toListingCard(row.model));
+  const cards = rows.map((row) => landingCard(path, row));
   return { copy, rows, hev, phev, cards, faq, intro };
 }
 

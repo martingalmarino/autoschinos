@@ -100,17 +100,6 @@ export const brandEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Precio del JMEV Easy 3',
-        blocks: [
-          {
-            type: 'table',
-            headers: ['Versión', 'Precio', 'Tipo de precio', 'Fuente y fecha'],
-            rows: [['Easy 3', 'US$ 17.900', 'Precio sugerido', 'JMEV Argentina, consultado el 20/12/2026']],
-            note: 'Precio sugerido de venta al público, en dólares según la cotización oficial del BNA.',
-          },
-        ],
-      },
-      {
         heading: 'Otros autos eléctricos',
         blocks: [
           {

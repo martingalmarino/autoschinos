@@ -76,32 +76,39 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Preguntas frecuentes sobre el MG 3 Hybrid',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '¿Cuánto sale el MG 3 Hybrid en Argentina? US$ 23.500 la versión 1.5L HEV Comfort y US$ 25.900 la 1.5L HEV Luxury, según MG Motor Argentina, consultado el 20/12/2026.',
-              '¿Hay que enchufar el MG 3 Hybrid? No. Es un híbrido autorrecargable (HEV): la batería se recarga con el funcionamiento del auto.',
-              '¿Qué potencia tiene? 191 HP combinados, con un motor naftero de 100 HP / 75 kW y uno eléctrico de 134 kW.',
-              '¿En qué se diferencia del New MG 3? El [New MG 3](/marcas/mg/new-mg-3) es la versión naftera, con caja CVT. El MG 3 Hybrid suma el motor eléctrico y usa caja AT3.',
-            ],
-          },
-        ],
-      },
-      {
         heading: 'Otros modelos MG',
         blocks: [
           {
             type: 'list',
             items: [
               'La gama completa, en la página de [MG](/marcas/mg).',
+              'El [New MG 3](/marcas/mg/new-mg-3) es la versión naftera, con caja CVT.',
               'El [MG ZS Hybrid+](/marcas/mg/mg-zs-hybrid), el SUV híbrido de la marca.',
               'El consumo de los híbridos, en la nota sobre [consumo de autos chinos híbridos](/blog/consumo-autos-chinos-hibridos-argentina).',
               'Para comparar precios con otras marcas, mirá los [precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026).',
             ],
           },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto sale el MG 3 Hybrid en Argentina?',
+        answer:
+          'US$ 23.500 la versión 1.5L HEV Comfort y US$ 25.900 la 1.5L HEV Luxury, según MG Motor Argentina, consultado el 20/12/2026.',
+      },
+      {
+        question: '¿Hay que enchufar el MG 3 Hybrid?',
+        answer: 'No. Es un híbrido autorrecargable (HEV): la batería se recarga con el funcionamiento del auto.',
+      },
+      {
+        question: '¿Qué potencia tiene?',
+        answer: '191 HP combinados, con un motor naftero de 100 HP / 75 kW y uno eléctrico de 134 kW.',
+      },
+      {
+        question: '¿En qué se diferencia del New MG 3?',
+        answer:
+          'El New MG 3 es la versión naftera, con caja CVT. El MG 3 Hybrid suma el motor eléctrico y usa caja AT3.',
       },
     ],
   },
@@ -171,20 +178,6 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Preguntas frecuentes sobre el MG HS Hybrid',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '¿Cuánto sale el MG HS Hybrid en Argentina? US$ 33.900, según MG Motor Argentina, consultado el 20/12/2026.',
-              '¿Hay que enchufarlo? No. Es un híbrido autorrecargable (HEV), que recarga su batería con el funcionamiento del auto.',
-              '¿Qué potencia tiene? 221 HP y 340 Nm combinados, con un 1.5 turbo de 140 HP y un motor eléctrico de 135 kW.',
-              '¿Cuánto consume? 5,5 L/100 km en ciclo combinado, según el folleto oficial de MG.',
-            ],
-          },
-        ],
-      },
-      {
         heading: 'Otros modelos MG',
         blocks: [
           {
@@ -197,6 +190,24 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
             ],
           },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto sale el MG HS Hybrid en Argentina?',
+        answer: 'US$ 33.900, según MG Motor Argentina, consultado el 20/12/2026.',
+      },
+      {
+        question: '¿Hay que enchufarlo?',
+        answer: 'No. Es un híbrido autorrecargable (HEV), que recarga su batería con el funcionamiento del auto.',
+      },
+      {
+        question: '¿Qué potencia tiene?',
+        answer: '221 HP y 340 Nm combinados, con un 1.5 turbo de 140 HP y un motor eléctrico de 135 kW.',
+      },
+      {
+        question: '¿Cuánto consume?',
+        answer: '5,5 L/100 km en ciclo combinado, según el folleto oficial de MG.',
       },
     ],
   },
@@ -264,20 +275,6 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Preguntas frecuentes sobre el Dongfeng BOX 430',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '¿Cuánto sale el Dongfeng BOX 430? US$ 24.990 sugerido, según la lista oficial de Dongfeng vigente hasta el 31/12/2026 inclusive.',
-              '¿Qué autonomía tiene? 310 km según el ciclo WLTC, con una batería LFP de 43,9 kWh.',
-              '¿Cuánto tarda en cargar? Del 30 % al 80 % en 30 minutos en carga rápida, según Dongfeng.',
-              '¿Qué potencia tiene? 95 CV (70 kW), con tracción delantera.',
-            ],
-          },
-        ],
-      },
-      {
         heading: 'Otros eléctricos y modelos Dongfeng',
         blocks: [
           {
@@ -290,6 +287,24 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
             ],
           },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto sale el Dongfeng BOX 430?',
+        answer: 'US$ 24.990 sugerido, según la lista oficial de Dongfeng vigente hasta el 31/12/2026 inclusive.',
+      },
+      {
+        question: '¿Qué autonomía tiene?',
+        answer: '310 km según el ciclo WLTC, con una batería LFP de 43,9 kWh.',
+      },
+      {
+        question: '¿Cuánto tarda en cargar?',
+        answer: 'Del 30 % al 80 % en 30 minutos en carga rápida, según Dongfeng.',
+      },
+      {
+        question: '¿Qué potencia tiene?',
+        answer: '95 CV (70 kW), con tracción delantera.',
       },
     ],
   },
@@ -354,20 +369,6 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Preguntas frecuentes sobre el ORA 5 HEV',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '¿Cuánto sale el ORA 5 HEV en Argentina? US$ 30.990, según GWM Argentina, consultado el 20/12/2026.',
-              '¿El ORA 5 HEV es eléctrico? No. Es un SUV híbrido autorrecargable (HEV), a diferencia del ORA 3, que es 100 % eléctrico.',
-              '¿Qué potencia tiene? 223 CV y 476 Nm combinados, con un 1.5 turbo de 150 CV y un motor eléctrico de 190 CV.',
-              '¿Qué garantía tiene? 8 años o 150.000 km, según GWM Argentina.',
-            ],
-          },
-        ],
-      },
-      {
         heading: 'Otros modelos ORA y GWM',
         blocks: [
           {
@@ -380,6 +381,24 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
             ],
           },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto sale el ORA 5 HEV en Argentina?',
+        answer: 'US$ 30.990, según GWM Argentina, consultado el 20/12/2026.',
+      },
+      {
+        question: '¿El ORA 5 HEV es eléctrico?',
+        answer: 'No. Es un SUV híbrido autorrecargable (HEV), a diferencia del ORA 3, que es 100 % eléctrico.',
+      },
+      {
+        question: '¿Qué potencia tiene?',
+        answer: '223 CV y 476 Nm combinados, con un 1.5 turbo de 150 CV y un motor eléctrico de 190 CV.',
+      },
+      {
+        question: '¿Qué garantía tiene?',
+        answer: '8 años o 150.000 km, según GWM Argentina.',
       },
     ],
   },
@@ -442,20 +461,6 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Preguntas frecuentes sobre el JAC E30X',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '¿Qué autonomía tiene el JAC E30X? Hasta 405 km en ciclo CLTC, 356 km en NEDC y 293 km en WLTP, según JAC Argentina.',
-              '¿Cuánto tarda en cargar? 7,5 horas del 0 % al 100 % en corriente alterna de 6,6 kW, y 30 minutos del 30 % al 80 % en carga rápida de 41 kW.',
-              '¿Qué potencia tiene? 135 CV (100 kW) y 175 Nm.',
-              '¿Qué garantía tiene? 6 años o 150.000 km para el vehículo y 8 años o 150.000 km para la batería.',
-            ],
-          },
-        ],
-      },
-      {
         heading: 'Otros modelos JAC y eléctricos',
         blocks: [
           {
@@ -468,6 +473,25 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
             ],
           },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Qué autonomía tiene el JAC E30X?',
+        answer: 'Hasta 405 km en ciclo CLTC, 356 km en NEDC y 293 km en WLTP, según JAC Argentina.',
+      },
+      {
+        question: '¿Cuánto tarda en cargar?',
+        answer:
+          '7,5 horas del 0 % al 100 % en corriente alterna de 6,6 kW, y 30 minutos del 30 % al 80 % en carga rápida de 41 kW.',
+      },
+      {
+        question: '¿Qué potencia tiene?',
+        answer: '135 CV (100 kW) y 175 Nm.',
+      },
+      {
+        question: '¿Qué garantía tiene?',
+        answer: '6 años o 150.000 km para el vehículo y 8 años o 150.000 km para la batería.',
       },
     ],
   },
@@ -535,20 +559,6 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
         ],
       },
       {
-        heading: 'Preguntas frecuentes sobre el JMEV Easy 3',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '¿Cuánto sale el JMEV Easy 3 en Argentina? US$ 17.900 sugerido, según JMEV Argentina, consultado el 20/12/2026.',
-              '¿Qué autonomía tiene? Hasta 330 km según el ciclo CLTC, con una batería de 30,24 kWh.',
-              '¿Qué potencia tiene? 68 CV (50 kW) y 125 Nm.',
-              '¿Qué garantía tiene? 3 años o 100.000 km para el vehículo y 8 años o 120.000 km para la batería.',
-            ],
-          },
-        ],
-      },
-      {
         heading: 'Otros autos eléctricos',
         blocks: [
           {
@@ -561,6 +571,24 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
             ],
           },
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: '¿Cuánto sale el JMEV Easy 3 en Argentina?',
+        answer: 'US$ 17.900 sugerido, según JMEV Argentina, consultado el 20/12/2026.',
+      },
+      {
+        question: '¿Qué autonomía tiene?',
+        answer: 'Hasta 330 km según el ciclo CLTC, con una batería de 30,24 kWh.',
+      },
+      {
+        question: '¿Qué potencia tiene?',
+        answer: '68 CV (50 kW) y 125 Nm.',
+      },
+      {
+        question: '¿Qué garantía tiene?',
+        answer: '3 años o 100.000 km para el vehículo y 8 años o 120.000 km para la batería.',
       },
     ],
   },

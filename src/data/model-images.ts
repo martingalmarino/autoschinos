@@ -165,11 +165,11 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
   },
   'mg-3-hybrid-2026': {
     alt: 'MG 3 Hybrid azul, visto de frente en tres cuartos, en un espacio moderno con paredes curvas terracota y celestes',
-    credit: 'Imagen: MG Argentina',
+    credit: 'Imagen: MG Motor Argentina',
   },
   'mg-hs-hybrid-2026': {
     alt: 'MG HS Hybrid gris, visto de frente en tres cuartos, en una explanada frente a un edificio con fachada de vidrio',
-    credit: 'Imagen: MG Argentina',
+    credit: 'Imagen: MG Motor Argentina',
   },
   'dongfeng-box-430-2026': {
     alt: 'Dongfeng BOX 430 celeste, visto de frente en tres cuartos, circulando por una avenida entre edificios antiguos',

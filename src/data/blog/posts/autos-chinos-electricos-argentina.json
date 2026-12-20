@@ -64,12 +64,10 @@
       "url": "https://www.mgargentina.ar/model/MG-CYBERSTER"
     },
     {
-      "title": "Autocosmos — Catálogo BAIC",
-      "url": "https://www.autocosmos.com.ar/catalogo/vigente/baic"
+      "title": "Autocosmos — Catálogo BAIC"
     },
     {
-      "title": "Autocosmos — Autos chinos en Argentina",
-      "url": "https://www.autocosmos.com.ar/autos/chinos-argentina"
+      "title": "Autocosmos — Autos chinos en Argentina"
     }
   ],
   "sections": [
@@ -150,7 +148,7 @@
               "MG Motor Argentina, consultado el 17/12/2026"
             ]
           ],
-          "note": "Precios en dólares estadounidenses. El precio de Dongfeng rige para compras en concesionarios oficiales de Logimport S.A. GWM aclara que el importe del Ora se toma según la cotización oficial del BNA. No incluyen patentamiento ni flete. El precio del EU5 es el de lista que publica [Autocosmos para BAIC](https://www.autocosmos.com.ar/catalogo/vigente/baic). El [BYD Yuan Pro](/marcas/byd/yuan-pro) figura desde US$ 30.990 en GL y US$ 31.990 en GS en el [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-yuan-pro), consultado el 19 de diciembre de 2026. BYD indica que esos importes están sujetos a cambios."
+          "note": "Precios en dólares estadounidenses. El precio de Dongfeng rige para compras en concesionarios oficiales de Logimport S.A. GWM aclara que el importe del Ora se toma según la cotización oficial del BNA. No incluyen patentamiento ni flete. El precio del EU5 es el de lista que publica Autocosmos para BAIC. El [BYD Yuan Pro](/marcas/byd/yuan-pro) figura desde US$ 30.990 en GL y US$ 31.990 en GS en el [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-yuan-pro), consultado el 19 de diciembre de 2026. BYD indica que esos importes están sujetos a cambios."
         },
         {
           "type": "paragraph",

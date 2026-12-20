@@ -128,7 +128,7 @@ const sharkWeb = fuente(
 const autocosmosByd = fuente(
   'byd-autocosmos-20261218',
   'Catálogo de Autocosmos',
-  'https://www.autocosmos.com.ar/catalogo/vigente/byd',
+  undefined,
   'secundaria',
   'Consultado el 18/12/2026',
   'Precio de lista en dólares del catálogo vigente de BYD.',

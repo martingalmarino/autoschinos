@@ -55,8 +55,7 @@
       "url": "https://www.byd.com/ar/byd-shark"
     },
     {
-      "title": "Autocosmos — Catálogo vigente BYD",
-      "url": "https://www.autocosmos.com.ar/catalogo/vigente/byd"
+      "title": "Autocosmos — Catálogo vigente BYD"
     }
   ],
   "sections": [
@@ -268,7 +267,7 @@
               "18/12/2026"
             ]
           ],
-          "note": "Valor tomado del [catálogo vigente de BYD en Autocosmos](https://www.autocosmos.com.ar/catalogo/vigente/byd), citado como referencia al 18/12/2026."
+          "note": "Valor tomado del catálogo vigente de BYD en Autocosmos, citado como referencia al 18/12/2026."
         }
       ]
     },

@@ -45,7 +45,7 @@ function bloque(sheet: ModelSheet): string {
     ? sheet.fuentes
         .map(
           (fuente) =>
-            `- ${fuente.titulo} (${fuente.tipo}, edición: ${fuente.edicion}; consulta ${fuente.consulta}). ${fuente.url}`
+            `- ${fuente.titulo} (${fuente.tipo}, edición: ${fuente.edicion}; consulta ${fuente.consulta}).${fuente.url ? ` ${fuente.url}` : ''}`
         )
         .join('\n')
     : '- Sin fuente aplicable. No se inventó una.';

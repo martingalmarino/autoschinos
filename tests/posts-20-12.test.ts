@@ -407,7 +407,10 @@ describe('Posts del 20/12', () => {
         }
       }
       for (const source of item.sources) {
-        assert.ok(source.url, spec.slug);
+        if (!source.url) {
+          assert.equal(html.includes(source.title), true, `${spec.slug} ${source.title}`);
+          continue;
+        }
         const link = rendered.find((entry) => entry.href === source.url);
         assert.ok(link, `${spec.slug} ${source.url}`);
         assert.equal(link.rel, 'noopener noreferrer nofollow', source.url);

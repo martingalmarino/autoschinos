@@ -80,7 +80,7 @@ const zsHevWeb = fuente(
 const zsHevAutocosmos = fuente(
   'mg-zs-hev-autocosmos',
   'Autocosmos',
-  'https://www.autocosmos.com.ar/catalogo/vigente/mg/zs-hev',
+  undefined,
   'secundaria',
   '18/12/2026',
   'Catálogo vigente: Comfort u$s 27.500 y Luxury u$s 29.900.',

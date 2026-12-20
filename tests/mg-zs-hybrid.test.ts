@@ -91,10 +91,8 @@ describe('MG ZS naftero y MG ZS Hybrid+', () => {
     assert.match(html, /href="\/marcas\/mg\/new-mg-zs"/);
     assert.doesNotMatch(html, /href="\/marcas\/mg\/new-mg-zs"[^>]*nofollow/);
     assert.match(html, /href="https:\/\/www\.mgargentina\.ar\/model\/MG-ZS-HEV"[^>]*rel="[^"]*nofollow/);
-    assert.match(
-      html,
-      /href="https:\/\/www\.autocosmos\.com\.ar\/catalogo\/vigente\/mg\/zs-hev"[^>]*rel="[^"]*nofollow"/
-    );
+    assert.match(text, /Autocosmos/);
+    assert.doesNotMatch(html, /href="[^"]*autocosmos\.com\.ar/i);
 
     const path = modelPath(model);
     assert.equal(sitemap().some((item) => item.url.endsWith(path)), true);

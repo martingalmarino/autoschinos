@@ -27,7 +27,7 @@ export type Cobertura =
 export interface Source {
   id: string;
   titulo: string;
-  url: string;
+  url?: string;
   tipo: SourceKind;
   /** Edición, fecha del documento o de la página, tal como consta. */
   edicion: string;

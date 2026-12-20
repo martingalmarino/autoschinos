@@ -239,8 +239,9 @@ describe('BAIC X55 II HEV', () => {
     assert.equal(Math.min(...numbers), 36900);
 
     const html = htmlOf(model.id);
-    assert.match(html, /href="https:\/\/www\.autocosmos\.com\.ar\/catalogo\/vigente\/baic\/x55-ii"/);
-    assert.match(html, /href="https:\/\/www\.autocosmos\.com\.ar\/catalogo\/vigente\/baic"/);
+    assert.match(html, /Catálogo de Autocosmos — BAIC X55 II/);
+    assert.match(html, /Catálogo de Autocosmos/);
+    assert.doesNotMatch(html, /href="[^"]*autocosmos\.com\.ar/i);
     assert.match(html, /Consultado el 19 de diciembre de 2026/);
     assert.match(html, /US\$ 34\.500/);
     assert.match(html, /rel="[^"]*nofollow/);

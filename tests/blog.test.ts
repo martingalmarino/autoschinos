@@ -686,7 +686,7 @@ describe('blog', () => {
           assert.equal(routes.has(part.href) || blogPaths.has(part.href), true, part.href);
         } else {
           assert.equal(part.kind, 'external');
-          assert.match(part.href, /^https:\/\/www\.autocosmos\.com\.ar\//);
+          assert.doesNotMatch(part.href, /autocosmos\.com\.ar/i);
         }
         links.push(`${part.kind}:${part.href}`);
       }
@@ -700,8 +700,9 @@ describe('blog', () => {
     assert.equal(links.includes('internal:/catalogo'), true);
     assert.equal(
       links.filter((link) => link.startsWith('external:')).length,
-      1
+      0
     );
+    assert.match(texts.join('\n'), /catálogo de Autocosmos/);
 
     const noviembre = getPostBySlug('precios-autos-chinos-argentina-noviembre-2026');
     assert.ok(noviembre);

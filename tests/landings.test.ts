@@ -12,8 +12,11 @@ import BaratosPage, { metadata as baratosMeta } from '../src/app/autos-chinos-ma
 import ElectricosPage, { metadata as electricosMeta } from '../src/app/autos-chinos-electricos-argentina/page';
 import HibridosPage, { metadata as hibridosMeta } from '../src/app/autos-chinos-hibridos-argentina/page';
 import ChicosPage, { metadata as chicosMeta } from '../src/app/autos-chinos-chicos-argentina/page';
+import SuvPage, { metadata as suvMeta } from '../src/app/suv-chinos-argentina/page';
+import PickupsPage, { metadata as pickupsMeta } from '../src/app/pick-ups-chinas-argentina/page';
 import Footer from '../src/components/Footer';
 import {
+  FOOTER_LANDING_PATHS,
   LANDING_PATHS,
   baratosRows,
   chicosRows,
@@ -23,6 +26,8 @@ import {
   landingCopy,
   landingLastmodIso,
   landingView,
+  pickupRows,
+  suvRows,
 } from '../src/lib/landings';
 import { getAllModels, isIndexableModel, modelPath } from '../src/lib/models';
 import { linkifyParagraph } from '../src/lib/blog-links';
@@ -39,6 +44,18 @@ const BANNED = [
 
 const FORBIDDEN_COPY =
   /sin confirmar|a confirmar|pendiente|sin stock|nota interna|cada semana|todos los meses actualiz/i;
+
+const INTERNAL_VISIBLE =
+  /cobertura|históric[oa]s?|sin confirmar|a confirmar|pendiente|sin stock/i;
+
+function visibleText(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ');
+}
 
 const router: AppRouterInstance = {
   back() {},
@@ -86,6 +103,24 @@ const PAGES = [
     description:
       'Autos chinos chicos en Argentina: hatchbacks y SUV de hasta 4,35 m de largo, con medidas oficiales, motorización y precio de lista de cada modelo.',
   },
+  {
+    path: '/suv-chinos-argentina' as const,
+    Page: SuvPage,
+    metadata: suvMeta,
+    title: 'SUV chinos en Argentina 2026: modelos y precios | autoschinos.ar',
+    h1: 'SUV chinos en Argentina',
+    description:
+      'SUV chinos en Argentina: modelos compactos, medianos, de 7 plazas y todoterreno, nafteros, híbridos y eléctricos, con precio de lista y enlace a la ficha.',
+  },
+  {
+    path: '/pick-ups-chinas-argentina' as const,
+    Page: PickupsPage,
+    metadata: pickupsMeta,
+    title: 'Pick-ups chinas en Argentina 2026: modelos y 4x4 | autoschinos.ar',
+    h1: 'Pick-ups chinas en Argentina',
+    description:
+      'Pick-ups chinas en Argentina: modelos medianos diésel, compactos e híbridos, con cabina, tracción 4x4, carga útil y precio de lista, y enlace a cada ficha.',
+  },
 ];
 
 function renderPage(path: string, Page: () => React.ReactElement) {
@@ -101,8 +136,10 @@ function renderPage(path: string, Page: () => React.ReactElement) {
 function cardsHtml(html: string): string {
   const start = html.indexOf('Modelos de la lista');
   const end = html.indexOf('uno por uno', start);
+  const feminineEnd = html.indexOf('una por una', start);
   const hybridEnd = html.indexOf('Cómo armamos', start);
-  const stop = end === -1 ? hybridEnd : end;
+  const textEnd = end === -1 ? feminineEnd : end;
+  const stop = textEnd === -1 ? hybridEnd : textEnd;
   assert.ok(start >= 0 && stop > start);
   return html.slice(start, stop);
 }
@@ -119,19 +156,26 @@ describe('landings del footer', () => {
       assert.equal(spec.metadata.description, spec.description);
       assert.match(html, new RegExp(`<h1[^>]*>${spec.h1}</h1>`));
       assert.equal(spec.h1.includes('2026'), false);
-      assert.match(html, /Precios actualizados al 20\/12\/2026/);
+      if (spec.path === '/suv-chinos-argentina' || spec.path === '/pick-ups-chinas-argentina') {
+        assert.match(html, /Precios de diciembre de 2026 · Actualizado el 20\/12\/2026/);
+      } else {
+        assert.match(html, /Precios actualizados al 20\/12\/2026/);
+      }
       assert.match(html, /"@type":"CollectionPage"/);
       assert.match(html, /"@type":"ItemList"/);
       assert.match(html, /"@type":"FAQPage"/);
       assert.match(html, /"@type":"BreadcrumbList"/);
       assert.doesNotMatch(html, /"@type":"Product"|"@type":"Offer"/);
       assert.doesNotMatch(html, FORBIDDEN_COPY);
+      assert.doesNotMatch(visibleText(html), INTERNAL_VISIBLE);
       assert.doesNotMatch(html, /\bUSD\b|\bARS\b/);
       const copy = landingCopy(spec.path);
-      const cuales = landingView(spec.path).faq.find((item) => /cuáles son|qué autos chinos eléctricos se venden/i.test(item.pregunta));
+      const view = landingView(spec.path);
+      const cuales = view.faq.find((item) =>
+        /cuáles son|qué autos chinos eléctricos se venden|cuántos suv chinos|qué pick-ups chinas hay/i.test(item.pregunta)
+      );
       assert.ok(cuales, spec.path);
       assert.match(html, new RegExp(cuales.pregunta.replace(/[¿?]/g, '\\$&')));
-      const view = landingView(spec.path);
       const expectedCount =
         spec.path === '/autos-chinos-hibridos-argentina' ? view.phev.length : view.rows.length;
       assert.match(cuales.respuesta, new RegExp(String(expectedCount)));
@@ -203,6 +247,55 @@ describe('landings del footer', () => {
     assert.match(html, /id="phev"/);
     assert.doesNotMatch(html, /US\$ 33\.990/);
     assert.match(html, /Deepal S05/);
+
+    const suv = suvRows();
+    assert.equal(suv.length, 54);
+    assert.equal(suv.some((row) => row.id === 'haval-jolion-2025'), false);
+    assert.equal(suv.some((row) => row.id === 'geely-emgrand-gs-2025'), false);
+    assert.equal(suv.some((row) => row.href === '/marcas/lifan/x70'), false);
+    assert.ok(suv.every((row) => /suv|crossover/i.test(row.body)));
+    const deepalSuv = suv.find((row) => row.id === 'deepal-s05-2026');
+    assert.ok(deepalSuv);
+    assert.equal(deepalSuv.priceLabel, '');
+    assert.equal(deepalSuv.priceAmount, null);
+    const priced = suv.filter((row) => row.priceAmount != null);
+    for (let index = 1; index < priced.length; index += 1) {
+      assert.ok((priced[index - 1]?.priceAmount ?? 0) <= (priced[index]?.priceAmount ?? 0));
+    }
+    const suvHtml = renderPage('/suv-chinos-argentina', SuvPage);
+    assert.doesNotMatch(suvHtml, /US\$ 33\.990/);
+    assert.match(suvHtml, /<th>Modelo<\/th><th>Precio<\/th><th>Tipo de SUV<\/th>/);
+    assert.match(suvHtml, /href="\/autos-chinos-hibridos-argentina"/);
+    assert.match(suvHtml, />autos chinos híbridos</);
+    assert.match(suvHtml, /href="\/pick-ups-chinas-argentina"/);
+
+    const pickups = pickupRows();
+    assert.equal(pickups.length, 9);
+    assert.deepEqual(
+      pickups.map((row) => row.id),
+      [
+        'greatwall-poer-elite-2025',
+        'chery-himla-2026',
+        'jac-t8-2024',
+        'greatwall-poer-luxury-2025',
+        'byd-shark-2026',
+        'dfsk-c31-2025',
+        'dfsk-c32-2025',
+        'foton-tunland-g7-2025',
+        'jac-t9-2026',
+      ]
+    );
+    assert.equal(pickups.find((row) => row.id === 'jac-t8-2024')?.priceLabel, 'US$ 37.900');
+    assert.equal(pickups.some((row) => row.id === 'greatwall-wingle-7-2025'), false);
+    assert.equal(pickups.some((row) => /aumark|wonder|actis|md201|gratour|mamut/i.test(row.id)), false);
+    const pickupHtml = renderPage('/pick-ups-chinas-argentina', PickupsPage);
+    assert.match(pickupHtml, /<th>Modelo<\/th><th>Precio<\/th><th>Tipo<\/th>/);
+    assert.match(pickupHtml, /pick-ups, o camionetas con caja de carga/);
+    assert.match(pickupHtml, /¿Qué camionetas chinas pick-up hay en Argentina\?/);
+    assert.equal((pickupHtml.match(/camionetas/gi) ?? []).length, 3);
+    assert.match(pickupHtml, /comparativa de pick-ups medianas diésel/);
+    assert.doesNotMatch(pickupHtml, /href="\/blog\/pick-ups-chinas-argentina-comparativa"/);
+    assert.match(pickupHtml, /href="\/suv-chinos-argentina"/);
   });
 
   it('no enlaza fichas prohibidas ni páginas no indexables', () => {
@@ -360,8 +453,12 @@ describe('landings del footer', () => {
       assert.equal(item.priority, 0.85);
       assert.equal(new Date(item.lastModified || 0).toISOString(), new Date(landingLastmodIso(path)).toISOString());
       assert.equal(urls.filter((url) => url.endsWith(path)).length, 1);
+    }
+    for (const path of FOOTER_LANDING_PATHS) {
       assert.match(footer, new RegExp(`href="${path}"`));
     }
+    assert.doesNotMatch(footer, /href="\/suv-chinos-argentina"/);
+    assert.doesNotMatch(footer, /href="\/pick-ups-chinas-argentina"/);
     assert.match(footer, />Autos chinos más baratos</);
     assert.match(footer, />Autos chinos chicos</);
     assert.match(footer, />Autos chinos eléctricos</);

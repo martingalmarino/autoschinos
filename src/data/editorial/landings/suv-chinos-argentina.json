@@ -1,0 +1,505 @@
+{
+  "slug": "suv-chinos-argentina",
+  "path": "/suv-chinos-argentina",
+  "anioVigente": 2026,
+  "actualizado": "2026-12-20",
+  "seo": {
+    "title": "SUV chinos en Argentina 2026: modelos y precios | autoschinos.ar",
+    "h1": "SUV chinos en Argentina",
+    "description": "SUV chinos en Argentina: modelos compactos, medianos, de 7 plazas y todoterreno, nafteros, híbridos y eléctricos, con precio de lista y enlace a la ficha."
+  },
+  "fechaVisible": "20/12/2026",
+  "intro": "En Argentina hay {n} SUV chinos con ficha publicada, de {nMarcas} marcas. La lista junta compactos, medianos, modelos de 7 plazas y todoterrenos, con nafteros, híbridos y eléctricos. El orden de la tabla va por el precio de la versión de entrada, y los que no tienen precio publicado quedan al final.",
+  "bloques": [
+    {
+      "heading": "SUV chinos por tipo",
+      "texto": "La tabla distingue el tipo de cada SUV según la categoría de su ficha: compactos, medianos, de 7 plazas y todoterrenos. Los de siete plazas de esta lista son {siete}. Los todoterrenos son {todoTerreno}. Las guías de [SUV chinos de 7 plazas](/blog/suv-chinos-7-plazas-argentina) y de [todoterrenos chinos](/blog/todoterrenos-chinos-argentina-tank-300-baic-bj40) amplían esos dos grupos."
+    },
+    {
+      "heading": "SUV chinos híbridos y eléctricos",
+      "texto": "La motorización de cada SUV figura en la tabla, sin separar la lista por sistema. Los híbridos de cualquier carrocería están en [autos chinos híbridos](/autos-chinos-hibridos-argentina). Los [SUV chinos eléctricos](/autos-chinos-electricos-argentina) se cruzan con la lista de eléctricos. También se pueden ver [los autos chinos más baratos](/autos-chinos-mas-baratos-argentina), los [autos chinos chicos](/autos-chinos-chicos-argentina) y las [pick-ups chinas](/pick-ups-chinas-argentina)."
+    }
+  ],
+  "metodologia": {
+    "tipo": "FIJO",
+    "heading": "Cómo armamos la lista",
+    "texto": "Incluimos los SUV de marcas chinas con venta oficial en Argentina y su precio de lista vigente. Entran los modelos clasificados como SUV o crossover, con cualquier motorización: nafta, mild hybrid, híbrido autorrecargable, enchufable, de autonomía extendida o eléctrico. Los todoterrenos cuentan como SUV. Quedan afuera los hatchbacks, los sedanes, las pick-ups, los utilitarios, los furgones, los camiones y los modelos que ya no se venden. El precio es el de la versión de entrada, sin bonificaciones, y solo aparece en la tabla."
+  },
+  "faq": [
+    {
+      "pregunta": "¿Cuántos SUV chinos se venden en Argentina?",
+      "respuesta": "La lista reúne {n} SUV chinos con ficha publicada, de {nMarcas} marcas. El detalle de cada modelo, con el enlace a su ficha, está en la tabla."
+    },
+    {
+      "pregunta": "¿Cuál es el SUV chino más barato en Argentina?",
+      "respuesta": "El orden de la tabla va del precio de entrada más bajo al más alto, y los modelos sin precio publicado quedan al final. El importe de cada uno está solo en esa tabla."
+    },
+    {
+      "pregunta": "¿Qué SUV chinos hay híbridos o eléctricos?",
+      "respuesta": "La columna de motorización indica si cada SUV es naftero, híbrido o eléctrico. Las listas por sistema están en [autos chinos híbridos](/autos-chinos-hibridos-argentina) y en [SUV chinos eléctricos](/autos-chinos-electricos-argentina)."
+    },
+    {
+      "pregunta": "¿Qué SUV chinos tienen 7 plazas?",
+      "respuesta": "En esta lista hay {nSiete} SUV de 7 plazas: {siete}. La guía de [SUV chinos de 7 plazas](/blog/suv-chinos-7-plazas-argentina) recorre ese grupo."
+    },
+    {
+      "pregunta": "¿Qué SUV chinos son todoterreno o 4x4?",
+      "respuesta": "Los todoterrenos de la lista son {todoTerreno}. La guía de [todoterrenos chinos](/blog/todoterrenos-chinos-argentina-tank-300-baic-bj40) compara ese grupo."
+    },
+    {
+      "pregunta": "¿Cada cuánto se actualiza la lista de SUV chinos?",
+      "respuesta": "La lista se revisa junto con los precios del mes, después de actualizar las fichas. La fecha de esa revisión figura debajo del título."
+    }
+  ],
+  "fuentes": [
+    {
+      "title": "Kaiyi Argentina",
+      "url": "https://www.kaiyiauto.com.ar/x3.html"
+    },
+    {
+      "title": "Ficha técnica Kaiyi X3",
+      "url": "https://www.kaiyiauto.com.ar/assets/img/x3/KAIYI_FT_X3.pdf"
+    },
+    {
+      "title": "Novedades de Kaiyi Argentina",
+      "url": "https://www.kaiyiauto.com.ar/novedades.html"
+    },
+    {
+      "title": "PDF MY25 Tiggo 2 PRO MAX",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo2promax"
+    },
+    {
+      "title": "Lista pública Chery Argentina N°16",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "Folleto JAC S2",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/01/JACS2-FL-Folleto-digital-2025.pdf"
+    },
+    {
+      "title": "JAC Motors Argentina — Modelos",
+      "url": "https://jacargentina.com.ar/modelos/"
+    },
+    {
+      "title": "Ficha técnica New MG ZS",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf"
+    },
+    {
+      "title": "MG Motor Argentina",
+      "url": "https://www.mgargentina.ar/model/NEW-MG-ZS"
+    },
+    {
+      "title": "Kaiyi Argentina",
+      "url": "https://www.kaiyiauto.com.ar/x3pro.html"
+    },
+    {
+      "title": "Ficha técnica Kaiyi X3 Pro",
+      "url": "https://www.kaiyiauto.com.ar/assets/img/x3pro/KAIYI_FT_X3_PRO.pdf"
+    },
+    {
+      "title": "Ficha técnica Jetour X50",
+      "url": "https://jetour.com.ar/wp-content/uploads/2025/10/Ficha-tecnica-Jetour-X50.pdf"
+    },
+    {
+      "title": "Legales de precios Jetour",
+      "url": "https://jetour.com.ar/legales-modelos/"
+    },
+    {
+      "title": "Ficha técnica MG ZS Hybrid+",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-zs-hev.pdf"
+    },
+    {
+      "title": "MG Motor Argentina",
+      "url": "https://www.mgargentina.ar/model/MG-ZS-HEV"
+    },
+    {
+      "title": "Brochure BAIC X35 Luxury",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_X35_Luxury.pdf"
+    },
+    {
+      "title": "Centro de descargas BAIC Argentina",
+      "url": "https://baic.com.ar/centro-de-descargas/"
+    },
+    {
+      "title": "Página Haval Jolion HEV",
+      "url": "https://gwm.com.ar/modelos/jolion-hev"
+    },
+    {
+      "title": "Ficha técnica Jolion HEV",
+      "url": "https://gwm.com.ar/FT-Jolion-HEV.pdf?v=2026-11-06"
+    },
+    {
+      "title": "Ficha técnica Tiggo 4 Pro",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo4pro"
+    },
+    {
+      "title": "Ficha técnica Jetour Dashing",
+      "url": "https://jetour.com.ar/wp-content/uploads/2026/04/Ficha-Tecnica-Dashing.pdf"
+    },
+    {
+      "title": "Página Geely ICON",
+      "url": "https://geelyargentina.com.ar/modelos/icon/"
+    },
+    {
+      "title": "Página comercial Geely ICON",
+      "url": "https://icon.geelyargentina.com.ar/"
+    },
+    {
+      "title": "Ficha técnica Soueast S06",
+      "url": "https://soueast.com.ar/pdfs/SOUEAST_S06_Ficha_Tecnica.pdf"
+    },
+    {
+      "title": "Página Soueast S06",
+      "url": "https://soueast.com.ar/modelos/s06"
+    },
+    {
+      "title": "PDF Yuan Pro GS",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-YUAN-PRO-GS-20250828.pdf"
+    },
+    {
+      "title": "Comunicado de precios BYD Argentina",
+      "url": "https://www.byd.com/ar/news-list/byd-en-argentina"
+    },
+    {
+      "title": "Comunicado de financiación",
+      "url": "https://www.byd.com/ar/news-list/byd-promueve-el-acceso-a-la-movilidad-de-nuevas-energias-con-financiacion-a-tasa-0-y-cuotas-fijas"
+    },
+    {
+      "title": "Configurador Yuan Pro",
+      "url": "https://www.byd.com/ar/order/order-yuan-pro"
+    },
+    {
+      "title": "Ficha técnica ORA 5 HEV",
+      "url": "https://gwm.com.ar/FT-ORA-05.pdf"
+    },
+    {
+      "title": "GWM Argentina — ORA 5",
+      "url": "https://gwm.com.ar/modelos/ora-5"
+    },
+    {
+      "title": "Ficha técnica Jetour X70 FL",
+      "url": "https://jetour.com.ar/wp-content/uploads/2026/04/Ficha-Te%CC%81cnica-Jetour-X70-FL.pdf"
+    },
+    {
+      "title": "Página Changan CS55 Plus PHEV",
+      "url": "https://changan.com.ar/modelos/cs55"
+    },
+    {
+      "title": "Ficha técnica Changan CS55 Plus PHEV",
+      "url": "https://changan.com.ar/FT%20-%20Changan%20-%20CS55%20PLUS%20PHEV.pdf"
+    },
+    {
+      "title": "Ficha técnica Tiggo 4 CSH",
+      "url": "https://chery.com.ar/storage/uploads/version/ygnxPkcLQYNbUzVDbdIUoo4T0hZtgObuQaXK2LYt.pdf"
+    },
+    {
+      "title": "Ficha Jolion PRO HEV",
+      "url": "https://gwm.com.ar/FT-Jolion-Pro-HEV-2.pdf"
+    },
+    {
+      "title": "Página Jolion PRO HEV",
+      "url": "https://gwm.com.ar/modelos/jolion-pro-hev"
+    },
+    {
+      "title": "Ficha técnica MG HS Hybrid+",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf"
+    },
+    {
+      "title": "MG Motor Argentina — MG HS Hybrid",
+      "url": "https://www.mgargentina.ar/model/MG-HS-HEV"
+    },
+    {
+      "title": "Kaiyi Argentina",
+      "url": "https://www.kaiyiauto.com.ar/x7hybrid.html"
+    },
+    {
+      "title": "Ficha técnica Kaiyi X7 Hybrid",
+      "url": "https://www.kaiyiauto.com.ar/assets/img/hybrid/KAIYI_FT_X7_Hybrid.pdf"
+    },
+    {
+      "title": "PDF Song Pro Argentina",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-SONG-PRO-20250903.pdf"
+    },
+    {
+      "title": "Configurador Song Pro",
+      "url": "https://www.byd.com/ar/order/order-song-pro"
+    },
+    {
+      "title": "Brochure BAIC BJ30 4x4",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_BJ30_4x4.pdf"
+    },
+    {
+      "title": "Ficha técnica Jetour T1 híbrido",
+      "url": "https://jetour.com.ar/wp-content/uploads/2026/04/Ficha-Tecnica-Jetour-T1-Hibrido.pdf"
+    },
+    {
+      "title": "Brochure BAIC X55 Luxury",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_X55_Luxury.pdf"
+    },
+    {
+      "title": "Página Haval H7",
+      "url": "https://gwm.com.ar/modelos/h7"
+    },
+    {
+      "title": "Ficha técnica Haval H7 4WD",
+      "url": "https://gwm.com.ar/FT-Haval-H7-4WD.pdf?v=2026-11-06"
+    },
+    {
+      "title": "Página Haval H7 HEV",
+      "url": "https://gwm.com.ar/modelos/h7-hev"
+    },
+    {
+      "title": "Ficha técnica Haval H7 HEV",
+      "url": "https://gwm.com.ar/FT-Haval-H7-HEV.pdf?v=2026-11-06"
+    },
+    {
+      "title": "Ficha técnica Jetour X70 Plus",
+      "url": "https://jetour.com.ar/wp-content/uploads/2025/06/Ficha-Tecnica-X70-Plus.pdf"
+    },
+    {
+      "title": "Kaiyi Argentina",
+      "url": "https://www.kaiyiauto.com.ar/x7.html"
+    },
+    {
+      "title": "Ficha técnica Kaiyi X7",
+      "url": "https://www.kaiyiauto.com.ar/assets/img/x7/FICHA_TECNICA_KAIYI_X7.pdf"
+    },
+    {
+      "title": "Ficha técnica Tiggo 7 Hybrid 1.5 MHEV Premium",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo7prohybrid"
+    },
+    {
+      "title": "Ficha técnica Tiggo 7 Pro Hybrid 1.5T PHEV Premium",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo7csh"
+    },
+    {
+      "title": "Página Tiggo 7 Pro Hybrid",
+      "url": "https://chery.com.ar/tiggo7prohybrid"
+    },
+    {
+      "title": "Página Tiggo 7 CSH",
+      "url": "https://chery.com.ar/tiggo7csh"
+    },
+    {
+      "title": "Ficha Haval H6 4WD",
+      "url": "https://gwm.com.ar/FT-Haval-H6-4WD.pdf"
+    },
+    {
+      "title": "Página Haval H6",
+      "url": "https://gwm.com.ar/modelos/h6"
+    },
+    {
+      "title": "Brochure BAIC X55 Plus",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_X55_Plus.pdf"
+    },
+    {
+      "title": "PDF MY25 Tiggo 8 Pro",
+      "url": "https://chery.com.ar/ficha_tecnica/tiggo8pro"
+    },
+    {
+      "title": "Ficha Haval H6 GT",
+      "url": "https://gwm.com.ar/FT-Haval-H6-GT.pdf"
+    },
+    {
+      "title": "Página H6 GT",
+      "url": "https://gwm.com.ar/modelos/h6-gt"
+    },
+    {
+      "title": "Ficha técnica Jetour T1",
+      "url": "https://jetour.com.ar/wp-content/uploads/2025/09/Ficha-Tecnica-Jetour-T1-2025.pdf"
+    },
+    {
+      "title": "Comunicado BYD Seal U DM-i",
+      "url": "https://www.byd.com/ar/news-list/BYD-presenta-SEAL-U-DM-i-un-nuevo-referente-en-tecnologia-seguridad-y-eficiencia-en-Argentina"
+    },
+    {
+      "title": "Página BYD Seal U DM-i",
+      "url": "https://www.byd.com/ar/seal-u-dmi"
+    },
+    {
+      "title": "Ficha técnica BYD Seal U DM-i",
+      "url": "https://www.byd.com/material/byd-site/ar/sealudmi/2026%2006%20Ficha%20tenica%20-%20BYD%20SEAL%20U%20DM-i%20ARG.pdf"
+    },
+    {
+      "title": "Página Tank 300",
+      "url": "https://gwm.com.ar/modelos/tank"
+    },
+    {
+      "title": "Ficha técnica Tank 300",
+      "url": "https://gwm.com.ar/FT-TANK-300.pdf"
+    },
+    {
+      "title": "Brochure BAIC BJ40",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_BJ40.pdf"
+    },
+    {
+      "title": "Ficha técnica Jetour T2",
+      "url": "https://jetour.com.ar/wp-content/uploads/2025/10/Ficha-tecnica-Jetour-T2-2025.pdf"
+    },
+    {
+      "title": "Comunicado de lanzamiento del BYD Ti7",
+      "url": "https://www.byd.com/ar/news-list/byd-lanzo-Ti7-en-la-argentina"
+    },
+    {
+      "title": "Ficha técnica Jetour T2 híbrido",
+      "url": "https://jetour.com.ar/wp-content/uploads/2026/05/Ficha-Tecnica-Jetour-T2-Hibrido.pdf"
+    },
+    {
+      "title": "Ficha técnica Jetour T2 híbrido 4WD",
+      "url": "https://jetour.com.ar/wp-content/uploads/2026/12/Ficha-Tecnica-Jetour-T2-Hibrido-4WD.pdf"
+    },
+    {
+      "title": "Brochure BAIC BJ60",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_BJ60.pdf"
+    },
+    {
+      "title": "Ficha técnica BYD Atto 2 DM-i 2026",
+      "url": "https://www.byd.com/material/byd-site/ar/atto-2-dmi/FICHA-TECNICA-ATTO2-DM-i-2026.pdf"
+    },
+    {
+      "title": "Página BYD Atto 2 DM-i",
+      "url": "https://www.byd.com/ar/car/BYDATTO2DM-i"
+    },
+    {
+      "title": "Página Deepal S05",
+      "url": "https://deepal.com.ar/s05"
+    },
+    {
+      "title": "Ficha técnica Deepal S05",
+      "url": "https://deepal.com.ar/s05/DEEPAL-FT.pdf"
+    },
+    {
+      "title": "Brochure Glory 500",
+      "url": "https://dfsk.ar/wp-content/uploads/2025/10/Brochure_Glory_500.pdf"
+    },
+    {
+      "title": "Página Geely EX5",
+      "url": "https://geelyargentina.com.ar/modelos/ex5"
+    },
+    {
+      "title": "Ficha Haval H6 HEV",
+      "url": "https://gwm.com.ar/FT-H6-HEV.pdf"
+    },
+    {
+      "title": "Ficha técnica JAC JS6 PHEV",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/11/20251003_jac_js6phev_fichatecnica.pdf"
+    },
+    {
+      "title": "Página JAC JS6 PHEV",
+      "url": "https://jacargentina.com.ar/modelos/jacjs6-phev/"
+    },
+    {
+      "title": "Ficha técnica Leapmotor B10",
+      "url": "https://www.leapmotor.com.ar/content/dam/leapmotor/argentina/fichas-tecnicas/b10/ftb10oct26.pdf"
+    },
+    {
+      "title": "Ficha técnica Leapmotor C10",
+      "url": "https://www.leapmotor.com.ar/content/dam/leapmotor/argentina/fichas-tecnicas/c10/ftc10oct26.pdf"
+    },
+    {
+      "title": "Página Lynk & Co 06",
+      "url": "https://lynkcoar.com.ar/modelos/lynk-co-06.html"
+    },
+    {
+      "title": "Ficha técnica Lynk & Co 06",
+      "url": "https://lynkcoar.com.ar/fichas/ficha-lynk-co-06.pdf"
+    },
+    {
+      "title": "OMODA & JAECOO Argentina",
+      "url": "https://www.omodajaecoo.com.ar/"
+    },
+    {
+      "title": "Ficha técnica OMODA E5",
+      "url": "https://www.omodajaecoo.com.ar/omoda5-ev.pdf"
+    },
+    {
+      "title": "Legales OMODA & JAECOO",
+      "url": "https://www.omodajaecoo.com.ar/legal/legales"
+    },
+    {
+      "title": "Ficha técnica OMODA 5 HEV",
+      "url": "https://www.omodajaecoo.com.ar/omoda5.pdf"
+    },
+    {
+      "title": "Autocosmos"
+    }
+  ],
+  "otrasLandings": [
+    {
+      "texto": "autos chinos híbridos",
+      "url": "/autos-chinos-hibridos-argentina"
+    },
+    {
+      "texto": "SUV chinos eléctricos",
+      "url": "/autos-chinos-electricos-argentina"
+    },
+    {
+      "texto": "los autos chinos más baratos",
+      "url": "/autos-chinos-mas-baratos-argentina"
+    },
+    {
+      "texto": "autos chinos chicos",
+      "url": "/autos-chinos-chicos-argentina"
+    },
+    {
+      "texto": "pick-ups chinas",
+      "url": "/pick-ups-chinas-argentina"
+    }
+  ],
+  "textos": {
+    "kaiyi-x3-2026": "El [Kaiyi X3](/marcas/kaiyi/x3) figura como SUV compacto con motorización nafta. El motor publicado es 1.5 naftero, 1.499 cm³, inyección multipunto. La potencia declarada es 114 HP a 6.150 rpm. La caja es CVT. Las plazas publicadas son 5. Mide 4.400 x 1.831 x 1.653 mm. La versión de entrada de la tabla es 1.5 CVT.",
+    "chery-tiggo-2-pro-2025": "El [Chery Tiggo 2 Pro](/marcas/chery/tiggo-2-pro) figura como SUV compacto con motorización nafta. El motor publicado es 1.499 cm³. La potencia declarada es 85 kW / 116 CV a 6.150 rpm. La caja es MT5 o CVT, según versión Comfort. La tracción publicada es 4x2. Mide 4.200 × 1.760 × 1.570 mm. La versión de entrada de la tabla es Tiggo 2 PRO MAX Comfort MT.",
+    "jac-s2-2025": "El [JAC S2](/marcas/jac/s2) figura como SUV con motorización nafta. El motor publicado es 1.499 cm³. La tracción publicada es Delantera. Mide 4.153 × 1.750 × 1.568 mm. La versión de entrada de la tabla es S2.",
+    "mg-zs-2025": "El [MG ZS (New MG ZS)](/marcas/mg/new-mg-zs) figura como SUV compacto con motorización nafta. La caja es CVT. La tracción publicada es Delantera. Mide 4.430 × 1.818 × 1.635 mm. La versión de entrada de la tabla es MG ZS.",
+    "kaiyi-x3-pro-2026": "El [Kaiyi X3 Pro](/marcas/kaiyi/x3-pro) figura como SUV compacto con motorización nafta. El motor publicado es 1.5 turbo, 1.498 cm³. La potencia declarada es 145 HP a 5.500 rpm. La caja es CVT. Las plazas publicadas son 5. Mide 4.400 x 1.831 x 1.653 mm. La versión de entrada de la tabla es 1.5 turbo CVT.",
+    "jetour-x50-2025": "El [Jetour X50](/marcas/jetour/x50) figura como SUV compacto con motorización nafta. El motor publicado es 1.5 turbo, 1.498 cm³, 156 CV y 230 Nm. La caja es DCT de 6 marchas. La tracción publicada es Delantera. Las plazas publicadas son 5. Mide 4.397 x 1.841 x 1.654 mm. La versión de entrada de la tabla es X50.",
+    "mg-zs-hybrid-2026": "El [MG ZS Hybrid+](/marcas/mg/mg-zs-hybrid) figura como SUV compacto con motorización híbrido (hev). La caja es AT3. La tracción publicada es Delantera. Mide 4.430 × 1.818 × 1.635 mm. La versión de entrada de la tabla es Comfort.",
+    "baic-x35-2025": "El [BAIC X35](/marcas/baic/x35) figura como SUV subcompacto con motorización nafta. El motor publicado es 1.499 cm³ turbo. La caja es CVT. La tracción publicada es Delantera. Mide 4.325 × 1.830 × 1.640 mm. La versión de entrada de la tabla es 1.5 Luxury Aut.",
+    "haval-jolion-hev-2026": "El [Haval Jolion HEV](/marcas/haval/jolion-hev) figura como SUV compacto con motorización híbrido (hev). La caja es DHT. La tracción publicada es 2WD. Mide 4.470 × 1.898 × 1.625 mm. La versión de entrada de la tabla es Supreme.",
+    "chery-tiggo-4-pro-2025": "El [Chery Tiggo 4 Pro](/marcas/chery/tiggo-4-pro) figura como SUV mediano / crossover con motorización nafta. El motor publicado es 1.498 cm³, turbo. La potencia declarada es 147 CV / 108 kW. La caja es CVT. La tracción publicada es Delantera. Mide 4.320 × 1.831 × 1.652 mm. La versión de entrada de la tabla es Tiggo 4 PRO Luxury FL CVT.",
+    "jetour-dashing-2026": "El [Jetour Dashing](/marcas/jetour/dashing) figura como SUV compacto con motorización nafta. Las plazas publicadas son 5. Mide 4.590 x 1.900 x 1.685 mm. La versión de entrada de la tabla es Dashing 1.5T.",
+    "geely-icon-2026": "El [Geely ICON](/marcas/geely/icon) figura como SUV compacto con motorización nafta. El motor publicado es Turbo 1.5TD. La potencia declarada es 181 CV (133 kW) y 290 Nm. La caja es Doble embrague húmedo de 7 marchas, 7-DCT. Mide 4.350 × 1.815 × 1.620 mm. La versión de entrada de la tabla es ICON.",
+    "soueast-s06-2026": "El [Soueast S06](/marcas/soueast/s06) figura como SUV compacto con motorización híbrido enchufable (phev). La caja es Automática 1-DHT. La tracción publicada es Delantera. Las plazas publicadas son 5. Mide 4.616 x 1.910 x 1.690 mm. La versión de entrada de la tabla es Comfort.",
+    "byd-yuan-pro-2025": "El [BYD Yuan Pro](/marcas/byd/yuan-pro) figura como SUV compacto eléctrico con motorización 100% eléctrico. La potencia declarada es 130 kW. La tracción publicada es Delantera. Mide 4.310 × 1.830 × 1.675 mm. La versión de entrada de la tabla es Yuan Pro GL.",
+    "ora-5-hev-2026": "El [ORA 5 HEV](/marcas/ora/ora-5-hev) figura como SUV compacto con motorización híbrido (hev). La caja es Automática híbrida. La tracción publicada es Delantera. Las plazas publicadas son 5. Mide 4.471 × 1.833 × 1.641 mm. La versión de entrada de la tabla es ORA 5 HEV.",
+    "jetour-x70-fl-2026": "El [Jetour X70 FL](/marcas/jetour/x70-fl) figura como SUV grande con motorización nafta. El motor publicado es 1.5 turbo, 1.498 cm³, 156 CV y 230 Nm. La caja es DCT de 6 marchas. La tracción publicada es Delantera. Las plazas publicadas son 7. Mide 4.743 x 1.900 x 1.720 mm. La versión de entrada de la tabla es X70 FL.",
+    "changan-cs55-plus-2026": "El [Changan CS55 Plus](/marcas/changan/cs55-plus) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es DHT. La versión de entrada de la tabla es CS55 Plus PHEV.",
+    "chery-tiggo-4-hybrid-2026": "El [Chery Tiggo 4 Hybrid](/marcas/chery/tiggo-4-hybrid) figura como SUV compacto con motorización híbrido (hev). La caja es DHT automática. La tracción publicada es 4x2 delantera. Mide 4.320 × 1.831 × 1.652 mm. La versión de entrada de la tabla es 1.5L DHT HEV Premium.",
+    "haval-jolion-pro-hev-2025": "El [Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev) figura como SUV compacto híbrido con motorización híbrido (hev). La potencia declarada es 188 HP y 376 Nm. La caja es DHT. La tracción publicada es 2WD. Mide 4.470 × 1.898 × 1.625 mm. La versión de entrada de la tabla es Jolion PRO HEV Supreme.",
+    "mg-hs-hybrid-2026": "El [MG HS Hybrid](/marcas/mg/mg-hs-hybrid) figura como SUV mediano con motorización híbrido (hev). La caja es Automática. La tracción publicada es Delantera. Mide 4.670 × 1.890 × 1.663 mm. La versión de entrada de la tabla es MG HS Hybrid.",
+    "kaiyi-x7-hybrid-2026": "El [Kaiyi X7 Hybrid](/marcas/kaiyi/x7-hybrid) figura como SUV mediano con motorización híbrido enchufable (phev). El motor publicado es 1.5 turbo naftero, 1.499 cm³. La potencia declarada es 154 HP a 5.200 rpm. La caja es DHT. La tracción publicada es Delantera. Las plazas publicadas son 7. Mide 4.710 x 1.955 x 1.715 mm. La versión de entrada de la tabla es 1.5 turbo DHT.",
+    "byd-song-pro-dmi-2025": "El [BYD Song Pro DM-i](/marcas/byd/song-pro-dm-i) figura como SUV híbrido enchufable con motorización híbrido enchufable (nafta + eléctrico). La tracción publicada es Delantera. Mide 4.738 × 1.860 × 1.710 mm. La versión de entrada de la tabla es Song Pro GL.",
+    "baic-bj30-2025": "El [BAIC BJ30](/marcas/baic/bj30) figura como SUV híbrido con motorización híbrido (hev). La potencia declarada es 404 HP y 685 Nm. La caja es DHT. La tracción publicada es AWD. Mide 4.730 × 1.910 × 1.790 mm. La versión de entrada de la tabla es 1.5T 4x2.",
+    "jetour-t1-hibrido-2026": "El [Jetour T1 Híbrido](/marcas/jetour/t1-hibrido) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es DHT de 1 marcha. La tracción publicada es Delantera. Las plazas publicadas son 5. Mide 4.705 x 1.967 x 1.843 mm. La versión de entrada de la tabla es T1 Híbrido.",
+    "baic-x55-ii-2025": "El [BAIC X55 II](/marcas/baic/x55-ii) figura como SUV compacto con motorización nafta. La caja es DCT de 7 marchas. La tracción publicada es Delantera. Mide 4.620 × 1.886 × 1.680 mm. La versión de entrada de la tabla es HEV.",
+    "haval-h7-2026": "El [Haval H7](/marcas/haval/h7) figura como SUV mediano con motorización nafta. El motor publicado es 2.0 turbo, 4 cilindros. La potencia declarada es 231 CV y 380 Nm. La caja es Automática de doble embrague, 9DCT. La tracción publicada es 4WD inteligente, con bloqueo electrónico del eje trasero. Las plazas publicadas son 5. Mide 4.800 × 1.950 × 1.843 mm. La versión de entrada de la tabla es H7.",
+    "haval-h7-hev-2026": "El [Haval H7 HEV](/marcas/haval/h7-hev) figura como SUV mediano con motorización híbrido (hev). La caja es DHT. La tracción publicada es 2WD, según los modos HEV de la ficha. Las plazas publicadas son 5. Mide 4.800 × 1.950 × 1.843 mm. La versión de entrada de la tabla es H7 HEV.",
+    "jetour-x70-plus-2025": "El [Jetour X70 Plus](/marcas/jetour/x70-plus) figura como SUV grande con motorización nafta. El motor publicado es 1.6 turbo de inyección directa, 1.598 cm³, 197 CV a 5.500 rpm y 290 Nm entre 2.000 y 4.000 rpm. La caja es DCT de 7 marchas. Las plazas publicadas son 7. Mide 4.724 x 1.900 x 1.720 mm. La versión de entrada de la tabla es X70 Plus.",
+    "kaiyi-x7-pro-2026": "El [Kaiyi X7 Pro](/marcas/kaiyi/x7-pro) figura como SUV mediano con motorización nafta. El motor publicado es 2.0 turbo, 1.998 cm³, inyección directa. La potencia declarada es 234 HP a 5.500 rpm. La caja es DCT de 7 marchas. La tracción publicada es Delantera. Las plazas publicadas son 7. Mide 4.710 x 1.995 x 1.705 mm. La versión de entrada de la tabla es 2.0 turbo DCT.",
+    "chery-tiggo-7-pro-2026": "El [Chery Tiggo 7 Pro](/marcas/chery/tiggo-7-pro) figura como SUV mediano con motorización híbrido (mhev / phev). La tracción publicada es Delantera. Las plazas publicadas son 5. La versión de entrada de la tabla es 1.5T PHEV Premium.",
+    "haval-h6-2025": "El [Haval H6](/marcas/haval/h6) figura como SUV mediano con motorización nafta. El motor publicado es 2.0 turbo. La potencia declarada es 235 CV. La caja es 9DCT. La tracción publicada es 4WD. Mide 4.653 × 1.886 × 1.730 mm. La versión de entrada de la tabla es H6 4WD.",
+    "baic-x55-plus-2025": "El [BAIC X55 Plus](/marcas/baic/x55-plus) figura como SUV compacto con motorización nafta. El motor publicado es 1.5T A156T2H. La potencia declarada es 185 HP. La caja es DCT de 7 marchas. La tracción publicada es Delantera. Mide 4.745 × 1.892 × 1.715 mm. La versión de entrada de la tabla es 1.5T.",
+    "chery-tiggo-8-pro-2023": "El [Chery Tiggo 8 Pro](/marcas/chery/tiggo-8-pro) figura como SUV grande / 7 plazas con motorización nafta. El motor publicado es 1.598 cm³ turbo. La potencia declarada es 137 kW / 186 CV a 5.500 rpm. La caja es DCT de 7 marchas. La tracción publicada es Delantera. Las plazas publicadas son 7, en la versión Luxury MY25. Mide 4.720 × 1.860 × 1.705 mm. La versión de entrada de la tabla es Tiggo 8 PRO 290T 1.6T 7DCT Luxury.",
+    "haval-h6gt-2025": "El [Haval H6GT](/marcas/haval/h6gt) figura como SUV coupé con motorización nafta. El motor publicado es 2.0 turbo. La potencia declarada es 201 HP. La caja es DCT de 7 marchas. La tracción publicada es 4WD. La versión de entrada de la tabla es H6GT.",
+    "jetour-t1-2025": "El [Jetour T1](/marcas/jetour/t1) figura como SUV mediano con motorización nafta. El motor publicado es 2.0 TGDI, 1.998 cm³, 254 CV a 5.500 rpm y 390 Nm entre 1.750 y 4.000 rpm. La caja es Automática de 8 marchas. La tracción publicada es En las cuatro ruedas. Las plazas publicadas son 5. Mide 4.705 x 1.967 x 1.843 mm. La versión de entrada de la tabla es T1.",
+    "byd-seal-u-dm-i-2026": "El [BYD Seal U DM-i](/marcas/byd/seal-u-dm-i) figura como SUV mediano con motorización híbrido enchufable (dm-i). Las plazas publicadas son 5. La versión de entrada de la tabla es Seal U DM-i.",
+    "tank-300-2026": "El [Tank 300](/marcas/tank/tank-300) figura como SUV con motorización nafta. El motor publicado es 2.0 turbo de inyección directa. La potencia declarada es 217 HP a 5.500 rpm y 380 Nm entre 1.800 y 3.600 rpm. La caja es Automática de 8 marchas. La tracción publicada es 4x4, con bloqueos delantero, trasero y central. Las plazas publicadas son 5. Mide 4.760 × 1.930 × 1.903 mm. La versión de entrada de la tabla es Tank 300.",
+    "baic-bj40-2025": "El [BAIC BJ40](/marcas/baic/bj40) figura como SUV todoterreno con motorización nafta. El motor publicado es 2.0 turbo. La potencia declarada es 221 HP. La tracción publicada es Seleccionable 2WD/4WD. Mide 4.630 × 1.925 × 1.871 mm. La versión de entrada de la tabla es Pro.",
+    "jetour-t2-2025": "El [Jetour T2](/marcas/jetour/t2) figura como SUV mediano con motorización nafta. El motor publicado es 2.0 TGDI, 1.998 cm³, 254 CV a 5.500 rpm y 390 Nm entre 1.750 y 4.000 rpm. La caja es DCT de 7 marchas. La tracción publicada es En las cuatro ruedas. Las plazas publicadas son 5. Mide 4.785 x 2.006 x 1.880 mm. La versión de entrada de la tabla es T2.",
+    "byd-ti7-2026": "El [BYD Ti7](/marcas/byd/ti7) figura como SUV grande con motorización híbrido enchufable (dm-p). La potencia declarada es 354 CV y 630 Nm. La tracción publicada es Integral AWD. Mide 5.016 × 1.995 × 1.865 mm. La versión de entrada de la tabla es DM-p.",
+    "jetour-t2-hibrido-2026": "El [Jetour T2 Híbrido](/marcas/jetour/t2-hibrido) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es DHT de 3 marchas. La tracción publicada es Delantera. Las plazas publicadas son 5 plazas y 255/55 R20. Mide 4.785 x 2.006 x 1.875 mm, ejes de 2.800 mm y despeje de 205 mm. La versión de entrada de la tabla es T2 Híbrido.",
+    "baic-bj60-2025": "El [BAIC BJ60](/marcas/baic/bj60) figura como SUV grande off-road con motorización nafta (mild hybrid 48 v). El motor publicado es 2.0 turbo mild hybrid 48 V. La potencia declarada es 263 HP. La caja es Automática de 8 marchas. La tracción publicada es 2WD/4WD seleccionable. Las plazas publicadas son 7. Mide 5.040 × 1.955 × 1.925 mm. La versión de entrada de la tabla es 2.0L.",
+    "byd-atto-2-dm-i-2026": "El [BYD Atto 2 DM-i](/marcas/byd/atto-2-dm-i) figura como SUV compacto con motorización híbrido enchufable (dm-i). La tracción publicada es Delantera. Mide 4.330 × 1.830 × 1.670 mm.",
+    "deepal-s05-2026": "El [Deepal S05](/marcas/changan/deepal-s05) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es Automática de una relación. La tracción publicada es 2WD delantera. Las plazas publicadas son 5. Mide 4.620 × 1.900 × 1.600 mm. La versión de entrada de la tabla es S05.",
+    "dfsk-glory-500-2025": "El [DFSK Glory 500](/marcas/dfsk/glory-500) figura como SUV compacto con motorización nafta. La potencia declarada es 85 kW / 114 HP a 6.000 rpm. La caja es CVT secuencial.",
+    "geely-ex5-2026": "El [Geely EX5](/marcas/geely/ex5) figura como SUV mediano con motorización eléctrico. La potencia declarada es 214 HP (160 kW). Mide 4.615 × 1.901 × 1.670 mm.",
+    "haval-h6-hev-2025": "El [Haval H6 HEV](/marcas/haval/h6-hev) figura como SUV híbrido mediano con motorización híbrido (hev). La potencia declarada es 243 HP y 530 Nm. La caja es DHT. La tracción publicada es 2WD. Mide 4.683 × 1.886 × 1.730 mm.",
+    "jac-js6-phev-2026": "El [JAC JS6 PHEV](/marcas/jac/js6-phev) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es DHT. Las plazas publicadas son 5 plazas y 455 L. Mide 4.605 × 1.890 × 1.700 mm.",
+    "leapmotor-b10-2026": "El [Leapmotor B10](/marcas/leapmotor/b10) figura como SUV compacto con motorización híbrido enchufable (reev). La tracción publicada es Trasera. Mide 4.530 × 1.885 × 1.655 mm.",
+    "leapmotor-c10-2026": "El [Leapmotor C10](/marcas/leapmotor/c10) figura como SUV mediano con motorización híbrido enchufable (reev). La tracción publicada es Trasera. Mide 4.739 × 1.900 × 1.680 mm.",
+    "lynk-co-06-2026": "El [Lynk & Co 06](/marcas/lynk-co/06) figura como SUV compacto con motorización híbrido enchufable (phev). El motor publicado es 1.5 BHE15, 1.499 cm³. La caja es 3DHT Evo. Mide 4.350 × 1.820 × 1.625 mm.",
+    "omoda-e5-2026": "El [Omoda E5](/marcas/omoda/e5) figura como SUV con motorización 100% eléctrico. La potencia declarada es 208 HP y 288 Nm. La tracción publicada es Delantera. Mide 4.545 × 1.830 × 1.588 mm.",
+    "omoda-o5-2026": "El [Omoda O5](/marcas/omoda/o5) figura como SUV con motorización híbrido (hev). La caja es DHT híbrida. La tracción publicada es Delantera. Mide 4.447 × 1.824 × 1.588 mm.",
+    "omoda-o7-2026": "El [Omoda O7](/marcas/omoda/o7) figura como SUV con motorización híbrido enchufable (phev). La potencia declarada es 275 CV."
+  }
+}

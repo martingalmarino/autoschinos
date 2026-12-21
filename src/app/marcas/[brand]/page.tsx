@@ -27,6 +27,9 @@ interface PageProps {
   params: Promise<{ brand: string }>;
 }
 
+/** El footer y los enlaces editoriales al blog dependen de publishAt. */
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return getPublishedBrandNames().map((name) => ({ brand: brandSlug(name) }));
 }

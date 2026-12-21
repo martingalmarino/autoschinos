@@ -3,6 +3,9 @@ import Link from 'next/link';
 import SiteShell from '@/components/SiteShell';
 import { absoluteUrl, CONTACT_EMAIL, ogImage } from '@/lib/site';
 
+/** El footer enlaza notas del blog que dependen de publishAt. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Acerca de autoschinos.ar: Portal de Autos Chinos',
   description:

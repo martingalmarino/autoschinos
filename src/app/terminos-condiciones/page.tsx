@@ -1,5 +1,8 @@
 import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 
+/** El footer enlaza notas del blog que dependen de publishAt. */
+export const revalidate = 3600;
+
 export const metadata = legalMetadata(
   'Términos y Condiciones del Sitio',
   'Términos y condiciones de autoschinos.ar: acceso libre al sitio, uso lícito en Argentina, contenido informativo referencial y prohibición de malware.',

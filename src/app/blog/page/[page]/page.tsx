@@ -10,6 +10,9 @@ interface PageProps {
 
 export const dynamicParams = false;
 
+/** El índice paginado lista solo notas cuyo publishAt ya pasó. */
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return indexRoutes(getAllPosts())
     .filter((route) => !route.category && route.page)

@@ -118,7 +118,7 @@ function walk(node: ReactNode, parts: string[]): void {
   }
 }
 
-/** La página llama a connection() si queda una nota futura. Después de la última, el test puede armarla. */
+/** Reloj posterior a las notas programadas: el teaser solo ve posts ya publicados. */
 async function renderHome(): Promise<ReactElement> {
   const previous = process.env.BLOG_AS_OF;
   process.env.BLOG_AS_OF = '2026-12-25T19:00:00-03:00';

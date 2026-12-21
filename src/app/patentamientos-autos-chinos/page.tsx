@@ -27,6 +27,9 @@ import {
 } from '@/lib/patentamientos';
 import { absoluteUrl, ogImage } from '@/lib/site';
 
+/** Enlace a la nota de precios y footer: dependen de publishAt. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: { absolute: PATENTAMIENTOS_TITLE },
   description: PATENTAMIENTOS_DESCRIPTION,

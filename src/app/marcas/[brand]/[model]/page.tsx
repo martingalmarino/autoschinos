@@ -19,6 +19,9 @@ interface PageProps {
   params: Promise<{ brand: string; model: string }>;
 }
 
+/** Notas del modelo, lista de precios vigente y footer: dependen de publishAt. */
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return getAllModels().map((m) => ({
     brand: brandSlug(m.brand),

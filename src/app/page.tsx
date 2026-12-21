@@ -7,7 +7,6 @@ import BrandPills from '@/components/BrandPills';
 import FAQ from '@/components/FAQ';
 import BlogTeaser from '@/components/BlogTeaser';
 import { getPosts, homeTeaserPosts } from '@/lib/blog';
-import { syncPublishClock } from '@/lib/publish-clock';
 import CalculatorTeaser from '@/components/CalculatorTeaser';
 import { publicFuel } from '@/lib/technical/editorial';
 import { toListingCards, toSearchChoice } from '@/lib/listing-card';
@@ -15,6 +14,9 @@ import { loadHomeEditorial, orderHomeFeatured, selectHomeSlides } from '@/lib/ho
 import { publishedModels } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
+
+/** Teaser del blog, enlace a la lista de precios y footer: dependen de publishAt. */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
@@ -34,8 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
-  await syncPublishClock();
+export default function HomePage() {
   const models = publishedModels();
   const editorial = loadHomeEditorial();
   const slides = selectHomeSlides(models, editorial);

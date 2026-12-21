@@ -8,6 +8,9 @@ import { catalogFilterOptions } from '@/lib/catalog-options';
 import { publishedModels } from '@/lib/models';
 import { absoluteUrl, ogImage } from '@/lib/site';
 
+/** El footer enlaza notas del blog; la ruta ya es dinámica por searchParams. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Catálogo Autos Chinos Argentina: Precios y Fichas 2026',
   description:

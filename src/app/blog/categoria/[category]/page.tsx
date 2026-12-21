@@ -10,6 +10,9 @@ interface PageProps {
 
 export const dynamicParams = false;
 
+/** 0 posts → 404; 1–2 → noindex,follow; 3+ → indexable. El conteo depende de publishAt. */
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return indexRoutes(getAllPosts())
     .filter((route) => route.category && !route.page)

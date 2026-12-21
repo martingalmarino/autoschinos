@@ -11,6 +11,12 @@ import DeferredAdSense from '@/components/DeferredAdSense';
 
 const GTM_ID = 'GTM-NWTX76KX';
 
+/**
+ * El footer (SiteShell) enlaza notas y categorías del blog.
+ * Esas URLs dependen de publishAt: ISR horario para que el HTML de todas las páginas se regenere.
+ */
+export const revalidate = 3600;
+
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',

@@ -2,6 +2,9 @@ import ExternalLink from '@/components/ExternalLink';
 import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 import { CONTACT_EMAIL } from '@/lib/site';
 
+/** El footer enlaza notas del blog que dependen de publishAt. */
+export const revalidate = 3600;
+
 export const metadata = legalMetadata(
   'Política de Privacidad del Sitio',
   'Política de privacidad de autoschinos.ar: datos del formulario de contacto, uso de cookies y de Google AdSense, y cómo escribir al responsable del sitio.',

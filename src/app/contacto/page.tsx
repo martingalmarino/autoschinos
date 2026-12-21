@@ -3,7 +3,6 @@ import SiteShell from '@/components/SiteShell';
 import ContactForm from '@/components/ContactForm';
 import { absoluteUrl, CONTACT_EMAIL, ogImage, WHATSAPP_NUMBER } from '@/lib/site';
 
-/** El footer enlaza notas del blog que dependen de publishAt. */
 export const revalidate = 3600;
 
 export const metadata: Metadata = {

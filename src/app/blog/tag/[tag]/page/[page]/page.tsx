@@ -10,7 +10,6 @@ interface PageProps {
 
 export const dynamicParams = false;
 
-/** La paginación de tag depende del conteo de notas ya publicadas. */
 export const revalidate = 3600;
 
 export function generateStaticParams() {

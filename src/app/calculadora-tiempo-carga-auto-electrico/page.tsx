@@ -14,7 +14,6 @@ const TITLE = 'Tiempo de carga de autos eléctricos chinos';
 const DESCRIPTION =
   'Calculá el tiempo de carga de un auto chino eléctrico o enchufable según el modelo, el tipo de cargador y el porcentaje de batería.';
 
-/** Enlace a la nota de eléctricos y footer: dependen de publishAt. */
 export const revalidate = 3600;
 
 export const metadata: Metadata = {

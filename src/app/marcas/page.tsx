@@ -12,7 +12,6 @@ import {
 } from '@/data/editorial/marcas';
 import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
 
-/** El intro enlaza la nota de precios vigente; el footer también depende de publishAt. */
 export const revalidate = 3600;
 
 export const metadata: Metadata = {

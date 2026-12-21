@@ -12,7 +12,6 @@ interface PageProps {
 
 export const dynamicParams = false;
 
-/** Si la nota todavía no llegó a publishAt, notFound(); ISR para publicarla sin otro deploy. */
 export const revalidate = 3600;
 
 export function generateStaticParams() {

@@ -15,7 +15,6 @@ import { publishedModels } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
 
-/** Teaser del blog, enlace a la lista de precios y footer: dependen de publishAt. */
 export const revalidate = 3600;
 
 export const metadata: Metadata = {

@@ -1,7 +1,6 @@
 import ExternalLink from '@/components/ExternalLink';
 import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 
-/** El footer enlaza notas del blog que dependen de publishAt. */
 export const revalidate = 3600;
 
 export const metadata = legalMetadata(

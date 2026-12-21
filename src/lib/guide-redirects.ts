@@ -4,12 +4,18 @@
  * El índice /guias sigue yendo a /blog por el redirect permanente de next.config.
  */
 export const GUIDE_REDIRECTS: Record<string, string | null> = {
-  'mejores-suv-chinos-argentina': '/catalogo?segmento=SUV',
-  'mejores-suv-suv-chinos-argentina': '/catalogo?segmento=SUV',
+  'mejores-suv-chinos-argentina': '/suv-chinos-argentina',
+  'mejores-suv-suv-chinos-argentina': '/suv-chinos-argentina',
   'autos-chinos-electricos-hibridos': '/calculadora-ahorro',
   'marcas-chinas-en-argentina': '/marcas',
   'precios-y-mantenimiento-autos-chinos':
     '/blog/precios-autos-chinos-argentina-noviembre-2026',
+  'autos-chinos-mas-baratos-argentina': '/autos-chinos-mas-baratos-argentina',
+  'autos-chinos-electricos-argentina': '/autos-chinos-electricos-argentina',
+  'suv-chinos-argentina': '/suv-chinos-argentina',
+  'pick-ups-chinas-argentina': '/pick-ups-chinas-argentina',
+  'autos-chinos-hibridos-argentina': '/autos-chinos-hibridos-argentina',
+  'autos-chinos-chicos-argentina': '/autos-chinos-chicos-argentina',
   'como-elegir-auto-chino': null,
 };
 

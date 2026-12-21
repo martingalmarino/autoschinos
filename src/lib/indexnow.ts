@@ -26,6 +26,8 @@ export function indexNowPayload(urls: string[], origin = SITE_URL) {
   };
 }
 
+const INDEXNOW_TIMEOUT_MS = 15_000;
+
 export async function submitIndexNow(
   urls: string[],
   origin = SITE_URL
@@ -38,6 +40,7 @@ export async function submitIndexNow(
     method: 'POST',
     headers: { 'content-type': 'application/json; charset=utf-8' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(INDEXNOW_TIMEOUT_MS),
   });
   return {
     status: response.status,

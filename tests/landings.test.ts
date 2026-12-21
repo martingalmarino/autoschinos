@@ -301,6 +301,26 @@ describe('landings del footer', () => {
     assert.equal((pickupHtml.match(/camionetas/gi) ?? []).length, 3);
     assert.match(pickupHtml, /comparativa de pick-ups medianas diésel/);
     assert.doesNotMatch(pickupHtml, /href="\/blog\/pick-ups-chinas-argentina-comparativa"/);
+    const previousBlogAsOf = process.env.BLOG_AS_OF;
+    process.env.BLOG_AS_OF = '2026-12-21T10:00:00-03:00';
+    try {
+      const pickupHtmlPublished = renderPage('/pick-ups-chinas-argentina', PickupsPage);
+      assert.match(
+        pickupHtmlPublished,
+        /<a\b[^>]*href="\/blog\/pick-ups-chinas-argentina-comparativa"[^>]*>comparativa de pick-ups medianas diésel<\/a>/
+      );
+      assert.doesNotMatch(
+        pickupHtmlPublished,
+        /<a\b[^>]*href="\/blog\/pick-ups-chinas-argentina-comparativa"[^>]*rel="[^"]*nofollow/
+      );
+      assert.match(
+        pickupHtmlPublished,
+        /La comparación de motor, caja, tracción y carga de ese grupo está en la <a\b[^>]*href="\/blog\/pick-ups-chinas-argentina-comparativa"/
+      );
+    } finally {
+      if (previousBlogAsOf == null) delete process.env.BLOG_AS_OF;
+      else process.env.BLOG_AS_OF = previousBlogAsOf;
+    }
     assert.match(pickupHtml, /href="\/suv-chinos-argentina"/);
     for (const row of pickups) {
       assert.ok(row.pickupKind, `${row.id} sin Tipo`);

@@ -1,0 +1,148 @@
+{
+  "slug": "pick-ups-chinas-argentina",
+  "path": "/pick-ups-chinas-argentina",
+  "anioVigente": 2026,
+  "actualizado": "2026-12-20",
+  "seo": {
+    "title": "Pick-ups chinas en Argentina 2026: modelos y 4x4 | autoschinos.ar",
+    "h1": "Pick-ups chinas en Argentina",
+    "description": "Pick-ups chinas en Argentina: modelos medianos diésel, compactos e híbridos, con cabina, tracción 4x4, carga útil y precio de lista, y enlace a cada ficha."
+  },
+  "fechaVisible": "20/12/2026",
+  "intro": "En Argentina hay {n} pick-ups chinas con ficha publicada, de {nMarcas} marcas. Hay medianas diésel, compactas nafteras y una híbrida enchufable: pick-ups, o camionetas con caja de carga. La tabla ordena por el precio de la versión de entrada y deja al final las que no tienen precio publicado.",
+  "bloques": [
+    {
+      "heading": "Pick-ups medianas diésel",
+      "texto": "Las medianas diésel de la tabla son las de cabina doble para trabajo y uso mixto. La comparación de motor, caja, tracción y carga de ese grupo está en la [comparativa de pick-ups medianas diésel](/blog/pick-ups-chinas-argentina-comparativa)."
+    },
+    {
+      "heading": "Pick-ups compactas y pick-ups híbridas",
+      "texto": "Las compactas de la lista son las DFSK de cabina simple y doble. La nota de [pick-ups compactas DFSK C31 y C32](/blog/pick-ups-compactas-chinas-dfsk) trata ese par. La híbrida enchufable de la tabla se cruza con [autos chinos híbridos](/autos-chinos-hibridos-argentina). Los [SUV chinos](/suv-chinos-argentina) están en su propia lista."
+    }
+  ],
+  "metodologia": {
+    "tipo": "FIJO",
+    "heading": "Cómo armamos la lista",
+    "texto": "Entra un modelo cuya ficha lo clasifica como pick-up, con cualquier motorización, si la ficha es indexable y tiene datos integrados. Quedan afuera los camiones livianos y los mini trucks, aunque alguna ficha nombre pick-up en la categoría, y también los utilitarios históricos. El precio es el de la versión de entrada, sin bonificaciones, y solo aparece en la tabla. Si la ficha no publica cabina, tracción o carga útil, la celda queda vacía."
+  },
+  "faq": [
+    {
+      "pregunta": "¿Qué pick-ups chinas hay en Argentina?",
+      "respuesta": "La lista reúne {n} modelos: {modelos}. Cada uno enlaza a su ficha desde la tabla."
+    },
+    {
+      "pregunta": "¿Qué camionetas chinas pick-up hay en Argentina?",
+      "respuesta": "Cuando se habla de una camioneta con caja de carga, se trata de una pick-up. Los modelos de esta lista son {modelos}. Los [SUV chinos](/suv-chinos-argentina) están en su propia lista."
+    },
+    {
+      "pregunta": "¿Cuál es la pick-up china más barata en Argentina?",
+      "respuesta": "La tabla ordena por el precio de la versión de entrada, del más bajo al más alto, y deja al final las que no tienen precio publicado. El importe está solo en la tabla."
+    },
+    {
+      "pregunta": "¿Qué pick-ups chinas son 4x4?",
+      "respuesta": "Según la tracción publicada en cada ficha, las 4x4 de la lista son {cuatroPorCuatro}. Si la ficha no publica la tracción, la celda queda vacía."
+    },
+    {
+      "pregunta": "¿Hay pick-ups chinas híbridas?",
+      "respuesta": "Sí. La híbrida enchufable de esta lista figura con su motorización en la tabla. El resto de los híbridos, de cualquier carrocería, está en [autos chinos híbridos](/autos-chinos-hibridos-argentina)."
+    },
+    {
+      "pregunta": "¿Cuánto cargan las pick-ups chinas?",
+      "respuesta": "La carga útil es la que publica cada ficha y figura en la columna correspondiente de la tabla. Si la ficha no la publica, la celda queda vacía."
+    }
+  ],
+  "fuentes": [
+    {
+      "title": "Ficha Poer Elite",
+      "url": "https://gwm.com.ar/FT-Poer-Elite.pdf"
+    },
+    {
+      "title": "Página Poer Elite",
+      "url": "https://gwm.com.ar/modelos/poer-elite"
+    },
+    {
+      "title": "Ficha técnica Chery Himla",
+      "url": "https://chery.com.ar/ficha_tecnica/himla"
+    },
+    {
+      "title": "Página Chery Himla",
+      "url": "https://chery.com.ar/himla"
+    },
+    {
+      "title": "Lista pública Chery Argentina N°16",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "Folleto JAC T8 Intelligent",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2023/07/Folleto-digital-JACT8-Intelligent_opt.pdf"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC T8",
+      "url": "https://jacargentina.com.ar/modelos/jact8/"
+    },
+    {
+      "title": "Ficha Poer Luxury",
+      "url": "https://gwm.com.ar/FT-Poer-Luxury.pdf"
+    },
+    {
+      "title": "Página Poer Luxury",
+      "url": "https://gwm.com.ar/modelos/poer-luxury"
+    },
+    {
+      "title": "Ficha técnica BYD Shark Argentina",
+      "url": "https://www.byd.com/material/byd-site/ar/shark/BYD-SHARK-ARG.pdf"
+    },
+    {
+      "title": "Página BYD Shark",
+      "url": "https://www.byd.com/ar/byd-shark"
+    },
+    {
+      "title": "Brochure DFSK C31",
+      "url": "https://dfsk.ar/wp-content/uploads/2025/07/DFSK-Brochure-C31.pdf"
+    },
+    {
+      "title": "PDF C31 2026",
+      "url": "https://dfsk.ar/wp-content/uploads/2026/02/C31.pdf"
+    },
+    {
+      "title": "Brochure DFSK C32",
+      "url": "https://dfsk.ar/wp-content/uploads/2025/07/DFSK-Brochure-C32.pdf"
+    },
+    {
+      "title": "Ficha Tunland G7 línea completa",
+      "url": "https://foton.com.ar/wp-content/uploads/2026/10/FTN-005-Ficha-Tecnica-Tunland-G7-LINEA-COMPLETA-v1.pdf"
+    },
+    {
+      "title": "Ficha técnica JAC T9",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/11/20250922_jac_t9_fichatecnica.pdf"
+    },
+    {
+      "title": "Página JAC T9",
+      "url": "https://jacargentina.com.ar/modelos/jact9/"
+    },
+    {
+      "title": "Autocosmos"
+    }
+  ],
+  "otrasLandings": [
+    {
+      "texto": "SUV chinos",
+      "url": "/suv-chinos-argentina"
+    },
+    {
+      "texto": "autos chinos híbridos",
+      "url": "/autos-chinos-hibridos-argentina"
+    }
+  ],
+  "textos": {
+    "greatwall-poer-elite-2025": "El [Great Wall Poer Elite](/marcas/great-wall/poer-elite) figura como pick-up mediana con motorización diésel. El motor publicado es 2.0 diésel. La potencia declarada es 161 HP a 3.600 rpm. La caja es Manual de 6 marchas. La tracción publicada es 2WD o 4WD. La carga útil publicada es 1.050 kg. Mide 5.425 × 1.883 × 1.882 mm. La versión de entrada de la tabla es Poer Elite 2WD.",
+    "chery-himla-2026": "El [Chery Himla](/marcas/chery/himla) figura como pick-up mediana con motorización diésel. El motor publicado es 4 cilindros turbodiésel con intercooler, 2.298 cm³. La potencia declarada es 161 CV (118 kW) y 420 Nm. La tracción publicada es 4x2 o 4x4. La cabina es doble. La carga útil publicada es 1.000 kg. Mide 5.320 × 1.920 × 1.865 mm. La versión de entrada de la tabla es Comfort MT6 4x2.",
+    "jac-t8-2024": "El [JAC T8](/marcas/jac/t8) figura como pick-up mediana doble cabina con motorización diésel. El motor publicado es 2.0 diésel common rail, turbo, intercooler y DPF. La potencia declarada es 136 CV / 100 kW a 3.600 rpm. La caja es Manual de 6 marchas. La tracción publicada es 4x4. La cabina es doble. La carga útil publicada es 900 kg. Mide 5.325 × 1.880 × 1.830 mm. La versión de entrada de la tabla es T8 Intelligent 4x4 MT.",
+    "greatwall-poer-luxury-2025": "El [Great Wall Poer Luxury](/marcas/great-wall/poer-luxury) figura como pick-up mediana con motorización diésel. El motor publicado es 2.0 diésel. La potencia declarada es 163 CV. La caja es ZF, automática de 8 marchas. La tracción publicada es 4x4 con TOD, reductora y bloqueo trasero. La carga útil publicada es 975 kg. Mide 5.410 × 1.934 × 1.886 mm. La versión de entrada de la tabla es Poer Super Luxury 8AT.",
+    "byd-shark-2026": "El [BYD Shark](/marcas/byd/shark) figura como pick-up mediana con motorización híbrido enchufable (dmo). La caja es EHS. La tracción publicada es 4WD. Las plazas publicadas son 5. Mide 5.457 × 1.971 × 1.925 mm. La versión de entrada de la tabla es Shark 6.",
+    "dfsk-c31-2025": "El [DFSK C31](/marcas/dfsk/c31) figura como pick-up cabina simple con motorización nafta. El motor publicado es 1.5 nafta MPI por cadena. La potencia declarada es 101 CV a 6.000 rpm. La caja es Manual de 5 marchas. La cabina es simple. La carga útil publicada es 1.000 kg. Mide 4.730 × 1.655 × 1.960 mm.",
+    "dfsk-c32-2025": "El [DFSK C32 Doble Cabina](/marcas/dfsk/c32-doble-cabina) figura como pick-up cabina doble con motorización nafta. El motor publicado es 1.5 nafta MPI por cadena. La potencia declarada es 101 CV a 6.000 rpm. La caja es Manual de 5 marchas. La cabina es doble. La carga útil publicada es 1.000 kg. Las plazas publicadas son 5. Mide 4.740 × 1.655 × 1.910 mm.",
+    "foton-tunland-g7-2025": "El [Foton Tunland G7](/marcas/foton/tunland-g7) figura como pick-up mediana con motorización diésel. El motor publicado es 2.0 diésel AUCAN 4F20TC. La potencia declarada es 161 HP a 4.000 rpm. La tracción publicada es 4x2 o 4x4. Mide 5.340 × 1.940 × 1.870 mm.",
+    "jac-t9-2026": "El [JAC T9](/marcas/jac/t9) figura como pick-up mediana con motorización diésel. El motor publicado es 2.0 CTI, common rail, turbo, intercooler, EGR, DOC y DPF, 1.999 cm³. La potencia declarada es 125 kW (170 CV) a 3.600 rpm. La caja es Automática de 8 marchas. La tracción publicada es 2Hi, 4Hi y 4Lo, con diferencial trasero autobloqueante. La cabina es doble. La carga útil publicada es 1.000 kg. Mide 5.330 × 1.965 × 1.920 mm."
+  }
+}

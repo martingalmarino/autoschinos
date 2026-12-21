@@ -13,9 +13,18 @@ const t8 = fuente(
   'jac-t8',
   'Folleto JAC T8 Intelligent',
   'https://jacargentina.com.ar/wp-content/uploads/2023/07/Folleto-digital-JACT8-Intelligent_opt.pdf',
-  'historica',
+  'primaria',
   'Marzo de 2023',
-  'Referencia histórica local. No certifica un MY2024.'
+  'El sitio oficial sigue ofreciendo el folleto y la ficha técnica. No certifica un MY2024.'
+);
+const t8web = fuente(
+  'jac-t8-web',
+  'JAC Motors Argentina — JAC T8',
+  'https://jacargentina.com.ar/modelos/jact8/',
+  'primaria',
+  'Consultado el 20/12/2026',
+  'La página publica la JACT8 Intelligent 4x4 MT, USD 37.900 sugerido y USD 34.400 con bonificación rotulada agosto. El precio de lista es el sugerido, sin la bonificación.',
+  '2026-12-20'
 );
 const x200 = fuente(
   'jac-x200',
@@ -156,46 +165,48 @@ export const jacSheets = [
   }),
   ficha({
     id: 'jac-t8-2024',
-    cobertura: 'historica',
+    cobertura: 'integrada',
     correspondencia:
-      'El folleto Intelligent es de marzo de 2023. No certifica la etiqueta 2024 como año-modelo. Potencia 136 CV, no un rango hasta 139. El precio de mayo 2026 es histórico y de otra fecha que el folleto.',
-    fuentes: [t8, lista, jacWeb],
+      'El 20/12/2026 la página oficial de JAC Motors Argentina publica la JACT8 Intelligent 4x4 MT a USD 37.900 sugerido. El folleto y la ficha técnica siguen enlazados desde esa página. La potencia del folleto es 136 CV; la página dice 139 CV y no se publica un rango. El precio de mayo 2026 queda histórico.',
+    fuentes: [t8, t8web, lista],
     secciones: [
       seccion('motor', 'Motor', [
-        hecho('Motor', '2.0 diésel common rail, turbo, intercooler y DPF', 'jac-t8', 'historico'),
-        hecho('Potencia', '136 CV / 100 kW a 3.600 rpm', 'jac-t8', 'historico'),
-        hecho('Torque', '320 Nm entre 1.600 y 2.600 rpm', 'jac-t8', 'historico'),
+        hecho('Motor', '2.0 diésel common rail, turbo, intercooler y DPF', 'jac-t8'),
+        hecho('Potencia', '136 CV / 100 kW a 3.600 rpm', 'jac-t8'),
+        hecho('Torque', '320 Nm entre 1.600 y 2.600 rpm', 'jac-t8'),
       ]),
       seccion('transmision', 'Transmisión y tracción', [
-        hecho('Caja', 'Manual de 6 marchas', 'jac-t8', 'historico'),
-        hecho('Tracción', '4x4', 'jac-t8', 'historico'),
+        hecho('Caja', 'Manual de 6 marchas', 'jac-t8'),
+        hecho('Tracción', '4x4', 'jac-t8-web'),
       ]),
       seccion('dimensiones', 'Dimensiones y caja', [
-        hecho('Medidas', '5.325 × 1.880 × 1.830 mm', 'jac-t8', 'historico'),
-        hecho('Distancia entre ejes', '3.090 mm', 'jac-t8', 'historico'),
-        hecho('Tanque', '76 L', 'jac-t8', 'historico'),
-        hecho('Caja', '1.520 × 1.520 × 470 mm', 'jac-t8', 'historico'),
-        hecho('Carga', '900 kg', 'jac-t8', 'historico'),
-        hecho('Peso en vacío', '1.970 kg', 'jac-t8', 'historico'),
-        hecho('Neumáticos', '265/60 R18', 'jac-t8', 'historico'),
+        hecho('Medidas', '5.325 × 1.880 × 1.830 mm', 'jac-t8'),
+        hecho('Distancia entre ejes', '3.090 mm', 'jac-t8'),
+        hecho('Tanque', '76 L', 'jac-t8'),
+        hecho('Caja', '1.520 × 1.520 × 470 mm', 'jac-t8'),
+        hecho('Carga', '900 kg', 'jac-t8-web'),
+        hecho('Peso en vacío', '1.970 kg', 'jac-t8'),
+        hecho('Neumáticos', '265/60 R18', 'jac-t8'),
       ]),
       seccion('chasis', 'Suspensión y frenos', [
-        hecho('Suspensión', 'Doble horquilla y ballestas', 'jac-t8', 'historico'),
-        hecho('Frenos', 'Discos ventilados en ambos ejes', 'jac-t8', 'historico'),
+        hecho('Suspensión', 'Doble horquilla y ballestas', 'jac-t8'),
+        hecho('Frenos', 'Discos ventilados en ambos ejes', 'jac-t8'),
       ]),
       seccion('seguridad', 'Seguridad', [
-        hecho('Airbags', '2', 'jac-t8', 'historico'),
-        hecho('Controles', 'ESC, ABS, HBA, BOS, EBD, HHC, TCS y VDC', 'jac-t8', 'historico'),
+        hecho('Airbags', '2', 'jac-t8'),
+        hecho('Controles', 'ESC, ABS, HBA, BOS, EBD, HHC, TCS y VDC', 'jac-t8-web'),
       ]),
       seccion('confort', 'Confort', [
-        hecho('Multimedia', 'Pantalla de 9 pulgadas, Android Auto, Apple CarPlay y cámara', 'jac-t8', 'historico'),
-        hecho('Acceso', 'Arranque sin llave y aire acondicionado', 'jac-t8', 'historico'),
+        hecho('Multimedia', 'Pantalla de 9 pulgadas, Android Auto, Apple CarPlay y cámara', 'jac-t8-web'),
+        hecho('Acceso', 'Arranque sin llave y aire acondicionado', 'jac-t8'),
       ]),
       seccion('garantia', 'Garantía', [
-        hecho('Vehículo', '5 años o 150.000 km', 'jac-t8', 'historico'),
+        hecho('Vehículo', '5 años o 150.000 km', 'jac-t8-web'),
       ]),
     ],
-    conflictos: [],
+    conflictos: [
+      'Potencia: el folleto indica 136 CV / 100 kW a 3.600 rpm y la página oficial dice 139 CV. Se publica la cifra del folleto, sin rango.',
+    ],
     pendientes: ['Correspondencia de este folleto de 2023 con una unidad MY2024.'],
     precios: [
       precio({
@@ -209,12 +220,14 @@ export const jacSheets = [
         nota: 'La lista es posterior al folleto de marzo 2023. No unifica año-modelo.',
       }),
       precio({
-        version: 'T8',
+        version: 'T8 Intelligent 4x4 MT',
         lista: 37900,
         fechaLista: 'no explicitada',
-        vigencia: jacSugerido,
-        exclusiones: jacSugerido,
-        fuenteId: 'jac-modelos-20261216',
+        vigencia:
+          'Consultado el 20 de diciembre de 2026. Precio sugerido en dólares para la red de concesionarios, que pacta el precio final con el cliente.',
+        exclusiones:
+          'Consultado el 20 de diciembre de 2026. Precio sugerido en dólares para la red de concesionarios, que pacta el precio final con el cliente.',
+        fuenteId: 'jac-t8-web',
         estado: 'observado-sin-vencimiento',
       }),
     ],
@@ -224,7 +237,7 @@ export const jacSheets = [
       combustible: 'Diésel',
       transmision: 'Manual 6 velocidades',
       precio:
-        'USD 37.900 sugerido, fichas de JAC Motors Argentina consultadas el 16/12/2026. La lista del 1/5/2026 (Intelligent 4x4 MT USD 34.900) queda histórica.',
+        'USD 37.900 sugerido, página oficial de JAC Motors Argentina consultada el 20/12/2026. La lista del 1/5/2026 (Intelligent 4x4 MT USD 34.900) queda histórica.',
       precioOrden: { moneda: 'USD', monto: 37900 },
       especificaciones: {
         motor: '2.0 diésel turbo',
@@ -239,7 +252,7 @@ export const jacSheets = [
         'Garantía: 5 años o 150.000 km',
       ],
       anioNota: anioDe('folleto de marzo de 2023, que no certifica la etiqueta 2024'),
-      avisoCorto: 'Folleto de marzo 2023.',
+      avisoCorto: 'Potencia del folleto: 136 CV. La página oficial dice 139 CV.',
     }),
   }),
   ficha({

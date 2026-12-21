@@ -15,6 +15,7 @@ import {
   itemListJsonLd,
 } from '@/lib/json-ld';
 import {
+  landingDateLine,
   landingView,
   plainFaqAnswer,
   type LandingPath,
@@ -67,7 +68,7 @@ function RankingTable({
 }: {
   label: string;
   rows: LandingRow[];
-  kind: 'baratos' | 'electricos' | 'hibridos' | 'chicos';
+  kind: 'baratos' | 'electricos' | 'hibridos' | 'chicos' | 'suv' | 'pickups';
   numbered: boolean;
 }) {
   const priceSecond = kind !== 'chicos';
@@ -75,8 +76,14 @@ function RankingTable({
     'Modelo',
     priceSecond ? 'Precio' : null,
     kind === 'hibridos' ? 'Tipo de sistema' : null,
+    kind === 'suv' ? 'Tipo de SUV' : null,
+    kind === 'pickups' ? 'Tipo' : null,
+    kind === 'pickups' ? 'Cabina' : null,
     kind === 'chicos' ? 'Largo × ancho × alto' : null,
     kind === 'chicos' ? 'Carrocería' : null,
+    kind === 'suv' || kind === 'pickups' ? 'Motorización' : null,
+    kind === 'suv' || kind === 'pickups' ? 'Tracción' : null,
+    kind === 'pickups' ? 'Carga útil' : null,
     kind !== 'chicos' ? 'Versión de entrada' : null,
     priceSecond ? null : 'Precio',
     kind === 'baratos' ? 'Tipo de precio' : null,
@@ -107,8 +114,14 @@ function RankingTable({
                   modelLabel,
                   priceSecond ? row.priceLabel : null,
                   kind === 'hibridos' ? row.system : null,
+                  kind === 'suv' ? row.body : null,
+                  kind === 'pickups' ? row.pickupKind : null,
+                  kind === 'pickups' ? row.cabin : null,
                   kind === 'chicos' ? row.measures : null,
                   kind === 'chicos' ? row.body : null,
+                  kind === 'suv' || kind === 'pickups' ? row.fuel : null,
+                  kind === 'suv' || kind === 'pickups' ? row.traction : null,
+                  kind === 'pickups' ? row.payload : null,
                   kind !== 'chicos' ? row.version : null,
                   priceSecond ? null : row.priceLabel,
                   kind === 'baratos' ? row.priceKind : null,
@@ -153,8 +166,14 @@ function RankingTable({
                 <th>Modelo</th>
                 {kind !== 'chicos' ? <th>Precio</th> : null}
                 {kind === 'hibridos' ? <th>Tipo de sistema</th> : null}
+                {kind === 'suv' ? <th>Tipo de SUV</th> : null}
+                {kind === 'pickups' ? <th>Tipo</th> : null}
+                {kind === 'pickups' ? <th>Cabina</th> : null}
                 {kind === 'chicos' ? <th>Largo × ancho × alto</th> : null}
                 {kind === 'chicos' ? <th>Carrocería</th> : null}
+                {kind === 'suv' || kind === 'pickups' ? <th>Motorización</th> : null}
+                {kind === 'suv' || kind === 'pickups' ? <th>Tracción</th> : null}
+                {kind === 'pickups' ? <th>Carga útil</th> : null}
                 {kind !== 'chicos' ? <th>Versión de entrada</th> : null}
                 {kind === 'chicos' ? <th>Precio</th> : null}
                 {kind === 'baratos' ? <th>Tipo de precio</th> : null}
@@ -175,8 +194,14 @@ function RankingTable({
                   </td>
                   {kind !== 'chicos' ? <td>{row.priceLabel}</td> : null}
                   {kind === 'hibridos' ? <td>{row.system}</td> : null}
+                  {kind === 'suv' ? <td>{row.body}</td> : null}
+                  {kind === 'pickups' ? <td>{row.pickupKind}</td> : null}
+                  {kind === 'pickups' ? <td>{row.cabin}</td> : null}
                   {kind === 'chicos' ? <td>{row.measures}</td> : null}
                   {kind === 'chicos' ? <td>{row.body}</td> : null}
+                  {kind === 'suv' || kind === 'pickups' ? <td>{row.fuel}</td> : null}
+                  {kind === 'suv' || kind === 'pickups' ? <td>{row.traction}</td> : null}
+                  {kind === 'pickups' ? <td>{row.payload}</td> : null}
                   {kind !== 'chicos' ? <td>{row.version}</td> : null}
                   {kind === 'chicos' ? <td>{row.priceLabel}</td> : null}
                   {kind === 'baratos' ? <td>{row.priceKind}</td> : null}
@@ -228,7 +253,11 @@ export default function LandingPage({ path }: { path: LandingPath }) {
         ? 'electricos'
         : path === '/autos-chinos-hibridos-argentina'
           ? 'hibridos'
-          : 'chicos';
+          : path === '/autos-chinos-chicos-argentina'
+            ? 'chicos'
+            : path === '/suv-chinos-argentina'
+              ? 'suv'
+              : 'pickups';
   const listName = titleWithoutSuffix(copy.seo.title);
   const hevHeading = copy.secciones?.find((section) => section.id === 'hev')?.heading;
   const phevHeading = copy.secciones?.find((section) => section.id === 'phev')?.heading;
@@ -284,7 +313,7 @@ export default function LandingPage({ path }: { path: LandingPath }) {
             {copy.seo.h1}
           </h1>
           <p className="text-sm text-gray-500 max-w-3xl mb-3">
-            Precios actualizados al {copy.fechaVisible}
+            {landingDateLine(copy)}
           </p>
           <p className="text-lg text-gray-600 mb-3 max-w-3xl">
             <RichText text={intro} />
@@ -329,7 +358,11 @@ export default function LandingPage({ path }: { path: LandingPath }) {
                     ? 'Ranking de los autos chinos más baratos'
                     : kind === 'electricos'
                       ? 'Autos chinos eléctricos: modelos y precios'
-                      : 'Autos chinos chicos: medidas y precios'}
+                      : kind === 'chicos'
+                        ? 'Autos chinos chicos: medidas y precios'
+                        : kind === 'suv'
+                          ? 'SUV chinos en Argentina: modelos y precios'
+                          : 'Pick-ups chinas en Argentina: modelos y precios'}
                 </h2>
                 <RankingTable
                   label={copy.seo.h1}
@@ -356,11 +389,24 @@ export default function LandingPage({ path }: { path: LandingPath }) {
                     ? 'Los autos chinos baratos, uno por uno'
                     : kind === 'electricos'
                       ? 'Los autos chinos eléctricos, uno por uno'
-                      : 'Los autos chinos chicos, uno por uno'}
+                      : kind === 'chicos'
+                        ? 'Los autos chinos chicos, uno por uno'
+                        : kind === 'suv'
+                          ? 'Los SUV chinos, uno por uno'
+                          : 'Las pick-ups chinas, una por una'}
                 </h2>
                 <ModelTexts rows={rows} textos={copy.textos} />
               </section>
             ) : null}
+
+            {copy.bloques?.map((bloque) => (
+              <section key={bloque.heading}>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-3">{bloque.heading}</h2>
+                <p className="text-gray-700 leading-relaxed">
+                  <RichText text={bloque.texto} />
+                </p>
+              </section>
+            ))}
 
             <section>
               <h2 className="text-2xl font-semibold text-gray-900 mb-3">{copy.metodologia.heading}</h2>

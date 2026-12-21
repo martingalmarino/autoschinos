@@ -130,6 +130,17 @@ describe('footer SEO', () => {
       assert.match(html, />Todas las marcas chinas y sus representantes</);
       assert.doesNotMatch(html, /href="\/marcas\/lifan"/);
       assert.doesNotMatch(html, /'use client'/);
+
+      const suv = links.find((link) => link.href === '/suv-chinos-argentina');
+      const pickups = links.find((link) => link.href === '/pick-ups-chinas-argentina');
+      assert.ok(suv, 'falta /suv-chinos-argentina en el footer');
+      assert.ok(pickups, 'falta /pick-ups-chinas-argentina en el footer');
+      assert.equal(suv.text, 'SUV chinos en Argentina');
+      assert.equal(pickups.text, 'Pick-ups chinas en Argentina');
+      assert.equal(suv.rel.split(/\s+/).includes('nofollow'), false);
+      assert.equal(pickups.rel.split(/\s+/).includes('nofollow'), false);
+      assert.equal(suv.href.startsWith('/'), true);
+      assert.equal(pickups.href.startsWith('/'), true);
     });
   });
 });

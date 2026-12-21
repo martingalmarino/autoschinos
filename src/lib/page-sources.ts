@@ -14,7 +14,8 @@
  * /contacto y las cuatro páginas legales: solo su page.
  * /patentamientos-autos-chinos: su page y `src/data/patentamientos-chinos.json`.
  * Las landings: su page y el JSON editorial de esa landing.
- * El lastmod de cada landing es la fecha `actualizado` de ese JSON.
+ * El lastmod de cada landing es el último commit de contenido de esos archivos.
+ * La fecha `actualizado` del JSON no adelanta el lastmod.
  * /blog no está: el sitemap usa la nota publicada más reciente.
  */
 export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {

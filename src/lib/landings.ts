@@ -161,11 +161,6 @@ export function landingActualizado(path: LandingPath): string {
   return landingCopy(path).actualizado;
 }
 
-/** lastmod del sitemap: el día `actualizado` del JSON, al mediodía de Córdoba. */
-export function landingLastmodIso(path: LandingPath): string {
-  return `${landingActualizado(path)}T12:00:00-03:00`;
-}
-
 function isEligible(model: CarModel): boolean {
   if (model.noindex === true) return false;
   if (EXCLUDED_IDS.has(model.id)) return false;

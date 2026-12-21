@@ -157,7 +157,7 @@ describe('landings del footer', () => {
       assert.match(html, new RegExp(`<h1[^>]*>${spec.h1}</h1>`));
       assert.equal(spec.h1.includes('2026'), false);
       if (spec.path === '/suv-chinos-argentina' || spec.path === '/pick-ups-chinas-argentina') {
-        assert.match(html, /Precios de diciembre de 2026 · Actualizado el 20\/12\/2026/);
+        assert.match(html, /Precios de diciembre de 2026 · Actualizado el 21\/12\/2026/);
       } else {
         assert.match(html, /Precios actualizados al 20\/12\/2026/);
       }
@@ -302,6 +302,61 @@ describe('landings del footer', () => {
     assert.match(pickupHtml, /comparativa de pick-ups medianas diésel/);
     assert.doesNotMatch(pickupHtml, /href="\/blog\/pick-ups-chinas-argentina-comparativa"/);
     assert.match(pickupHtml, /href="\/suv-chinos-argentina"/);
+    for (const row of pickups) {
+      assert.ok(row.pickupKind, `${row.id} sin Tipo`);
+    }
+    assert.equal(pickups.find((row) => row.id === 'maxus-t60-cs-2026')?.cabin, 'Simple');
+    assert.equal(pickups.find((row) => row.id === 'maxus-t60-cs-2026')?.pickupKind, 'Mediana');
+    for (const id of [
+      'jmc-grand-avenue-gl-slx-2026',
+      'jmc-grand-avenue-pro-2026',
+      'maxus-eterron-9-2026',
+      'maxus-t60-ma-2026',
+      'maxus-t60-cs-2026',
+      'maxus-t60-max-2026',
+    ]) {
+      assert.equal(pickups.find((row) => row.id === id)?.pickupKind, 'Mediana', id);
+    }
+    const pickupSources = [
+      'https://jmcargentina.com.ar/index.php/vehiculos/jmc-grand-avenue-gl-slx',
+      'https://jmcargentina.com.ar/index.php/vehiculos/jmc-grand-avenue-pro',
+      'https://maxus.com.ar/documents/t60ma_maxus_expoagro_mar25.pdf',
+      'https://maxus.com.ar/documents/Maxus_FT_T60_JUL27.pdf',
+      'https://maxus.com.ar/documents/Maxus_FT_T60Max_OCT25.pdf',
+      'https://maxus.com.ar/documents/Maxus_FT_eTerron9_OCT25.pdf',
+    ];
+    for (const href of pickupSources) {
+      assert.match(
+        pickupHtml,
+        new RegExp(`<a\\b[^>]*href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*rel="[^"]*nofollow`)
+      );
+    }
+    assert.match(pickupHtml, /<details(?![^>]*\sopen)[^>]*>[\s\S]*Fuentes \(/);
+    const suvSources = [
+      'https://gacmotorargentina.com/modelos/emzoom',
+      'https://gacmotorargentina.com/modelos/emkoo',
+      'https://gacmotorargentina.com/modelos/gs4',
+      'https://gacmotorargentina.com/modelos/aion-v',
+      'https://gacmotorargentina.com/modelos/gs8',
+      'https://gacmotorargentina.com/modelos/s7',
+      'https://forthing.com.ar/wp-content/uploads/2025/10/Ficha-Tecnica-T5-EVO.pdf',
+      'https://forthing.com.ar/modelos/t5-evo/',
+      'https://forthing.com.ar/wp-content/uploads/2025/10/Ficha-tecnica-T5-HEV.pdf',
+      'https://forthing.com.ar/modelos/t5-hev/',
+      'https://forthing.com.ar/wp-content/uploads/2025/10/ficha-tecnica-t5mt.pdf',
+      'https://forthing.com.ar/modelos/t5-mt/',
+      'https://forthing.com.ar/wp-content/uploads/2026/09/FICHA-TECNICA-FRIDAY-REEV.pdf',
+      'https://forthing.com.ar/friday/',
+      'https://arcfox.com.ar/especificaciones-tecnicas-arcfox-t5/',
+      'https://maxus.com.ar/documents/d90_maxus_expoagro_mar25.pdf',
+    ];
+    for (const href of suvSources) {
+      assert.match(
+        suvHtml,
+        new RegExp(`<a\\b[^>]*href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*rel="[^"]*nofollow`)
+      );
+    }
+    assert.match(suvHtml, /<details(?![^>]*\sopen)[^>]*>[\s\S]*Fuentes \(/);
   });
 
   it('no enlaza fichas prohibidas ni páginas no indexables', () => {

@@ -40,7 +40,7 @@ export const jmcSheets = [
       descripcion: 'Pick-up de 5,4 m, con nafta 2.3 de 241 HP o diésel 2.3 de 175 HP.',
       combustible: 'Nafta / Diésel',
       transmision: 'Automática 8 velocidades o manual 6 velocidades',
-      categoria: 'Pick-up',
+      categoria: 'Pick-up mediana',
       precio: '',
       especificaciones: {
         motor: '2.3 nafta o 2.3 diésel',
@@ -77,7 +77,7 @@ export const jmcSheets = [
       descripcion: 'Pick-up naftera de 5,5 m, motor 2.3 de 254 HP y 450 Nm, con caja ZF de 8 marchas.',
       combustible: 'Nafta',
       transmision: 'Automática 8 velocidades',
-      categoria: 'Pick-up',
+      categoria: 'Pick-up mediana',
       precio: '',
       especificaciones: {
         motor: '2.3 GTDI nafta',

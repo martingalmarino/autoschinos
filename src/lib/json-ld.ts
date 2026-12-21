@@ -4,6 +4,7 @@ import { displayName } from '@/lib/display-name';
 import { absoluteUrl, CONTACT_EMAIL, SITE_NAME, SITE_URL } from '@/lib/site';
 import type { CarModel } from '@/lib/models';
 import { publicProfile } from '@/lib/technical/editorial';
+import type { ModelSheet, PriceQuote, Source } from '@/lib/technical/types';
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
@@ -113,7 +114,8 @@ export function accreditedVehicleModelDate(model: CarModel): string | undefined 
 }
 
 export function vehicleJsonLd(model: CarModel, path: string) {
-  const profile = publicProfile(model, getSheet(model.id));
+  const sheet = getSheet(model.id);
+  const profile = publicProfile(model, sheet);
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Vehicle',
@@ -134,13 +136,7 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   if (profile.combustible) data.fuelType = profile.combustible;
   if (profile.transmision) data.vehicleTransmission = profile.transmision;
 
-  const offers = profile.precios.flatMap((price) => {
-    const listed = offerFromAmount(price.amount, price.version, price.validoHasta);
-    const discounted = price.bonificado
-      ? offerFromAmount(price.bonificado, `${price.version} con bonificación`, price.validoHasta)
-      : undefined;
-    return [listed, discounted].filter((offer): offer is VehicleOffer => Boolean(offer));
-  });
+  const offers = officialVehicleOffers(model, sheet, path);
   if (offers.length === 1) data.offers = offers[0];
   else if (offers.length > 1) data.offers = offers;
 
@@ -151,22 +147,120 @@ interface VehicleOffer {
   '@type': 'Offer';
   name: string;
   price: string;
-  priceCurrency: string;
+  priceCurrency: 'USD' | 'ARS';
+  url: string;
+  seller: {
+    '@type': 'Organization';
+    name: string;
+  };
   priceValidUntil?: string;
+  validFrom?: string;
 }
 
-function offerFromAmount(amount: string, name: string, validUntil?: string): VehicleOffer | undefined {
-  const match = amount.match(/^(USD|ARS)\s+([\d.]+)$/);
-  if (!match) return undefined;
-  const price = match[2].replace(/\./g, '');
-  if (!/^\d+$/.test(price)) return undefined;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const DMY_DATE = /\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/;
+const UNTIL_DATE = /\bhasta(?:\s+el)?\s+\d{1,2}\/\d{1,2}\/\d{4}/gi;
+const COMPANY_SELLER =
+  /\b([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ.&'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ.&'-]*){0,4}\s+S\.A\.U?\.?)/;
+
+function dmyToIso(day: string, month: string, year: string): string | undefined {
+  const dd = Number(day);
+  const mm = Number(month);
+  if (!Number.isInteger(dd) || !Number.isInteger(mm) || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
+    return undefined;
+  }
+  return `${year}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+}
+
+function isoFromDmy(value: string): string | undefined {
+  const match = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return match ? dmyToIso(match[1], match[2], match[3]) : undefined;
+}
+
+/** Primera fecha de calendario que no sea un vencimiento «hasta el …». */
+function updateDateIn(text: string): string | undefined {
+  const cleaned = text.replace(UNTIL_DATE, ' ');
+  const match = cleaned.match(DMY_DATE);
+  return match ? dmyToIso(match[1], match[2], match[3]) : undefined;
+}
+
+function offerDates(quote: PriceQuote, source: Source): { validFrom?: string; priceValidUntil?: string } | undefined {
+  const priceValidUntil = ISO_DATE.test(quote.validoHasta ?? '') ? quote.validoHasta : undefined;
+  const validFrom =
+    isoFromDmy(quote.fechaLista) ||
+    updateDateIn(source.edicion) ||
+    updateDateIn(quote.vigencia) ||
+    (!priceValidUntil && ISO_DATE.test(source.consulta) ? source.consulta : undefined);
+  if (!validFrom && !priceValidUntil) return undefined;
+  return {
+    ...(validFrom ? { validFrom } : {}),
+    ...(priceValidUntil ? { priceValidUntil } : {}),
+  };
+}
+
+function officialSeller(brand: string, source: Source, quote: PriceQuote): string {
+  const text = [source.nota, quote.vigencia, quote.exclusiones].filter(Boolean).join(' ');
+  const company = text.match(COMPANY_SELLER)?.[1]?.trim();
+  return company || brand;
+}
+
+function isOfficialPublicQuote(quote: PriceQuote, source: Source | undefined): source is Source {
+  if (quote.lista == null) return false;
+  if (quote.estado !== 'lista-fechada' && quote.estado !== 'observado-sin-vencimiento') return false;
+  if (!source || source.tipo !== 'primaria') return false;
+  return true;
+}
+
+function offerFromQuote(
+  quote: PriceQuote,
+  amount: number,
+  name: string,
+  source: Source,
+  brand: string,
+  url: string
+): VehicleOffer | undefined {
+  if (!Number.isInteger(amount) || amount <= 0) return undefined;
+  const dates = offerDates(quote, source);
+  if (!dates) return undefined;
   return {
     '@type': 'Offer',
     name,
-    price,
-    priceCurrency: match[1],
-    ...(validUntil ? { priceValidUntil: validUntil } : {}),
+    price: String(amount),
+    priceCurrency: quote.moneda,
+    url,
+    seller: {
+      '@type': 'Organization',
+      name: officialSeller(brand, source, quote),
+    },
+    ...dates,
   };
+}
+
+/** Offer solo con precio oficial de fuente primaria, con fecha real de lista, vigencia o consulta. */
+export function officialVehicleOffers(
+  model: CarModel,
+  sheet: ModelSheet | undefined,
+  path: string
+): VehicleOffer[] {
+  if (!sheet) return [];
+  const url = absoluteUrl(path);
+  return sheet.precios.flatMap((quote) => {
+    const source = sheet.fuentes.find((item) => item.id === quote.fuenteId);
+    if (!isOfficialPublicQuote(quote, source) || quote.lista == null) return [];
+    const listed = offerFromQuote(quote, quote.lista, quote.version, source, model.brand, url);
+    const discounted =
+      quote.bonificado != null
+        ? offerFromQuote(
+            quote,
+            quote.bonificado,
+            `${quote.version} con bonificación`,
+            source,
+            model.brand,
+            url
+          )
+        : undefined;
+    return [listed, discounted].filter((offer): offer is VehicleOffer => Boolean(offer));
+  });
 }
 
 

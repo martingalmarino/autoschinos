@@ -186,6 +186,7 @@ describe('precios de Poer Elite y Song Pro', () => {
     assert.deepEqual(numbers, ['35490', '36990', '37490']);
     for (const offer of list) {
       assert.equal((offer as { priceValidUntil?: string }).priceValidUntil, undefined);
+      assert.equal((offer as { validFrom?: string }).validFrom, '2026-12-16');
       assert.equal((offer as { availability?: string }).availability, undefined);
     }
 
@@ -233,10 +234,8 @@ describe('BAIC X55 II HEV', () => {
     assert.match(sale?.answer || '', /Consultado el 19 de diciembre de 2026/);
 
     const offers = vehicleJsonLd(model, modelPath(model)).offers;
-    const list = Array.isArray(offers) ? offers : [offers];
-    const numbers = list.map((offer) => Number((offer as { price?: string }).price));
-    assert.deepEqual(numbers, [36900, 36900]);
-    assert.equal(Math.min(...numbers), 36900);
+    assert.equal(offers, undefined);
+    assert.equal(JSON.stringify(vehicleJsonLd(model, modelPath(model))).includes('Offer'), false);
 
     const html = htmlOf(model.id);
     assert.match(html, /Catálogo de Autocosmos — BAIC X55 II/);
@@ -436,11 +435,14 @@ describe('faq, titles, vigencia e imágenes', () => {
       assert.equal(json.includes('availability'), false, model.id);
       const offers = data.offers;
       const list = offers == null ? [] : Array.isArray(offers) ? offers : [offers];
-      const backed = publicPrices(getSheet(model.id)).some((price) => price.validoHasta);
+      const backed = publicPrices(getSheet(model.id)).some(
+        (price) => price.validoHasta && price.secundaria !== true
+      );
       for (const offer of list) {
-        const until = (offer as { priceValidUntil?: string }).priceValidUntil;
-        if (backed) assert.equal(until, '2026-12-31', model.id);
-        else assert.equal(until, undefined, model.id);
+        const typed = offer as { priceValidUntil?: string; validFrom?: string };
+        if (backed) assert.equal(typed.priceValidUntil, '2026-12-31', model.id);
+        else assert.equal(typed.priceValidUntil, undefined, model.id);
+        assert.ok(typed.priceValidUntil || typed.validFrom, model.id);
       }
     }
     const jetour = getSheet('jetour-x50-2025');

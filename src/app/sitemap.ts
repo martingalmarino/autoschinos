@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getPosts } from '@/lib/blog';
 import { paginatedBlogPaths } from '@/lib/blog-proposal';
-import { categoryGroups, categoryIsIndexable, categoryPath } from '@/lib/blog-seo';
+import { categoryGroups, categoryIsIndexable, categoryPath, tagGroups, tagIsIndexable, tagPath } from '@/lib/blog-seo';
 import {
   brandStamp,
   fichaStamp,
@@ -66,6 +66,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
+  const tagRoutes: MetadataRoute.Sitemap = tagGroups(posts)
+    .filter((group) => tagIsIndexable(group.count))
+    .map((group) => ({
+      url: `${SITE_URL}${tagPath(group.slug)}`,
+      lastModified: latestPostStamp(group.posts).at,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }));
+
   const brandRoutes: MetadataRoute.Sitemap = getPublishedBrandNames().map((brand) => ({
     url: `${SITE_URL}${brandPath(brand)}`,
     lastModified: brandStamp(brand).at,
@@ -82,5 +91,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  return [...staticRoutes, ...pageRoutes, ...postRoutes, ...categoryRoutes, ...brandRoutes, ...modelRoutes];
+  return [...staticRoutes, ...pageRoutes, ...postRoutes, ...categoryRoutes, ...tagRoutes, ...brandRoutes, ...modelRoutes];
 }

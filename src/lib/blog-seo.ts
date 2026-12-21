@@ -56,6 +56,45 @@ export function categoryIsIndexable(count: number): boolean {
   return count >= CATEGORY_INDEX_MIN;
 }
 
+export const TAG_INDEX_MIN = CATEGORY_INDEX_MIN;
+
+export interface BlogTag {
+  slug: string;
+  name: string;
+  count: number;
+  posts: BlogPost[];
+}
+
+export function tagPath(slug: string): string {
+  return `/blog/tag/${slug}`;
+}
+
+export function tagIntro(name: string): string {
+  return `Notas sobre ${name} de autos chinos en Argentina.`;
+}
+
+export function tagIsIndexable(count: number): boolean {
+  return count >= TAG_INDEX_MIN;
+}
+
+export function tagGroups(posts: BlogPost[] = getPosts()): BlogTag[] {
+  const map = new Map<string, BlogTag>();
+  for (const post of posts) {
+    for (const name of post.tags ?? []) {
+      const slug = slugify(name);
+      if (!slug) continue;
+      const current = map.get(slug);
+      if (current) {
+        current.count += 1;
+        current.posts.push(post);
+      } else {
+        map.set(slug, { slug, name, count: 1, posts: [post] });
+      }
+    }
+  }
+  return [...map.values()];
+}
+
 export function priceAnchor(post: BlogPost): string {
   return monthlyPricesLinkText(post);
 }

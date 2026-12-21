@@ -731,6 +731,72 @@ export function landingModelTexts(view: LandingView): { name: string; href: stri
   }));
 }
 
+/** Orden de las frases en la ficha: el mismo de las landings publicadas. */
+export const FICHA_LANDING_ORDER = [
+  '/suv-chinos-argentina',
+  '/pick-ups-chinas-argentina',
+  '/autos-chinos-electricos-argentina',
+  '/autos-chinos-hibridos-argentina',
+  '/autos-chinos-chicos-argentina',
+  '/autos-chinos-mas-baratos-argentina',
+] as const satisfies readonly LandingPath[];
+
+const FICHA_LANDING_ANCHOR: Record<LandingPath, string> = {
+  '/suv-chinos-argentina': 'SUV chinos en Argentina',
+  '/pick-ups-chinas-argentina': 'pick-ups chinas en Argentina',
+  '/autos-chinos-electricos-argentina': 'autos chinos eléctricos en Argentina',
+  '/autos-chinos-hibridos-argentina': 'autos chinos híbridos en Argentina',
+  '/autos-chinos-chicos-argentina': 'autos chinos chicos en Argentina',
+  '/autos-chinos-mas-baratos-argentina': 'autos chinos más baratos en Argentina',
+};
+
+/** Fichas que no reciben el bloque de landings, aunque existan. */
+const FICHA_LANDING_SKIP_IDS = new Set([
+  'foton-v9-2025',
+  'mg-4-2025',
+  'greatwall-wingle-7-2025',
+  'dongfeng-captain-d-2025',
+]);
+
+const landingMemberIds = new Map<LandingPath, Set<string>>();
+
+export function landingIncludesModel(path: LandingPath, modelId: string): boolean {
+  let ids = landingMemberIds.get(path);
+  if (!ids) {
+    ids = new Set(landingView(path).rows.map((row) => row.id));
+    landingMemberIds.set(path, ids);
+  }
+  return ids.has(modelId);
+}
+
+function skipFichaLandingLinks(model: CarModel): boolean {
+  if (model.noindex === true) return true;
+  if (FICHA_LANDING_SKIP_IDS.has(model.id)) return true;
+  if (/^lifan$/i.test(model.brand) || /jaecoo/i.test(model.brand)) return true;
+  const href = modelPath(model);
+  return href === '/marcas/deepal' || href.startsWith('/marcas/deepal/');
+}
+
+/** Landings indexables cuya tabla incluye al modelo. */
+export function landingsForModel(model: CarModel): LandingPath[] {
+  if (skipFichaLandingLinks(model)) return [];
+  return FICHA_LANDING_ORDER.filter((path) => landingIncludesModel(path, model.id));
+}
+
+function joinLandingAnchors(paths: LandingPath[]): string {
+  const parts = paths.map((path) => `[${FICHA_LANDING_ANCHOR[path]}](${path})`);
+  if (parts.length === 1) return parts[0] ?? '';
+  if (parts.length === 2) return `${parts[0]} y en la de ${parts[1]}`;
+  return `${parts.slice(0, -1).join(', en la de ')} y en la de ${parts.at(-1)}`;
+}
+
+/** Frase de la ficha, con enlaces markdown a las landings del modelo. */
+export function fichaLandingSentence(model: CarModel): string | null {
+  const paths = landingsForModel(model);
+  if (paths.length === 0) return null;
+  return `También está en nuestra comparativa de ${joinLandingAnchors(paths)}.`;
+}
+
 export function plainFaqAnswer(answer: string): string {
   return answer.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
 }

@@ -29,6 +29,7 @@ import {
   type CarModel,
 } from '../src/lib/models';
 import { compareVersions, listedPrices, priceMismatches } from '../src/lib/price-agreement';
+import { LANDING_PATHS } from '../src/lib/landings';
 import { relatedModels, segmentFamily } from '../src/lib/related-models';
 import { modelPageSeo } from '../src/lib/page-seo';
 import { publicPrices, publicProfile } from '../src/lib/technical/editorial';
@@ -90,6 +91,7 @@ function knownInternal(path: string): boolean {
     '/politica-privacidad',
     '/politica-cookies',
     '/terminos-condiciones',
+    ...LANDING_PATHS,
   ]);
   if (staticPaths.has(clean)) return true;
   if (/^\/blog\/page\/\d+$/.test(clean)) return true;

@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import ContentSections from '@/components/ContentSections';
+import ContentSections, { LinkedText } from '@/components/ContentSections';
 import RichText from '@/components/blog-proposal/RichText';
 import JsonLd from '@/components/JsonLd';
 import ModelNotes from '@/components/ModelNotes';
@@ -17,6 +17,7 @@ import { displayName } from '@/lib/display-name';
 import { faqJsonLd } from '@/lib/json-ld';
 import { modelFaqs } from '@/lib/model-faq';
 import { brandSlug, getAllModels, modelPath, type CarModel } from '@/lib/models';
+import { fichaLandingSentence } from '@/lib/landings';
 import { relatedModels } from '@/lib/related-models';
 import { priceIntro, publicProfile, publicSections, visibleMoney } from '@/lib/technical/editorial';
 import { versionRows } from '@/lib/version-table';
@@ -46,6 +47,7 @@ export default function ModelDetail({ model }: ModelDetailProps) {
   const restSections = editorialSections.filter((section) => !leadSections.includes(section));
   const editorialVersions = leadSections.some((section) => /^versiones\b/i.test(section.heading));
   const photoCredit = modelPhotoCredit(model.id);
+  const landingSentence = fichaLandingSentence(model);
   const facts = [
     profile.anio ? { label: 'Año', value: profile.anio } : null,
     profile.categoria ? { label: 'Categoría', value: profile.categoria } : null,
@@ -219,6 +221,16 @@ export default function ModelDetail({ model }: ModelDetailProps) {
       )}
 
       <ModelNotes model={model} />
+
+      {landingSentence ? (
+        <section className="py-12 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="text-gray-700 leading-relaxed">
+              <LinkedText text={landingSentence} />
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       <RelatedModels current={model} models={related} />
 

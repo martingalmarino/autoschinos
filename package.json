@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "tsx scripts/indexnow-deploy.ts",
     "start": "next start",
     "lint": "next lint",
     "test": "BLOG_AS_OF=2026-12-17T13:59:00-03:00 tsx --tsconfig tsconfig.tests.json --test tests/*.test.ts",

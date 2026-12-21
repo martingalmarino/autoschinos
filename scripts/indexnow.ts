@@ -1,13 +1,13 @@
 /**
- * Avisa a IndexNow las URLs del sitemap (https://www.autoschinos.ar).
- * Correrlo después de que el deploy a producción esté en línea: la clave
- * tiene que responder en /{clave}.txt antes de que Bing acepte el envío.
+ * Aviso manual a IndexNow con las URLs del sitemap (https://www.autoschinos.ar).
+ * El deploy a producción ya avisa solo las URLs cambiadas (postbuild).
+ * Este script queda para un reenvío completo de emergencia, después de que
+ * el sitio esté en línea y /{clave}.txt responda.
  *
  *   npm run indexnow
  *
- * El cron de Vercel (GET /api/indexnow) hace lo mismo si CRON_SECRET está definido.
  * Bing Webmaster Tools no es requisito del protocolo, pero el diagnóstico de
- * cobertura y acciones manuales sí: lo tiene que revisar el dueño de la propiedad.
+ * cobertura sí: lo tiene que revisar el dueño de la propiedad.
  */
 import sitemap from '../src/app/sitemap';
 import { submitIndexNow } from '../src/lib/indexnow';

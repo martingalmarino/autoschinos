@@ -73,6 +73,214 @@ export const brandEditorial: Record<string, EditorialEntry> = {
     description:
       'MG en Argentina: el hatchback New MG 3, el MG 3 Hybrid, el SUV New MG ZS, el MG ZS Hybrid+, el MG HS Hybrid y el roadster MG Cyberster, con fichas técnicas.',
   },
+  forthing: {
+    title: 'Forthing Argentina: Modelos y Ficha Técnica',
+    description:
+      'Forthing en Argentina: los SUV T5 EVO, T5 HEV y T5 MT, el Friday de autonomía extendida y el sedán S7 REEV, con fichas técnicas.',
+    h1: 'Modelos Forthing',
+    sections: [
+      {
+        heading: 'Forthing en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Forthing se vende en Argentina a través de [Forthing Argentina](https://forthing.com.ar/). El sitio presenta a la marca como representada localmente por Oriente Motors SRL, con una red de concesionarios en varias provincias.',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos Forthing en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [
+              ['[Forthing T5 EVO](/marcas/forthing/t5-evo)', 'SUV', 'Nafta 1.5 turbo'],
+              ['[Forthing T5 HEV](/marcas/forthing/t5-hev)', 'SUV', 'Híbrido'],
+              ['[Forthing T5 MT](/marcas/forthing/t5-mt)', 'SUV', 'Nafta 1.6'],
+              ['[Forthing Friday](/marcas/forthing/friday)', 'SUV', 'Autonomía extendida'],
+              ['[Forthing S7 REEV](/marcas/forthing/s7-reev)', 'Sedán', 'Autonomía extendida'],
+            ],
+            note: 'Fuente: [Forthing Argentina](https://forthing.com.ar/), consultado el 21/12/2026.',
+          },
+        ],
+      },
+    ],
+  },
+  gac: {
+    title: 'GAC Argentina: Modelos y Ficha Técnica',
+    description:
+      'GAC en Argentina: AION UT, AION V y AION ES eléctricos, los híbridos EMKOO, GS4 y S7, y los nafteros GS8, EMPOW y GS3 EMZOOM.',
+    h1: 'Modelos GAC',
+    sections: [
+      {
+        heading: 'GAC en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'GAC Motor se importa en Argentina por AVANTEK S.A. La gama AION y los modelos nafteros e híbridos se publican en [GAC Motor Argentina](https://gacmotorargentina.com/).',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos GAC en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [
+              ['[GAC AION UT](/marcas/gac/aion-ut)', 'Hatchback', '100 % eléctrico'],
+              ['[GAC AION V](/marcas/gac/aion-v)', 'SUV', '100 % eléctrico'],
+              ['[GAC AION ES](/marcas/gac/aion-es)', 'Sedán', '100 % eléctrico'],
+              ['[GAC S7](/marcas/gac/s7)', 'SUV', 'Híbrido enchufable'],
+              ['[GAC EMKOO](/marcas/gac/emkoo)', 'SUV', 'Híbrido'],
+              ['[GAC GS4](/marcas/gac/gs4)', 'SUV', 'Híbrido'],
+              ['[GAC GS8](/marcas/gac/gs8)', 'SUV', 'Nafta'],
+              ['[GAC EMPOW](/marcas/gac/empow)', 'Sedán', 'Nafta'],
+              ['[GAC GS3 EMZOOM](/marcas/gac/gs3-emzoom)', 'SUV', 'Nafta'],
+            ],
+            note: 'Fuente: [GAC Motor Argentina](https://gacmotorargentina.com/), consultado el 21/12/2026.',
+          },
+        ],
+      },
+    ],
+  },
+  arcfox: {
+    title: 'Arcfox Argentina: Modelos y Ficha Técnica',
+    description:
+      'Arcfox en Argentina: el hatchback T1, el sedán S5, el SUV T5 y el monovolumen Kaola S, todos 100 % eléctricos, con fichas técnicas.',
+    h1: 'Modelos Arcfox',
+    sections: [
+      {
+        heading: 'Arcfox en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Arcfox se comercializa en Argentina con Adachi Motors S.A., la misma empresa de la red BAIC y Arcfox. Los modelos se publican en [Arcfox Argentina](https://arcfox.com.ar/).',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos Arcfox en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [
+              ['[Arcfox T1](/marcas/arcfox/t1)', 'Hatchback', '100 % eléctrico'],
+              ['[Arcfox S5](/marcas/arcfox/s5)', 'Sedán', '100 % eléctrico'],
+              ['[Arcfox T5](/marcas/arcfox/t5)', 'SUV', '100 % eléctrico'],
+              ['[Arcfox Kaola S](/marcas/arcfox/kaola-s)', 'Monovolumen', '100 % eléctrico'],
+            ],
+            note: 'Fuente: [Arcfox Argentina](https://arcfox.com.ar/), consultado el 21/12/2026.',
+          },
+        ],
+      },
+    ],
+  },
+  maxus: {
+    title: 'Maxus Argentina: Modelos y Ficha Técnica',
+    description:
+      'Maxus en Argentina: pick-ups T60, T60 CS y T60 MAX, la eTerron 9 eléctrica, los furgones eDeliver 5 y eDeliver 9, y el SUV D90.',
+    h1: 'Modelos Maxus',
+    sections: [
+      {
+        heading: 'Maxus en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Maxus llega a Argentina a través del Grupo Empresario Prieto, que distribuye la marca SAIC Maxus. La gama se publica en [Maxus Argentina](https://maxus.com.ar/).',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos Maxus en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [
+              ['[Maxus T60 MAX](/marcas/maxus/t60-max)', 'Pick-up', 'Diésel'],
+              ['[Maxus T60 CS](/marcas/maxus/t60-cs)', 'Pick-up', 'Diésel'],
+              ['[Maxus T60](/marcas/maxus/t60)', 'Pick-up', 'Diésel'],
+              ['[Maxus eTerron 9](/marcas/maxus/eterron-9)', 'Pick-up', '100 % eléctrico'],
+              ['[Maxus eDeliver 5](/marcas/maxus/edeliver-5)', 'Furgón', '100 % eléctrico'],
+              ['[Maxus eDeliver 9](/marcas/maxus/edeliver-9)', 'Furgón', '100 % eléctrico'],
+              ['[Maxus D90](/marcas/maxus/d90)', 'SUV', 'Diésel mild hybrid'],
+            ],
+            note: 'Fuente: [Maxus Argentina](https://maxus.com.ar/), consultado el 21/12/2026.',
+          },
+        ],
+      },
+    ],
+  },
+  jmc: {
+    title: 'JMC Argentina: Modelos y Ficha Técnica',
+    description:
+      'JMC en Argentina: las pick-ups Grand Avenue GL/SLX y Grand Avenue Pro, y el camión liviano N900, con fichas técnicas de cada modelo.',
+    h1: 'Modelos JMC',
+    sections: [
+      {
+        heading: 'JMC en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'JMC tiene como representante oficial en Argentina a Ralitor S.A., con sede en Gonnet, provincia de Buenos Aires. Los modelos se publican en [JMC Argentina](https://jmcargentina.com.ar/).',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos JMC en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [
+              ['[JMC Grand Avenue GL/SLX](/marcas/jmc/grand-avenue-gl-slx)', 'Pick-up', 'Nafta o diésel'],
+              ['[JMC Grand Avenue Pro](/marcas/jmc/grand-avenue-pro)', 'Pick-up', 'Nafta'],
+              ['[JMC N900](/marcas/jmc/n900)', 'Camión liviano', 'Diésel'],
+            ],
+            note: 'Fuente: [JMC Argentina](https://jmcargentina.com.ar/), consultado el 21/12/2026.',
+          },
+        ],
+      },
+    ],
+  },
+  shineray: {
+    title: 'Shineray Argentina: Modelos y Ficha Técnica',
+    description:
+      'Shineray en Argentina: minitrucks T30, T50 y T52, el T50 Box refrigerado, el furgón M7 y la van M7, con fichas técnicas de cada uno.',
+    h1: 'Modelos Shineray',
+    sections: [
+      {
+        heading: 'Shineray en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Shineray se representa en Argentina por Ralitor S.A. La gama se publica en [Shineray Argentina](https://shineray.com.ar/), con una garantía de 3 años o 60.000 km.',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos Shineray en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [
+              ['[Shineray T30](/marcas/shineray/t30)', 'Minitruck', 'Nafta 1.6'],
+              ['[Shineray T50](/marcas/shineray/t50)', 'Minitruck', 'Nafta 1.6'],
+              ['[Shineray T52](/marcas/shineray/t52)', 'Minitruck', 'Nafta 1.6'],
+              ['[Shineray T50 Box](/marcas/shineray/t50-box)', 'Utilitario', 'Nafta 1.6'],
+              ['[Shineray M7 Furgón](/marcas/shineray/m7-furgon)', 'Furgón', 'Nafta 2.0'],
+              ['[Shineray M7 Van](/marcas/shineray/m7-van)', 'Van', 'Nafta 2.0'],
+            ],
+            note: 'Fuente: [Shineray Argentina](https://shineray.com.ar/), consultado el 21/12/2026.',
+          },
+        ],
+      },
+    ],
+  },
   jmev: {
     title: 'JMEV Argentina: Modelos y Ficha Técnica',
     description:

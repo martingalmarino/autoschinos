@@ -187,6 +187,142 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'JMEV Easy 3 celeste, visto de frente en tres cuartos, circulando por una calle urbana junto a un edificio',
     credit: 'Imagen: JMEV Argentina',
   },
+  'forthing-t5-evo-2026': {
+    alt: 'Forthing T5 EVO gris, visto de frente en tres cuartos, circulando por un puente',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'forthing-t5-hev-2026': {
+    alt: 'Forthing T5 HEV plateado, visto de frente en tres cuartos, de noche frente a edificios iluminados',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'forthing-t5-mt-2026': {
+    alt: 'Forthing T5 MT blanco, visto de frente en tres cuartos, en una ruta al atardecer',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'forthing-friday-2026': {
+    alt: 'Forthing Friday blanco, visto desde atrás, con la insignia Friday REEV en el portón',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'forthing-s7-reev-2026': {
+    alt: 'Forthing S7 REEV blanco, visto de perfil, en un túnel de viento con líneas de flujo',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'gac-aion-ut-2026': {
+    alt: 'GAC AION UT beige, visto de frente en tres cuartos, frente a un edificio de vidrio',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-aion-v-2026': {
+    alt: 'GAC AION V beige, visto de frente en tres cuartos, en un estudio',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-aion-es-2026': {
+    alt: 'GAC AION ES plateado, visto de frente desde arriba, sobre una superficie clara',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-s7-2026': {
+    alt: 'GAC S7 verde, visto de perfil, junto a un espejo de agua con niebla y árboles',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-emkoo-2026': {
+    alt: 'GAC EMKOO celeste, visto de frente en tres cuartos, bajo una estructura de hormigón',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-gs4-2026': {
+    alt: 'GAC GS4 plateado, visto de frente en tres cuartos, sobre un piso de ladrillos',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-gs8-2026': {
+    alt: 'GAC GS8 azul, visto de frente, sobre un terreno de tierra con cielo dorado',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-empow-2026': {
+    alt: 'GAC EMPOW verde, visto de frente, circulando por una ruta al atardecer',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'gac-gs3-emzoom-2026': {
+    alt: 'GAC GS3 EMZOOM blanco, visto de frente en tres cuartos, frente a un edificio de ladrillo',
+    credit: 'Imagen: GAC Motor Argentina',
+  },
+  'arcfox-t1-2026': {
+    alt: 'Arcfox T1 lila, visto de frente, estacionado frente a una casa moderna',
+    credit: 'Imagen: Arcfox Argentina',
+  },
+  'arcfox-s5-2026': {
+    alt: 'Arcfox S5 plateado, visto de frente en tres cuartos, circulando por una ruta junto a un guardarraíl',
+    credit: 'Imagen: Arcfox Argentina',
+  },
+  'arcfox-t5-2026': {
+    alt: 'Arcfox T5 gris, visto de perfil, circulando por una calle urbana',
+    credit: 'Imagen: Arcfox Argentina',
+  },
+  'arcfox-kaola-s-2026': {
+    alt: 'Arcfox Kaola S celeste, visto de perfil, en un estudio',
+    credit: 'Imagen: Arcfox Argentina',
+  },
+  'maxus-t60-max-2026': {
+    alt: 'Maxus T60 MAX blanca, vista de frente en tres cuartos, en un campo bajo un cielo de tormenta',
+    credit: 'Imagen: Maxus Argentina',
+  },
+  'maxus-t60-cs-2026': {
+    alt: 'Maxus T60 CS blanca, de cabina simple, vista de frente en tres cuartos, en un campo cosechado',
+    credit: 'Imagen: Maxus Argentina',
+  },
+  'maxus-t60-ma-2026': {
+    alt: 'Maxus T60 blanca, vista de frente en tres cuartos, levantando polvo en un camino de tierra',
+    credit: 'Imagen: Maxus Argentina',
+  },
+  'maxus-eterron-9-2026': {
+    alt: 'Maxus eTerron 9 gris, vista de frente en tres cuartos, estacionada junto a árboles',
+    credit: 'Imagen: Maxus Argentina',
+  },
+  'maxus-edeliver-5-2026': {
+    alt: 'Maxus eDeliver 5 plateado, visto de frente en tres cuartos, circulando por una avenida',
+    credit: 'Imagen: Maxus Argentina',
+  },
+  'maxus-edeliver-9-2026': {
+    alt: 'Maxus eDeliver 9 blanco, con la puerta lateral abierta, mientras cargan cajas',
+    credit: 'Imagen: Maxus Argentina',
+  },
+  'maxus-d90-2026': {
+    alt: 'Maxus D90 negro, visto de frente en tres cuartos, circulando por una avenida arbolada',
+    credit: 'Imagen: Maxus Argentina',
+  },
+  'jmc-grand-avenue-gl-slx-2026': {
+    alt: 'JMC Grand Avenue GL/SLX blanca, vista de frente en tres cuartos, en un playón',
+    credit: 'Imagen: JMC Argentina',
+  },
+  'jmc-grand-avenue-pro-2026': {
+    alt: 'JMC Grand Avenue Pro roja, vista de frente en tres cuartos, frente a un edificio',
+    credit: 'Imagen: JMC Argentina',
+  },
+  'jmc-n900-2026': {
+    alt: 'JMC N900 blanco, visto de atrás en tres cuartos, con la caja de carga abierta',
+    credit: 'Imagen: JMC Argentina',
+  },
+  'shineray-t30-2026': {
+    alt: 'Shineray T30 blanco, visto de frente en tres cuartos, frente a un edificio',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-t50-2026': {
+    alt: 'Shineray T50 blanco, visto de frente en tres cuartos, en un playón con otros utilitarios',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-t52-2026': {
+    alt: 'Shineray T52 blanco, de doble cabina, visto de frente en tres cuartos, sobre piso mojado',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-t50-box-2026': {
+    alt: 'Shineray T50 Box blanco, con caja refrigerada, visto de frente en tres cuartos',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-m7-furgon-2026': {
+    alt: 'Shineray M7 Furgón blanco, visto de frente en tres cuartos, sobre piso mojado',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-m7-van-2026': {
+    alt: 'Shineray M7 Van blanca, vista de frente en tres cuartos, sobre piso mojado',
+    credit: 'Imagen: Shineray Argentina',
+  },
 };
 
 export function modelPhotoAlt(model: { id: string; brand: string; nombre: string }): string {

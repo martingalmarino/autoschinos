@@ -150,6 +150,74 @@ const handwrittenDescriptions: Record<string, string> = {
     'JAC E30X en Argentina: hatchback 100 % eléctrico de 135 CV, con batería LFP de 41 kWh y hasta 356 km NEDC. Carga, medidas, equipamiento y garantía de JAC.',
   'jmev-easy-3-2026':
     'Precio del JMEV Easy 3 en Argentina: US$ 17.900, precio sugerido oficial. City car 100 % eléctrico de 68 CV, con batería de 30,24 kWh y hasta 330 km CLTC.',
+  'forthing-t5-evo-2026':
+    'Forthing T5 EVO en Argentina: SUV naftero 1.5 turbo de 197 HP y 285 Nm, caja DCT de 7 marchas y medidas de 4.565 × 1.860 × 1.690 mm.',
+  'forthing-t5-hev-2026':
+    'Forthing T5 HEV en Argentina: SUV híbrido de 255 CV combinados, batería ternaria de 2,0 kWh y hasta 850 km WLTP. Medidas y ficha técnica.',
+  'forthing-t5-mt-2026':
+    'Forthing T5 MT en Argentina: SUV naftero 1.6 de 120 CV y 155 Nm, caja manual de 5 marchas y medidas de 4.460 × 1.812 × 1.750 mm.',
+  'forthing-friday-2026':
+    'Forthing Friday en Argentina: SUV de autonomía extendida, 163 CV eléctricos, batería LFP de 31,94 kWh y al menos 200 km NEDC eléctricos.',
+  'forthing-s7-reev-2026':
+    'Forthing S7 REEV en Argentina: sedán de autonomía extendida, 209 CV, batería LFP de 28,4 kWh y hasta 1.250 km WLTP combinados.',
+  'gac-aion-ut-2026':
+    'Precio del GAC AION UT en Argentina: desde US$ 26.490, precio de lista. Hatchback eléctrico con 400 km NEDC en Elite y 500 km NEDC en Premium.',
+  'gac-aion-v-2026':
+    'Precio del GAC AION V en Argentina: US$ 36.990, precio de lista. SUV eléctrico de 201 hp, batería LFP de 75,26 kWh y 602 km NEDC de autonomía.',
+  'gac-aion-es-2026':
+    'Precio del GAC AION ES en Argentina: US$ 33.800, precio de lista. Sedán eléctrico de 134 hp, batería LFP de 55,2 kWh y 442 km NEDC de autonomía.',
+  'gac-s7-2026':
+    'Precio del GAC S7 en Argentina: US$ 79.990, precio de lista. SUV híbrido enchufable 4WD de 492 CV combinados y 150 km eléctricos NEDC de autonomía.',
+  'gac-emkoo-2026':
+    'Precio del GAC EMKOO en Argentina: desde US$ 33.800, precio de lista. SUV híbrido de 238 CV combinados, caja DHT y tracción delantera.',
+  'gac-gs4-2026':
+    'Precio del GAC GS4 en Argentina: US$ 34.990, precio de lista. SUV híbrido de 238 CV combinados, caja 2 DHT y baúl de 638 litros.',
+  'gac-gs8-2026':
+    'Precio del GAC GS8 en Argentina: US$ 60.000, precio de lista. SUV naftero de 7 asientos, motor 2.0 turbo de 251 CV y tracción integral.',
+  'gac-empow-2026':
+    'Precio del GAC EMPOW en Argentina: US$ 33.000, precio de lista. Sedán naftero 1.5 turbo de 177 CV y 270 Nm, con caja de doble embrague.',
+  'gac-gs3-emzoom-2026':
+    'Precio del GAC GS3 EMZOOM en Argentina: desde US$ 31.900, precio de lista. SUV naftero 1.5 turbo de 177 CV y caja de doble embrague.',
+  'arcfox-t1-2026':
+    'Arcfox T1 en Argentina: hatchback 100 % eléctrico de 95 CV y 176 Nm, batería LFP y hasta 375 km NEDC. Medidas y ficha técnica.',
+  'arcfox-s5-2026':
+    'Arcfox S5 en Argentina: sedán 100 % eléctrico de 250 CV y 360 Nm, batería LFP de 65 kWh y 530 km NEDC. Carga, medidas y ficha.',
+  'arcfox-t5-2026':
+    'Arcfox T5 en Argentina: SUV 100 % eléctrico de 250 CV y 360 Nm, batería LFP de 65 kWh y 475 km NEDC. Medidas y ficha técnica.',
+  'arcfox-kaola-s-2026':
+    'Arcfox Kaola S en Argentina: monovolumen eléctrico de 5 plazas, batería LFP de 58,8 kWh y 470 km NEDC. Medidas y ficha técnica.',
+  'maxus-t60-max-2026':
+    'Maxus T60 MAX en Argentina: pick-up diésel 4x4 de 163 HP y 400 Nm, caja automática ZF de 8 marchas y medidas de 5.365 mm de largo.',
+  'maxus-t60-cs-2026':
+    'Maxus T60 CS en Argentina: pick-up diésel de cabina simple, 163 HP y 400 Nm, caja manual de 6 marchas y tracción 4x2 o 4x4.',
+  'maxus-t60-ma-2026':
+    'Maxus T60 en Argentina: pick-up diésel de 163 HP y 400 Nm, caja manual de 6 marchas, tracción 4x2 o 4x4 y 5.365 mm de largo.',
+  'maxus-eterron-9-2026':
+    'Maxus eTerron 9 en Argentina: pick-up 100 % eléctrica de 442 HP y 700 Nm, batería de 102,2 kWh y 430 km WLTP en ciclo combinado.',
+  'maxus-edeliver-5-2026':
+    'Maxus eDeliver 5 en Argentina: furgón 100 % eléctrico de 120 kW y 240 Nm, batería de 64 kWh y hasta 335 km WLTP en ciclo mixto.',
+  'maxus-edeliver-9-2026':
+    'Maxus eDeliver 9 en Argentina: furgón 100 % eléctrico con batería LFP de 88,5 kWh, 201 HP y 315 km WLTP en ciclo mixto. Ficha técnica.',
+  'maxus-d90-2026':
+    'Maxus D90 en Argentina: SUV diésel mild hybrid de 7 asientos, 218 HP y 500 Nm, caja automática de 8 marchas y tracción Super 4WD.',
+  'jmc-grand-avenue-gl-slx-2026':
+    'JMC Grand Avenue GL/SLX en Argentina: pick-up de 5,4 m, con nafta 2.3 de 241 HP o diésel 2.3 de 175 HP. Versiones y ficha técnica.',
+  'jmc-grand-avenue-pro-2026':
+    'JMC Grand Avenue Pro en Argentina: pick-up naftera de 5,5 m, motor 2.3 de 254 HP y 450 Nm, con caja automática ZF de 8 marchas.',
+  'jmc-n900-2026':
+    'JMC N900 en Argentina: camión liviano diésel de 107 HP y 260 Nm, caja manual de 5 marchas, tracción 2WD y 4.650 mm de largo.',
+  'shineray-t30-2026':
+    'Shineray T30 en Argentina: minitruck naftero de cabina simple, motor 1.6 de 115 hp y 155 Nm, con 1.485 kg de carga útil.',
+  'shineray-t50-2026':
+    'Shineray T50 en Argentina: minitruck naftero de cabina simple, motor 1.6 de 115 hp y 156 Nm, con 1.825 kg de carga útil.',
+  'shineray-t52-2026':
+    'Shineray T52 en Argentina: minitruck naftero de doble cabina, motor 1.6 de 115 hp y 156 Nm, con 1.550 kg de carga útil. Ficha técnica.',
+  'shineray-t50-box-2026':
+    'Shineray T50 Box en Argentina: utilitario naftero con caja refrigerada, 115 hp, 1.420 kg de carga y 10,4 m³ de volumen. Ficha técnica.',
+  'shineray-m7-furgon-2026':
+    'Shineray M7 Furgón en Argentina: furgón naftero 2.0 de 136 hp y 194 Nm, con 2 plazas, 650 kg de carga y 5,0 m³ de volumen.',
+  'shineray-m7-van-2026':
+    'Shineray M7 Van en Argentina: van naftera 2.0 de 136 hp y 194 Nm, con 7 plazas, espacio para 5 valijas y caja manual de 5 marchas.',
   'omoda-o5-2026':
     'Omoda O5 en Argentina: SUV híbrido autorrecargable de 224 HP combinados, consumo mixto de 5,1 L/100 km y baúl de 372 litros.',
   'omoda-e5-2026':

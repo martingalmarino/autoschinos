@@ -28,11 +28,11 @@ import { llmsTxt } from '../src/lib/llms';
 import { getAllModels } from '../src/lib/models';
 
 describe('catálogo en el HTML', () => {
-  it('enlaza las 111 fichas y pagina con href, sin el texto de carga en cliente', () => {
+  it('enlaza las 145 fichas y pagina con href, sin el texto de carga en cliente', () => {
     const models = getAllModels();
     const query = parseCatalogQuery({});
     const data = catalogPageData(models, query);
-    assert.equal(data.indexModels.length, 111);
+    assert.equal(data.indexModels.length, 145);
     assert.equal(data.pageItems.length, CARS_PER_PAGE);
     assert.ok(data.totalPages > 1);
 
@@ -82,7 +82,7 @@ describe('payload de los listados', () => {
       cards: toListingCards(models),
       choices: toSearchChoices(models),
     });
-    assert.equal(models.length, 111);
+    assert.equal(models.length, 145);
     assert.equal(payload.includes('USD'), false);
     assert.equal(payload.includes('precio'), false);
     assert.equal(payload.includes('preciosPublicos'), false);

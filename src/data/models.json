@@ -2798,5 +2798,681 @@
         ]
       }
     ]
+  },
+  "Forthing": {
+    "marca": "Forthing",
+    "modelos": [
+      {
+        "id": "forthing-t5-evo-2026",
+        "nombre": "T5 EVO",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "DCT 7 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-t5-evo-2026.jpg",
+        "descripcion": "SUV naftero 1.5 turbo de 197 HP.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "forthing-t5-hev-2026",
+        "nombre": "T5 HEV",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "Híbrida",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-t5-hev-2026.jpg",
+        "descripcion": "SUV híbrido de 255 CV combinados.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "forthing-t5-mt-2026",
+        "nombre": "T5 MT",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "Manual 5 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-t5-mt-2026.jpg",
+        "descripcion": "SUV naftero 1.6 de 120 CV.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "forthing-friday-2026",
+        "nombre": "Friday",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Híbrido enchufable (REEV)",
+        "transmision": "Propulsión eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-friday-2026.jpg",
+        "descripcion": "SUV de autonomía extendida.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "forthing-s7-reev-2026",
+        "nombre": "S7 REEV",
+        "año": "2026",
+        "categoria": "Sedán",
+        "combustible": "Híbrido enchufable (REEV)",
+        "transmision": "Reductora de una marcha",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-s7-reev-2026.jpg",
+        "descripcion": "Sedán de autonomía extendida.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
+  },
+  "GAC": {
+    "marca": "GAC",
+    "modelos": [
+      {
+        "id": "gac-aion-ut-2026",
+        "nombre": "AION UT",
+        "año": "2026",
+        "categoria": "Hatchback eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-aion-ut-2026.jpg",
+        "descripcion": "Hatchback eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-aion-v-2026",
+        "nombre": "AION V",
+        "año": "2026",
+        "categoria": "SUV eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-aion-v-2026.jpg",
+        "descripcion": "SUV eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-aion-es-2026",
+        "nombre": "AION ES",
+        "año": "2026",
+        "categoria": "Sedán eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-aion-es-2026.jpg",
+        "descripcion": "Sedán eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-s7-2026",
+        "nombre": "S7",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "Híbrida",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-s7-2026.jpg",
+        "descripcion": "SUV híbrido enchufable.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-emkoo-2026",
+        "nombre": "EMKOO",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "DHT",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-emkoo-2026.jpg",
+        "descripcion": "SUV híbrido.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-gs4-2026",
+        "nombre": "GS4",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "2 DHT",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-gs4-2026.jpg",
+        "descripcion": "SUV híbrido.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-gs8-2026",
+        "nombre": "GS8",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Nafta",
+        "transmision": "Automática 8 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-gs8-2026.jpg",
+        "descripcion": "SUV naftero de 7 asientos.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-empow-2026",
+        "nombre": "EMPOW",
+        "año": "2026",
+        "categoria": "Sedán",
+        "combustible": "Nafta",
+        "transmision": "Doble embrague 7 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-empow-2026.jpg",
+        "descripcion": "Sedán naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "gac-gs3-emzoom-2026",
+        "nombre": "GS3 EMZOOM",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "Doble embrague 7 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/gac/gac-gs3-emzoom-2026.jpg",
+        "descripcion": "SUV naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
+  },
+  "Arcfox": {
+    "marca": "Arcfox",
+    "modelos": [
+      {
+        "id": "arcfox-t1-2026",
+        "nombre": "T1",
+        "año": "2026",
+        "categoria": "Hatchback eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Una marcha",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/arcfox/arcfox-t1-2026.jpg",
+        "descripcion": "Hatchback eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "arcfox-s5-2026",
+        "nombre": "S5",
+        "año": "2026",
+        "categoria": "Sedán eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/arcfox/arcfox-s5-2026.jpg",
+        "descripcion": "Sedán eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "arcfox-t5-2026",
+        "nombre": "T5",
+        "año": "2026",
+        "categoria": "SUV eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/arcfox/arcfox-t5-2026.jpg",
+        "descripcion": "SUV eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "arcfox-kaola-s-2026",
+        "nombre": "Kaola S",
+        "año": "2026",
+        "categoria": "Monovolumen eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/arcfox/arcfox-kaola-s-2026.jpg",
+        "descripcion": "Monovolumen eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
+  },
+  "Maxus": {
+    "marca": "Maxus",
+    "modelos": [
+      {
+        "id": "maxus-t60-max-2026",
+        "nombre": "T60 MAX",
+        "año": "2026",
+        "categoria": "Pick-up",
+        "combustible": "Diésel",
+        "transmision": "Automática 8 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/maxus/maxus-t60-max-2026.jpg",
+        "descripcion": "Pick-up diésel.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "maxus-t60-cs-2026",
+        "nombre": "T60 CS",
+        "año": "2026",
+        "categoria": "Pick-up",
+        "combustible": "Diésel",
+        "transmision": "Manual 6 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/maxus/maxus-t60-cs-2026.jpg",
+        "descripcion": "Pick-up diésel de cabina simple.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "maxus-t60-ma-2026",
+        "nombre": "T60",
+        "año": "2026",
+        "categoria": "Pick-up",
+        "combustible": "Diésel",
+        "transmision": "Manual 6 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/maxus/maxus-t60-ma-2026.jpg",
+        "descripcion": "Pick-up diésel.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "maxus-eterron-9-2026",
+        "nombre": "eTerron 9",
+        "año": "2026",
+        "categoria": "Pick-up eléctrica",
+        "combustible": "100% Eléctrico",
+        "transmision": "Automática",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/maxus/maxus-eterron-9-2026.jpg",
+        "descripcion": "Pick-up eléctrica.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "maxus-edeliver-5-2026",
+        "nombre": "eDeliver 5",
+        "año": "2026",
+        "categoria": "Furgón eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/maxus/maxus-edeliver-5-2026.jpg",
+        "descripcion": "Furgón eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "maxus-edeliver-9-2026",
+        "nombre": "eDeliver 9",
+        "año": "2026",
+        "categoria": "Furgón eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "Eléctrica",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/maxus/maxus-edeliver-9-2026.jpg",
+        "descripcion": "Furgón eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "maxus-d90-2026",
+        "nombre": "D90",
+        "año": "2026",
+        "categoria": "SUV",
+        "combustible": "Mild hybrid (MHEV)",
+        "transmision": "Automática 8 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/maxus/maxus-d90-2026.jpg",
+        "descripcion": "SUV diésel mild hybrid.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
+  },
+  "JMC": {
+    "marca": "JMC",
+    "modelos": [
+      {
+        "id": "jmc-grand-avenue-gl-slx-2026",
+        "nombre": "Grand Avenue GL/SLX",
+        "año": "2026",
+        "categoria": "Pick-up",
+        "combustible": "Nafta / Diésel",
+        "transmision": "Automática 8 velocidades o manual 6 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/jmc/jmc-grand-avenue-gl-slx-2026.jpg",
+        "descripcion": "Pick-up naftera o diésel.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "jmc-grand-avenue-pro-2026",
+        "nombre": "Grand Avenue Pro",
+        "año": "2026",
+        "categoria": "Pick-up",
+        "combustible": "Nafta",
+        "transmision": "Automática 8 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/jmc/jmc-grand-avenue-pro-2026.jpg",
+        "descripcion": "Pick-up naftera.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "jmc-n900-2026",
+        "nombre": "N900",
+        "año": "2026",
+        "categoria": "Camión liviano",
+        "combustible": "Diésel",
+        "transmision": "Manual 5 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/jmc/jmc-n900-2026.jpg",
+        "descripcion": "Camión liviano diésel.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
+  },
+  "Shineray": {
+    "marca": "Shineray",
+    "modelos": [
+      {
+        "id": "shineray-t30-2026",
+        "nombre": "T30",
+        "año": "2026",
+        "categoria": "Utilitario minitruck",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-t30-2026.jpg",
+        "descripcion": "Minitruck naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-t50-2026",
+        "nombre": "T50",
+        "año": "2026",
+        "categoria": "Utilitario minitruck",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-t50-2026.jpg",
+        "descripcion": "Minitruck naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-t52-2026",
+        "nombre": "T52",
+        "año": "2026",
+        "categoria": "Utilitario minitruck",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-t52-2026.jpg",
+        "descripcion": "Minitruck naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-t50-box-2026",
+        "nombre": "T50 Box",
+        "año": "2026",
+        "categoria": "Utilitario furgón",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-t50-box-2026.jpg",
+        "descripcion": "Utilitario refrigerado.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-m7-furgon-2026",
+        "nombre": "M7 Furgón",
+        "año": "2026",
+        "categoria": "Furgón",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-m7-furgon-2026.jpg",
+        "descripcion": "Furgón naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-m7-van-2026",
+        "nombre": "M7 Van",
+        "año": "2026",
+        "categoria": "Van",
+        "combustible": "Nafta",
+        "transmision": "Manual 5 velocidades",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-m7-van-2026.jpg",
+        "descripcion": "Van naftera de 7 plazas.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
 import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 import { CONTACT_EMAIL } from '@/lib/site';
 
+export const revalidate = 3600;
+
 export const metadata = legalMetadata(
   'Aviso Legal del Sitio',
   'Aviso legal de autoschinos.ar, operado por Martín Galmarino: el contenido es informativo y orientativo, no es oferta comercial ni el sitio es un concesionario.',

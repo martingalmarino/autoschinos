@@ -11,6 +11,8 @@ import DeferredAdSense from '@/components/DeferredAdSense';
 
 const GTM_ID = 'GTM-NWTX76KX';
 
+export const revalidate = 3600;
+
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',

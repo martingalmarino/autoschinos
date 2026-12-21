@@ -12,6 +12,8 @@ interface PageProps {
 
 export const dynamicParams = false;
 
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }

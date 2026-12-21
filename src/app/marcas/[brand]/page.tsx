@@ -27,6 +27,8 @@ interface PageProps {
   params: Promise<{ brand: string }>;
 }
 
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return getPublishedBrandNames().map((name) => ({ brand: brandSlug(name) }));
 }

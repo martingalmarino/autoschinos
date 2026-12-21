@@ -9,6 +9,8 @@ import {
 } from '@/lib/efficiency-catalog';
 import { absoluteUrl, ogImage } from '@/lib/site';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Calculadora Ahorro Auto Eléctrico e Híbrido Argentina',
   description:

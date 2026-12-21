@@ -12,6 +12,8 @@ import {
 } from '@/data/editorial/marcas';
 import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: MARCAS_TITLE,
   description: MARCAS_DESCRIPTION,

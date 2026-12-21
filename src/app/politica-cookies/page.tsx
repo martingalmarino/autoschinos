@@ -1,6 +1,8 @@
 import ExternalLink from '@/components/ExternalLink';
 import { LegalLayout, legalMetadata } from '@/components/LegalLayout';
 
+export const revalidate = 3600;
+
 export const metadata = legalMetadata(
   'Política de Cookies del Sitio',
   'Política de cookies de autoschinos.ar: archivos técnicos del navegador y cookies de publicidad de Google AdSense, y para qué se usan en el sitio.',

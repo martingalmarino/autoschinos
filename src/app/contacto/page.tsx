@@ -3,6 +3,8 @@ import SiteShell from '@/components/SiteShell';
 import ContactForm from '@/components/ContactForm';
 import { absoluteUrl, CONTACT_EMAIL, ogImage, WHATSAPP_NUMBER } from '@/lib/site';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Contacto Autos Chinos Argentina: Consultas',
   description: `Consultas sobre marcas, modelos y fichas de autos chinos en Argentina. Escribinos a ${CONTACT_EMAIL} o usá el formulario de contacto.`,

@@ -27,6 +27,8 @@ import {
 } from '@/lib/patentamientos';
 import { absoluteUrl, ogImage } from '@/lib/site';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: { absolute: PATENTAMIENTOS_TITLE },
   description: PATENTAMIENTOS_DESCRIPTION,

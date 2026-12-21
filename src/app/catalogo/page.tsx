@@ -8,6 +8,8 @@ import { catalogFilterOptions } from '@/lib/catalog-options';
 import { publishedModels } from '@/lib/models';
 import { absoluteUrl, ogImage } from '@/lib/site';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Catálogo Autos Chinos Argentina: Precios y Fichas 2026',
   description:

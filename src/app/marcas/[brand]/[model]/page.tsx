@@ -19,6 +19,8 @@ interface PageProps {
   params: Promise<{ brand: string; model: string }>;
 }
 
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return getAllModels().map((m) => ({
     brand: brandSlug(m.brand),

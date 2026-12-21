@@ -11,7 +11,7 @@ import { getAllModels, getBrandNames } from './models';
  * shortTitle opcional (el teaser de la home, sin importes),
  * date (YYYY-MM-DD), publishAt opcional (YYYY-MM-DDTHH:mm:ss-03:00),
  * updated opcional (YYYY-MM-DD), description, category,
- * tags opcional (obligatorio con publishAt desde 2027-01-01T00:00:00-03:00, o si hay seoTitle nuevo o imágenes en el cuerpo),
+ * tags opcional (obligatorio desde 2027-01-01, hora de Córdoba: con publishAt, o con date si no hay publishAt; también si hay seoTitle nuevo o imágenes en el cuerpo),
  * previewOnly opcional (la nota solo se ve en /blog/preview/{slug}),
  * series? (precios-mensuales marca el relevamiento mensual; la home
  * enlaza siempre el de fecha más nueva),
@@ -586,8 +586,9 @@ function seoTitleStartsWithCatalogBrandOrModel(seoTitle: string): boolean {
   );
 }
 
-export function requiresJanuaryPostFields(post: Pick<BlogPost, 'publishAt'>): boolean {
-  return Boolean(post.publishAt && Date.parse(post.publishAt) >= Date.parse(NEW_POST_RULES_AT));
+export function requiresJanuaryPostFields(post: Pick<BlogPost, 'date' | 'publishAt'>): boolean {
+  if (post.publishAt) return Date.parse(post.publishAt) >= Date.parse(NEW_POST_RULES_AT);
+  return post.date >= NEW_POST_RULES_FROM;
 }
 
 function assertSeoTitle(seoTitle: string, file: string): void {

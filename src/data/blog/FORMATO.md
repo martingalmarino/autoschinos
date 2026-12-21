@@ -42,7 +42,7 @@ La plantilla de `/blog`, del índice y de cada `/blog/{slug}` es Revista. La fir
 
 `image` es obligatorio y el archivo tiene que estar en `public`. Extensiones: `.webp`, `.jpg`, `.jpeg`. `alt` en español. `credit` corto, por ejemplo `Imagen: BAIC Argentina`. `width` y `height` son los píxeles reales. La portada mide al menos 1200 px de ancho: el schema publica esa URL absoluta como `ImageObject`.
 
-Desde el 1/1/2027, un post con `publishAt` desde `2027-01-01T00:00:00-03:00` tiene que llevar `seoTitle`, 3 `tags` o más y entre 1 y 3 imágenes en el cuerpo, además de la portada, con el bloque `image`. Si falta alguno, fallan el test y el build. El archivo vive en `public/blog/{slug}/`, mide al menos 1200 px de ancho y pesa menos de 250 KB. `alt` en español, no vacío. `credit` es obligatorio. `creditUrl` es opcional; si es externo, el enlace lleva `nofollow`. Los posts con fecha anterior siguen con estos campos opcionales.
+Desde el 1/1/2027, hora de Córdoba, un post tiene que llevar `seoTitle`, 3 `tags` o más y entre 1 y 3 imágenes en el cuerpo, además de la portada, con el bloque `image`. La fecha efectiva es `publishAt` si está; si no hay `publishAt`, es `date`. Si esa fecha es `2027-01-01` o posterior, y falta alguno de esos campos, fallan el test y el build. El archivo vive en `public/blog/{slug}/`, mide al menos 1200 px de ancho y pesa menos de 250 KB. `alt` en español, no vacío. `credit` es obligatorio. `creditUrl` es opcional; si es externo, el enlace lleva `nofollow`. Los posts con fecha anterior siguen con estos campos opcionales.
 
 ### Enlaces y redacción
 
@@ -68,8 +68,8 @@ Párrafos cortos. Los precios van en una tabla, con columnas `Modelo`, `Versión
 ```
 
 - `shortTitle`: título del teaser de la home, sin importes. Hace falta cuando `title` trae un precio (`US$`, `$` o «desde» con una cifra). La home usa `shortTitle` si está y, si no, `title`. La nota y el H1 siguen con `title`.
-- `seoTitle`: title de la pestaña, Open Graph y Twitter, cuando tiene que diferir del H1. Si no está, la metadata usa `title`. Es obligatorio en los posts con `publishAt` desde `2027-01-01T00:00:00-03:00`. Mide entre 60 y 65 caracteres **sin** el sufijo ` | autoschinos.ar` que agrega el layout, y tiene que empezar por una marca o un modelo del catálogo (`src/data/models.json`, los mismos nombres de `/marcas` y de las fichas). Si la nota compara varios modelos, alcanza con que empiece por una de esas marcas o uno de esos modelos. El H1 sigue siendo `title`, con 80 caracteres como máximo. Los posts con fecha anterior conservan el `seoTitle` que ya tenían, y el campo sigue siendo opcional.
-- `tags`: array de strings. Obligatorio, con 3 o más, en los posts con `publishAt` desde `2027-01-01T00:00:00-03:00`. También hace falta, con 3 o más, cuando un post anterior trae `seoTitle` o imágenes en el cuerpo. El orden habitual es marca, modelo y tema u organismo. Se muestran como pills con las mismas clases que las pills de categoría. Hay páginas `/blog/tag/{slug}`: con 0 posts, 404; con 1 o 2, `noindex,follow` y fuera del sitemap; con 3 o más, indexable y en el sitemap. Una pill solo enlaza si el tag es indexable; si no, queda como texto.
+- `seoTitle`: title de la pestaña, Open Graph y Twitter, cuando tiene que diferir del H1. Si no está, la metadata usa `title`. Es obligatorio cuando la fecha efectiva es `2027-01-01` o posterior, hora de Córdoba: `publishAt` si está y, si no, `date`. Mide entre 60 y 65 caracteres **sin** el sufijo ` | autoschinos.ar` que agrega el layout, y tiene que empezar por una marca o un modelo del catálogo (`src/data/models.json`, los mismos nombres de `/marcas` y de las fichas). Si la nota compara varios modelos, alcanza con que empiece por una de esas marcas o uno de esos modelos. El H1 sigue siendo `title`, con 80 caracteres como máximo. Los posts con fecha anterior conservan el `seoTitle` que ya tenían, y el campo sigue siendo opcional.
+- `tags`: array de strings. Obligatorio, con 3 o más, cuando la fecha efectiva es `2027-01-01` o posterior, hora de Córdoba: `publishAt` si está y, si no, `date`. También hace falta, con 3 o más, cuando un post anterior trae `seoTitle` o imágenes en el cuerpo. El orden habitual es marca, modelo y tema u organismo. Se muestran como pills con las mismas clases que las pills de categoría. Hay páginas `/blog/tag/{slug}`: con 0 posts, 404; con 1 o 2, `noindex,follow` y fuera del sitemap; con 3 o más, indexable y en el sitemap. Una pill solo enlaza si el tag es indexable; si no, queda como texto.
 - `previewOnly`: si es `true`, el loader saca la nota de listados, sitemap, categorías, tags, related y conteos. Solo se ve en `/blog/preview/{slug}` de un deployment preview, con `noindex`.
 - La firma visible es siempre «Redacción Autoschinos». No se pone un autor persona en el JSON. El schema usa `Organization` con nombre `Autoschinos` y `url` `https://www.autoschinos.ar`. Quien opera el sitio sigue nombrado en Acerca de, el aviso legal y la privacidad.
 - `series`: `precios-mensuales`, `radar` o `balance-anual`. Pone el chip del formato en la tarjeta y en la nota. No reemplaza a `category`. `precios-mensuales` marca el relevamiento de precios: la home y `/blog` enlazan el de fecha más nueva.
@@ -159,7 +159,7 @@ Foto dentro del cuerpo, además de la portada. Reusa el `figure` y el crédito d
 }
 ```
 
-`creditUrl` es opcional. El archivo tiene que existir. Entre 1 y 3 por nota. En los posts con `publishAt` desde `2027-01-01T00:00:00-03:00` hace falta al menos una, con `alt` y `credit`. El origen se anota en `docs/blog/imagenes.md`.
+`creditUrl` es opcional. El archivo tiene que existir. Entre 1 y 3 por nota. Cuando la fecha efectiva es `2027-01-01` o posterior, hora de Córdoba (`publishAt` si está y, si no, `date`), hace falta al menos una, con `alt` y `credit`. El origen se anota en `docs/blog/imagenes.md`.
 
 ### `table`
 
@@ -209,7 +209,7 @@ No se agrega una columna `Moneda` si el importe ya dice `US$ 21.900` o el encabe
 }
 ```
 
-El `seoTitle` de arriba tiene 62 caracteres, sin contar ` | autoschinos.ar`. Empieza por `BYD`, marca del catálogo. Desde `2027-01-01T00:00:00-03:00`, `seoTitle`, los 3 `tags` y la imagen del cuerpo son obligatorios.
+El `seoTitle` de arriba tiene 62 caracteres, sin contar ` | autoschinos.ar`. Empieza por `BYD`, marca del catálogo. Desde el 1/1/2027, hora de Córdoba, `seoTitle`, los 3 `tags` y la imagen del cuerpo son obligatorios. Si el post no trae `publishAt`, rige `date`.
 
 ## Índice, categorías y paginación
 

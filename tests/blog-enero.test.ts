@@ -39,9 +39,19 @@ const SAMPLE_SLUGS = [
   'chery-q-preventa-argentina',
 ];
 
+const bodyImage = {
+  type: 'image' as const,
+  src: '/blog/nota-enero/cuerpo-1.webp',
+  alt: 'Puerto de carga visto de costado',
+  credit: 'Imagen: BYD Argentina',
+  width: 1200,
+  height: 675,
+};
+
 const base = {
   slug: 'nota-enero',
   title: 'BYD Dolphin Mini en Argentina: autonomía y carga',
+  seoTitle: 'BYD Dolphin Mini: autonomía, carga y precios en Argentina 2027',
   date: '2027-01-15',
   description: 'Resumen de prueba para el formato de enero, sin publicar.',
   category: 'Novedades',
@@ -54,7 +64,7 @@ const base = {
     height: 900,
   },
   sources: [],
-  sections: [{ heading: 'Apartado', paragraphs: ['Párrafo de prueba.'] }],
+  sections: [{ heading: 'Apartado', paragraphs: ['Párrafo de prueba.'], blocks: [bodyImage] }],
 };
 
 function previewPost(): BlogPost {
@@ -113,6 +123,7 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
         title: 'Autonomía, carga y precios de los autos chinos eléctricos en Argentina',
         seoTitle: 'Autos chinos eléctricos: autonomía, carga y precios en Argentina',
         tags: undefined,
+        sections: [{ heading: 'Apartado', paragraphs: ['Párrafo de prueba.'] }],
       },
       'nota-enero.json'
     );
@@ -229,12 +240,44 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
         publishAt: '2026-12-31T23:59:59-03:00',
         seoTitle: undefined,
         tags: undefined,
+        sections: [{ heading: 'Apartado', paragraphs: ['Párrafo de prueba.'] }],
       },
       'nota-enero.json'
     );
     assert.equal(earlier.seoTitle, undefined);
     assert.equal(earlier.tags, undefined);
     assert.equal(bodyImagesOf(earlier).length, 0);
+
+    assert.throws(
+      () =>
+        parsePost(
+          {
+            ...base,
+            date: '2027-01-15',
+            publishAt: undefined,
+            seoTitle: undefined,
+          },
+          'nota-enero.json'
+        ),
+      /seoTitle/
+    );
+
+    const dated = parsePost({ ...base, publishAt: undefined }, 'nota-enero.json');
+    assert.equal(dated.publishAt, undefined);
+    assert.equal(dated.seoTitle, base.seoTitle);
+    assert.equal(dated.tags?.length, 3);
+    assert.equal(bodyImagesOf(dated).length, 1);
+  });
+
+  it('los posts publicados o programados actuales siguen pasando sin los campos de enero', () => {
+    const posts = getAllPosts();
+    assert.ok(posts.length > 0);
+    for (const post of posts) {
+      assert.ok(post.date < '2027-01-01', post.slug);
+      if (post.publishAt) assert.ok(post.publishAt < '2027-01-01T00:00:00-03:00', post.slug);
+      assert.equal(post.tags, undefined, post.slug);
+      assert.equal(bodyImagesOf(post).length, 0, post.slug);
+    }
   });
 
   it('exige alt en español, crédito, ancho y peso de las imágenes del cuerpo', async () => {
@@ -290,7 +333,7 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
           },
           'nota-enero.json'
         ),
-      /máximo 3/
+      /entre 1 y 3/
     );
 
     const preview = previewPost();

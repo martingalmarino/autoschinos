@@ -1,6 +1,11 @@
 import contentLastmod from '@/data/content-lastmod.json';
 import { getSheet } from '@/data/technical';
-import { editorialDateTime, postModifiedDateTime, type BlogPost } from '@/lib/blog';
+import {
+  editorialDateTime,
+  postModifiedDateTime,
+  postPublishedDateTime,
+  type BlogPost,
+} from '@/lib/blog';
 import { brandPath, modelPath, type CarModel } from '@/lib/catalog';
 import { getModelsByBrand, indexableModels } from '@/lib/models';
 import type { PriceQuote } from '@/lib/technical/types';
@@ -22,7 +27,10 @@ import type { PriceQuote } from '@/lib/technical/types';
  * de la ruta, listados en `page-sources.ts` y guardados en el mismo JSON.
  * La home usa `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
  * /patentamientos-autos-chinos usa su page y `src/data/patentamientos-chinos.json`.
- * Las landings del footer usan la fecha `actualizado` de su JSON editorial.
+ * Las landings del footer usan el último commit de contenido de su page y de su JSON.
+ * La fecha `actualizado` del JSON no es el lastmod.
+ * Ningún lastmod puede quedar posterior al instante en que se arma el sitemap:
+ * si la fecha candidata es futura, queda la fecha real del cambio.
  * No entran layout, componentes compartidos, CSS, lib, configuración ni merges.
  */
 
@@ -127,6 +135,25 @@ function commitStamp(pathname: string): ContentStamp {
   return { at: new Date(value), fuente: `commit registrado de ${pathname}` };
 }
 
+/**
+ * Si `at` ya pasó, queda esa fecha. Si es posterior a `now`, queda `realChange`.
+ * Nunca reemplaza por el instante de generación.
+ */
+export function lastmodNotAfter(at: Date, realChange: Date, now = new Date()): Date {
+  if (at.getTime() <= now.getTime()) return at;
+  return realChange;
+}
+
+/** Commit registrado de la ficha: la fecha real si el día de lista todavía no llegó. */
+export function fichaCommitStamp(model: CarModel): ContentStamp {
+  return commitStamp(modelPath(model));
+}
+
+/** Commit registrado de la marca. */
+export function brandCommitStamp(brandName: string): ContentStamp {
+  return commitStamp(brandPath(brandName));
+}
+
 /** Fecha de la ficha. `now` descarta un día posterior a hoy. Si el día estructurado es anterior al commit, queda el commit. */
 export function fichaStamp(model: CarModel, now = new Date()): ContentStamp {
   const path = modelPath(model);
@@ -177,6 +204,24 @@ export function latestPostStamp(posts: BlogPost[]): ContentStamp {
   let best = postStamp(posts[0]);
   for (const post of posts.slice(1)) {
     const stamp = postStamp(post);
+    if (stamp.at > best.at) best = stamp;
+  }
+  return best;
+}
+
+/** Instante real de publicación de la nota. `updated` sin hora no adelanta este valor. */
+export function postPublishStamp(post: BlogPost): ContentStamp {
+  return { at: new Date(postPublishedDateTime(post)), fuente: `publicación de ${post.slug}` };
+}
+
+/** La publicación más tardía del grupo, para no dejar un lastmod futuro de `updated` al mediodía. */
+export function latestPostPublishStamp(posts: BlogPost[]): ContentStamp {
+  if (!posts.length) {
+    throw new Error('sitemap: no hay notas publicadas para fechar el listado');
+  }
+  let best = postPublishStamp(posts[0]);
+  for (const post of posts.slice(1)) {
+    const stamp = postPublishStamp(post);
     if (stamp.at > best.at) best = stamp;
   }
   return best;

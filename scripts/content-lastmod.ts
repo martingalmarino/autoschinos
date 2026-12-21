@@ -2,10 +2,11 @@
  * Regenera src/data/content-lastmod.json.
  *
  * Fichas: `git log -1 --no-merges --format=%cI` del archivo de datos de esa ficha.
- * Páginas estáticas: el último commit que cambia el contenido de los archivos
- * propios de la ruta (`src/lib/page-sources.ts`). No entran layout, componentes
- * compartidos, CSS, lib, configuración ni merges. Un commit que solo toca
- * imports, metadata u clases del page tampoco.
+ * Páginas estáticas, landings incluidas: el último commit que cambia el contenido
+ * de los archivos propios de la ruta (`src/lib/page-sources.ts`). No entran layout,
+ * componentes compartidos, CSS, lib, configuración ni merges. Un commit que solo toca
+ * imports, metadata u clases del page tampoco. La fecha `actualizado` del JSON
+ * editorial no es el lastmod.
  * /blog no se guarda acá: el sitemap usa la nota publicada más reciente.
  *
  * No usa la fecha de modificación del archivo, la hora del build ni el reloj.
@@ -18,7 +19,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { LANDING_JSON_FILES, LANDING_PATHS, landingLastmodIso } from '../src/lib/landings';
+import { LANDING_JSON_FILES, LANDING_PATHS } from '../src/lib/landings';
 import { brandPath, getAllModels, getPublishedBrandNames, modelPath } from '../src/lib/models';
 import { STATIC_PAGE_SOURCES } from '../src/lib/page-sources';
 import { contentCommitIso, cordobaCommitIso } from './content-commit';
@@ -82,8 +83,6 @@ for (const [route, files] of Object.entries(STATIC_PAGE_SOURCES)) {
     if (!files.includes(jsonFile)) {
       throw new Error(`content-lastmod: ${route} no lista ${jsonFile}`);
     }
-    routes[route] = landingLastmodIso(route as (typeof LANDING_PATHS)[number]);
-    continue;
   }
   routes[route] = contentCommitIso(files);
 }

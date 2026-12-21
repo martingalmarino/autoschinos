@@ -31,7 +31,6 @@ import {
   isSharedPath,
   pageContent,
 } from '../src/lib/page-sources';
-import { LANDING_PATHS, landingLastmodIso } from '../src/lib/landings';
 import { contentCommitIso, cordobaCommitIso } from '../scripts/content-commit';
 
 const COUNT_SOURCES = [
@@ -252,10 +251,6 @@ describe('lastmod del sitemap', () => {
         assert.equal(isSharedPath(file), false, `${route} ${file}`);
       }
       const stamp = contentLastmod.routes[route as keyof typeof contentLastmod.routes];
-      if ((LANDING_PATHS as readonly string[]).includes(route)) {
-        assert.equal(stamp, landingLastmodIso(route as (typeof LANDING_PATHS)[number]), route);
-        continue;
-      }
       assert.equal(stamp, contentCommitIso(files), route);
     }
     assert.deepEqual(

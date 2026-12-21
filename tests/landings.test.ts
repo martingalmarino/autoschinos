@@ -24,13 +24,13 @@ import {
   hibridosHevRows,
   hibridosPhevRows,
   landingCopy,
-  landingLastmodIso,
   landingView,
   pickupRows,
   suvRows,
 } from '../src/lib/landings';
 import { getAllModels, isIndexableModel, modelPath } from '../src/lib/models';
 import { linkifyParagraph } from '../src/lib/blog-links';
+import { staticPageStamp } from '../src/lib/content-dates';
 
 const BANNED = [
   '/marcas/foton/v9',
@@ -512,7 +512,7 @@ describe('landings del footer', () => {
       assert.ok(item, path);
       assert.equal(item.changeFrequency, 'monthly');
       assert.equal(item.priority, 0.85);
-      assert.equal(new Date(item.lastModified || 0).toISOString(), new Date(landingLastmodIso(path)).toISOString());
+      assert.equal(new Date(item.lastModified || 0).toISOString(), staticPageStamp(path).at.toISOString());
       assert.equal(urls.filter((url) => url.endsWith(path)).length, 1);
     }
     for (const path of FOOTER_LANDING_PATHS) {

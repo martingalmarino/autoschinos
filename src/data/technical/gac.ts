@@ -39,8 +39,8 @@ export const gacSheets = [
     fuentes: [ut],
     secciones: [
       seccion('versiones', 'Versiones', [
-        hecho('Elite', '134 hp, 145 Nm, batería de 44,12 kWh y 400 km NEDC', 'gac-aion-ut-web'),
-        hecho('Premium', '201 hp, 210 Nm, batería de 60 kWh y 500 km NEDC', 'gac-aion-ut-web'),
+        hecho('Elite, potencia y batería', '134 hp, 145 Nm, batería de 44,12 kWh y 400 km NEDC', 'gac-aion-ut-web'),
+        hecho('Premium, potencia y batería', '201 hp, 210 Nm, batería de 60 kWh y 500 km NEDC', 'gac-aion-ut-web'),
       ]),
       seccion('ev', 'Batería y carga', [
         hecho('Batería', 'LFP. Elite 44,12 kWh y Premium 60 kWh', 'gac-aion-ut-web'),

@@ -98,7 +98,7 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
           { ...base, seoTitle: 'Autonomía, carga y precios del Dolphin Mini en Argentina 2027' },
           'nota-enero.json'
         ),
-      /marca o el modelo/
+      /marca o un modelo del catálogo/
     );
     assert.throws(() => parsePost({ ...base, seoTitle, tags: ['BYD', 'Dolphin Mini'] }, 'nota-enero.json'), /tags/);
     assert.throws(
@@ -118,6 +118,123 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
     );
     assert.equal(legacy.seoTitle, 'Autos chinos eléctricos: autonomía, carga y precios en Argentina');
     assert.equal(legacy.tags, undefined);
+  });
+
+  it('acepta un seoTitle que empieza por una marca o un modelo del catálogo, y rechaza el que no', () => {
+    const byBrand = 'BYD Dolphin Mini: autonomía, carga y precios en Argentina 2027';
+    const byModel = 'Dolphin Mini: autonomía, carga y precios publicados en Argentina';
+    assert.equal(charLength(byBrand), 62);
+    assert.equal(charLength(byModel), 64);
+
+    const branded = parsePost({ ...base, seoTitle: byBrand }, 'nota-enero.json');
+    assert.equal(branded.seoTitle, byBrand);
+
+    const modeled = parsePost(
+      { ...base, seoTitle: byModel, tags: ['eléctricos', 'autonomía', 'carga'] },
+      'nota-enero.json'
+    );
+    assert.equal(modeled.seoTitle, byModel);
+
+    const comparisonTitle = 'Haval Jolion vs Chery Tiggo 4 Pro: consumo, motor y precios 2027';
+    assert.equal(charLength(comparisonTitle), 64);
+    const comparison = parsePost(
+      {
+        ...base,
+        seoTitle: comparisonTitle,
+        tags: ['Haval', 'Chery', 'comparativa'],
+      },
+      'nota-enero.json'
+    );
+    assert.equal(comparison.seoTitle, comparisonTitle);
+
+    const topicTitle = 'Eléctricos: autonomía, carga y precios publicados en Argentina';
+    const inventedTitle = 'Acme Roadster: autonomía, carga y precios publicados en Argentina';
+    assert.equal(charLength(topicTitle), 62);
+    assert.equal(charLength(inventedTitle), 65);
+    assert.throws(
+      () =>
+        parsePost(
+          {
+            ...base,
+            seoTitle: topicTitle,
+            tags: ['eléctricos', 'autonomía', 'carga'],
+          },
+          'nota-enero.json'
+        ),
+      /catálogo/
+    );
+    assert.throws(
+      () =>
+        parsePost(
+          {
+            ...base,
+            seoTitle: inventedTitle,
+            tags: ['Acme', 'Roadster', 'eléctricos'],
+          },
+          'nota-enero.json'
+        ),
+      /catálogo/
+    );
+  });
+
+  it('desde 2027 exige seoTitle, tags e imágenes, y deja opcionales los posts anteriores', () => {
+    const seoTitle = 'BYD Dolphin Mini: autonomía, carga y precios en Argentina 2027';
+    const image = {
+      type: 'image',
+      src: '/blog/nota-enero/cuerpo-1.webp',
+      alt: 'Puerto de carga visto de costado',
+      credit: 'Imagen: BYD Argentina',
+      width: 1200,
+      height: 675,
+    };
+    const january = {
+      ...base,
+      seoTitle,
+      publishAt: '2027-01-15T10:00:00-03:00',
+      sections: [{ heading: 'Apartado', paragraphs: ['Párrafo de prueba.'], blocks: [image] }],
+    };
+
+    const valid = parsePost(january, 'nota-enero.json');
+    assert.equal(valid.seoTitle, seoTitle);
+    assert.equal(valid.tags?.length, 3);
+    assert.equal(bodyImagesOf(valid).length, 1);
+
+    assert.throws(() => parsePost({ ...january, seoTitle: undefined }, 'nota-enero.json'), /seoTitle/);
+    assert.throws(() => parsePost({ ...january, tags: ['BYD', 'Dolphin Mini'] }, 'nota-enero.json'), /tags/);
+    assert.throws(
+      () => parsePost({ ...january, sections: [{ heading: 'Apartado', paragraphs: ['Párrafo de prueba.'] }] }, 'nota-enero.json'),
+      /entre 1 y 3/
+    );
+    assert.throws(
+      () =>
+        parsePost(
+          { ...january, sections: [{ heading: 'Apartado', blocks: [{ ...image, alt: '' }] }] },
+          'nota-enero.json'
+        ),
+      /alt/
+    );
+    assert.throws(
+      () =>
+        parsePost(
+          { ...january, sections: [{ heading: 'Apartado', blocks: [{ ...image, credit: '' }] }] },
+          'nota-enero.json'
+        ),
+      /credit/
+    );
+
+    const earlier = parsePost(
+      {
+        ...base,
+        date: '2026-12-31',
+        publishAt: '2026-12-31T23:59:59-03:00',
+        seoTitle: undefined,
+        tags: undefined,
+      },
+      'nota-enero.json'
+    );
+    assert.equal(earlier.seoTitle, undefined);
+    assert.equal(earlier.tags, undefined);
+    assert.equal(bodyImagesOf(earlier).length, 0);
   });
 
   it('exige alt en español, crédito, ancho y peso de las imágenes del cuerpo', async () => {

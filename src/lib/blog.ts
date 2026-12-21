@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { inspectImageFile } from './blog-image-file';
+import { getAllModels, getBrandNames } from './models';
 
 /**
  * Artículos del blog. Cada nota es un JSON en src/data/blog/posts/{slug}.json.
@@ -10,7 +11,7 @@ import { inspectImageFile } from './blog-image-file';
  * shortTitle opcional (el teaser de la home, sin importes),
  * date (YYYY-MM-DD), publishAt opcional (YYYY-MM-DDTHH:mm:ss-03:00),
  * updated opcional (YYYY-MM-DD), description, category,
- * tags opcional (obligatorio desde 2027-01-01 o si hay seoTitle nuevo o imágenes en el cuerpo),
+ * tags opcional (obligatorio con publishAt desde 2027-01-01T00:00:00-03:00, o si hay seoTitle nuevo o imágenes en el cuerpo),
  * previewOnly opcional (la nota solo se ve en /blog/preview/{slug}),
  * series? (precios-mensuales marca el relevamiento mensual; la home
  * enlaza siempre el de fecha más nueva),
@@ -133,6 +134,8 @@ export const H1_TITLE_MAX = 80;
 export const MIN_TAGS = 3;
 /** Desde esta fecha editorial rigen seoTitle, tags e imágenes en el cuerpo. */
 export const NEW_POST_RULES_FROM = '2027-01-01';
+/** Desde este instante, seoTitle, 3 tags e imágenes del cuerpo son obligatorios. */
+export const NEW_POST_RULES_AT = '2027-01-01T00:00:00-03:00';
 
 export interface BlogPost {
   slug: string;
@@ -569,17 +572,57 @@ function parseTags(raw: unknown, file: string): string[] | undefined {
   });
 }
 
-function seoTitleStartsWithBrandOrModel(seoTitle: string, tags: string[]): boolean {
+function catalogBrandAndModelNames(): string[] {
+  const names = new Set<string>();
+  for (const brand of getBrandNames()) names.add(brand);
+  for (const model of getAllModels()) names.add(model.nombre);
+  return [...names];
+}
+
+function seoTitleStartsWithCatalogBrandOrModel(seoTitle: string): boolean {
   const title = seoTitle.normalize('NFC').toLocaleLowerCase('es');
-  return tags.some((tag) => title.startsWith(tag.normalize('NFC').toLocaleLowerCase('es')));
+  return catalogBrandAndModelNames().some((name) =>
+    title.startsWith(name.normalize('NFC').toLocaleLowerCase('es'))
+  );
+}
+
+export function requiresJanuaryPostFields(post: Pick<BlogPost, 'publishAt'>): boolean {
+  return Boolean(post.publishAt && Date.parse(post.publishAt) >= Date.parse(NEW_POST_RULES_AT));
+}
+
+function assertSeoTitle(seoTitle: string, file: string): void {
+  const length = charLength(seoTitle);
+  if (length < SEO_TITLE_MIN || length > SEO_TITLE_MAX) {
+    throw new Error(
+      `${file}: seoTitle tiene que tener entre ${SEO_TITLE_MIN} y ${SEO_TITLE_MAX} caracteres, sin contar « | autoschinos.ar»`
+    );
+  }
+  if (!seoTitleStartsWithCatalogBrandOrModel(seoTitle)) {
+    throw new Error(`${file}: seoTitle tiene que empezar por una marca o un modelo del catálogo`);
+  }
 }
 
 function assertNewPostRules(post: BlogPost, file: string): void {
+  const images = bodyImagesOf(post);
+  if (requiresJanuaryPostFields(post)) {
+    if (charLength(post.title) > H1_TITLE_MAX) {
+      throw new Error(`${file}: title (H1) tiene que tener como máximo ${H1_TITLE_MAX} caracteres`);
+    }
+    if (!post.seoTitle) throw new Error(`${file}: falta seoTitle`);
+    assertSeoTitle(post.seoTitle, file);
+    if (!post.tags || post.tags.length < MIN_TAGS) {
+      throw new Error(`${file}: tags tiene que tener al menos ${MIN_TAGS} ítems`);
+    }
+    if (images.length < 1 || images.length > MAX_BODY_IMAGES) {
+      throw new Error(`${file}: el cuerpo tiene que tener entre 1 y ${MAX_BODY_IMAGES} imágenes`);
+    }
+    return;
+  }
+
   if (!usesNewPostRules(post)) return;
   if (charLength(post.title) > H1_TITLE_MAX) {
     throw new Error(`${file}: title (H1) tiene que tener como máximo ${H1_TITLE_MAX} caracteres`);
   }
-  const images = bodyImagesOf(post);
   if (images.length > MAX_BODY_IMAGES) {
     throw new Error(`${file}: como máximo ${MAX_BODY_IMAGES} imágenes en el cuerpo`);
   }
@@ -588,17 +631,7 @@ function assertNewPostRules(post: BlogPost, file: string): void {
   if (needsTags && (!post.tags || post.tags.length < MIN_TAGS)) {
     throw new Error(`${file}: tags tiene que tener al menos ${MIN_TAGS} ítems`);
   }
-  if (post.seoTitle) {
-    const length = charLength(post.seoTitle);
-    if (length < SEO_TITLE_MIN || length > SEO_TITLE_MAX) {
-      throw new Error(
-        `${file}: seoTitle tiene que tener entre ${SEO_TITLE_MIN} y ${SEO_TITLE_MAX} caracteres, sin contar « | autoschinos.ar»`
-      );
-    }
-    if (!post.tags || !seoTitleStartsWithBrandOrModel(post.seoTitle, post.tags)) {
-      throw new Error(`${file}: seoTitle tiene que empezar por la marca o el modelo (un tag del post)`);
-    }
-  }
+  if (post.seoTitle) assertSeoTitle(post.seoTitle, file);
 }
 
 export function parsePost(raw: unknown, file: string): BlogPost {

@@ -33,6 +33,8 @@ export const FOOTER_LANDING_PATHS = [
   '/autos-chinos-electricos-argentina',
   '/autos-chinos-hibridos-argentina',
   '/autos-chinos-chicos-argentina',
+  '/suv-chinos-argentina',
+  '/pick-ups-chinas-argentina',
 ] as const;
 
 export type LandingPath = (typeof LANDING_PATHS)[number];

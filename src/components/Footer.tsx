@@ -131,7 +131,7 @@ export default function Footer() {
   return (
     <footer className="text-white bg-[#171a20] border-t-4 border-primary-600">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <nav aria-label="Marcas de autos chinos">
               <h4 className={HEADING_CLASS}>Marcas de autos chinos</h4>
@@ -158,42 +158,38 @@ export default function Footer() {
 
           <div className="space-y-4">
             <FooterNav label="Guías y comparativas" links={guideLinks} />
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-red-400 via-primary-400 to-red-500 bg-clip-text text-transparent mb-4">
-                autoschinos.ar
-              </h3>
-              <p className="text-gray-300 leading-relaxed text-sm mb-6">
-                Tu portal de información sobre autos chinos en Argentina. Explorá
-                fichas técnicas y especificaciones de las principales marcas.
-              </p>
-              <div className="space-y-3">
-                <div>
-                  <p className="text-gray-300 font-medium text-sm">Email</p>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-gray-400 text-sm hover:text-white underline"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                </div>
-                <div>
-                  <p className="text-gray-300 font-medium text-sm">Ubicación</p>
-                  <p className="text-gray-400 text-sm">Argentina</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
+          <div className="space-y-4">
+            <h3 className="text-2xl font-bold bg-gradient-to-r from-red-400 via-primary-400 to-red-500 bg-clip-text text-transparent mb-4">
+              autoschinos.ar
+            </h3>
+            <p className="text-gray-300 leading-relaxed text-sm mb-6">
+              Tu portal de información sobre autos chinos en Argentina. Explorá
+              fichas técnicas y especificaciones de las principales marcas.
+            </p>
+            <div className="space-y-3">
+              <div>
+                <p className="text-gray-300 font-medium text-sm">Email</p>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-gray-400 text-sm hover:text-white underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </div>
+              <div>
+                <p className="text-gray-300 font-medium text-sm">Ubicación</p>
+                <p className="text-gray-400 text-sm">Argentina</p>
+              </div>
+            </div>
+          </div>
+
           <FooterNav label="Explorar" links={exploreLinks} />
-        </div>
-
-        <div className="mt-10">
           <FooterNav label="Institucional" links={institutionalLinks} />
-        </div>
 
-        <div className="mt-10">
           <nav aria-label="Sitios relacionados">
             <h4 className={HEADING_CLASS}>Sitios relacionados</h4>
             <ul className="space-y-2">

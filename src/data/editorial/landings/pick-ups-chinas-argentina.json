@@ -6,18 +6,18 @@
   "seo": {
     "title": "Pick-ups chinas en Argentina 2026: modelos y 4x4 | autoschinos.ar",
     "h1": "Pick-ups chinas en Argentina",
-    "description": "Pick-ups chinas en Argentina: modelos medianos diésel, compactos e híbridos, con cabina, tracción 4x4, carga útil y precio de lista, y enlace a cada ficha."
+    "description": "Pick-ups chinas en Argentina: modelos diésel, nafteros, híbridos y eléctricos, con cabina, tracción 4x4, carga útil y precio de lista, y enlace a cada ficha."
   },
   "fechaVisible": "20/12/2026",
-  "intro": "En Argentina hay {n} pick-ups chinas con ficha publicada, de {nMarcas} marcas. Hay medianas diésel, compactas nafteras y una híbrida enchufable: pick-ups, o camionetas con caja de carga. La tabla ordena por el precio de la versión de entrada y deja al final las que no tienen precio publicado.",
+  "intro": "En Argentina hay {n} pick-ups chinas con ficha publicada, de {nMarcas} marcas. Hay medianas diésel, compactas nafteras y otras pick-ups: las híbridas de la lista son {hibridas} y las eléctricas son {electricas}. Son pick-ups, o camionetas con caja de carga. La tabla ordena por el precio de la versión de entrada y deja al final las que no tienen precio publicado.",
   "bloques": [
     {
       "heading": "Pick-ups medianas diésel",
       "texto": "Las medianas diésel de la tabla son las de cabina doble para trabajo y uso mixto. La comparación de motor, caja, tracción y carga de ese grupo está en la [comparativa de pick-ups medianas diésel](/blog/pick-ups-chinas-argentina-comparativa)."
     },
     {
-      "heading": "Pick-ups compactas y pick-ups híbridas",
-      "texto": "Las compactas de la lista son las DFSK de cabina simple y doble. La nota de [pick-ups compactas DFSK C31 y C32](/blog/pick-ups-compactas-chinas-dfsk) trata ese par. La híbrida enchufable de la tabla se cruza con [autos chinos híbridos](/autos-chinos-hibridos-argentina). Los [SUV chinos](/suv-chinos-argentina) están en su propia lista."
+      "heading": "Pick-ups compactas, híbridas y eléctricas",
+      "texto": "Las compactas de la lista son las DFSK de cabina simple y doble. La nota de [pick-ups compactas DFSK C31 y C32](/blog/pick-ups-compactas-chinas-dfsk) trata ese par. Las pick-ups híbridas de la tabla son {hibridas} y se cruzan con [autos chinos híbridos](/autos-chinos-hibridos-argentina). Las eléctricas son {electricas}. Los [SUV chinos](/suv-chinos-argentina) están en su propia lista."
     }
   ],
   "metodologia": {
@@ -44,7 +44,7 @@
     },
     {
       "pregunta": "¿Hay pick-ups chinas híbridas?",
-      "respuesta": "Sí. La híbrida enchufable de esta lista figura con su motorización en la tabla. El resto de los híbridos, de cualquier carrocería, está en [autos chinos híbridos](/autos-chinos-hibridos-argentina)."
+      "respuesta": "Sí. Las pick-ups híbridas de esta lista son {hibridas} y las eléctricas son {electricas}. La motorización de cada una figura en la tabla. El resto de los híbridos, de cualquier carrocería, está en [autos chinos híbridos](/autos-chinos-hibridos-argentina)."
     },
     {
       "pregunta": "¿Cuánto cargan las pick-ups chinas?",

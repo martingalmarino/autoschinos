@@ -119,7 +119,7 @@ const PAGES = [
     title: 'Pick-ups chinas en Argentina 2026: modelos y 4x4 | autoschinos.ar',
     h1: 'Pick-ups chinas en Argentina',
     description:
-      'Pick-ups chinas en Argentina: modelos medianos diésel, compactos e híbridos, con cabina, tracción 4x4, carga útil y precio de lista, y enlace a cada ficha.',
+      'Pick-ups chinas en Argentina: modelos diésel, nafteros, híbridos y eléctricos, con cabina, tracción 4x4, carga útil y precio de lista, y enlace a cada ficha.',
   },
 ];
 

@@ -196,7 +196,7 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     credit: 'Imagen: Forthing Argentina',
   },
   'forthing-t5-mt-2026': {
-    alt: 'Forthing T5 MT blanco, visto de frente en tres cuartos, en una ruta al atardecer',
+    alt: 'Forthing T5 MT blanco, visto de frente en tres cuartos, en un camino al atardecer',
     credit: 'Imagen: Forthing Argentina',
   },
   'forthing-friday-2026': {
@@ -236,7 +236,7 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     credit: 'Imagen: GAC Motor Argentina',
   },
   'gac-empow-2026': {
-    alt: 'GAC EMPOW verde, visto de frente, circulando por una ruta al atardecer',
+    alt: 'GAC EMPOW verde, visto de frente, circulando al atardecer',
     credit: 'Imagen: GAC Motor Argentina',
   },
   'gac-gs3-emzoom-2026': {
@@ -248,7 +248,7 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     credit: 'Imagen: Arcfox Argentina',
   },
   'arcfox-s5-2026': {
-    alt: 'Arcfox S5 plateado, visto de frente en tres cuartos, circulando por una ruta junto a un guardarraíl',
+    alt: 'Arcfox S5 plateado, visto de frente en tres cuartos, circulando junto a un guardarraíl',
     credit: 'Imagen: Arcfox Argentina',
   },
   'arcfox-t5-2026': {

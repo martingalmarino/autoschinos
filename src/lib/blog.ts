@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { inspectImageFile } from './blog-image-file';
 
 /**
  * Artículos del blog. Cada nota es un JSON en src/data/blog/posts/{slug}.json.
@@ -9,12 +10,14 @@ import path from 'node:path';
  * shortTitle opcional (el teaser de la home, sin importes),
  * date (YYYY-MM-DD), publishAt opcional (YYYY-MM-DDTHH:mm:ss-03:00),
  * updated opcional (YYYY-MM-DD), description, category,
+ * tags opcional (obligatorio desde 2027-01-01 o si hay seoTitle nuevo o imágenes en el cuerpo),
+ * previewOnly opcional (la nota solo se ve en /blog/preview/{slug}),
  * series? (precios-mensuales marca el relevamiento mensual; la home
  * enlaza siempre el de fecha más nueva),
  * image { src, alt, credit, width, height },
  * sources[{ title, url? }],
  * sections[{ heading, paragraphs[]?, blocks[]? }].
- * Un bloque es paragraph, subheading, list, table, keyfacts, callout o models.
+ * Un bloque es paragraph, subheading, list, table, keyfacts, callout, models o image.
  * paragraphs sigue siendo válido. Una sección nueva puede usar solo blocks.
  * seoTitle, shortTitle, author, series (precios-mensuales | radar | balance-anual) y updated son opcionales.
  * image.src es local, bajo /public/blog/{slug}/, y el archivo tiene que existir.
@@ -81,6 +84,16 @@ export interface BlogModelsBlock {
   items: BlogModelRef[];
 }
 
+export interface BlogImageBlock {
+  type: 'image';
+  src: string;
+  alt: string;
+  credit: string;
+  creditUrl?: string;
+  width: number;
+  height: number;
+}
+
 export type BlogBlock =
   | BlogParagraphBlock
   | BlogSubheadingBlock
@@ -88,7 +101,8 @@ export type BlogBlock =
   | BlogTableBlock
   | BlogKeyFactsBlock
   | BlogCalloutBlock
-  | BlogModelsBlock;
+  | BlogModelsBlock
+  | BlogImageBlock;
 
 export const BLOG_SERIES = [MONTHLY_PRICES_SERIES, 'radar', 'balance-anual'] as const;
 export type BlogSeries = (typeof BLOG_SERIES)[number];
@@ -110,6 +124,15 @@ export interface BlogImage {
 export const DEFAULT_AUTHOR = 'Redacción Autoschinos';
 export const AUTHOR_ORG = 'Autoschinos';
 export const MIN_COVER_WIDTH = 1200;
+export const MIN_BODY_IMAGE_WIDTH = 1200;
+export const MAX_BODY_IMAGE_BYTES = 250 * 1024;
+export const MAX_BODY_IMAGES = 3;
+export const SEO_TITLE_MIN = 60;
+export const SEO_TITLE_MAX = 65;
+export const H1_TITLE_MAX = 80;
+export const MIN_TAGS = 3;
+/** Desde esta fecha editorial rigen seoTitle, tags e imágenes en el cuerpo. */
+export const NEW_POST_RULES_FROM = '2027-01-01';
 
 export interface BlogPost {
   slug: string;
@@ -128,6 +151,14 @@ export interface BlogPost {
   updated?: string;
   description: string;
   category: string;
+  /** Marca, modelo y tema u organismo. */
+  tags?: string[];
+  /**
+   * Si es true, el loader la saca de listados, sitemap, categorías, tags,
+   * related y conteos. Solo `/blog/preview/{slug}` la muestra, y esa ruta
+   * no existe en producción.
+   */
+  previewOnly?: boolean;
   image: BlogImage;
   sources: BlogSource[];
   sections: BlogSection[];
@@ -215,9 +246,41 @@ export function blogNow(): number {
   return parsed;
 }
 
-export function isPostLive(post: Pick<BlogPost, 'publishAt'>, now = blogNow()): boolean {
+export function isPostLive(post: Pick<BlogPost, 'publishAt' | 'previewOnly'>, now = blogNow()): boolean {
+  if (post.previewOnly) return false;
   if (!post.publishAt) return true;
   return Date.parse(post.publishAt) <= now;
+}
+
+export function charLength(value: string): number {
+  return [...value.normalize('NFC')].length;
+}
+
+export function bodyImagesOf(post: Pick<BlogPost, 'sections'>): BlogImageBlock[] {
+  return post.sections.flatMap((section) =>
+    section.blocks.filter((block): block is BlogImageBlock => block.type === 'image')
+  );
+}
+
+export function usesNewPostRules(
+  post: Pick<BlogPost, 'date' | 'publishAt' | 'previewOnly' | 'tags' | 'sections'>
+): boolean {
+  if (post.previewOnly) return true;
+  if (post.date >= NEW_POST_RULES_FROM) return true;
+  if (post.publishAt && post.publishAt.slice(0, 10) >= NEW_POST_RULES_FROM) return true;
+  if (post.tags && post.tags.length > 0) return true;
+  if (bodyImagesOf(post).length > 0) return true;
+  return false;
+}
+
+const SPANISH_ALT =
+  /[áéíóúñüÁÉÍÓÚÑÜ]|\b(el|la|los|las|un|una|unos|unas|de|del|en|con|por|para|visto|vista|frente|costado|sobre|desde|hacia)\b/i;
+
+export function assertSpanishAlt(alt: string, file: string, field: string): void {
+  if (!alt.trim()) throw new Error(`${file}: falta ${field}`);
+  if (!SPANISH_ALT.test(alt)) {
+    throw new Error(`${file}: ${field} tiene que estar en español`);
+  }
 }
 
 const PUBLISH_AT = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})-03:00$/;
@@ -307,6 +370,29 @@ export function assertPublishedImage(post: Pick<BlogPost, 'image'>, file: string
   }
 }
 
+export function assertPublishedBodyImages(post: Pick<BlogPost, 'slug' | 'sections'>, file: string): void {
+  const images = bodyImagesOf(post);
+  if (images.length > MAX_BODY_IMAGES) {
+    throw new Error(`${file}: como máximo ${MAX_BODY_IMAGES} imágenes en el cuerpo`);
+  }
+  for (const image of images) {
+    const filePath = publishedImagePath(image.src);
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`${file}: no existe public${image.src}`);
+    }
+    const info = inspectImageFile(filePath);
+    if (info.width < MIN_BODY_IMAGE_WIDTH) {
+      throw new Error(`${file}: ${image.src} tiene que medir al menos ${MIN_BODY_IMAGE_WIDTH} px de ancho`);
+    }
+    if (info.bytes >= MAX_BODY_IMAGE_BYTES) {
+      throw new Error(`${file}: ${image.src} tiene que pesar menos de 250 KB`);
+    }
+    if (info.width !== image.width || info.height !== image.height) {
+      throw new Error(`${file}: ${image.src} no coincide con width/height del JSON`);
+    }
+  }
+}
+
 function parseStringList(value: unknown, file: string, field: string): string[] {
   if (!Array.isArray(value) || value.length === 0) {
     throw new Error(`${file}: ${field} vacío`);
@@ -372,7 +458,39 @@ function parseRelatedModels(raw: unknown, file: string): string[] | undefined {
   });
 }
 
-function parseBlock(raw: unknown, file: string, where: string): BlogBlock {
+function parseImageBlock(raw: Record<string, unknown>, file: string, where: string, slug: string): BlogImageBlock {
+  const src = requiredString(raw.src, `${where}.src`, file);
+  const folder = `/blog/${slug}/`;
+  if (
+    !src.startsWith(folder) ||
+    src.includes('..') ||
+    !/^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.(webp|jpe?g)$/.test(src)
+  ) {
+    throw new Error(`${file}: ${where}.src tiene que estar en ${folder}`);
+  }
+  const width = requiredPositiveInt(raw.width, `${where}.width`, file);
+  if (width < MIN_BODY_IMAGE_WIDTH) {
+    throw new Error(`${file}: ${where}.width tiene que ser de al menos ${MIN_BODY_IMAGE_WIDTH} px`);
+  }
+  const alt = requiredString(raw.alt, `${where}.alt`, file);
+  assertSpanishAlt(alt, file, `${where}.alt`);
+  const credit = requiredString(raw.credit, `${where}.credit`, file);
+  const creditUrl = optionalString(raw.creditUrl, `${where}.creditUrl`, file);
+  if (creditUrl && !/^https?:\/\//i.test(creditUrl) && !(creditUrl.startsWith('/') && !creditUrl.startsWith('//'))) {
+    throw new Error(`${file}: ${where}.creditUrl inválida`);
+  }
+  return {
+    type: 'image',
+    src,
+    alt,
+    credit,
+    ...(creditUrl ? { creditUrl } : {}),
+    width,
+    height: requiredPositiveInt(raw.height, `${where}.height`, file),
+  };
+}
+
+function parseBlock(raw: unknown, file: string, where: string, slug: string): BlogBlock {
   if (!isRecord(raw)) throw new Error(`${file}: ${where} inválido`);
   const type = requiredString(raw.type, `${where}.type`, file);
   if (type === 'paragraph' || type === 'subheading') {
@@ -411,10 +529,11 @@ function parseBlock(raw: unknown, file: string, where: string): BlogBlock {
     };
   }
   if (type === 'models') return parseModels(raw, file, where);
+  if (type === 'image') return parseImageBlock(raw, file, where, slug);
   throw new Error(`${file}: ${where}.type inválido`);
 }
 
-function parseSection(raw: unknown, file: string, index: number): BlogSection {
+function parseSection(raw: unknown, file: string, index: number, slug: string): BlogSection {
   if (!isRecord(raw)) throw new Error(`${file}: sections[${index}] inválida`);
   const heading = requiredString(raw.heading, `sections[${index}].heading`, file);
   const hasParagraphs = raw.paragraphs != null;
@@ -425,16 +544,61 @@ function parseSection(raw: unknown, file: string, index: number): BlogSection {
   const paragraphs = hasParagraphs
     ? parseStringList(raw.paragraphs, file, `sections[${index}].paragraphs`)
     : [];
-  const blocks = parseBlocks(hasBlocks ? raw.blocks : [], file, index);
+  const blocks = parseBlocks(hasBlocks ? raw.blocks : [], file, index, slug);
   if (paragraphs.length === 0 && blocks.length === 0) {
     throw new Error(`${file}: sections[${index}] sin paragraphs ni blocks`);
   }
   return { heading, paragraphs, blocks };
 }
 
-function parseBlocks(raw: unknown, file: string, index: number): BlogBlock[] {
+function parseBlocks(raw: unknown, file: string, index: number, slug: string): BlogBlock[] {
   if (!Array.isArray(raw)) throw new Error(`${file}: sections[${index}].blocks inválido`);
-  return raw.map((block, blockIndex) => parseBlock(block, file, `sections[${index}].blocks[${blockIndex}]`));
+  return raw.map((block, blockIndex) => parseBlock(block, file, `sections[${index}].blocks[${blockIndex}]`, slug));
+}
+
+function parseTags(raw: unknown, file: string): string[] | undefined {
+  if (raw == null) return undefined;
+  if (!Array.isArray(raw)) throw new Error(`${file}: tags inválido`);
+  const seen = new Set<string>();
+  return raw.map((item, index) => {
+    const tag = requiredString(item, `tags[${index}]`, file);
+    const key = tag.toLocaleLowerCase('es');
+    if (seen.has(key)) throw new Error(`${file}: tags[${index}] repetido`);
+    seen.add(key);
+    return tag;
+  });
+}
+
+function seoTitleStartsWithBrandOrModel(seoTitle: string, tags: string[]): boolean {
+  const title = seoTitle.normalize('NFC').toLocaleLowerCase('es');
+  return tags.some((tag) => title.startsWith(tag.normalize('NFC').toLocaleLowerCase('es')));
+}
+
+function assertNewPostRules(post: BlogPost, file: string): void {
+  if (!usesNewPostRules(post)) return;
+  if (charLength(post.title) > H1_TITLE_MAX) {
+    throw new Error(`${file}: title (H1) tiene que tener como máximo ${H1_TITLE_MAX} caracteres`);
+  }
+  const images = bodyImagesOf(post);
+  if (images.length > MAX_BODY_IMAGES) {
+    throw new Error(`${file}: como máximo ${MAX_BODY_IMAGES} imágenes en el cuerpo`);
+  }
+  const needsTags =
+    Boolean(post.seoTitle) || images.length > 0 || post.date >= NEW_POST_RULES_FROM || Boolean(post.previewOnly);
+  if (needsTags && (!post.tags || post.tags.length < MIN_TAGS)) {
+    throw new Error(`${file}: tags tiene que tener al menos ${MIN_TAGS} ítems`);
+  }
+  if (post.seoTitle) {
+    const length = charLength(post.seoTitle);
+    if (length < SEO_TITLE_MIN || length > SEO_TITLE_MAX) {
+      throw new Error(
+        `${file}: seoTitle tiene que tener entre ${SEO_TITLE_MIN} y ${SEO_TITLE_MAX} caracteres, sin contar « | autoschinos.ar»`
+      );
+    }
+    if (!post.tags || !seoTitleStartsWithBrandOrModel(post.seoTitle, post.tags)) {
+      throw new Error(`${file}: seoTitle tiene que empezar por la marca o el modelo (un tag del post)`);
+    }
+  }
 }
 
 export function parsePost(raw: unknown, file: string): BlogPost {
@@ -471,13 +635,18 @@ export function parsePost(raw: unknown, file: string): BlogPost {
   if (!Array.isArray(raw.sections) || raw.sections.length === 0) {
     throw new Error(`${file}: falta sections`);
   }
-  const sections = raw.sections.map((section, index) => parseSection(section, file, index));
+  const sections = raw.sections.map((section, index) => parseSection(section, file, index, slug));
 
   const postTitle = requiredString(raw.title, 'title', file);
   const seoTitle = optionalString(raw.seoTitle, 'seoTitle', file);
   const shortTitle = optionalString(raw.shortTitle, 'shortTitle', file);
+  const tags = parseTags(raw.tags, file);
+  if (raw.previewOnly != null && raw.previewOnly !== true && raw.previewOnly !== false) {
+    throw new Error(`${file}: previewOnly tiene que ser true o false`);
+  }
+  const previewOnly = raw.previewOnly === true;
 
-  return {
+  const post: BlogPost = {
     slug,
     title: postTitle,
     ...(seoTitle ? { seoTitle } : {}),
@@ -487,6 +656,8 @@ export function parsePost(raw: unknown, file: string): BlogPost {
     updated,
     description: requiredString(raw.description, 'description', file),
     category: requiredString(raw.category, 'category', file),
+    ...(tags ? { tags } : {}),
+    ...(previewOnly ? { previewOnly: true } : {}),
     image: parseImage(raw.image, file, slug),
     sources,
     sections,
@@ -494,6 +665,8 @@ export function parsePost(raw: unknown, file: string): BlogPost {
     series,
     relatedModels,
   };
+  assertNewPostRules(post, file);
+  return post;
 }
 
 function readPosts(): BlogPost[] {
@@ -510,6 +683,7 @@ function readPosts(): BlogPost[] {
       throw new Error(`${name}: el archivo tiene que llamarse ${post.slug}.json`);
     }
     assertPublishedImage(post, name);
+    assertPublishedBodyImages(post, name);
     return post;
   });
 
@@ -522,22 +696,38 @@ function readPosts(): BlogPost[] {
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, 'es'));
 }
 
-/** Todas las notas del disco, también las que todavía no llegaron a su hora. */
+function listedPosts(): BlogPost[] {
+  return readPosts().filter((post) => post.previewOnly !== true);
+}
+
+/** Todas las notas del disco, también las que todavía no llegaron a su hora. Sin las de previewOnly. */
 export function getAllPosts(): BlogPost[] {
-  return readPosts();
+  return listedPosts();
 }
 
 /** Notas visibles en `now`. Sin argumento, usa el reloj real o `BLOG_AS_OF`. */
 export function getPosts(now: number = blogNow()): BlogPost[] {
-  return readPosts().filter((post) => isPostLive(post, now));
+  return listedPosts().filter((post) => isPostLive(post, now));
 }
 
 export function hasPendingPosts(now: number = blogNow()): boolean {
-  return readPosts().some((post) => post.publishAt != null && Date.parse(post.publishAt) > now);
+  return listedPosts().some((post) => post.publishAt != null && Date.parse(post.publishAt) > now);
 }
 
 export function getPostBySlug(slug: string, now: number = blogNow()): BlogPost | undefined {
   return getPosts(now).find((post) => post.slug === slug);
+}
+
+/** Nota para `/blog/preview/{slug}`: incluye previewOnly y, si no, respeta el reloj del preview. */
+export function getPostForPreview(slug: string, now: number): BlogPost | undefined {
+  const post = readPosts().find((item) => item.slug === slug);
+  if (!post) return undefined;
+  if (post.previewOnly) return post;
+  return isPostLive(post, now) ? post : undefined;
+}
+
+export function getPreviewOnlyPosts(): BlogPost[] {
+  return readPosts().filter((post) => post.previewOnly === true);
 }
 
 /** El relevamiento mensual más nuevo. La categoría Precios también cubre notas de un solo modelo. */

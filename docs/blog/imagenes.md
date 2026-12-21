@@ -4,6 +4,9 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 
 | slug | archivo | origen |
 | --- | --- | --- |
+| prueba-formato-blog-enero | `/blog/prueba-formato-blog-enero/portada.webp` | Imagen de prueba. WebP neutro generado para el preview del formato de enero. No se publica. |
+| prueba-formato-blog-enero | `/blog/prueba-formato-blog-enero/cuerpo-1.webp` | Imagen de prueba. WebP neutro generado para el preview del formato de enero. No se publica. |
+| prueba-formato-blog-enero | `/blog/prueba-formato-blog-enero/cuerpo-2.webp` | Imagen de prueba. WebP neutro generado para el preview del formato de enero. No se publica. |
 | baic-x55-ii-hybrid-argentina-lanzamiento-precio | `/blog/baic-x55-ii-hybrid-argentina-lanzamiento-precio/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/X55II_Hybrid_Miniatura_Menu.png |
 | kaiyi-x3-pro-argentina-precio-oficial | `/blog/kaiyi-x3-pro-argentina-precio-oficial/portada.webp` | https://www.kaiyiauto.com.ar/assets/img/x3pro/x3_7.jpg |
 | byd-ti7-argentina-precio-oficial | `/blog/byd-ti7-argentina-precio-oficial/portada.webp` | https://www.byd.com/material/__CN/byd-site/ar/ti7/cominicado/imagen4.jpeg |
@@ -55,6 +58,8 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | dongfeng-captain-versiones-w-c | `/blog/dongfeng-captain-versiones-w-c/portada.webp` | https://ar.dfacdongfeng.com/assets/0bde927b-e412-4fa2-88fd-f083e781c5aa?width=1920&quality=90 |
 | baic-eu5-vs-dongfeng-box | `/blog/baic-eu5-vs-dongfeng-box/portada.webp` | https://baic.com.ar/wp-content/uploads/2024/11/BAIC-EU5-2-scaled.jpg |
 | autos-chinos-hibridos-hev-argentina | `/blog/autos-chinos-hibridos-hev-argentina/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/MAGE-Encabezado.jpg |
+
+Las tres imágenes de `prueba-formato-blog-enero` son fondos neutros generados para el preview. El crédito público es «Imagen de prueba». La nota no entra al sitio publicado.
 
 La foto de la X55 II Hybrid es el recorte oficial de exterior, horizontal, publicado en https://baic.com.ar/baic-x55-hybrid/. Se aplanó el fondo transparente sobre blanco y se exportó a WebP. El crédito público es «Imagen: BAIC Argentina».
 

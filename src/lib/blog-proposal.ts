@@ -27,6 +27,9 @@ import {
   categoryIntro,
   categoryIsIndexable,
   priceMonthLinks,
+  tagGroups,
+  tagIntro,
+  tagIsIndexable,
 } from '@/lib/blog-seo';
 
 export const PAGE_SIZE = 3;
@@ -126,8 +129,15 @@ export interface SeriesChip {
   label: string;
 }
 
+export interface TagFacet {
+  slug: string;
+  name: string;
+  count: number;
+}
+
 export interface IndexView {
   category?: CategoryFacet;
+  tag?: TagFacet;
   facets: CategoryFacet[];
   page: number;
   totalPages: number;
@@ -183,12 +193,23 @@ export function categoryFacets(posts: BlogPost[]): CategoryFacet[] {
   });
 }
 
-export function blogPath(options?: { category?: string; page?: number; slug?: string }): string {
+export function blogPath(options?: { category?: string; tag?: string; page?: number; slug?: string }): string {
   if (options?.slug) return `/blog/${options.slug}`;
   let path = '/blog';
   if (options?.category) path += `/categoria/${options.category}`;
+  if (options?.tag) path += `/tag/${options.tag}`;
   if (options?.page && options.page > 1) path += `/page/${options.page}`;
   return path;
+}
+
+export function tagPageExists(slug: string, posts: BlogPost[] = getPosts()): boolean {
+  return posts.some((post) => (post.tags ?? []).some((tag) => slugify(tag) === slug));
+}
+
+/** El enlace interno existe solo si el tag es indexable (al menos 3 notas). */
+export function tagIsLinked(slug: string, posts: BlogPost[] = getPosts()): boolean {
+  const count = posts.filter((post) => (post.tags ?? []).some((tag) => slugify(tag) === slug)).length;
+  return tagIsIndexable(count);
 }
 
 export function imageFit(image: BlogImage): 'contain' | 'cover' {
@@ -238,6 +259,39 @@ export function indexRoutes(posts: BlogPost[] = getPosts()): Array<{ category?: 
   return routes;
 }
 
+export function loadTagIndex(tag: string, pageRaw?: string, now = blogNow()): IndexView | null {
+  const posts = getPosts(now);
+  const group = tagGroups(posts).find((item) => item.slug === tag);
+  if (!group) return null;
+  const page = pageRaw == null ? 1 : Number(pageRaw);
+  if (!Number.isInteger(page) || page < 1) return null;
+  const filtered = group.posts;
+  const totalPages = pageCount(filtered);
+  if (page > totalPages) return null;
+  const [featured, ...rest] = filtered;
+  const start = (page - 1) * PAGE_SIZE;
+  return {
+    tag: { slug: group.slug, name: group.name, count: group.count },
+    facets: categoryFacets(posts),
+    page,
+    totalPages,
+    featured: page === 1 ? featured : undefined,
+    cards: rest.slice(start, start + PAGE_SIZE),
+    posts,
+  };
+}
+
+export function tagRoutes(posts: BlogPost[] = getPosts()): Array<{ tag: string; page?: number }> {
+  const routes: Array<{ tag: string; page?: number }> = [];
+  for (const group of tagGroups(posts)) {
+    routes.push({ tag: group.slug });
+    for (let page = 2; page <= pageCount(group.posts); page += 1) {
+      routes.push({ tag: group.slug, page });
+    }
+  }
+  return routes;
+}
+
 export function paginatedBlogPaths(): string[] {
   return indexRoutes()
     .filter((route) => !route.category && route.page)
@@ -261,6 +315,7 @@ function blockTexts(block: BlogBlock): string[] {
     return block.items.flatMap((item) => [item.label, item.value]);
   }
   if (block.type === 'models') return [];
+  if (block.type === 'image') return [block.alt, block.credit];
   const texts = [...block.headers, ...block.rows.flat()];
   if (block.caption) texts.push(block.caption);
   if (block.note) texts.push(block.note);
@@ -403,7 +458,7 @@ export function presentArticle(post: BlogPost): ArticleView {
   };
 }
 
-export function indexCrumbs(view: Pick<IndexView, 'category'>): BreadcrumbItem[] {
+export function indexCrumbs(view: Pick<IndexView, 'category' | 'tag'>): BreadcrumbItem[] {
   const items: BreadcrumbItem[] = [
     { name: 'Inicio', href: '/' },
     { name: 'Blog', href: blogPath() },
@@ -411,6 +466,11 @@ export function indexCrumbs(view: Pick<IndexView, 'category'>): BreadcrumbItem[]
   if (view.category) {
     const item: BreadcrumbItem = { name: view.category.name };
     if (categoryIsLinked(view.category.slug)) item.href = blogPath({ category: view.category.slug });
+    items.push(item);
+  }
+  if (view.tag) {
+    const item: BreadcrumbItem = { name: view.tag.name };
+    if (tagIsLinked(view.tag.slug)) item.href = blogPath({ tag: view.tag.slug });
     items.push(item);
   }
   return items;
@@ -438,10 +498,11 @@ export function proposalArticleSchema(post: BlogPost, path: string, _author?: st
 
 export function proposalListSchema(view: IndexView) {
   const posts = [view.featured, ...view.cards].filter((post): post is BlogPost => Boolean(post));
+  const heading = view.tag?.name ?? view.category?.name;
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: view.category ? `${view.category.name} · ${BLOG_INDEX_H1}` : BLOG_INDEX_H1,
+    name: heading ? `${heading} · ${BLOG_INDEX_H1}` : BLOG_INDEX_H1,
     itemListElement: posts.map((post, index) => ({
       '@type': 'ListItem',
       position: (view.page - 1) * PAGE_SIZE + index + 1,
@@ -466,6 +527,32 @@ export function proposalIndexMetadata(category?: string, pageRaw?: string): Meta
   const thin = Boolean(view?.category && !categoryIsIndexable(view.category.count));
   const description =
     name && view?.category ? categoryIntro(view.category.slug, name) : BLOG_INDEX_DESCRIPTION;
+  return {
+    title: { absolute: title },
+    description,
+    robots: thin ? { index: false, follow: true } : { index: true, follow: true },
+    alternates: { canonical: absoluteUrl(path) },
+    openGraph: {
+      title,
+      description,
+      url: absoluteUrl(path),
+      images: ogImage(),
+    },
+    twitter: {
+      title,
+      description,
+    },
+  };
+}
+
+export function proposalTagMetadata(tag: string, pageRaw?: string): Metadata {
+  const view = loadTagIndex(tag, pageRaw);
+  const path = blogPath({ tag: view?.tag?.slug ?? tag, page: view?.page });
+  const name = view?.tag?.name ?? tag;
+  const page = view && view.page > 1 ? ` · Página ${view.page}` : '';
+  const title = `${name}: notas de autos chinos en Argentina${page}`;
+  const thin = Boolean(!view?.tag || !tagIsIndexable(view.tag.count));
+  const description = tagIntro(name);
   return {
     title: { absolute: title },
     description,

@@ -447,7 +447,7 @@ describe('landings del footer', () => {
     assert.doesNotMatch(html, /30,08 kWh y 280 km NEDC/);
   });
 
-  it('suma las 4 rutas al sitemap, el footer y el lastmod del JSON', () => {
+  it('suma las landings al sitemap, el footer y el lastmod del JSON', () => {
     const urls = sitemap().map((item) => item.url);
     const footer = renderToStaticMarkup(createElement(Footer));
     assert.match(footer, /Guías de autos chinos/);
@@ -463,11 +463,27 @@ describe('landings del footer', () => {
     for (const path of FOOTER_LANDING_PATHS) {
       assert.match(footer, new RegExp(`href="${path}"`));
     }
-    assert.doesNotMatch(footer, /href="\/suv-chinos-argentina"/);
-    assert.doesNotMatch(footer, /href="\/pick-ups-chinas-argentina"/);
     assert.match(footer, />Autos chinos más baratos</);
     assert.match(footer, />Autos chinos chicos</);
     assert.match(footer, />Autos chinos eléctricos</);
     assert.match(footer, />Autos chinos híbridos</);
+    assert.match(footer, />SUV chinos en Argentina</);
+    assert.match(footer, />Pick-ups chinas en Argentina</);
+    assert.match(
+      footer,
+      /<a\b[^>]*href="\/suv-chinos-argentina"[^>]*>SUV chinos en Argentina<\/a>/
+    );
+    assert.match(
+      footer,
+      /<a\b[^>]*href="\/pick-ups-chinas-argentina"[^>]*>Pick-ups chinas en Argentina<\/a>/
+    );
+    assert.doesNotMatch(
+      footer,
+      /<a\b[^>]*href="\/suv-chinos-argentina"[^>]*rel="[^"]*nofollow/
+    );
+    assert.doesNotMatch(
+      footer,
+      /<a\b[^>]*href="\/pick-ups-chinas-argentina"[^>]*rel="[^"]*nofollow/
+    );
   });
 });

@@ -42,6 +42,8 @@ const landingLinks = [
   { name: 'Autos chinos chicos', href: '/autos-chinos-chicos-argentina' },
   { name: 'Autos chinos eléctricos', href: '/autos-chinos-electricos-argentina' },
   { name: 'Autos chinos híbridos', href: '/autos-chinos-hibridos-argentina' },
+  { name: 'SUV chinos en Argentina', href: '/suv-chinos-argentina' },
+  { name: 'Pick-ups chinas en Argentina', href: '/pick-ups-chinas-argentina' },
 ];
 
 const toolLinks = [

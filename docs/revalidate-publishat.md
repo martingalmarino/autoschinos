@@ -47,7 +47,7 @@ Las rutas SSG del blog (`/blog/[slug]`, categorías, tags y paginación) tambié
 | `/blog/categoria/[category]` y `/blog/categoria/[category]/page/[page]` | ISR 1 h. Conteos, 404, `noindex,follow` e indexable. `generateStaticParams` usa todas las notas del disco; `loadIndex` filtra por reloj. |
 | `/blog/tag/[tag]` y paginación | ISR 1 h. Misma regla de existencia e indexación que las categorías. |
 | `/blog/preview/[slug]` | Preview con reloj propio, `force-dynamic`. |
-| `/sitemap.xml` | `force-dynamic`: una nota entra al mapa a su `publishAt`. El trace incluye `src/data/blog/posts` y `public/blog`, porque el runtime de Vercel no ve esos archivos si no están en el bundle. |
+| `/sitemap.xml` | `force-dynamic`: una nota entra al mapa a su `publishAt`. |
 | `/api/indexnow` | Endpoint de aviso, `force-dynamic`. |
 | `/catalogo` | Dinámica por `searchParams`. También exporta `revalidate = 3600`. |
 
@@ -58,3 +58,9 @@ Las rutas SSG del blog (`/blog/[slug]`, categorías, tags y paginación) tambié
 - Categorías y tags: 0 posts → 404; 1–2 → `noindex,follow`; 3 o más → indexable. Esas rutas revalidan cada hora, así el conteo sigue a `publishAt`.
 
 El test `tests/publish-revalidate.test.ts` recorre `src/app` y exige que cada ruta que lee `publishAt` (directo o por imports) exporte `revalidate = 3600` o sea dinámica.
+
+## Archivos que la función tiene que llevar
+
+`getPosts()` lee `src/data/blog/posts` y las portadas de `public/blog` con `fs` y `process.cwd()`. La home también lee `src/data/editorial/home-destacados.json` y comprueba los recortes de `public/home/slider`. Esos paths no siempre entran solos al trace. `outputFileTracingIncludes` usa el glob `/**` y copia las notas, `public/blog`, el JSON editorial y el slider a cada función. El resto de `src/data/editorial` y `patentamientos-chinos.json` entra por import, no por `fs`.
+
+`tests/trace-posts.test.ts` corre después del build y falla si una ruta ISR o dinámica que lee posts no tiene los JSON en su `.nft.json`.

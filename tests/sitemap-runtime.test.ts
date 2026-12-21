@@ -34,7 +34,10 @@ describe('sitemap en runtime con el reloj real', () => {
   });
 
   it('incluye las notas en el trace del sitemap para el runtime de Vercel', () => {
-    const includes = nextConfig.outputFileTracingIncludes?.['/sitemap.xml'] ?? [];
+    const includes = [
+      ...(nextConfig.outputFileTracingIncludes?.['/**'] ?? []),
+      ...(nextConfig.outputFileTracingIncludes?.['/sitemap.xml'] ?? []),
+    ];
     assert.ok(includes.some((pattern) => pattern.includes('src/data/blog/posts')));
     assert.ok(includes.some((pattern) => pattern.includes('public/blog')));
 

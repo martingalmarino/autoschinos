@@ -5,10 +5,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
-  // El sitemap lee las notas y sus portadas con fs. El tracer no las ve
-  // y en Vercel /sitemap.xml queda sin posts.
+  // getPosts y loadHomeEditorial leen el disco con process.cwd(). El tracer
+  // no siempre copia esos archivos, y en Vercel la función regenerada
+  // quedaría sin notas o sin el criterio de la home.
   outputFileTracingIncludes: {
-    '/sitemap.xml': ['./src/data/blog/posts/**/*', './public/blog/**/*'],
+    // Next matchea estas claves con contains: '/' entraría en todas las rutas.
+    '/**': [
+      './src/data/blog/posts/**/*',
+      './public/blog/**/*',
+      './src/data/editorial/home-destacados.json',
+      './public/home/slider/**/*',
+    ],
   },
   async redirects() {
     return legacyRedirects;

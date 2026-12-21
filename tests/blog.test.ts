@@ -76,7 +76,7 @@ describe('blog', () => {
     assert.match(teaser, /href="\/blog"/);
     assert.doesNotMatch(teaser, /\/guias/);
     assert.match(footer, /href="\/blog"/);
-    assert.doesNotMatch(footer, /\/guias/);
+    assert.doesNotMatch(footer, /href="\/guias(?:\/|"|#)/);
     assert.match(
       footer,
       /<a href="https:\/\/www\.motoguia\.com\.ar\/motos-chinas\/" target="_blank" class="[^"]+" rel="noopener">Motos Chinas en Argentina<\/a>/

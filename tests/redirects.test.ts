@@ -49,13 +49,17 @@ describe('redirecciones', () => {
     const sources = redirectSources();
     const expected: Record<string, string | null> = {
       'mejores-suv-chinos-argentina': '/suv-chinos-argentina',
-      'mejores-suv-suv-chinos-argentina': '/catalogo?segmento=SUV',
+      'mejores-suv-suv-chinos-argentina': '/suv-chinos-argentina',
       'autos-chinos-electricos-hibridos': '/calculadora-ahorro',
       'marcas-chinas-en-argentina': '/marcas',
       'precios-y-mantenimiento-autos-chinos':
         '/blog/precios-autos-chinos-argentina-noviembre-2026',
       'autos-chinos-mas-baratos-argentina': '/autos-chinos-mas-baratos-argentina',
       'autos-chinos-electricos-argentina': '/autos-chinos-electricos-argentina',
+      'suv-chinos-argentina': '/suv-chinos-argentina',
+      'pick-ups-chinas-argentina': '/pick-ups-chinas-argentina',
+      'autos-chinos-hibridos-argentina': '/autos-chinos-hibridos-argentina',
+      'autos-chinos-chicos-argentina': '/autos-chinos-chicos-argentina',
       'como-elegir-auto-chino': null,
     };
     assert.deepEqual(GUIDE_REDIRECTS, expected);
@@ -89,14 +93,11 @@ describe('redirecciones', () => {
     }
   });
 
-  it('no redirige las landings equivalentes que siguen en 410', () => {
-    for (const path of [
-      '/guias/suv-chinos-argentina',
-      '/guias/pick-ups-chinas-argentina',
-      '/guias/autos-chinos-hibridos-argentina',
-      '/guias/autos-chinos-chicos-argentina',
-    ]) {
-      assert.deepEqual(guideHttpResult(path), { status: 410 }, path);
-    }
+  it('deja /guias/autos-chinos-electricos-hibridos en la calculadora y como-elegir en 410', () => {
+    assert.deepEqual(guideHttpResult('/guias/autos-chinos-electricos-hibridos'), {
+      status: 301,
+      destination: '/calculadora-ahorro',
+    });
+    assert.deepEqual(guideHttpResult('/guias/como-elegir-auto-chino'), { status: 410 });
   });
 });

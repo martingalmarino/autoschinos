@@ -103,7 +103,7 @@ describe('guías retiradas', () => {
     });
     assert.deepEqual(guideHttpResult('/guias/mejores-suv-suv-chinos-argentina'), {
       status: 301,
-      destination: '/catalogo?segmento=SUV',
+      destination: '/suv-chinos-argentina',
     });
     assert.deepEqual(guideHttpResult('/guias/autos-chinos-electricos-hibridos'), {
       status: 301,
@@ -124,6 +124,22 @@ describe('guías retiradas', () => {
     assert.deepEqual(guideHttpResult('/guias/autos-chinos-electricos-argentina'), {
       status: 301,
       destination: '/autos-chinos-electricos-argentina',
+    });
+    assert.deepEqual(guideHttpResult('/guias/suv-chinos-argentina'), {
+      status: 301,
+      destination: '/suv-chinos-argentina',
+    });
+    assert.deepEqual(guideHttpResult('/guias/pick-ups-chinas-argentina'), {
+      status: 301,
+      destination: '/pick-ups-chinas-argentina',
+    });
+    assert.deepEqual(guideHttpResult('/guias/autos-chinos-hibridos-argentina'), {
+      status: 301,
+      destination: '/autos-chinos-hibridos-argentina',
+    });
+    assert.deepEqual(guideHttpResult('/guias/autos-chinos-chicos-argentina'), {
+      status: 301,
+      destination: '/autos-chinos-chicos-argentina',
     });
     assert.deepEqual(guideHttpResult('/guias/como-elegir-auto-chino'), { status: 410 });
     assert.deepEqual(guideHttpResult('/guias/como-elegir-auto-chino/'), { status: 410 });

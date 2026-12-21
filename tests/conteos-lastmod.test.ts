@@ -289,6 +289,10 @@ export default function Page(){ return <p>Cuerpo editorial</p> }`);
       pageContent('export default function Page(){ return <h1 className="text-3xl">Calculá</h1> }'),
       pageContent('export default function Page(){ return <h1 className="font-extrabold">Calculá</h1> }')
     );
+    assert.equal(
+      pageContent('export default function Page(){ return <p>Cuerpo editorial</p> }'),
+      pageContent('/** ISR horario */\nexport const revalidate = 3600;\nexport default function Page(){ return <p>Cuerpo editorial</p> }')
+    );
     assert.notEqual(
       sameBody('corta'),
       pageContent('export default function Page(){ return <p>Otro cuerpo</p> }')

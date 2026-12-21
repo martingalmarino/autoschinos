@@ -5,8 +5,8 @@
  * No cuentan los archivos compartidos: `src/app/layout.tsx`, `src/components`,
  * CSS, `src/lib`, configuración ni commits de merge.
  * Dentro del `page.tsx` tampoco cuentan los imports, el bloque de metadata
- * (title, description, Open Graph), las clases de estilo ni la config de ruta
- * (`revalidate`, `dynamic`, `dynamicParams`).
+ * (title, description, Open Graph), las clases de estilo, los comentarios ni la
+ * config de ruta (`revalidate`, `dynamic`, `dynamicParams`).
  *
  * Home: `src/app/page.tsx` y `src/data/editorial/home-destacados.json`.
  * El resto de `src/data/editorial` y los recortes de `public/home/slider` no entran.
@@ -89,7 +89,7 @@ export function pageContent(source: string): string {
     .split('\n')
     .filter((line) => !/^\s*import\s/.test(line))
     .join('\n');
-  return normalize(stripClassNames(stripTags(stripRouteConfig(stripMetadata(withoutImports)))));
+  return normalize(stripClassNames(stripTags(stripRouteConfig(stripComments(stripMetadata(withoutImports))))));
 }
 
 export function dataContent(source: string): string {
@@ -108,6 +108,13 @@ function stripClassNames(source: string): string {
 
 function stripTags(source: string): string {
   return source.replace(/<\/?[A-Za-z][\w.]*/g, '<');
+}
+
+function stripComments(source: string): string {
+  return source
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '');
 }
 
 function stripRouteConfig(source: string): string {

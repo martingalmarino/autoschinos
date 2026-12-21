@@ -19,7 +19,7 @@ interface PageProps {
   params: Promise<{ brand: string; model: string }>;
 }
 
-export const revalidate = 15;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return getAllModels().map((m) => ({

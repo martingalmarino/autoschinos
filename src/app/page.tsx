@@ -15,7 +15,7 @@ import { publishedModels } from '@/lib/models';
 import { homeDescription, HOME_TITLE } from '@/data/editorial/home';
 import { absoluteUrl, ogImage, pageTitle } from '@/lib/site';
 
-export const revalidate = 15;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {

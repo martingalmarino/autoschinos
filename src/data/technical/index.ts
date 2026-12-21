@@ -13,6 +13,12 @@ import { jacSheets } from './jac';
 import { jetourSheets } from './jetour';
 import { gama2026Sheets } from './gama-2026';
 import { altaDiciembreSheets } from './alta-diciembre';
+import { forthingSheets } from './forthing';
+import { gacSheets } from './gac';
+import { arcfoxSheets } from './arcfox';
+import { maxusSheets } from './maxus';
+import { jmcSheets } from './jmc';
+import { shineraySheets } from './shineray';
 import { kaiyiSheets } from './kaiyi';
 import { lifanSheets } from './lifan';
 import { mgSheets } from './mg';
@@ -41,6 +47,12 @@ export const technicalSheets: ModelSheet[] = [
   ...gama2026Sheets,
   ...diciembreSheets,
   ...altaDiciembreSheets,
+  ...forthingSheets,
+  ...gacSheets,
+  ...arcfoxSheets,
+  ...maxusSheets,
+  ...jmcSheets,
+  ...shineraySheets,
 ];
 
 const byId = new Map(technicalSheets.map((sheet) => [sheet.id, sheet]));

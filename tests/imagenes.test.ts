@@ -62,6 +62,40 @@ const NUEVAS = [
   ['ora', 'ora-5-hev', '/images/models/haval/ora-5-hev-2026.jpg'],
   ['jac', 'e30x', '/images/models/jac/jac-e30x-2026.jpg'],
   ['jmev', 'easy-3', '/images/models/jmev/jmev-easy-3-2026.jpg'],
+  ['forthing', 't5-evo', '/images/models/forthing/forthing-t5-evo-2026.jpg'],
+  ['forthing', 't5-hev', '/images/models/forthing/forthing-t5-hev-2026.jpg'],
+  ['forthing', 't5-mt', '/images/models/forthing/forthing-t5-mt-2026.jpg'],
+  ['forthing', 'friday', '/images/models/forthing/forthing-friday-2026.jpg'],
+  ['forthing', 's7-reev', '/images/models/forthing/forthing-s7-reev-2026.jpg'],
+  ['gac', 'aion-ut', '/images/models/gac/gac-aion-ut-2026.jpg'],
+  ['gac', 'aion-v', '/images/models/gac/gac-aion-v-2026.jpg'],
+  ['gac', 'aion-es', '/images/models/gac/gac-aion-es-2026.jpg'],
+  ['gac', 's7', '/images/models/gac/gac-s7-2026.jpg'],
+  ['gac', 'emkoo', '/images/models/gac/gac-emkoo-2026.jpg'],
+  ['gac', 'gs4', '/images/models/gac/gac-gs4-2026.jpg'],
+  ['gac', 'gs8', '/images/models/gac/gac-gs8-2026.jpg'],
+  ['gac', 'empow', '/images/models/gac/gac-empow-2026.jpg'],
+  ['gac', 'gs3-emzoom', '/images/models/gac/gac-gs3-emzoom-2026.jpg'],
+  ['arcfox', 't1', '/images/models/arcfox/arcfox-t1-2026.jpg'],
+  ['arcfox', 's5', '/images/models/arcfox/arcfox-s5-2026.jpg'],
+  ['arcfox', 't5', '/images/models/arcfox/arcfox-t5-2026.jpg'],
+  ['arcfox', 'kaola-s', '/images/models/arcfox/arcfox-kaola-s-2026.jpg'],
+  ['maxus', 't60-max', '/images/models/maxus/maxus-t60-max-2026.jpg'],
+  ['maxus', 't60-cs', '/images/models/maxus/maxus-t60-cs-2026.jpg'],
+  ['maxus', 't60', '/images/models/maxus/maxus-t60-ma-2026.jpg'],
+  ['maxus', 'eterron-9', '/images/models/maxus/maxus-eterron-9-2026.jpg'],
+  ['maxus', 'edeliver-5', '/images/models/maxus/maxus-edeliver-5-2026.jpg'],
+  ['maxus', 'edeliver-9', '/images/models/maxus/maxus-edeliver-9-2026.jpg'],
+  ['maxus', 'd90', '/images/models/maxus/maxus-d90-2026.jpg'],
+  ['jmc', 'grand-avenue-gl-slx', '/images/models/jmc/jmc-grand-avenue-gl-slx-2026.jpg'],
+  ['jmc', 'grand-avenue-pro', '/images/models/jmc/jmc-grand-avenue-pro-2026.jpg'],
+  ['jmc', 'n900', '/images/models/jmc/jmc-n900-2026.jpg'],
+  ['shineray', 't30', '/images/models/shineray/shineray-t30-2026.jpg'],
+  ['shineray', 't50', '/images/models/shineray/shineray-t50-2026.jpg'],
+  ['shineray', 't52', '/images/models/shineray/shineray-t52-2026.jpg'],
+  ['shineray', 't50-box', '/images/models/shineray/shineray-t50-box-2026.jpg'],
+  ['shineray', 'm7-furgon', '/images/models/shineray/shineray-m7-furgon-2026.jpg'],
+  ['shineray', 'm7-van', '/images/models/shineray/shineray-m7-van-2026.jpg'],
 ] as const;
 
 function escapeHtml(value: string): string {
@@ -133,7 +167,7 @@ describe('imágenes publicadas', () => {
   });
 
   it('las fichas nuevas muestran la foto oficial, con alt y crédito', () => {
-    assert.equal(NUEVAS.length, 45);
+    assert.equal(NUEVAS.length, 79);
     for (const [brand, slug, src] of NUEVAS) {
       const model = getModelBySlugs(brand, slug);
       assert.ok(model, `${brand}/${slug}`);

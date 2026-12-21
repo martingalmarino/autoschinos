@@ -2,13 +2,13 @@
   "slug": "suv-chinos-argentina",
   "path": "/suv-chinos-argentina",
   "anioVigente": 2026,
-  "actualizado": "2026-12-20",
+  "actualizado": "2026-12-21",
   "seo": {
     "title": "SUV chinos en Argentina 2026: modelos y precios | autoschinos.ar",
     "h1": "SUV chinos en Argentina",
     "description": "SUV chinos en Argentina: modelos compactos, medianos, de 7 plazas y todoterreno, nafteros, híbridos y eléctricos, con precio de lista y enlace a la ficha."
   },
-  "fechaVisible": "20/12/2026",
+  "fechaVisible": "21/12/2026",
   "intro": "En Argentina hay {n} SUV chinos con ficha publicada, de {nMarcas} marcas. La lista junta compactos, medianos, modelos de 7 plazas y todoterrenos, con nafteros, híbridos y eléctricos. El orden de la tabla va por el precio de la versión de entrada, y los que no tienen precio publicado quedan al final.",
   "bloques": [
     {
@@ -419,6 +419,70 @@
     {
       "title": "Ficha técnica OMODA 5 HEV",
       "url": "https://www.omodajaecoo.com.ar/omoda5.pdf"
+    },
+    {
+      "title": "Página GAC GS3 EMZOOM",
+      "url": "https://gacmotorargentina.com/modelos/emzoom"
+    },
+    {
+      "title": "Página GAC EMKOO",
+      "url": "https://gacmotorargentina.com/modelos/emkoo"
+    },
+    {
+      "title": "Página GAC GS4",
+      "url": "https://gacmotorargentina.com/modelos/gs4"
+    },
+    {
+      "title": "Página GAC AION V",
+      "url": "https://gacmotorargentina.com/modelos/aion-v"
+    },
+    {
+      "title": "Página GAC GS8",
+      "url": "https://gacmotorargentina.com/modelos/gs8"
+    },
+    {
+      "title": "Página GAC S7",
+      "url": "https://gacmotorargentina.com/modelos/s7"
+    },
+    {
+      "title": "Ficha técnica Forthing T5 EVO",
+      "url": "https://forthing.com.ar/wp-content/uploads/2025/10/Ficha-Tecnica-T5-EVO.pdf"
+    },
+    {
+      "title": "Página Forthing T5 EVO",
+      "url": "https://forthing.com.ar/modelos/t5-evo/"
+    },
+    {
+      "title": "Ficha técnica Forthing T5 HEV",
+      "url": "https://forthing.com.ar/wp-content/uploads/2025/10/Ficha-tecnica-T5-HEV.pdf"
+    },
+    {
+      "title": "Página Forthing T5 HEV",
+      "url": "https://forthing.com.ar/modelos/t5-hev/"
+    },
+    {
+      "title": "Ficha técnica Forthing T5 MT",
+      "url": "https://forthing.com.ar/wp-content/uploads/2025/10/ficha-tecnica-t5mt.pdf"
+    },
+    {
+      "title": "Página Forthing T5 MT",
+      "url": "https://forthing.com.ar/modelos/t5-mt/"
+    },
+    {
+      "title": "Ficha técnica Forthing Friday",
+      "url": "https://forthing.com.ar/wp-content/uploads/2026/09/FICHA-TECNICA-FRIDAY-REEV.pdf"
+    },
+    {
+      "title": "Página Forthing Friday",
+      "url": "https://forthing.com.ar/friday/"
+    },
+    {
+      "title": "Especificaciones Arcfox T5",
+      "url": "https://arcfox.com.ar/especificaciones-tecnicas-arcfox-t5/"
+    },
+    {
+      "title": "Ficha técnica Maxus D90",
+      "url": "https://maxus.com.ar/documents/d90_maxus_expoagro_mar25.pdf"
     },
     {
       "title": "Autocosmos"

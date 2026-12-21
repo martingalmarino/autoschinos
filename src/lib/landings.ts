@@ -559,6 +559,14 @@ export function isFourByFour(row: LandingRow): boolean {
   return /4x4|4wd|4hi|4lo/i.test(row.traction);
 }
 
+function isHybridPickup(row: LandingRow): boolean {
+  return /h[ií]brido|phev|dmo|reev|enchufable/i.test(`${row.fuel} ${row.system}`);
+}
+
+function isElectricPickup(row: LandingRow): boolean {
+  return /el[eé]ctrico/i.test(row.fuel) && !isHybridPickup(row);
+}
+
 function joinNames(rows: LandingRow[]): string {
   const names = rows.map((row) => row.name);
   if (names.length === 0) return '';
@@ -651,6 +659,8 @@ function templateValues(rows: LandingRow[]): Record<string, string> {
   const seven = rows.filter(isSevenSeatSuv);
   const offroad = rows.filter(isOffRoadSuv);
   const four = rows.filter(isFourByFour);
+  const hibridas = rows.filter(isHybridPickup);
+  const electricas = rows.filter(isElectricPickup);
   return {
     n: String(rows.length),
     nMarcas: String(brandCount(rows)),
@@ -661,6 +671,8 @@ function templateValues(rows: LandingRow[]): Record<string, string> {
     todoTerreno: joinNames(offroad),
     n4x4: String(four.length),
     cuatroPorCuatro: joinNames(four),
+    hibridas: joinNames(hibridas),
+    electricas: joinNames(electricas),
   };
 }
 
@@ -670,6 +682,7 @@ function fillIntro(copy: LandingCopy, rows: LandingRow[], hev: LandingRow[], phe
   intro = intro.replaceAll('{nHev}', String(hev.length));
   intro = intro.replaceAll('{nPhev}', String(phev.length));
   intro = intro.replaceAll('{nMarcas}', String(brandCount(rows)));
+  intro = fillTemplate(intro, templateValues(rows));
   return liveCopy(intro);
 }
 

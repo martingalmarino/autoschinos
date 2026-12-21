@@ -37,6 +37,16 @@ export const brandDescriptions: Record<string, string> = {
     'Jetour se comercializa en Argentina por Lifcar S.A. La gama incluye SUV nafteros e híbridos enchufables, con precios sugeridos publicados por la marca.',
   kaiyi:
     'Kaiyi se comercializa en Argentina con el Grupo Empresario Prieto. La gama oficial son los SUV X3, X3 Pro, X7 Pro y X7 Hybrid.',
+  forthing:
+    'Forthing se vende en Argentina con Oriente Motors SRL. La gama incluye los SUV T5 EVO, T5 HEV y T5 MT, el Friday de autonomía extendida y el sedán S7 REEV.',
+  gac: 'GAC Motor se importa en Argentina por AVANTEK S.A. La gama incluye los eléctricos AION, los híbridos EMKOO, GS4 y S7, y los nafteros GS8, EMPOW y GS3 EMZOOM.',
+  arcfox:
+    'Arcfox se comercializa en Argentina con Adachi Motors S.A. La gama es 100 % eléctrica: el T1, el S5, el T5 y el Kaola S.',
+  maxus:
+    'Maxus se distribuye en Argentina por el Grupo Empresario Prieto. La gama incluye pick-ups T60, la eTerron 9, los furgones eDeliver y el SUV D90.',
+  jmc: 'JMC tiene como representante oficial en Argentina a Ralitor S.A. La gama publicada son las pick-ups Grand Avenue y el camión liviano N900.',
+  shineray:
+    'Shineray se representa en Argentina por Ralitor S.A. La gama son utilitarios: minitrucks T30, T50 y T52, el T50 Box, el M7 Furgón y la M7 Van.',
 };
 
 export function getBrandDescription(brandSlug: string, displayName: string): string {

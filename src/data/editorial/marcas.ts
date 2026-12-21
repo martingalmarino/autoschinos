@@ -36,6 +36,12 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Soueast', grupo: 'Grupo Antelo' },
   { brand: 'Kaiyi', grupo: 'Grupo Empresario Prieto' },
   { brand: 'Tank', grupo: 'Great Wall Motors (GWM)' },
+  { brand: 'Forthing', grupo: 'Oriente Motors SRL' },
+  { brand: 'GAC', grupo: 'AVANTEK S.A.' },
+  { brand: 'Arcfox', grupo: 'Adachi Motors S.A.' },
+  { brand: 'Maxus', grupo: 'Grupo Empresario Prieto' },
+  { brand: 'JMC', grupo: 'Ralitor S.A.' },
+  { brand: 'Shineray', grupo: 'Ralitor S.A.' },
 ];
 
 export function marcasIntroParagraphs(): string[] {

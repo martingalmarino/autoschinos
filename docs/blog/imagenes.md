@@ -254,6 +254,40 @@ JPEG de 800×600, recorte 4:3. Fotos oficiales. No hay licencia Creative Commons
 | `/images/models/dongfeng/dongfeng-box-430-2026.jpg` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/Separador-BOX.jpg | Imagen: Dongfeng Argentina | Recorte vertical a 16:9 y salida de 1920×1080, sin ampliar. Versión 4:3 de 800×600 para el catálogo. No repite la portada de la nota Dongfeng BOX, MAGE y HUGE (Hero-desktop-BOX-1.jpg). Página de origen: https://www.dongfengmotors.com.ar/box/. |
 | `/images/models/haval/ora-5-hev-2026.jpg` | https://gwm.com.ar/ora-5-img2.jpg | Imagen: GWM Argentina | Recorte vertical a 16:9 y salida de 1920×1080, sin ampliar. Versión 4:3 de 800×600 para el catálogo. No repite ora5-banner.jpg, portada de la nota ¿Conviene comprar un auto chino? Página de origen: https://gwm.com.ar/modelos/ora-5. |
 | `/images/models/jac/jac-e30x-2026.jpg` | https://jacargentina.com.ar/wp-content/uploads/2025/11/jac_ev30x_hero1-1.jpg | Imagen: JAC Argentina | Recorte lateral centrado a 16:9, sin cambio de tamaño ni ampliación: 1422×800. Versión 4:3 de 800×600 para el catálogo. Origen de 1920 px de ancho, sin texto encima. Página de origen: https://jacargentina.com.ar/modelos/jacev-30x/. |
+| `/images/models/forthing/forthing-t5-evo-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/forthing/forthing-t5-hev-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/forthing/forthing-t5-mt-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/forthing/forthing-friday-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/forthing/forthing-s7-reev-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-aion-ut-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-aion-v-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-aion-es-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-s7-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-emkoo-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-gs4-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-gs8-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-empow-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-gs3-emzoom-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/arcfox/arcfox-t1-2026.jpg` | sitio oficial de la marca | Imagen: Arcfox Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/arcfox/arcfox-s5-2026.jpg` | https://arcfox.com.ar/wp-content/uploads/2026/02/S5_Banner_1_web.jpg | Imagen: Arcfox Argentina | Banner de https://arcfox.com.ar/arcfox-s5/. Se recortó a 4:3 desde la derecha, sin el texto de otras fotos del modelo, y se exportó a 800×600. |
+| `/images/models/arcfox/arcfox-t5-2026.jpg` | sitio oficial de la marca | Imagen: Arcfox Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/arcfox/arcfox-kaola-s-2026.jpg` | sitio oficial de la marca | Imagen: Arcfox Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/maxus/maxus-t60-max-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/maxus/maxus-t60-cs-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/maxus/maxus-t60-ma-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/maxus/maxus-eterron-9-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/maxus/maxus-edeliver-5-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/maxus/maxus-edeliver-9-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/maxus/maxus-d90-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/jmc/jmc-grand-avenue-gl-slx-2026.jpg` | sitio oficial de la marca | Imagen: JMC Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/jmc/jmc-grand-avenue-pro-2026.jpg` | sitio oficial de la marca | Imagen: JMC Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/jmc/jmc-n900-2026.jpg` | sitio oficial de la marca | Imagen: JMC Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/shineray/shineray-t30-2026.jpg` | sitio oficial de la marca | Imagen: Shineray Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/shineray/shineray-t50-2026.jpg` | sitio oficial de la marca | Imagen: Shineray Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/shineray/shineray-t52-2026.jpg` | sitio oficial de la marca | Imagen: Shineray Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/shineray/shineray-t50-box-2026.jpg` | sitio oficial de la marca | Imagen: Shineray Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/shineray/shineray-m7-furgon-2026.jpg` | sitio oficial de la marca | Imagen: Shineray Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/shineray/shineray-m7-van-2026.jpg` | sitio oficial de la marca | Imagen: Shineray Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/jmev/jmev-easy-3-2026.jpg` | https://jmevargentina.com.ar/galeria-6.jpg | Imagen: JMEV Argentina | Recorte mínimo vertical a 16:9, sin ampliar: 1344×756. Versión 4:3 de 800×600 para el catálogo. Origen de 1344 px. Las imágenes «creative» traen texto encima y no se usan. Página de origen: https://jmevargentina.com.ar/modelos/easy-3. |
 
 Logos nuevos, PNG de 192×192. El de Tank venía en blanco y se rasterizó en negro. El Deepal S05 no abre una marca propia: la ficha queda bajo Changan.
@@ -263,6 +297,12 @@ Logos nuevos, PNG de 192×192. El de Tank venía en blanco y se rasterizó en ne
 | `/images/brands/logos/leapmotor-logo.png` | https://www.leapmotor.com.ar/content/dam/leapmotor/nova-home/logos/leapmotor2-logo.svg | Imagen: Leapmotor Argentina |
 | `/images/brands/logos/tank-logo.png` | https://gwm.com.ar/logo-tank.svg | Imagen: GWM Argentina |
 | `/images/brands/logos/lynk-co-logo.png` | https://lynkcoar.com.ar/images/logo-black.png | Imagen: Lynk & Co Argentina |
+| `/images/brands/logos/forthing-logo.png` | https://forthing.com.ar/wp-content/uploads/2025/09/cropped-Forthing-Logo-Escudo-192x192.png | Imagen: Forthing Argentina |
+| `/images/brands/logos/gac-logo.png` | https://gacmotorargentina.com/ | Imagen: GAC Motor Argentina |
+| `/images/brands/logos/arcfox-logo.png` | https://arcfox.com.ar/wp-content/uploads/2026/01/Arcfox_Argentina_Logo_Oficial.png | Imagen: Arcfox Argentina |
+| `/images/brands/logos/maxus-logo.png` | https://maxus.com.ar/ | Imagen: Maxus Argentina |
+| `/images/brands/logos/jmc-logo.png` | https://jmcargentina.com.ar/ | Imagen: JMC Argentina |
+| `/images/brands/logos/shineray-logo.png` | https://shineray.com.ar/ | Imagen: Shineray Argentina |
 | `/images/brands/logos/jmev-logo.png` | https://jmevargentina.com.ar/JMEV-Logo.png | Imagen: JMEV Argentina | Logo oficial del sitio de JMEV Argentina. Se recortó al contenido, se pasó a gris casi negro, como el resto de los logos, y se encuadró en 192×192 sin deformar. |
 
 ## Logos de ORA y KYC

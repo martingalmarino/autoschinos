@@ -104,6 +104,7 @@ describe('página de patentamientos', () => {
     assert.equal(PATENTAMIENTOS_DESCRIPTION.length, 153);
 
     const html = renderPage();
+    const pageHtml = html.replace(/<footer[\s\S]*<\/footer>/, '');
     assert.match(html, new RegExp(PATENTAMIENTOS_H1));
     assert.match(html, /Marcas chinas con más patentamientos en /);
     assert.match(html, /Modelos chinos más patentados en /);
@@ -134,7 +135,7 @@ describe('página de patentamientos', () => {
     assert.equal(data.meses.find((item) => item.mes === '2026-04')?.denominador, 44278);
     assert.match(html, /486\.561/);
 
-    const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]);
+    const hrefs = [...pageHtml.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]);
     for (const href of hrefs) {
       if (href.startsWith('/marcas') || href === '/catalogo' || href.startsWith('/blog/')) {
         if (href === '/patentamientos-autos-chinos') continue;
@@ -156,11 +157,11 @@ describe('página de patentamientos', () => {
   it('suma el enlace del footer, el sitemap y las fuentes de lastmod', () => {
     const footer = renderToStaticMarkup(createElement(Footer));
     assert.match(footer, /href="\/patentamientos-autos-chinos"/);
-    assert.match(footer, />Patentamientos</);
-    const ahorro = footer.indexOf('Calculadora de ahorro');
-    const patentamientos = footer.indexOf('Patentamientos');
-    const blog = footer.indexOf('>Blog<');
-    assert.ok(ahorro >= 0 && patentamientos > ahorro && blog > patentamientos);
+    assert.match(footer, />Patentamientos de autos chinos por marca</);
+    const ahorro = footer.indexOf('Calculadora de ahorro con eléctricos e híbridos');
+    const patentamientos = footer.indexOf('Patentamientos de autos chinos por marca');
+    const carga = footer.indexOf('Tiempo de carga de un auto eléctrico');
+    assert.ok(ahorro >= 0 && patentamientos > ahorro && carga > patentamientos);
 
     const item = sitemap().find((entry) => entry.url.endsWith('/patentamientos-autos-chinos'));
     assert.ok(item);

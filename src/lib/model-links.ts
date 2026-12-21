@@ -12,6 +12,7 @@ function blockTexts(block: BlogBlock): string[] {
     return [block.title ?? '', ...block.items.flatMap((item) => [item.label, item.value])];
   }
   if (block.type === 'models') return block.title ? [block.title] : [];
+  if (block.type === 'image') return [block.alt, block.credit];
   return [block.caption ?? '', ...block.headers, ...block.rows.flat(), block.note ?? ''];
 }
 

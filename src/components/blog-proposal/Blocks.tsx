@@ -1,8 +1,9 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import type { BlogBlock, BlogKeyFactsBlock, BlogCalloutBlock, BlogTableBlock } from '@/lib/blog';
-import { catalogHref } from '@/lib/blog-proposal';
+import type { BlogBlock, BlogImageBlock, BlogKeyFactsBlock, BlogCalloutBlock, BlogTableBlock } from '@/lib/blog';
+import { catalogHref, imageFit } from '@/lib/blog-proposal';
+import ExternalLink from '@/components/ExternalLink';
 import { getModelBySlugs } from '@/lib/models';
 import { modelPhotoAlt } from '@/data/model-images';
 import { displayName } from '@/lib/display-name';
@@ -197,5 +198,43 @@ export function BlockView({ block }: { block: BlogBlock }) {
     });
     return <ModelCards models={models} title={block.title || 'Modelos mencionados'} />;
   }
+  if (block.type === 'image') return <BodyImage block={block} />;
   return <DataTable block={block} />;
+}
+
+export function BodyImage({ block }: { block: BlogImageBlock }) {
+  const fit = imageFit(block);
+  const credit = block.creditUrl ? (
+    block.creditUrl.startsWith('/') ? (
+      <Link href={block.creditUrl} className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2">
+        {block.credit}
+      </Link>
+    ) : (
+      <ExternalLink
+        href={block.creditUrl}
+        className="font-medium text-primary-700 underline decoration-primary-300 underline-offset-2"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {block.credit}
+      </ExternalLink>
+    )
+  ) : (
+    <RichText text={block.credit} />
+  );
+  return (
+    <figure className="min-w-0">
+      <div className={`overflow-hidden rounded-xl ${fit === 'contain' ? 'bg-white' : 'bg-gray-200'}`}>
+        <Image
+          src={block.src}
+          alt={block.alt}
+          width={block.width}
+          height={block.height}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+        />
+      </div>
+      <figcaption className="mt-2 text-xs text-gray-500">{credit}</figcaption>
+    </figure>
+  );
 }

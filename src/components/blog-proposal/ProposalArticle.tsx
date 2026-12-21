@@ -16,6 +16,7 @@ import {
   type ArticleView,
 } from '@/lib/blog-proposal';
 import CategoryLink from '@/components/blog-proposal/CategoryLink';
+import TagLink from '@/components/blog-proposal/TagLink';
 import PostCard from '@/components/blog-proposal/PostCard';
 import ShareBar from '@/components/blog-proposal/ShareBar';
 import { BlockView, Callout, KeyFacts, ModelCards } from '@/components/blog-proposal/Blocks';
@@ -88,6 +89,15 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
               {view.series ? (
                 <span className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-medium text-white">{view.series.label}</span>
               ) : null}
+              {(post.tags ?? []).map((tag) => (
+                <TagLink
+                  key={tag}
+                  slug={slugify(tag)}
+                  className="inline-flex shrink-0 min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium border border-gray-300 bg-white text-gray-800 hover:border-gray-900"
+                >
+                  {tag}
+                </TagLink>
+              ))}
             </div>
             <h1 className="mt-3 font-extrabold text-3xl leading-tight md:text-4xl xl:text-5xl">{post.title}</h1>
             <p className="mt-4 md:text-lg text-gray-700">{post.description}</p>

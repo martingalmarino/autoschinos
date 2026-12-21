@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import CategoryLink from '@/components/blog-proposal/CategoryLink';
 import PostCard from '@/components/blog-proposal/PostCard';
 import type { BlogPost } from '@/lib/blog';
-import { BLOG_INDEX_H1, BLOG_INDEX_INTRO, categoryIntro, currentPricePost, priceAnchor } from '@/lib/blog-seo';
+import { BLOG_INDEX_H1, BLOG_INDEX_INTRO, categoryIntro, currentPricePost, priceAnchor, tagIntro } from '@/lib/blog-seo';
 import {
   FORMAT_SLOTS,
   blogPath,
@@ -61,11 +61,12 @@ function Filters({ view, stacked = false }: { view: IndexView; stacked?: boolean
 function Pager({ view }: { view: IndexView }) {
   if (view.totalPages <= 1) return null;
   const category = view.category?.slug;
+  const tag = view.tag?.slug;
   return (
     <nav aria-label="Paginación" className="mt-10 flex flex-wrap items-center gap-2">
       {view.page > 1 ? (
         <Link
-          href={blogPath({ category, page: view.page - 1 })}
+          href={blogPath({ category, tag, page: view.page - 1 })}
           className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium"
         >
           Anterior
@@ -77,7 +78,7 @@ function Pager({ view }: { view: IndexView }) {
         return (
           <Link
             key={page}
-            href={blogPath({ category, page })}
+            href={blogPath({ category, tag, page })}
             aria-current={current ? 'page' : undefined}
             className={`grid h-10 w-10 place-items-center rounded-full text-sm font-semibold ${
               current ? 'bg-primary-600 text-white' : 'border border-gray-300 bg-white text-gray-800'
@@ -89,7 +90,7 @@ function Pager({ view }: { view: IndexView }) {
       })}
       {view.page < view.totalPages ? (
         <Link
-          href={blogPath({ category, page: view.page + 1 })}
+          href={blogPath({ category, tag, page: view.page + 1 })}
           className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium"
         >
           Siguiente
@@ -141,11 +142,13 @@ function Empty({ posts }: { posts: BlogPost[] }) {
 
 export function ProposalIndexBody({ view }: { view: IndexView }) {
   const crumbs = indexCrumbs(view);
-  const heading = view.category?.name ?? BLOG_INDEX_H1;
-  const pricePost = view.category ? undefined : currentPricePost(view.posts);
-  const intro = view.category
-    ? categoryIntro(view.category.slug, view.category.name)
-    : BLOG_INDEX_INTRO;
+  const heading = view.tag?.name ?? view.category?.name ?? BLOG_INDEX_H1;
+  const pricePost = view.category || view.tag ? undefined : currentPricePost(view.posts);
+  const intro = view.tag
+    ? tagIntro(view.tag.name)
+    : view.category
+      ? categoryIntro(view.category.slug, view.category.name)
+      : BLOG_INDEX_INTRO;
 
   return (
     <>
@@ -182,7 +185,7 @@ export function ProposalIndexBody({ view }: { view: IndexView }) {
           </Link>
         )}
         <Pager view={view} />
-        {!view.category && view.page === 1 ? <Formats view={view} /> : null}
+        {!view.category && !view.tag && view.page === 1 ? <Formats view={view} /> : null}
       </div>
     </>
   );

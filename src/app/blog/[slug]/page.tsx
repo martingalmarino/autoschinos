@@ -39,6 +39,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
+      ...(post.seoTitle && (post.date >= '2027-01-01' || post.previewOnly)
+        ? { title: `${seoTitle} | ${SITE_NAME}` }
+        : {}),
       images: [image],
     },
   };

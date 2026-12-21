@@ -1,0 +1,49 @@
+{
+  "slug": "prueba-formato-blog-enero",
+  "title": "BYD Dolphin Mini en Argentina: nota de prueba del formato",
+  "seoTitle": "BYD Dolphin Mini: autonomía, carga y precios en Argentina 2027",
+  "date": "2027-01-15",
+  "description": "Autonomía, carga y precios publicados del BYD Dolphin Mini en Argentina, con datos de la marca, versiones y fecha de consulta.",
+  "category": "Novedades",
+  "previewOnly": true,
+  "tags": ["BYD", "Dolphin Mini", "eléctricos"],
+  "image": {
+    "src": "/blog/prueba-formato-blog-enero/portada.webp",
+    "alt": "Fondo neutro gris de la nota de prueba del formato de enero",
+    "credit": "Imagen de prueba",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [],
+  "sections": [
+    {
+      "heading": "Formato de enero",
+      "paragraphs": [
+        "El BYD Dolphin Mini es un hatchback 100 % eléctrico. Esta nota reúne autonomía, carga y precios publicados."
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/blog/prueba-formato-blog-enero/cuerpo-1.webp",
+          "alt": "Fondo neutro gris de la primera imagen del cuerpo de prueba",
+          "credit": "Imagen de prueba",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "type": "paragraph",
+          "text": "La ficha del modelo está en el catálogo. Los importes se confirman con la marca."
+        },
+        {
+          "type": "image",
+          "src": "/blog/prueba-formato-blog-enero/cuerpo-2.webp",
+          "alt": "Fondo neutro gris de la segunda imagen del cuerpo de prueba",
+          "credit": "Imagen de prueba",
+          "creditUrl": "https://www.byd.com/ar",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    }
+  ]
+}

@@ -541,4 +541,41 @@ describe('landings del footer', () => {
       /<a\b[^>]*href="\/pick-ups-chinas-argentina"[^>]*rel="[^"]*nofollow/
     );
   });
+
+  it('cada modelo de una landing de segmento tiene párrafo uno por uno', () => {
+    const segments = [
+      {
+        path: '/suv-chinos-argentina' as const,
+        Page: SuvPage,
+        rows: suvRows(),
+        heading: 'uno por uno',
+      },
+      {
+        path: '/pick-ups-chinas-argentina' as const,
+        Page: PickupsPage,
+        rows: pickupRows(),
+        heading: 'una por una',
+      },
+    ];
+    for (const segment of segments) {
+      const copy = landingCopy(segment.path);
+      assert.equal(
+        Object.keys(copy.textos).length,
+        segment.rows.length,
+        `${segment.path} párrafos ${Object.keys(copy.textos).length} modelos ${segment.rows.length}`
+      );
+      const html = renderPage(segment.path, segment.Page);
+      const start = html.indexOf(segment.heading);
+      assert.ok(start >= 0, segment.path);
+      const section = html.slice(start);
+      for (const row of segment.rows) {
+        const texto = copy.textos[row.id];
+        assert.ok(texto?.trim(), `${segment.path} ${row.id} sin párrafo`);
+        const links = [...texto.matchAll(/\[[^\]]+\]\((\/marcas\/[^)]+)\)/g)].map((match) => match[1]);
+        assert.equal(links.length, 1, `${segment.path} ${row.id} enlaces ${links.length}`);
+        assert.equal(links[0], row.href, `${segment.path} ${row.id}`);
+        assert.match(section, new RegExp(`href="${row.href}"`));
+      }
+    }
+  });
 });

@@ -176,19 +176,20 @@ describe('aviso de IndexNow en el deploy', () => {
     assert.match(result.reason ?? '', /sitemap anterior/);
   });
 
-  it('el postbuild y el build de Vercel quedan enganchados, sin cron del sitemap entero', () => {
+  it('el postbuild sigue enganchado y el cron horario apunta a /api/indexnow', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf8')) as {
       scripts: Record<string, string>;
     };
     const vercel = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')) as {
       buildCommand: string;
-      crons?: unknown;
+      crons?: { path: string; schedule: string }[];
     };
     const route = fs.readFileSync(path.join(process.cwd(), 'src/app/api/indexnow/route.ts'), 'utf8');
     assert.equal(pkg.scripts.postbuild, 'tsx scripts/indexnow-deploy.ts');
     assert.equal(vercel.buildCommand, 'npm run build');
-    assert.equal(vercel.crons, undefined);
+    assert.deepEqual(vercel.crons, [{ path: '/api/indexnow', schedule: '5 * * * *' }]);
     assert.match(route, /VERCEL_ENV !== 'production'/);
-    assert.doesNotMatch(route, /submitIndexNow/);
+    assert.match(route, /runIndexNowCron/);
+    assert.doesNotMatch(route, /503/);
   });
 });

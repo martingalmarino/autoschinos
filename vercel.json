@@ -9,5 +9,11 @@
       "destination": "https://www.autoschinos.ar/:path*",
       "permanent": true
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/indexnow",
+      "schedule": "5 * * * *"
+    }
   ]
 }

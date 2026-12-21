@@ -794,7 +794,7 @@ function joinLandingAnchors(paths: LandingPath[]): string {
 export function fichaLandingSentence(model: CarModel): string | null {
   const paths = landingsForModel(model);
   if (paths.length === 0) return null;
-  return `También está en nuestra comparativa de ${joinLandingAnchors(paths)}.`;
+  return `También figura en la comparativa de ${joinLandingAnchors(paths)}.`;
 }
 
 export function plainFaqAnswer(answer: string): string {

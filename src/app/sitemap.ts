@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
 import { getPosts } from '@/lib/blog';
-import { paginatedBlogPaths } from '@/lib/blog-proposal';
 import { categoryGroups, categoryIsIndexable, categoryPath, tagGroups, tagIsIndexable, tagPath } from '@/lib/blog-seo';
 import {
   brandStamp,
@@ -50,13 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  const pageRoutes: MetadataRoute.Sitemap = paginatedBlogPaths().map((path) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: blogDate,
-    changeFrequency: 'weekly' as const,
-    priority: 0.5,
-  }));
-
   const categoryRoutes: MetadataRoute.Sitemap = categoryGroups(posts)
     .filter((group) => categoryIsIndexable(group.count))
     .map((group) => ({
@@ -91,5 +83,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  return [...staticRoutes, ...pageRoutes, ...postRoutes, ...categoryRoutes, ...tagRoutes, ...brandRoutes, ...modelRoutes];
+  return [...staticRoutes, ...postRoutes, ...categoryRoutes, ...tagRoutes, ...brandRoutes, ...modelRoutes];
 }

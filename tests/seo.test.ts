@@ -99,7 +99,7 @@ describe('guías retiradas', () => {
   it('responde 301 donde hay equivalente y 410 donde no', () => {
     assert.deepEqual(guideHttpResult('/guias/mejores-suv-chinos-argentina'), {
       status: 301,
-      destination: '/catalogo?segmento=SUV',
+      destination: '/suv-chinos-argentina',
     });
     assert.deepEqual(guideHttpResult('/guias/mejores-suv-suv-chinos-argentina'), {
       status: 301,
@@ -116,6 +116,14 @@ describe('guías retiradas', () => {
     assert.deepEqual(guideHttpResult('/guias/precios-y-mantenimiento-autos-chinos'), {
       status: 301,
       destination: '/blog/precios-autos-chinos-argentina-noviembre-2026',
+    });
+    assert.deepEqual(guideHttpResult('/guias/autos-chinos-mas-baratos-argentina'), {
+      status: 301,
+      destination: '/autos-chinos-mas-baratos-argentina',
+    });
+    assert.deepEqual(guideHttpResult('/guias/autos-chinos-electricos-argentina'), {
+      status: 301,
+      destination: '/autos-chinos-electricos-argentina',
     });
     assert.deepEqual(guideHttpResult('/guias/como-elegir-auto-chino'), { status: 410 });
     assert.deepEqual(guideHttpResult('/guias/como-elegir-auto-chino/'), { status: 410 });

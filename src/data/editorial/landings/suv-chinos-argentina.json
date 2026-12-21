@@ -23,7 +23,7 @@
   "metodologia": {
     "tipo": "FIJO",
     "heading": "Cómo armamos la lista",
-    "texto": "Entra un modelo cuya ficha lo clasifica como SUV o crossover, con cualquier motorización: nafta, mild hybrid, híbrido autorrecargable, enchufable, de autonomía extendida o eléctrico. Los todoterrenos cuentan como SUV. Quedan afuera los hatchbacks, los sedanes, las pick-ups, los utilitarios, los furgones y los camiones. También quedan afuera las fichas que el sitio no indexa, las que no se muestran en las listas públicas y las de cobertura histórica o de retiro. El precio es el de la versión de entrada, sin bonificaciones, y solo aparece en la tabla."
+    "texto": "Incluimos los SUV de marcas chinas con venta oficial en Argentina y su precio de lista vigente. Entran los modelos clasificados como SUV o crossover, con cualquier motorización: nafta, mild hybrid, híbrido autorrecargable, enchufable, de autonomía extendida o eléctrico. Los todoterrenos cuentan como SUV. Quedan afuera los hatchbacks, los sedanes, las pick-ups, los utilitarios, los furgones, los camiones y los modelos que ya no se venden. El precio es el de la versión de entrada, sin bonificaciones, y solo aparece en la tabla."
   },
   "faq": [
     {

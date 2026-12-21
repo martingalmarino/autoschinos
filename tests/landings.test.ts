@@ -45,6 +45,18 @@ const BANNED = [
 const FORBIDDEN_COPY =
   /sin confirmar|a confirmar|pendiente|sin stock|nota interna|cada semana|todos los meses actualiz/i;
 
+const INTERNAL_VISIBLE =
+  /cobertura|históric[oa]s?|sin confirmar|a confirmar|pendiente|sin stock/i;
+
+function visibleText(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
 const router: AppRouterInstance = {
   back() {},
   forward() {},
@@ -155,6 +167,7 @@ describe('landings del footer', () => {
       assert.match(html, /"@type":"BreadcrumbList"/);
       assert.doesNotMatch(html, /"@type":"Product"|"@type":"Offer"/);
       assert.doesNotMatch(html, FORBIDDEN_COPY);
+      assert.doesNotMatch(visibleText(html), INTERNAL_VISIBLE);
       assert.doesNotMatch(html, /\bUSD\b|\bARS\b/);
       const copy = landingCopy(spec.path);
       const view = landingView(spec.path);

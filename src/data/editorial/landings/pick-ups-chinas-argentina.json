@@ -23,7 +23,7 @@
   "metodologia": {
     "tipo": "FIJO",
     "heading": "Cómo armamos la lista",
-    "texto": "Entra un modelo cuya ficha lo clasifica como pick-up, con cualquier motorización, si la ficha es indexable y tiene datos integrados. Quedan afuera los camiones livianos y los mini trucks, aunque alguna ficha nombre pick-up en la categoría, y también los utilitarios históricos. El precio es el de la versión de entrada, sin bonificaciones, y solo aparece en la tabla. Si la ficha no publica cabina, tracción o carga útil, la celda queda vacía."
+    "texto": "Incluimos las pick-ups de marcas chinas con venta oficial en Argentina y su precio de lista vigente. Entran las pick-ups de cualquier motorización. Quedan afuera los camiones livianos y los mini trucks, aunque se presenten como pick-up, y también los utilitarios que ya no se venden. El precio es el de la versión de entrada, sin bonificaciones, y solo aparece en la tabla. Si la ficha no publica cabina, tracción o carga útil, la celda queda vacía."
   },
   "faq": [
     {

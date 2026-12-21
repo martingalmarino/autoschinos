@@ -345,18 +345,19 @@ export default function Page(){ return <p>Cuerpo editorial</p> }`);
     assert.equal(structuredDay('no explicitada'), null);
   });
 
-  it('la home toma el commit de home-destacados.json y no la fecha actualizado', () => {
-    const iso = '2026-12-18T22:31:18-03:00';
+  it('la home toma el commit de contenido de sus archivos y no la fecha actualizado', () => {
+    const jsonIso = '2026-12-18T22:31:18-03:00';
     const files = STATIC_PAGE_SOURCES['/'];
     assert.deepEqual([...files], ['src/app/page.tsx', 'src/data/editorial/home-destacados.json']);
-    assert.equal(contentCommitIso(files), iso);
+    const iso = contentCommitIso(files);
     assert.equal(contentLastmod.routes['/'], iso);
     assert.equal(
       execFileSync('git', ['log', '-1', '--no-merges', '--format=%cI', '--', 'src/data/editorial/home-destacados.json'], {
         encoding: 'utf8',
       }).trim(),
-      iso
+      jsonIso
     );
+    assert.notEqual(iso, jsonIso);
     const home = sitemap().find((item) => item.url.endsWith('autoschinos.ar/'));
     assert.equal(new Date(home?.lastModified || 0).toISOString(), new Date(iso).toISOString());
     assert.notEqual(new Date(home?.lastModified || 0).toISOString(), new Date(editorialDateTime('2026-12-19')).toISOString());

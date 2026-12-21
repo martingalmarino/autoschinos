@@ -35,6 +35,7 @@ Copiá `.env.example` a `.env.local`:
 - HTML estático por ruta (`generateStaticParams`)
 - `/robots.txt` y `/sitemap.xml` generados por Next
 - JSON-LD: Organization, WebSite, BreadcrumbList, Vehicle, FAQPage
+- IndexNow: cada deploy a producción avisa las URLs cambiadas (`docs/indexnow.md`)
 
 ## Search Console (post-deploy)
 

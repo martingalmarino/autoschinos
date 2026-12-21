@@ -106,6 +106,16 @@ describe('ISR de publishAt', () => {
     assert.equal(revalidateOf(path.join(APP, 'layout.tsx')), 3600);
   });
 
+  it('la home revalida cada hora y filtra posts con el reloj actual', () => {
+    const home = fs.readFileSync(path.join(APP, 'page.tsx'), 'utf8');
+    const blog = fs.readFileSync(path.join(SRC, 'lib/blog.ts'), 'utf8');
+    assert.equal(revalidateOf(path.join(APP, 'page.tsx')), 3600);
+    assert.match(home, /homeTeaserPosts\(getPosts\(\)\)/);
+    assert.doesNotMatch(home, /syncPublishClock|BLOG_AS_OF/);
+    assert.match(blog, /export function getPosts\(now: number = blogNow\(\)\)/);
+    assert.match(blog, /if \(!raw\) return Date\.now\(\)/);
+  });
+
   it('las landings de segmento revalidan cada hora', () => {
     const landings = [
       'autos-chinos-chicos-argentina',

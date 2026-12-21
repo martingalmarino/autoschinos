@@ -293,6 +293,20 @@ export default function Page(){ return <p>Cuerpo editorial</p> }`);
       pageContent('export default function Page(){ return <p>Cuerpo editorial</p> }'),
       pageContent('/** ISR horario */\nexport const revalidate = 3600;\nexport default function Page(){ return <p>Cuerpo editorial</p> }')
     );
+    assert.equal(
+      pageContent(`export default async function HomePage() {
+  await syncPublishClock();
+  return <p>Cuerpo editorial</p>;
+}`),
+      pageContent(`export const revalidate = 3600;
+export default function HomePage() {
+  return <p>Cuerpo editorial</p>;
+}`)
+    );
+    assert.equal(
+      pageContent('export default async function Page(){ await connection(); return <p>Cuerpo editorial</p> }'),
+      pageContent('export default function Page(){ return <p>Cuerpo editorial</p> }')
+    );
     assert.notEqual(
       sameBody('corta'),
       pageContent('export default function Page(){ return <p>Otro cuerpo</p> }')
@@ -345,22 +359,37 @@ export default function Page(){ return <p>Cuerpo editorial</p> }`);
     assert.equal(structuredDay('no explicitada'), null);
   });
 
-  it('la home toma el commit de contenido de sus archivos y no la fecha actualizado', () => {
-    const jsonIso = '2026-12-18T22:31:18-03:00';
+  it('la home toma el commit de home-destacados.json y no la fecha actualizado', () => {
+    const iso = '2026-12-18T22:31:18-03:00';
     const files = STATIC_PAGE_SOURCES['/'];
     assert.deepEqual([...files], ['src/app/page.tsx', 'src/data/editorial/home-destacados.json']);
-    const iso = contentCommitIso(files);
+    assert.equal(contentCommitIso(files), iso);
     assert.equal(contentLastmod.routes['/'], iso);
     assert.equal(
       execFileSync('git', ['log', '-1', '--no-merges', '--format=%cI', '--', 'src/data/editorial/home-destacados.json'], {
         encoding: 'utf8',
       }).trim(),
-      jsonIso
+      iso
     );
-    assert.notEqual(iso, jsonIso);
     const home = sitemap().find((item) => item.url.endsWith('autoschinos.ar/'));
     assert.equal(new Date(home?.lastModified || 0).toISOString(), new Date(iso).toISOString());
     assert.notEqual(new Date(home?.lastModified || 0).toISOString(), new Date(editorialDateTime('2026-12-19')).toISOString());
+  });
+
+  it('sacar syncPublishClock de la home no mueve su lastmod', () => {
+    const iso = '2026-12-18T22:31:18-03:00';
+    const previousHome = `export default async function HomePage() {
+  await syncPublishClock();
+  const models = publishedModels();
+  return <BlogTeaser posts={homeTeaserPosts(getPosts())} />;
+}`;
+    const currentHome = fs.readFileSync(path.join(process.cwd(), 'src/app/page.tsx'), 'utf8');
+    assert.doesNotMatch(currentHome, /syncPublishClock/);
+    assert.match(currentHome, /export default function HomePage/);
+    assert.match(currentHome, /homeTeaserPosts\(getPosts\(\)\)/);
+    assert.equal(pageContent(previousHome), pageContent(previousHome.replace('async function', 'function').replace(/\s*await syncPublishClock\(\);\n/, '\n')));
+    assert.equal(contentCommitIso(STATIC_PAGE_SOURCES['/']), iso);
+    assert.equal(contentLastmod.routes['/'], iso);
   });
 
   it('un commit de layout o de un componente compartido no mueve legales ni contacto', () => {

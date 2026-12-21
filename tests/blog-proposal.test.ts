@@ -125,7 +125,7 @@ describe('propuesta de blog', () => {
     const urls = sitemap().map((item) => item.url);
     assert.equal(urls.some((url) => url.includes('propuesta-blog')), false);
     assert.equal(urls.filter((url) => url.endsWith('/blog')).length, 1);
-    assert.equal(urls.filter((url) => url.endsWith('/blog/page/2')).length, 1);
+    assert.equal(urls.some((url) => url.includes('/blog/page/')), false);
     assert.equal(urls.filter((url) => url.endsWith('/blog/categoria/precios')).length, 1);
     assert.equal(urls.some((url) => url.includes('/blog/categoria/novedades')), false);
 

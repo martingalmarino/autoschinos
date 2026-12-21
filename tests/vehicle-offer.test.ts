@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { getSheet } from '../src/data/technical';
+import { officialVehicleOffers, vehicleJsonLd } from '../src/lib/json-ld';
+import { getAllModels, modelPath, type CarModel } from '../src/lib/models';
+import { absoluteUrl } from '../src/lib/site';
+import { publicPrices } from '../src/lib/technical/editorial';
+
+function byId(id: string): CarModel {
+  const model = getAllModels().find((item) => item.id === id);
+  assert.ok(model, id);
+  return model;
+}
+
+function offersOf(model: CarModel) {
+  const data = vehicleJsonLd(model, modelPath(model));
+  if (data.offers == null) return [];
+  return (Array.isArray(data.offers) ? data.offers : [data.offers]) as Array<Record<string, unknown>>;
+}
+
+describe('Offer del schema Vehicle', () => {
+  it('incluye Offer solo con precio oficial, fuente primaria y fecha real', () => {
+    let withOffer = 0;
+    let withoutOffer = 0;
+
+    for (const model of getAllModels()) {
+      const sheet = getSheet(model.id);
+      const path = modelPath(model);
+      const offers = offersOf(model);
+      const expected = officialVehicleOffers(model, sheet, path);
+      const visible = publicPrices(sheet);
+      const officialVisible = visible.filter((price) => {
+        const quote = sheet?.precios.find(
+          (item) =>
+            item.version === price.version &&
+            item.lista != null &&
+            (item.estado === 'lista-fechada' || item.estado === 'observado-sin-vencimiento')
+        );
+        const source = sheet?.fuentes.find((item) => item.id === quote?.fuenteId);
+        return source?.tipo === 'primaria';
+      });
+
+      assert.equal(offers.length, expected.length, model.id);
+
+      if (officialVisible.length === 0) {
+        assert.equal(offers.length, 0, model.id);
+        withoutOffer += 1;
+        continue;
+      }
+
+      assert.ok(offers.length > 0, model.id);
+      withOffer += 1;
+
+      for (const offer of offers) {
+        assert.equal(offer['@type'], 'Offer', model.id);
+        assert.match(String(offer.price), /^\d+$/, model.id);
+        assert.ok(offer.priceCurrency === 'USD' || offer.priceCurrency === 'ARS', model.id);
+        assert.equal(offer.url, absoluteUrl(path), model.id);
+        assert.equal(offer.availability, undefined, model.id);
+        assert.ok(offer.priceValidUntil || offer.validFrom, model.id);
+        if (offer.priceValidUntil) assert.match(String(offer.priceValidUntil), /^\d{4}-\d{2}-\d{2}$/, model.id);
+        if (offer.validFrom) assert.match(String(offer.validFrom), /^\d{4}-\d{2}-\d{2}$/, model.id);
+        const seller = offer.seller as { '@type'?: string; name?: string } | undefined;
+        assert.equal(seller?.['@type'], 'Organization', model.id);
+        assert.ok(seller?.name, model.id);
+      }
+    }
+
+    assert.equal(withOffer + withoutOffer, getAllModels().length);
+    assert.ok(withOffer > 0);
+    assert.ok(withoutOffer > 0);
+  });
+
+  it('usa la fecha de lista, el vencimiento publicado y el importador cuando están en los datos', () => {
+    const tiggo = offersOf(byId('chery-tiggo-2-pro-2025'));
+    assert.ok(tiggo.length >= 1);
+    assert.equal(tiggo[0]?.price, '23000');
+    assert.equal(tiggo[0]?.priceCurrency, 'USD');
+    assert.equal(tiggo[0]?.validFrom, '2026-12-04');
+    assert.equal(tiggo[0]?.priceValidUntil, undefined);
+    assert.equal((tiggo[0]?.seller as { name: string }).name, 'Chery');
+    assert.equal(tiggo[0]?.url, absoluteUrl('/marcas/chery/tiggo-2-pro'));
+
+    const jetour = offersOf(byId('jetour-x50-2025'));
+    assert.equal(jetour[0]?.price, '26900');
+    assert.equal(jetour[0]?.priceValidUntil, '2026-12-31');
+    assert.equal((jetour[0]?.seller as { name: string }).name, 'Lifcar S.A.');
+
+    const box = offersOf(byId('dongfeng-box-430-2026'));
+    assert.equal(box[0]?.price, '24990');
+    assert.equal(box[0]?.priceValidUntil, '2026-12-31');
+    assert.equal(box[0]?.validFrom, '2026-12-20');
+    assert.equal((box[0]?.seller as { name: string }).name, 'Dongfeng');
+  });
+
+  it('omite Offer si el precio visible es secundario, histórico o no tiene fuente oficial', () => {
+    for (const id of [
+      'baic-x55-ii-2025',
+      'baic-x35-2025',
+      'byd-dolphin-mini-2025',
+      'byd-shark-2026',
+      'omoda-o5-2026',
+      'dfsk-c35-2025',
+    ]) {
+      const model = byId(id);
+      assert.equal(offersOf(model).length, 0, id);
+      assert.equal(JSON.stringify(vehicleJsonLd(model, modelPath(model))).includes('Offer'), false, id);
+    }
+
+    assert.ok(publicPrices(getSheet('byd-dolphin-mini-2025')).length > 0);
+    assert.ok(publicPrices(getSheet('baic-x35-2025')).length > 0);
+    assert.equal(publicPrices(getSheet('omoda-o5-2026')).length, 0);
+  });
+
+  it('no inventa availability ni una fecha que no esté en la cotización o en su fuente', () => {
+    const song = offersOf(byId('byd-song-pro-dmi-2025'));
+    assert.deepEqual(
+      song.map((offer) => offer.price),
+      ['35490', '36990', '37490']
+    );
+    for (const offer of song) {
+      assert.equal(offer.validFrom, '2026-12-16');
+      assert.equal(offer.priceValidUntil, undefined);
+      assert.equal(offer.availability, undefined);
+    }
+
+    const poer = offersOf(byId('greatwall-poer-elite-2025'));
+    assert.ok(poer.some((offer) => offer.price === '28700'));
+    assert.ok(poer.some((offer) => offer.price === '28000'));
+    for (const offer of poer) {
+      assert.equal(offer.validFrom, '2026-12-16');
+      assert.equal((offer.seller as { name: string }).name, 'Great Wall');
+    }
+  });
+});

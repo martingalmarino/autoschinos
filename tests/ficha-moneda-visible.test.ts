@@ -60,7 +60,9 @@ describe('moneda visible de la ficha', () => {
         }>;
       });
 
-      if (prices.length) assert.ok(offers.length > 0, model.id);
+      const official = prices.filter((price) => price.secundaria !== true && price.fuente);
+      if (official.length) assert.ok(offers.length > 0, model.id);
+      else assert.equal(offers.length, 0, model.id);
       for (const offer of offers) {
         assert.equal(offer.priceCurrency, 'USD', model.id);
         assert.match(offer.price ?? '', /^\d+$/, model.id);

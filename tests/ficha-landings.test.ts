@@ -81,7 +81,7 @@ describe('enlaces de ficha a landings de segmento', () => {
     assert.deepEqual(landingsForModel(haval), ['/suv-chinos-argentina']);
     assert.equal(
       fichaLandingSentence(haval),
-      'También está en nuestra comparativa de [SUV chinos en Argentina](/suv-chinos-argentina).'
+      'También figura en la comparativa de [SUV chinos en Argentina](/suv-chinos-argentina).'
     );
 
     const dolphin = byId('byd-dolphin-mini-2025');
@@ -92,7 +92,7 @@ describe('enlaces de ficha a landings de segmento', () => {
     ]);
     assert.equal(
       fichaLandingSentence(dolphin),
-      'También está en nuestra comparativa de [autos chinos eléctricos en Argentina](/autos-chinos-electricos-argentina), en la de [autos chinos chicos en Argentina](/autos-chinos-chicos-argentina) y en la de [autos chinos más baratos en Argentina](/autos-chinos-mas-baratos-argentina).'
+      'También figura en la comparativa de [autos chinos eléctricos en Argentina](/autos-chinos-electricos-argentina), en la de [autos chinos chicos en Argentina](/autos-chinos-chicos-argentina) y en la de [autos chinos más baratos en Argentina](/autos-chinos-mas-baratos-argentina).'
     );
 
     const shark = byId('byd-shark-2026');
@@ -100,6 +100,10 @@ describe('enlaces de ficha a landings de segmento', () => {
       '/pick-ups-chinas-argentina',
       '/autos-chinos-hibridos-argentina',
     ]);
+    assert.equal(
+      fichaLandingSentence(shark),
+      'También figura en la comparativa de [pick-ups chinas en Argentina](/pick-ups-chinas-argentina) y en la de [autos chinos híbridos en Argentina](/autos-chinos-hibridos-argentina).'
+    );
   });
 
   it('cada landing enlazada está en el sitemap y no lleva noindex', () => {
@@ -138,11 +142,11 @@ describe('enlaces de ficha a landings de segmento', () => {
 
       const sentence = fichaLandingSentence(model);
       if (!sentence) {
-        assert.doesNotMatch(html, /También está en nuestra comparativa/);
+        assert.doesNotMatch(html, /También figura en la comparativa/);
         continue;
       }
-      assert.match(html, /También está en nuestra comparativa/);
-      const block = html.slice(html.indexOf('También está en nuestra comparativa'));
+      assert.match(html, /También figura en la comparativa/);
+      const block = html.slice(html.indexOf('También figura en la comparativa'));
       const paragraph = block.slice(0, block.indexOf('</p>') + 4);
       assert.doesNotMatch(paragraph, /US\$|USD|ARS|\$\s?\d/);
       assert.doesNotMatch(paragraph, /nofollow/i);
@@ -155,7 +159,7 @@ describe('enlaces de ficha a landings de segmento', () => {
       assert.deepEqual(landingsForModel(model), []);
       const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
       assert.equal(landingHrefs(html).length, 0, id);
-      assert.doesNotMatch(html, /También está en nuestra comparativa/);
+      assert.doesNotMatch(html, /También figura en la comparativa/);
     }
 
     for (const model of getAllModels().filter((item) => /^lifan$/i.test(item.brand))) {
@@ -172,5 +176,17 @@ describe('enlaces de ficha a landings de segmento', () => {
       getAllModels().some((model) => modelPath(model) === '/marcas/deepal' || modelPath(model).startsWith('/marcas/deepal/')),
       false
     );
+  });
+
+  it('la frase de landings no usa nuestra ni nuestro', () => {
+    for (const model of getAllModels()) {
+      const sentence = fichaLandingSentence(model);
+      if (!sentence) continue;
+      assert.doesNotMatch(sentence, /nuestra|nuestro/i, model.id);
+      const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
+      const block = html.slice(html.indexOf('También figura en la comparativa'));
+      const paragraph = block.slice(0, block.indexOf('</p>') + 4);
+      assert.doesNotMatch(paragraph, /nuestra|nuestro/i, model.id);
+    }
   });
 });

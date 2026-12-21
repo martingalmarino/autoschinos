@@ -47,7 +47,7 @@ Las rutas SSG del blog (`/blog/[slug]`, categorías, tags y paginación) tambié
 | `/blog/categoria/[category]` y `/blog/categoria/[category]/page/[page]` | ISR 1 h. Conteos, 404, `noindex,follow` e indexable. `generateStaticParams` usa todas las notas del disco; `loadIndex` filtra por reloj. |
 | `/blog/tag/[tag]` y paginación | ISR 1 h. Misma regla de existencia e indexación que las categorías. |
 | `/blog/preview/[slug]` | Preview con reloj propio, `force-dynamic`. |
-| `/sitemap.xml` | `force-dynamic`: una nota entra al mapa a su `publishAt`. |
+| `/sitemap.xml` | `force-dynamic`: una nota entra al mapa a su `publishAt`. El trace incluye `src/data/blog/posts` y `public/blog`, porque el runtime de Vercel no ve esos archivos si no están en el bundle. |
 | `/api/indexnow` | Endpoint de aviso, `force-dynamic`. |
 | `/catalogo` | Dinámica por `searchParams`. También exporta `revalidate = 3600`. |
 

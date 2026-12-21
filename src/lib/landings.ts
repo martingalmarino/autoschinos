@@ -2,12 +2,16 @@ import masBaratos from '@/data/editorial/landings/autos-chinos-mas-baratos-argen
 import electricos from '@/data/editorial/landings/autos-chinos-electricos-argentina.json';
 import hibridos from '@/data/editorial/landings/autos-chinos-hibridos-argentina.json';
 import chicos from '@/data/editorial/landings/autos-chinos-chicos-argentina.json';
+import suv from '@/data/editorial/landings/suv-chinos-argentina.json';
+import pickups from '@/data/editorial/landings/pick-ups-chinas-argentina.json';
 import homeDestacados from '@/data/editorial/home-destacados.json';
 import { getSheet } from '@/data/technical';
+import { getPostBySlug } from '@/lib/blog';
 import { displayName } from '@/lib/display-name';
 import { toListingCard, type ListingCard } from '@/lib/listing-card';
 import { getAllModels, modelPath, type CarModel } from '@/lib/models';
 import {
+  displayFactValue,
   publicPrices,
   publicTransmission,
   visibleMoney,
@@ -16,6 +20,15 @@ import {
 import type { ModelSheet } from '@/lib/technical/types';
 
 export const LANDING_PATHS = [
+  '/autos-chinos-mas-baratos-argentina',
+  '/autos-chinos-electricos-argentina',
+  '/autos-chinos-hibridos-argentina',
+  '/autos-chinos-chicos-argentina',
+  '/suv-chinos-argentina',
+  '/pick-ups-chinas-argentina',
+] as const;
+
+export const FOOTER_LANDING_PATHS = [
   '/autos-chinos-mas-baratos-argentina',
   '/autos-chinos-electricos-argentina',
   '/autos-chinos-hibridos-argentina',
@@ -33,6 +46,9 @@ export const LANDING_JSON_FILES: Record<LandingPath, string> = {
     'src/data/editorial/landings/autos-chinos-hibridos-argentina.json',
   '/autos-chinos-chicos-argentina':
     'src/data/editorial/landings/autos-chinos-chicos-argentina.json',
+  '/suv-chinos-argentina': 'src/data/editorial/landings/suv-chinos-argentina.json',
+  '/pick-ups-chinas-argentina':
+    'src/data/editorial/landings/pick-ups-chinas-argentina.json',
 };
 
 const EXCLUDED_IDS = new Set(
@@ -77,6 +93,7 @@ export interface LandingCopy {
   otrasLandings: LandingLink[];
   textos: Record<string, string>;
   secciones?: { id: string; heading: string }[];
+  bloques?: { heading: string; texto: string }[];
 }
 
 export interface LandingRow {
@@ -99,6 +116,10 @@ export interface LandingRow {
   autonomy: string;
   battery: string;
   hidePrice: boolean;
+  traction: string;
+  cabin: string;
+  payload: string;
+  pickupKind: string;
 }
 
 export interface LandingView {
@@ -125,7 +146,13 @@ export function landingCopy(path: LandingPath): LandingCopy {
   if (path === '/autos-chinos-hibridos-argentina') {
     return asCopy(hibridos as LandingCopy, path);
   }
-  return asCopy(chicos as LandingCopy, path);
+  if (path === '/autos-chinos-chicos-argentina') {
+    return asCopy(chicos as LandingCopy, path);
+  }
+  if (path === '/suv-chinos-argentina') {
+    return asCopy(suv as LandingCopy, path);
+  }
+  return asCopy(pickups as LandingCopy, path);
 }
 
 export function landingActualizado(path: LandingPath): string {
@@ -387,6 +414,10 @@ function toRow(model: CarModel): LandingRow {
     autonomy: autonomyOf(sheet, version),
     battery: batteryOf(sheet, version),
     hidePrice,
+    traction: tractionOf(model, sheet),
+    cabin: cabinOf(model),
+    payload: payloadOf(sheet),
+    pickupKind: pickupKindOf(model),
   };
 }
 
@@ -444,6 +475,88 @@ export function chicosRows(): LandingRow[] {
     .sort(byLengthThenName);
 }
 
+const SUV_BODY = /suv|crossover/i;
+const PICKUP_BODY = /pick-?up/i;
+const LIGHT_TRUCK = /cami[oó]n|mini truck|utilitario/i;
+
+function isSuv(model: CarModel): boolean {
+  return SUV_BODY.test(model.categoria);
+}
+
+function isPickup(model: CarModel): boolean {
+  if (LIGHT_TRUCK.test(model.categoria)) return false;
+  return PICKUP_BODY.test(model.categoria);
+}
+
+export function suvRows(): LandingRow[] {
+  return eligibleModels().filter(isSuv).map(toRow).sort(byPriceThenName);
+}
+
+export function pickupRows(): LandingRow[] {
+  return eligibleModels().filter(isPickup).map(toRow).sort(byPriceThenName);
+}
+
+function sheetFactValues(sheet: ModelSheet | undefined): { etiqueta: string; valor: string }[] {
+  return (sheet?.secciones.flatMap((section) => section.hechos) ?? []).flatMap((fact) => {
+    const valor = displayFactValue(fact.valor);
+    return valor ? [{ etiqueta: fact.etiqueta, valor }] : [];
+  });
+}
+
+function tractionOf(model: CarModel, sheet: ModelSheet | undefined): string {
+  const facts = sheetFactValues(sheet);
+  const named = facts.find((fact) => /^tracci[oó]n$/i.test(fact.etiqueta));
+  if (named) return named.valor;
+  const blob = facts.map((fact) => `${fact.etiqueta} ${fact.valor}`).join(' ');
+  const has42 = /4x2|2wd|2hi/i.test(blob);
+  const has44 = /4x4|4wd|4hi/i.test(blob);
+  if (has42 && has44) return '4x2 o 4x4';
+  if (has44) return '4x4';
+  if (has42) return '4x2';
+  const spec = displayFactValue(model.especificaciones?.traccion ?? '');
+  return spec ?? '';
+}
+
+function payloadOf(sheet: ModelSheet | undefined): string {
+  const facts = sheetFactValues(sheet);
+  const named = facts.find((fact) => /^carga$/i.test(fact.etiqueta) && /\d/.test(fact.valor) && /kg/i.test(fact.valor));
+  if (named) return named.valor;
+  for (const fact of facts) {
+    const match = fact.valor.match(/(\d[\d.]*)\s*kg de carga/i);
+    if (match) return `${match[1]} kg`;
+  }
+  return '';
+}
+
+function cabinOf(model: CarModel): string {
+  const blob = `${model.categoria} ${model.descripcion}`;
+  if (/cabina simple/i.test(blob)) return 'Simple';
+  if (/doble cabina|cabina doble/i.test(blob)) return 'Doble';
+  return '';
+}
+
+function pickupKindOf(model: CarModel): string {
+  if (/mediana/i.test(model.categoria)) return 'Mediana';
+  if (/cabina/i.test(model.categoria)) return 'Compacta';
+  return '';
+}
+
+export function isSevenSeatSuv(row: LandingRow): boolean {
+  if (/7\s*plazas|7\s*asientos/i.test(row.body)) return true;
+  const facts = sheetFactValues(getSheet(row.id));
+  return facts.some(
+    (fact) => /plaza/i.test(fact.etiqueta) && /(^|\b)7\b/.test(fact.valor)
+  );
+}
+
+export function isOffRoadSuv(row: LandingRow): boolean {
+  return /todoterreno|off-road/i.test(row.body) || /^(Tank 300|BAIC BJ30)$/i.test(row.name);
+}
+
+export function isFourByFour(row: LandingRow): boolean {
+  return /4x4|4wd|4hi|4lo/i.test(row.traction);
+}
+
 function joinNames(rows: LandingRow[]): string {
   const names = rows.map((row) => row.name);
   if (names.length === 0) return '';
@@ -451,9 +564,58 @@ function joinNames(rows: LandingRow[]): string {
   return `${names.slice(0, -1).join(', ')} y ${names.at(-1)}`;
 }
 
+const MONTHS = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
+
+export function landingDateLine(copy: LandingCopy): string {
+  if (copy.path !== '/suv-chinos-argentina' && copy.path !== '/pick-ups-chinas-argentina') {
+    return `Precios actualizados al ${copy.fechaVisible}`;
+  }
+  const [year, month, day] = copy.actualizado.split('-');
+  const monthName = MONTHS[Number(month) - 1] ?? '';
+  return `Precios de ${monthName} de ${year} · Actualizado el ${day}/${month}/${year}`;
+}
+
+function liveCopy(text: string): string {
+  return text.replace(/\[([^\]]+)\]\((\/blog\/[^)]+)\)/g, (full, label: string, href: string) => {
+    const slug = href.replace(/^\/blog\//, '').split('#')[0] ?? '';
+    return getPostBySlug(slug) ? full : label;
+  });
+}
+
+function fillTemplate(text: string, values: Record<string, string>): string {
+  let next = text;
+  for (const [key, value] of Object.entries(values)) {
+    next = next.replaceAll(`{${key}}`, value);
+  }
+  return liveCopy(next);
+}
+
+function brandCount(rows: LandingRow[]): number {
+  return new Set(rows.map((row) => row.brand)).size;
+}
+
 function fillFaq(copy: LandingCopy, view: Omit<LandingView, 'faq' | 'copy' | 'cards'>): LandingFaq[] {
+  const values = templateValues(view.rows);
   return copy.faq.map((item) => {
-    if (/cuáles son/i.test(item.pregunta) || /qué autos chinos eléctricos se venden/i.test(item.pregunta)) {
+    const filled = {
+      pregunta: item.pregunta,
+      respuesta: fillTemplate(item.respuesta, values),
+    };
+    if (/cuáles son/i.test(filled.pregunta) || /qué autos chinos eléctricos se venden/i.test(filled.pregunta)) {
+      item = filled;
       if (copy.path === '/autos-chinos-mas-baratos-argentina') {
         return {
           pregunta: item.pregunta,
@@ -479,8 +641,25 @@ function fillFaq(copy: LandingCopy, view: Omit<LandingView, 'faq' | 'copy' | 'ca
         };
       }
     }
-    return item;
+    return filled;
   });
+}
+
+function templateValues(rows: LandingRow[]): Record<string, string> {
+  const seven = rows.filter(isSevenSeatSuv);
+  const offroad = rows.filter(isOffRoadSuv);
+  const four = rows.filter(isFourByFour);
+  return {
+    n: String(rows.length),
+    nMarcas: String(brandCount(rows)),
+    modelos: joinNames(rows),
+    nSiete: String(seven.length),
+    siete: joinNames(seven),
+    nTodoTerreno: String(offroad.length),
+    todoTerreno: joinNames(offroad),
+    n4x4: String(four.length),
+    cuatroPorCuatro: joinNames(four),
+  };
 }
 
 function fillIntro(copy: LandingCopy, rows: LandingRow[], hev: LandingRow[], phev: LandingRow[]): string {
@@ -488,7 +667,8 @@ function fillIntro(copy: LandingCopy, rows: LandingRow[], hev: LandingRow[], phe
   intro = intro.replaceAll('{n}', String(rows.length));
   intro = intro.replaceAll('{nHev}', String(hev.length));
   intro = intro.replaceAll('{nPhev}', String(phev.length));
-  return intro;
+  intro = intro.replaceAll('{nMarcas}', String(brandCount(rows)));
+  return liveCopy(intro);
 }
 
 export function landingView(path: LandingPath): LandingView {
@@ -502,12 +682,30 @@ export function landingView(path: LandingPath): LandingView {
     hev = hibridosHevRows();
     phev = hibridosPhevRows();
     rows = [...hev, ...phev];
-  } else rows = chicosRows();
+  } else if (path === '/autos-chinos-chicos-argentina') rows = chicosRows();
+  else if (path === '/suv-chinos-argentina') rows = suvRows();
+  else rows = pickupRows();
 
   const intro = fillIntro(copy, rows, hev, phev);
   const faq = fillFaq(copy, { rows, hev, phev, intro });
   const cards = rows.map((row) => landingCard(path, row));
-  return { copy, rows, hev, phev, cards, faq, intro };
+  const bloques = copy.bloques?.map((bloque) => ({
+    heading: bloque.heading,
+    texto: fillTemplate(bloque.texto, templateValues(rows)),
+  }));
+  const metodologia = {
+    heading: copy.metodologia.heading,
+    texto: fillTemplate(copy.metodologia.texto, templateValues(rows)),
+  };
+  return {
+    copy: { ...copy, bloques, metodologia },
+    rows,
+    hev,
+    phev,
+    cards,
+    faq,
+    intro,
+  };
 }
 
 export function landingModelTexts(view: LandingView): { name: string; href: string; texto: string }[] {

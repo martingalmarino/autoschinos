@@ -13,7 +13,7 @@
  * /calculadora-ahorro, /calculadora-tiempo-carga-auto-electrico, /acerca-de,
  * /contacto y las cuatro páginas legales: solo su page.
  * /patentamientos-autos-chinos: su page y `src/data/patentamientos-chinos.json`.
- * Las 4 landings del footer: su page y el JSON editorial de esa landing.
+ * Las landings: su page y el JSON editorial de esa landing.
  * El lastmod de cada landing es la fecha `actualizado` de ese JSON.
  * /blog no está: el sitemap usa la nota publicada más reciente.
  */
@@ -42,6 +42,14 @@ export const STATIC_PAGE_SOURCES: Record<string, readonly string[]> = {
   '/autos-chinos-chicos-argentina': [
     'src/app/autos-chinos-chicos-argentina/page.tsx',
     'src/data/editorial/landings/autos-chinos-chicos-argentina.json',
+  ],
+  '/suv-chinos-argentina': [
+    'src/app/suv-chinos-argentina/page.tsx',
+    'src/data/editorial/landings/suv-chinos-argentina.json',
+  ],
+  '/pick-ups-chinas-argentina': [
+    'src/app/pick-ups-chinas-argentina/page.tsx',
+    'src/data/editorial/landings/pick-ups-chinas-argentina.json',
   ],
   '/acerca-de': ['src/app/acerca-de/page.tsx'],
   '/contacto': ['src/app/contacto/page.tsx'],

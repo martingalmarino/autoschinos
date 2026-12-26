@@ -145,6 +145,15 @@ export const modelImageSizes: Record<string, { width: number; height: number }> 
   '/images/models/shineray/shineray-t50-box-2026.jpg': { width: 800, height: 600 },
   '/images/models/shineray/shineray-m7-furgon-2026.jpg': { width: 800, height: 600 },
   '/images/models/shineray/shineray-m7-van-2026.jpg': { width: 800, height: 600 },
+  '/images/models/chery/chery-arrizo-8-hybrid-2026.webp': { width: 1200, height: 630 },
+  '/images/models/jac/jac-js4-2026.webp': { width: 1200, height: 600 },
+  '/images/models/jac/jac-js8-pro-2026.webp': { width: 1200, height: 600 },
+  '/images/models/dongfeng/dongfeng-mage-hev-2026.webp': { width: 1600, height: 885 },
+  '/images/models/dongfeng/dongfeng-huge-hev-2026.webp': { width: 1600, height: 906 },
+  '/images/models/haval/haval-h6-pro-hev-2026.webp': { width: 1200, height: 633 },
+  '/images/models/foton/foton-aumark-tm1-cs-2025.webp': { width: 1600, height: 1070 },
+  '/images/models/dongfeng/dongfeng-van-312-2025.webp': { width: 1600, height: 1067 },
+  '/images/models/dongfeng/dongfeng-van-312l-cargo-2025.webp': { width: 960, height: 1200 },
   '/images/models/placeholder.svg': { width: 640, height: 360 },
 };
 

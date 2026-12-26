@@ -19,7 +19,19 @@ const handwrittenDescriptions: Record<string, string> = {
   'byd-shark-2026':
     'Precio del BYD Shark en Argentina: US$ 59.990 (Shark 6), precio de lista. Pick-up híbrida enchufable, con 100 km eléctricos (NEDC) y 840 km combinados.',
   'byd-atto-2-dm-i-2026':
-    'El BYD Atto 2 DM-i es un SUV híbrido enchufable en Argentina, con 110 km eléctricos (NEDC), 1.100 km combinados y 4,3 L/100 km a batería baja.',
+    'Precio del BYD Atto 2 DM-i en Argentina: US$ 33.990, configurador oficial. SUV híbrido enchufable, con 110 km eléctricos (NEDC) y 1.100 km combinados.',
+  'chery-arrizo-8-hybrid-2026':
+    'Precio del Chery Arrizo 8 Hybrid en Argentina: desde US$ 34.600 (Comfort), lista Chery. Sedán PHEV 1.5T de 278 CV combinados, con DHT y 8 airbags.',
+  'jac-js4-2026':
+    'Precio del JAC JS4 en Argentina: US$ 27.900, precio sugerido. SUV 1.5 turbo de 147 CV, caja CVT, 6 airbags y baúl de 520 a 1.050 litros.',
+  'jac-js8-pro-2026':
+    'JAC JS8 Pro en Argentina: SUV de 7 plazas con motor 1.5 turbo de 182 CV y 300 Nm, caja 7DCT y 6 airbags. Versiones, medidas y ficha técnica.',
+  'dongfeng-mage-hev-2026':
+    'Precio del Dongfeng MAGE HEV en Argentina: US$ 30.990, precio sugerido. SUV híbrido 1.5T de 292 CV y 565 Nm combinados, con consumo WLTC de 4,97 L/100 km.',
+  'dongfeng-huge-hev-2026':
+    'Precio del Dongfeng HUGE HEV en Argentina: US$ 33.990, precio sugerido. SUV híbrido 1.5T de 245 CV y 540 Nm combinados, con 6 airbags y tanque de 52 litros.',
+  'haval-h6-pro-hev-2026':
+    'Precio del Haval H6 PRO HEV en Argentina: US$ 35.500, precio sugerido. SUV híbrido con 243 CV y 530 Nm combinados, caja DHT y tanque de 61 litros.',
   'byd-seal-5-dm-i-2026':
     'Precio del BYD Seal 5 DM-i en Argentina: US$ 31.990, precio de lista. Sedán híbrido enchufable, con hasta 1.600 km (NEDC) y consumo de 3,7 L/100 km.',
   'byd-seal-u-dm-i-2026':
@@ -87,7 +99,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'dongfeng-uvan-414-bus-2025':
     'Dongfeng U-Van 414 Bus en Argentina: minibús con motor Renault 2.3 diésel de 136 HP y 14+1 plazas. Medidas y ficha técnica.',
   'lifan-mamut-2025':
-    'KYC Mamut en Argentina: utilitario con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera. Medidas y ficha técnica.',
+    'Precio del KYC Mamut en Argentina: desde ARS 36.600.000 (cabina simple dual), precio sugerido. Utilitario naftero 1.6 de 122 CV y caja manual de 5 marchas.',
   'byd-dolphin-mini-2025':
     'Precio del BYD Dolphin Mini en Argentina: desde US$ 23.990 (GL), dato de la concesionaria oficial BYD ArgenDreams. Hatchback eléctrico de 65 kW.',
   'byd-yuan-pro-2025':
@@ -230,6 +242,11 @@ export const modelEditorial: Record<string, EditorialEntry> = {
   ...Object.fromEntries(
     Object.entries(handwrittenDescriptions).map(([id, description]) => [id, { description }])
   ),
+  'lifan-mamut-2025': {
+    title: 'KYC Mamut: desde ARS 36.600.000 y ficha técnica',
+    description:
+      'Precio del KYC Mamut en Argentina: desde ARS 36.600.000 (cabina simple dual), precio sugerido. Utilitario naftero 1.6 de 122 CV y caja manual de 5 marchas.',
+  },
   'baic-x55-ii-2025': {
     title: 'BAIC X55 II: precio US$ 36.900 y ficha técnica',
     description:

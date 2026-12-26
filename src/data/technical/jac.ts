@@ -259,14 +259,18 @@ export const jacSheets = [
     id: 'jac-x200-2025',
     cobertura: 'integrada',
     correspondencia:
-      'El documento separa diésel Luxury y nafteras nuevas. No se mezclan ni se mantiene un 2.8 ni 134 HP ni normas Euro de otro país. Las cabinas tienen medidas distintas y no se resume una sola. La lista de mayo queda por versión; el sugerido de diciembre 2026 es un solo USD 31.900.',
+      'El documento separa diésel Luxury y nafteras nuevas. No se mezclan ni se mantiene un 2.8 ni 134 HP ni normas Euro de otro país. Las cabinas tienen medidas distintas. La lista de mayo queda por versión; el sugerido de diciembre 2026 es un solo USD 31.900.',
     fuentes: [x200, x200web, lista, jacWeb],
     secciones: [
       seccion('motor', 'Motores', [
         hecho('Diésel', '2.0, 136 CV / 100 kW, 285 Nm entre 2.200 y 2.600 rpm, manual de 6 marchas', 'jac-x200'),
         hecho('Nafta', '2.0, 150 CV / 110 kW, 196 Nm entre 3.000 y 4.500 rpm, manual de 5 marchas', 'jac-x200'),
       ]),
-      seccion('dimensiones', 'Capacidades', [
+      seccion('dimensiones', 'Dimensiones y capacidades', [
+        hecho('Cabina simple caja standard', '5.235 mm de largo, distancia entre ejes 2.640 mm', 'jac-x200'),
+        hecho('Cabina simple caja larga', '5.700 mm de largo', 'jac-x200'),
+        hecho('Cabina doble', 'Largo de chasis 5.605 mm, distancia entre ejes 3.000 mm', 'jac-x200'),
+        hecho('Ancho y alto', '1.750 mm de ancho y 1.955 mm de alto total sin carga', 'jac-x200'),
         hecho('Tanque', '65 L', 'jac-x200'),
         hecho('Carga', '1.500 kg', 'jac-x200'),
       ]),
@@ -287,9 +291,7 @@ export const jacSheets = [
       ]),
     ],
     conflictos: [],
-    pendientes: [
-      'No se copia una sola medida de cabina: hace falta leer la matriz completa del PDF para cada configuración.',
-    ],
+    pendientes: [],
     precios: [
       precio({
         version: 'X200 cabina simple nafta',

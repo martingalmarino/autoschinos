@@ -38,6 +38,7 @@ const INVENTARIO = [
   'chery/tiggo-8-pro',
   'chery/himla',
   'chery/tiggo-7-pro',
+  'chery/arrizo-8-hybrid',
   'geely/emgrand-gs',
   'geely/emgrand-x7-sport',
   'geely/icon',
@@ -52,6 +53,8 @@ const INVENTARIO = [
   'jac/js6-phev',
   'jac/x200',
   'jac/e30x',
+  'jac/js4',
+  'jac/js8-pro',
   'haval/h6',
   'haval/h6-hev',
   'haval/h6gt',
@@ -62,6 +65,7 @@ const INVENTARIO = [
   'haval/h7',
   'haval/h7-hev',
   'haval/jolion-hev',
+  'haval/h6-pro-hev',
   'baic/x55-ii',
   'baic/x55-plus',
   'baic/bj30',
@@ -110,6 +114,8 @@ const INVENTARIO = [
   'dongfeng/u-van-414-cargo',
   'dongfeng/u-van-414-bus',
   'dongfeng/box-430',
+  'dongfeng/mage-hev',
+  'dongfeng/huge-hev',
   'byd/song-pro-dm-i',
   'byd/dolphin-mini',
   'byd/yuan-pro',
@@ -200,10 +206,10 @@ function ficha(model: CarModel): string {
 }
 
 describe('catálogo y rutas', () => {
-  it('conserva 145 modelos y las rutas, con redirects de marca o nombre', () => {
+  it('conserva 151 modelos y las rutas, con redirects de marca o nombre', () => {
     const models = getAllModels();
-    assert.equal(models.length, 145);
-    assert.equal(new Set(models.map((model) => model.id)).size, 145);
+    assert.equal(models.length, 151);
+    assert.equal(new Set(models.map((model) => model.id)).size, 151);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
     assert.equal(getBrandNames().length, 30);
     assert.equal(getPublishedBrandNames().length, 30);
@@ -226,8 +232,8 @@ describe('catálogo y rutas', () => {
 
   it('mantiene filtros, sitemap y orden de precios sin convertir monedas', () => {
     const models = getAllModels();
-    assert.equal(filterModels(models, { marca: 'Chery' }).length, 6);
-    assert.equal(filterModels(models, { marca: 'Dongfeng' }).length, 13);
+    assert.equal(filterModels(models, { marca: 'Chery' }).length, 7);
+    assert.equal(filterModels(models, { marca: 'Dongfeng' }).length, 15);
     assert.equal(filterModels(models, { marca: 'ORA' }).length, 2);
     assert.equal(filterModels(models, { combustible: 'Híbrido (HEV)' }).some((m) => m.id === 'baic-bj30-2025'), true);
 
@@ -237,7 +243,7 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/changan/m201-cargo-van')));
     assert.equal(urls.some((url) => url.includes('/marcas/haval/ora-3-good-cat')), false);
     assert.equal(urls.some((url) => url.includes('/marcas/lifan/mamut')), false);
-    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 141);
+    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 147);
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast/s06')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
@@ -290,7 +296,7 @@ describe('correcciones críticas', () => {
     const mamut = byId('lifan-mamut-2025');
     assert.equal(mamut.brand, 'KYC');
     assert.equal(brandSlug(mamut.brand), 'kyc');
-    assert.match(ficha(mamut), /108 CV/);
+    assert.match(ficha(mamut), /122 CV/);
     assert.equal(mamut.combustible, 'Nafta');
     assert.doesNotMatch(ficha(mamut), /190|4x4|Diésel|diésel/);
   });
@@ -422,7 +428,7 @@ describe('correcciones críticas', () => {
 
 describe('fuentes, precios y datos pendientes', () => {
   it('fecha cada fuente con la consulta y no la usa como vigencia', () => {
-    assert.equal(getAllSheets().length, 145);
+    assert.equal(getAllSheets().length, 151);
     const ids = new Set(getAllModels().map((model) => model.id));
     for (const sheet of getAllSheets()) {
       assert.ok(ids.has(sheet.id), sheet.id);
@@ -434,7 +440,8 @@ describe('fuentes, precios y datos pendientes', () => {
             fuente.consulta === '2026-12-16' ||
             fuente.consulta === '2026-12-19' ||
             fuente.consulta === '2026-12-20' ||
-            fuente.consulta === '2026-12-21'
+            fuente.consulta === '2026-12-21' ||
+            fuente.consulta === '2026-12-26'
         );
         if (fuente.url) assert.ok(fuente.url.startsWith('http'));
         else assert.match(fuente.titulo, /Autocosmos/);
@@ -451,7 +458,7 @@ describe('fuentes, precios y datos pendientes', () => {
       }
     }
     const counts = coverageCounts();
-    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 145);
+    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 151);
     for (const sheet of getAllSheets()) {
       if (/^(soueast|jetour|kaiyi)-/.test(sheet.id)) {
         assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-16'), sheet.id);

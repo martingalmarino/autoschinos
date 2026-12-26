@@ -148,6 +148,29 @@
           "6 airbags en el MHEV y 7 en el PHEV",
           "Garantía de 7 años o 150.000 km"
         ]
+      },
+      {
+        "id": "chery-arrizo-8-hybrid-2026",
+        "nombre": "Arrizo 8 Hybrid",
+        "año": "2026",
+        "categoria": "Sedán",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "DHT-150",
+        "precio": "",
+        "imagen": "/images/models/chery/chery-arrizo-8-hybrid-2026.webp",
+        "descripcion": "Sedán híbrido enchufable 1.5T de 278 CV combinados, caja DHT y 8 airbags.",
+        "especificaciones": {
+          "motor": "1.5T PHEV, 278 CV combinados",
+          "potencia": "278 CV y 365 Nm combinados",
+          "traccion": "4x2 delantera",
+          "capacidad_tanque": "60 L",
+          "peso": "1.805 kg"
+        },
+        "caracteristicas": [
+          "101 km eléctricos WLTP",
+          "8 airbags",
+          "Baúl de 455 litros"
+        ]
       }
     ]
   },
@@ -523,6 +546,52 @@
         "caracteristicas": [
           "Batería de 41 kWh"
         ]
+      },
+      {
+        "id": "jac-js4-2026",
+        "nombre": "JS4",
+        "año": "2026",
+        "categoria": "SUV compacto",
+        "combustible": "Nafta",
+        "transmision": "CVT",
+        "precio": "",
+        "imagen": "/images/models/jac/jac-js4-2026.webp",
+        "descripcion": "SUV 1.5 turbo de 147 CV y 210 Nm, caja CVT y 6 airbags.",
+        "especificaciones": {
+          "motor": "1.499 cm³ turbo",
+          "potencia": "147 CV y 210 Nm",
+          "traccion": "",
+          "capacidad_tanque": "50 L",
+          "peso": "1.365 kg"
+        },
+        "caracteristicas": [
+          "6 airbags",
+          "Baúl de 520 a 1.050 litros",
+          "Garantía de 7 años o 150.000 km"
+        ]
+      },
+      {
+        "id": "jac-js8-pro-2026",
+        "nombre": "JS8 Pro",
+        "año": "2026",
+        "categoria": "SUV de 7 plazas",
+        "combustible": "Nafta",
+        "transmision": "7DCT",
+        "precio": "",
+        "imagen": "/images/models/jac/jac-js8-pro-2026.webp",
+        "descripcion": "SUV de 7 plazas con motor 1.5 turbo de 182 CV y 300 Nm, caja 7DCT y 6 airbags.",
+        "especificaciones": {
+          "motor": "1.499 cm³ turbo",
+          "potencia": "182 CV y 300 Nm",
+          "traccion": "",
+          "capacidad_tanque": "58 L",
+          "peso": "1.660 kg o 1.675 kg"
+        },
+        "caracteristicas": [
+          "7 plazas",
+          "6 airbags",
+          "Garantía de 7 años o 150.000 km"
+        ]
       }
     ]
   },
@@ -726,6 +795,28 @@
           "Versión Supreme, con caja DHT y tracción 2WD",
           "6 airbags, cámara 360 y pantalla de 12,3 pulgadas",
           "Tanque de 55 litros"
+        ]
+      },
+      {
+        "id": "haval-h6-pro-hev-2026",
+        "nombre": "H6 PRO HEV",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "DHT",
+        "precio": "",
+        "imagen": "/images/models/haval/haval-h6-pro-hev-2026.webp",
+        "descripcion": "SUV híbrido de 243 CV y 530 Nm combinados, caja DHT y tanque de 61 litros.",
+        "especificaciones": {
+          "motor": "1.5T 150 CV + eléctrico 177 CV",
+          "potencia": "243 CV y 530 Nm combinados",
+          "traccion": "2WD delantera",
+          "capacidad_tanque": "61 L",
+          "peso": ""
+        },
+        "caracteristicas": [
+          "Consumo mixto de 5,2 L/100 km",
+          "6 airbags"
         ]
       }
     ]
@@ -971,7 +1062,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-aumark-tm1-cs-2025.jpg",
+        "imagen": "/images/models/foton/foton-aumark-tm1-cs-2025.webp",
         "descripcion": "Versión cabina simple del TM1 con caja de carga más amplia, pensada para trabajo intensivo y mayor carga útil.",
         "especificaciones": {
           "motor": "1.5L Nafta",
@@ -1830,7 +1921,7 @@
         "combustible": "Nafta",
         "transmision": "Manual",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-van-312-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-van-312-2025.webp",
         "descripcion": "Van compacta para uso mixto, ideal para transporte urbano de personas o carga ligera.",
         "especificaciones": {
           "motor": "1.2L Nafta",
@@ -1854,7 +1945,7 @@
         "combustible": "Nafta",
         "transmision": "Manual",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-van-312l-cargo-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-van-312l-cargo-2025.webp",
         "descripcion": "Versión cargo de la Van 312L con espacio cerrado y mayor capacidad de carga.",
         "especificaciones": {
           "motor": "1.2L Nafta",
@@ -1961,6 +2052,50 @@
         },
         "caracteristicas": [
           "310 km WLTC"
+        ]
+      },
+      {
+        "id": "dongfeng-mage-hev-2026",
+        "nombre": "MAGE HEV",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "Híbrida inteligente de 4 velocidades",
+        "precio": "",
+        "imagen": "/images/models/dongfeng/dongfeng-mage-hev-2026.webp",
+        "descripcion": "SUV híbrido 1.5T de 292 CV y 565 Nm combinados.",
+        "especificaciones": {
+          "motor": "Híbrido 1.5T",
+          "potencia": "292 CV y 565 Nm combinados",
+          "traccion": "Delantera",
+          "capacidad_tanque": "51 L",
+          "peso": "1.582 kg"
+        },
+        "caracteristicas": [
+          "4,97 L/100 km WLTC",
+          "Tracción delantera"
+        ]
+      },
+      {
+        "id": "dongfeng-huge-hev-2026",
+        "nombre": "HUGE HEV",
+        "año": "2026",
+        "categoria": "SUV mediano",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "Multimodo",
+        "precio": "",
+        "imagen": "/images/models/dongfeng/dongfeng-huge-hev-2026.webp",
+        "descripcion": "SUV híbrido 1.5T de 245 CV y 540 Nm combinados.",
+        "especificaciones": {
+          "motor": "Híbrido 1.5T",
+          "potencia": "245 CV y 540 Nm combinados",
+          "traccion": "",
+          "capacidad_tanque": "52 L",
+          "peso": "1.697 kg"
+        },
+        "caracteristicas": [
+          "5,8 L/100 km WLTC",
+          "Tanque de 52 litros"
         ]
       }
     ]

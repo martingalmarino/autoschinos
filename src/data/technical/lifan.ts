@@ -1,11 +1,47 @@
-import { anioDe, basePublic, ficha, fuente, hecho, PEND, seccion } from './helpers';
+import { CONSULTA_FECHA_ALTA_2612 } from '@/lib/technical/types';
+import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
 const x70 = fuente('lifan-x70', 'Novedad del importador: X70', 'https://www.famly.com.ar/site/novedad/35', 'historica', '5/7/2018', 'No acredita airbags laterales ni MY2025.');
 const my1 = fuente('lifan-myway-17', 'Novedad del importador: Myway', 'https://www.famly.com.ar/site/novedad/29', 'historica', '2017');
 const my2 = fuente('lifan-myway-18', 'Novedad del importador: Myway AT', 'https://www.famly.com.ar/site/novedad/39', 'historica', '2018', 'Agrega AT5. La garantía cambió entre comunicaciones y no se unifica.');
 const mamut = fuente('kyc-mamut', 'Novedad del importador: Mamut', 'https://www.famly.com.ar/site/novedad/54', 'historica', '5/11/2019', 'Marca KYC. No respalda el diésel de 190 HP ni la tracción 4x4.');
-
 const consultar = 'Consultar precio. Sin precio actual trazable.';
+const mamutPdf = fuente(
+  'kyc-mamut-pdf',
+  'Ficha técnica KYC Mamut',
+  'https://kyc.com.ar/wp-content/uploads/2026/10/KYC-Mamut-Ficha-Tecnica.pdf',
+  'primaria',
+  'PDF oficial KYC, octubre 2026',
+  'Motor nafta 1.6 de 122 CV, caja manual de 5 marchas. Medidas y peso bruto por versión.',
+  CONSULTA_FECHA_ALTA_2612
+);
+const mamutCs = fuente(
+  'kyc-mamut-cs',
+  'KYC Mamut Cabina Simple Dual',
+  'https://kyc.com.ar/modelos/mamut-cabina-simple-dual/',
+  'primaria',
+  'Consultado el 26/12/2026',
+  'Precio sugerido $36.600.000.',
+  CONSULTA_FECHA_ALTA_2612
+);
+const mamutCd = fuente(
+  'kyc-mamut-cd',
+  'KYC Mamut Cabina Doble',
+  'https://kyc.com.ar/modelos/mamut-cabina-doble/',
+  'primaria',
+  'Consultado el 26/12/2026',
+  'Precio sugerido $38.200.000. La página dice 4 pasajeros; la ficha PDF dice 5.',
+  CONSULTA_FECHA_ALTA_2612
+);
+const mamutBox = fuente(
+  'kyc-mamut-box',
+  'KYC Mamut Box Refrigerado Dual',
+  'https://kyc.com.ar/modelos/mamut-box-refrigerado-dual/',
+  'primaria',
+  'Consultado el 26/12/2026',
+  'Precio sugerido $52.700.000.',
+  CONSULTA_FECHA_ALTA_2612
+);
 
 export const lifanSheets = [
   ficha({
@@ -119,63 +155,97 @@ export const lifanSheets = [
   }),
   ficha({
     id: 'lifan-mamut-2025',
-    cobertura: 'historica',
+    cobertura: 'integrada',
     correspondencia:
-      'El Mamut documentado por el importador el 5/11/2019 es KYC, utilitario naftero 1.5 de 108 CV, manual de 5 marchas y tracción trasera. No es una pickup Lifan diésel 4x4 de 190 HP. La URL anterior redirige. Los datos son históricos y no un MY2025.',
-    fuentes: [mamut],
+      'Las páginas y la ficha PDF vigentes de KYC publican un utilitario naftero 1.6 de 122 CV, caja manual de 5 marchas. La comunicación de 2019 decía 1.5 y 108 CV. No es una pickup Lifan diésel 4x4. La página de cabina simple llama peso en orden de marcha a 3.345 kg; la ficha PDF llama a esa cifra peso bruto. La cabina doble figura con 4 pasajeros en la página y con 5 en la ficha PDF.',
+    fuentes: [mamutPdf, mamutCs, mamutCd, mamutBox, mamut],
     secciones: [
       seccion('motor', 'Motor', [
-        hecho('Marca', 'KYC', 'kyc-mamut', 'historico'),
-        hecho('Motor', '1.5 nafta, distribución por cadena', 'kyc-mamut', 'historico'),
-        hecho('Potencia', '108 CV', 'kyc-mamut', 'historico'),
-        hecho('Torque', '143 Nm', 'kyc-mamut', 'historico'),
-        hecho('Caja', 'Manual de 5 marchas', 'kyc-mamut', 'historico'),
-        hecho('Tracción', 'Trasera', 'kyc-mamut', 'historico'),
+        hecho('Marca', 'KYC', 'kyc-mamut-pdf'),
+        hecho('Motor', 'Nafta 1.6, 92 octanos', 'kyc-mamut-pdf'),
+        hecho('Potencia', '122 CV', 'kyc-mamut-pdf'),
+        hecho('Caja', 'Manual de 5 marchas + reversa', 'kyc-mamut-pdf'),
+        hecho('Tanque', '45 L', 'kyc-mamut-pdf'),
       ]),
-      seccion('chasis', 'Suspensión y frenos', [
-        hecho('Suspensión', 'McPherson y ballestas', 'kyc-mamut', 'historico'),
-        hecho('Frenos', 'Disco y tambor', 'kyc-mamut', 'historico'),
-        hecho('Neumáticos', '185R14LT', 'kyc-mamut', 'historico'),
-        hecho('Frenos ABS', 'ABS', 'kyc-mamut', 'historico'),
+      seccion('dimensiones', 'Medidas por versión', [
+        hecho('Cabina simple dual', '5.280 × 1.780 × 2.070 mm, distancia entre ejes 3.190 mm', 'kyc-mamut-pdf'),
+        hecho('Cabina doble', '5.475 × 1.780 × 2.080 mm, distancia entre ejes 3.400 mm', 'kyc-mamut-pdf'),
+        hecho('Box refrigerado dual', '5.280 × 1.780 × 2.660 mm, distancia entre ejes 3.190 mm', 'kyc-mamut-pdf'),
       ]),
-      seccion('carga', 'Cargas por carrocería', [
-        hecho('Cabina simple dual', '1.800 kg', 'kyc-mamut', 'historico'),
-        hecho('Doble cabina', '1.300 kg', 'kyc-mamut', 'historico'),
-        hecho('Box', '1.700 kg y 9,5 m³', 'kyc-mamut', 'historico'),
-        hecho('Box refrigerado', '1.700 kg', 'kyc-mamut', 'historico'),
+      seccion('carga', 'Pesos y carga', [
+        hecho('Peso bruto cabina simple dual', '3.345 kg', 'kyc-mamut-pdf'),
+        hecho('Peso bruto cabina doble', '3.170 kg', 'kyc-mamut-pdf'),
+        hecho('Peso bruto box refrigerado', '3.345 kg', 'kyc-mamut-pdf'),
+        hecho('Carga cabina simple dual', '1.800 kg', 'kyc-mamut-pdf'),
+        hecho('Carga cabina doble', '1.300 kg', 'kyc-mamut-pdf'),
+        hecho('Carga box refrigerado', '1.500 kg y 9,5 m³', 'kyc-mamut-pdf'),
       ]),
-      seccion('confort', 'Confort', [
-        hecho('Habitáculo', 'Aire acondicionado, radio FM/AUX y vidrios eléctricos', 'kyc-mamut', 'historico'),
+      seccion('chasis', 'Chasis', [
+        hecho('Frenos', 'Disco adelante y campana atrás', 'kyc-mamut-pdf'),
+        hecho('Suspensión cabina simple y box', 'Eje rígido adelante y ballestas atrás', 'kyc-mamut-pdf'),
+        hecho('Suspensión cabina doble', 'McPherson adelante y ballestas atrás', 'kyc-mamut-pdf'),
+        hecho('Neumáticos', '185R14LT', 'kyc-mamut-pdf'),
       ]),
     ],
-    conflictos: [],
-    pendientes: [
-      'Tanque, peso, cantidad de airbags y ESP: la comunicación no los detalla y no se niegan.',
-      'Precio actual. El de 2019 no se destaca como vigente.',
+    conflictos: [
+      'La comunicación de 2019 publicaba motor 1.5 de 108 CV. La ficha y las páginas vigentes publican 1.6 de 122 CV.',
+      'La página de cabina simple llama peso en orden de marcha a 3.345 kg. La ficha PDF llama a esa cifra peso bruto.',
+      'La página de cabina doble publica 4 pasajeros. La ficha PDF publica 5.',
     ],
-    precios: [],
+    pendientes: [],
+    precios: [
+      precio({
+        version: 'Cabina simple dual',
+        moneda: 'ARS',
+        lista: 36600000,
+        fechaLista: 'no explicitada',
+        vigencia: 'Precio sugerido publicado por KYC, consultado el 26/12/2026.',
+        exclusiones: 'Precio sugerido no vinculante. El concesionario fija el precio final.',
+        fuenteId: 'kyc-mamut-cs',
+        estado: 'observado-sin-vencimiento',
+      }),
+      precio({
+        version: 'Cabina doble',
+        moneda: 'ARS',
+        lista: 38200000,
+        fechaLista: 'no explicitada',
+        vigencia: 'Precio sugerido publicado por KYC, consultado el 26/12/2026.',
+        exclusiones: 'Precio sugerido no vinculante. El concesionario fija el precio final.',
+        fuenteId: 'kyc-mamut-cd',
+        estado: 'observado-sin-vencimiento',
+      }),
+      precio({
+        version: 'Box refrigerado dual',
+        moneda: 'ARS',
+        lista: 52700000,
+        fechaLista: 'no explicitada',
+        vigencia: 'Precio sugerido publicado por KYC, consultado el 26/12/2026.',
+        exclusiones: 'Precio sugerido no vinculante. El concesionario fija el precio final.',
+        fuenteId: 'kyc-mamut-box',
+        estado: 'observado-sin-vencimiento',
+      }),
+    ],
     public: basePublic({
       descripcion:
-        'Utilitario KYC con motor 1.5 nafta de 108 CV, caja manual de 5 marchas y tracción trasera.',
+        'Utilitario KYC con motor naftero 1.6 de 122 CV y caja manual de 5 marchas. Cabina simple dual, cabina doble y box refrigerado.',
       combustible: 'Nafta',
       transmision: 'Manual 5 velocidades',
       categoria: 'Utilitario',
-      precio: consultar,
+      precio: 'ARS 36.600.000 — cabina simple dual, precio sugerido publicado por KYC.',
+      precioOrden: { moneda: 'ARS', monto: 36600000 },
       especificaciones: {
-        motor: '1.5 nafta',
-        potencia: '108 CV',
-        traccion: 'Trasera',
-        capacidad_tanque: PEND,
-        peso: PEND,
+        motor: '1.6 nafta',
+        potencia: '122 CV',
+        traccion: PEND,
+        capacidad_tanque: '45 L',
+        peso: '3.345 kg de peso bruto en cabina simple dual',
       },
       caracteristicas: [
-        'Cabina simple dual 1.800 kg; doble 1.300 kg; box 1.700 kg',
-        'ABS, aire acondicionado, radio y vidrios eléctricos',
+        'Cabina simple dual 1.800 kg; doble 1.300 kg; box refrigerado 1.500 kg',
+        'Tanque de 45 litros',
+        'Frenos de disco adelante y campana atrás',
       ],
-      anioNota: anioDe('comunicación del importador del 5/11/2019'),
-      avisoCorto: 'Es un KYC naftero 1.5, no una pickup Lifan diésel 4x4.',
-      aviso:
-        'La página estaba bajo Lifan como pickup diésel 4x4 de unos 190 HP. El importador documentó el 5/11/2019 un Mamut KYC naftero. Se corrigió la marca, se retiraron el diésel, la tracción 4x4 y esa potencia, y se muestran solo los datos históricos de esa comunicación.',
+      anioNota: anioDe('ficha técnica KYC de octubre 2026 y páginas de modelo consultadas el 26/12/2026'),
     }),
   }),
 ];

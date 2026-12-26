@@ -245,11 +245,12 @@ describe('landings del footer', () => {
     const html = renderPage('/autos-chinos-hibridos-argentina', HibridosPage);
     assert.match(html, /id="hev"/);
     assert.match(html, /id="phev"/);
-    assert.doesNotMatch(html, /US\$ 33\.990/);
+    assert.equal(phev.find((row) => row.id === 'deepal-s05-2026')?.priceLabel, '');
+    assert.doesNotMatch(html, /Deepal S05[\s\S]{0,240}US\$ 33\.990/);
     assert.match(html, /Deepal S05/);
 
     const suv = suvRows();
-    assert.equal(suv.length, 66);
+    assert.equal(suv.length, 71);
     assert.equal(suv.some((row) => row.id === 'haval-jolion-2025'), false);
     assert.equal(suv.some((row) => row.id === 'geely-emgrand-gs-2025'), false);
     assert.equal(suv.some((row) => row.href === '/marcas/lifan/x70'), false);
@@ -263,7 +264,8 @@ describe('landings del footer', () => {
       assert.ok((priced[index - 1]?.priceAmount ?? 0) <= (priced[index]?.priceAmount ?? 0));
     }
     const suvHtml = renderPage('/suv-chinos-argentina', SuvPage);
-    assert.doesNotMatch(suvHtml, /US\$ 33\.990/);
+    assert.equal(deepalSuv.priceLabel, '');
+    assert.doesNotMatch(suvHtml, /Deepal S05[\s\S]{0,240}US\$ 33\.990/);
     assert.match(suvHtml, /<th>Modelo<\/th><th>Precio<\/th><th>Tipo de SUV<\/th>/);
     assert.match(suvHtml, /href="\/autos-chinos-hibridos-argentina"/);
     assert.match(suvHtml, />autos chinos híbridos</);

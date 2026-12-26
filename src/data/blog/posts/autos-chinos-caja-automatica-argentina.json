@@ -1,0 +1,180 @@
+{
+  "slug": "autos-chinos-caja-automatica-argentina",
+  "title": "Autos chinos con caja automática en Argentina: CVT, DCT y DHT por modelo",
+  "seoTitle": "MG y autos chinos con caja automática: CVT, DCT y DHT en 2027",
+  "date": "2027-01-10",
+  "publishAt": "2027-01-10T13:00:00-03:00",
+  "description": "Autos chinos con caja automática en Argentina: CVT en MG 3, MG ZS y Chery Tiggo 4 Pro, DCT en Tiggo 8 Pro y Haval H6, y DHT en los híbridos Jolion HEV y BJ30.",
+  "category": "Guías de compra",
+  "tags": [
+    "MG",
+    "caja automática",
+    "CVT",
+    "DCT",
+    "DHT"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-caja-automatica-argentina/portada.webp",
+    "alt": "MG ZS rojo, visto de frente en tres cuartos, frente a un edificio de hormigón",
+    "credit": "Imagen: MG Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (04/12/2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "GWM Argentina — Haval Jolion HEV",
+      "url": "https://gwm.com.ar/modelos/jolion-hev"
+    },
+    {
+      "title": "BAIC Argentina — BJ30 4x2",
+      "url": "https://baic.com.ar/baic-bj30-4x2/"
+    },
+    {
+      "title": "BAIC Argentina — Brochure BAIC X55 II Luxury (PDF)",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_X55_Luxury.pdf"
+    },
+    {
+      "title": "MG Motor Argentina — New MG 3",
+      "url": "https://www.mgargentina.ar/model/NEW-MG-3/2025"
+    },
+    {
+      "title": "MG Motor Argentina — New MG ZS",
+      "url": "https://www.mgargentina.ar/model/NEW-MG-ZS/2025"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Las cajas automáticas chinas se agrupan en CVT, DCT y DHT",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "En los autos chinos que se venden en Argentina, la caja automática aparece con tres nombres frecuentes: CVT, DCT y DHT. La CVT es una transmisión de variación continua. La DCT es de doble embrague. La DHT es una transmisión híbrida dedicada."
+        },
+        {
+          "type": "paragraph",
+          "text": "La ficha oficial de cada modelo indica cuál usa. El Chery Tiggo 2 Pro Max, por ejemplo, se ofrece con caja manual o con CVT."
+        }
+      ]
+    },
+    {
+      "heading": "CVT, DCT y DHT según la ficha de cada modelo",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Caja declarada por modelo",
+          "headers": [
+            "Modelo",
+            "Caja",
+            "Tipo"
+          ],
+          "rows": [
+            [
+              "MG 3 naftero",
+              "CVT",
+              "Automática"
+            ],
+            [
+              "MG ZS naftero",
+              "CVT",
+              "Automática"
+            ],
+            [
+              "Chery Tiggo 2 Pro Max",
+              "CVT en la versión Comfort CVT",
+              "Automática"
+            ],
+            [
+              "Chery Tiggo 4 Pro",
+              "CVT",
+              "Automática"
+            ],
+            [
+              "Chery Tiggo 8 Pro",
+              "DCT de 7 marchas",
+              "Automática de doble embrague"
+            ],
+            [
+              "Haval H6 4WD",
+              "Doble embrague de 9 marchas",
+              "Automática de doble embrague"
+            ],
+            [
+              "Chery Tiggo 4 Hybrid",
+              "DHT",
+              "Híbrida dedicada"
+            ],
+            [
+              "Haval Jolion HEV",
+              "DHT",
+              "Híbrida dedicada"
+            ],
+            [
+              "BAIC BJ30",
+              "Doble DHT",
+              "Híbrida dedicada"
+            ],
+            [
+              "BAIC X55 II Luxury",
+              "7DCT",
+              "Automática de doble embrague"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-caja-automatica-argentina/chery-tiggo-4-hybrid.webp",
+          "alt": "Chery Tiggo 4 Hybrid plateado, visto de costado, circulando por una avenida",
+          "credit": "Imagen: Chery Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "La DHT aparece en híbridos y la CVT, en varios nafteros",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [Chery Tiggo 4 Hybrid](https://www.autoschinos.ar/marcas/chery/tiggo-4-hybrid) y el [Haval Jolion HEV](https://www.autoschinos.ar/marcas/haval/jolion-hev) usan DHT. El BAIC BJ30 declara transmisión doble DHT."
+        },
+        {
+          "type": "paragraph",
+          "text": "Entre los nafteros, el MG 3, el MG ZS y el Chery Tiggo 4 Pro usan CVT. El Tiggo 8 Pro usa DCT de 7 marchas y el Haval H6 4WD, doble embrague de 9 marchas. La BAIC X55 II Luxury usa 7DCT."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué caja automática usa el MG 3 naftero?"
+        },
+        {
+          "type": "paragraph",
+          "text": "CVT."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué caja usa el Chery Tiggo 4 Hybrid?"
+        },
+        {
+          "type": "paragraph",
+          "text": "DHT, una transmisión híbrida dedicada."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El Chery Tiggo 2 Pro Max tiene versión automática?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. Además de la versión manual, tiene una versión 1.5L CVT Comfort."
+        }
+      ]
+    }
+  ]
+}

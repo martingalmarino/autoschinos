@@ -1,0 +1,243 @@
+{
+  "slug": "byd-song-pro-vs-baic-bj30",
+  "title": "BYD Song Pro DM-i vs BAIC BJ30: dos SUV híbridos chinos y sus fichas",
+  "seoTitle": "BYD Song Pro DM-i vs BAIC BJ30: fichas de SUV híbridos en 2027",
+  "date": "2027-01-08",
+  "publishAt": "2027-01-08T13:00:00-03:00",
+  "description": "BYD Song Pro DM-i vs BAIC BJ30 en Argentina: el Song Pro es híbrido enchufable y el BJ30 es híbrido autorrecargable 4x2 o 4x4, con potencia, consumo y medidas.",
+  "category": "Comparativas",
+  "tags": [
+    "BYD",
+    "Song Pro",
+    "BAIC",
+    "BJ30",
+    "híbridos"
+  ],
+  "image": {
+    "src": "/blog/byd-song-pro-vs-baic-bj30/portada.webp",
+    "alt": "BYD Song Pro azul, visto de frente en tres cuartos, junto a un lago con montañas al fondo",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "relatedModels": [
+    "byd-song-pro-dm-i",
+    "baic-bj30"
+  ],
+  "sources": [
+    {
+      "title": "BYD Argentina — BYD Song Pro DM-i",
+      "url": "https://www.byd.com/ar/car/song-pro-dmi"
+    },
+    {
+      "title": "BYD Argentina — Ficha técnica BYD Song Pro (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-SONG-PRO-20250903.pdf"
+    },
+    {
+      "title": "BAIC Argentina — BJ30 4x4",
+      "url": "https://baic.com.ar/baic-bj30/"
+    },
+    {
+      "title": "BAIC Argentina — BJ30 4x2",
+      "url": "https://baic.com.ar/baic-bj30-4x2/"
+    },
+    {
+      "title": "BAIC Argentina — Brochure BJ30 4x4 (PDF)",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_BJ30_4x4.pdf"
+    },
+    {
+      "title": "BAIC Argentina — Brochure BJ30 4x2 (PDF)",
+      "url": "https://baic.com.ar/wp-content/uploads/2025/07/Brochure__BAIC_BJ30_4x2.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "El Song Pro DM-i es enchufable y el BJ30 es híbrido autorrecargable",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [BYD Song Pro DM-i](https://www.autoschinos.ar/marcas/byd/song-pro-dm-i) es un SUV híbrido enchufable. El [BAIC BJ30](https://www.autoschinos.ar/marcas/baic/bj30) es un SUV híbrido autorrecargable, con versiones 4x2 y 4x4. Ninguno de los dos sistemas del BJ30 necesita enchufe."
+        },
+        {
+          "type": "paragraph",
+          "text": "BYD ofrece el Song Pro en versiones GL y GS. BAIC ofrece el BJ30 con transmisión doble DHT."
+        }
+      ]
+    },
+    {
+      "heading": "El Song Pro combina 78 kW nafteros y 145 kW eléctricos",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "BYD Song Pro DM-i vs BAIC BJ30: mecánica",
+          "headers": [
+            "Dato",
+            "BYD Song Pro DM-i",
+            "BAIC BJ30 4x2",
+            "BAIC BJ30 4x4"
+          ],
+          "rows": [
+            [
+              "Sistema",
+              "Híbrido enchufable",
+              "Híbrido autorrecargable",
+              "Híbrido autorrecargable"
+            ],
+            [
+              "Motor naftero",
+              "1.5, 78 kW (unos 106 CV) y 130 Nm",
+              "1.5 turbo",
+              "1.5 turbo"
+            ],
+            [
+              "Motor eléctrico",
+              "145 kW (unos 197 CV) y 300 Nm",
+              "174 HP, unos 176 CV",
+              "174 HP delantero y 74 HP trasero"
+            ],
+            [
+              "Transmisión",
+              "Sistema DM-i",
+              "Doble DHT",
+              "Doble DHT"
+            ],
+            [
+              "Tracción",
+              "Delantera",
+              "Delantera",
+              "4x4"
+            ],
+            [
+              "Consumo declarado",
+              "4,4 L/100 km GL y 4,5 L/100 km GS, combinado NEDC",
+              "5,85 L/100 km",
+              "6,45 L/100 km"
+            ]
+          ],
+          "note": "Fichas oficiales de BYD Argentina y brochures de BAIC Argentina."
+        },
+        {
+          "type": "image",
+          "src": "/blog/byd-song-pro-vs-baic-bj30/baic-bj30.webp",
+          "alt": "BAIC BJ30 verde, visto de frente en tres cuartos, entre pastizales al atardecer",
+          "credit": "Imagen: BAIC Argentina",
+          "width": 1600,
+          "height": 900,
+          "creditUrl": "https://baic.com.ar/baic-bj30/"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Song Pro GL declara 71 km de autonomía eléctrica NEDC y el GS, 100 km NEDC. La autonomía combinada NEDC es de 1.001 km en la GL y 1.030 km en la GS. El BJ30 declara hasta 1.000 km de autonomía."
+        }
+      ]
+    },
+    {
+      "heading": "El BJ30 es más ancho y más alto que el Song Pro",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Medidas del BYD Song Pro DM-i y del BAIC BJ30",
+          "headers": [
+            "Dato",
+            "BYD Song Pro DM-i",
+            "BAIC BJ30"
+          ],
+          "rows": [
+            [
+              "Largo × ancho × alto",
+              "4.738 × 1.860 × 1.710 mm",
+              "4.730 × 1.910 × 1.790 mm"
+            ],
+            [
+              "Distancia entre ejes",
+              "2.712 mm",
+              "2.820 mm"
+            ],
+            [
+              "Tanque",
+              "52 L",
+              "51 L"
+            ],
+            [
+              "Neumáticos",
+              "225/60 R18",
+              "235/60 R19"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "El BJ30 suma 50 mm de ancho, 80 mm de alto y 108 mm de distancia entre ejes. El Song Pro es 8 mm más largo. BAIC informa un baúl de 1.496 L con los asientos traseros rebatidos."
+        }
+      ]
+    },
+    {
+      "heading": "El GS suma asistencias que la GL no trae",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Las dos versiones del Song Pro tienen airbags frontales, laterales delanteros y de cortina, cámara panorámica y control de descenso. La GS agrega control de crucero adaptativo, frenado automático de emergencia, alerta de tráfico cruzado trasero y detección de punto ciego. La GL trae control de velocidad crucero."
+        },
+        {
+          "type": "image",
+          "src": "/blog/byd-song-pro-vs-baic-bj30/song-pro-interior.webp",
+          "alt": "Interior del BYD Song Pro, con volante, pantalla central y asientos claros",
+          "credit": "Imagen: BYD Argentina",
+          "width": 1600,
+          "height": 900,
+          "creditUrl": "https://www.byd.com/ar/car/song-pro-dmi"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BJ30 declara 6 airbags, cámara 360° y más de 20 asistencias a la conducción. La versión 4x4 suma el sistema de control todoterreno ATS, con modos nieve, arena, pantano y anfibio."
+        }
+      ]
+    },
+    {
+      "heading": "Qué mirar según el uso",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "El BYD Song Pro DM-i encaja si se prioriza circular en modo eléctrico con carga externa y un consumo combinado NEDC de 4,4 o 4,5 L/100 km.",
+            "El BAIC BJ30 4x2 encaja si se busca un híbrido que no se enchufa, con tracción delantera.",
+            "El BAIC BJ30 4x4 encaja si se prioriza la tracción integral y los modos todoterreno."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Otra comparación del Song Pro está en [BYD Song Pro DM-i vs Haval H6 Pro HEV](https://www.autoschinos.ar/blog/byd-song-pro-dmi-vs-haval-h6-pro-hev)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿En qué se diferencian el Song Pro GL y el GS?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La GL tiene batería de 12,9 kWh y 71 km eléctricos NEDC. La GS tiene batería de 18,3 kWh y 100 km eléctricos NEDC, y suma asistencias como el crucero adaptativo y el frenado automático de emergencia."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El BAIC BJ30 se enchufa?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. Es un híbrido autorrecargable con transmisión doble DHT."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué diferencia hay entre el BJ30 4x2 y el 4x4?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El 4x2 tiene tracción delantera y 330 HP combinados, unos 335 CV. El 4x4 tiene tracción integral, 404 HP combinados, unos 410 CV, y el sistema ATS."
+        }
+      ]
+    }
+  ]
+}

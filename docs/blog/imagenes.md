@@ -58,6 +58,32 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | dongfeng-captain-versiones-w-c | `/blog/dongfeng-captain-versiones-w-c/portada.webp` | https://ar.dfacdongfeng.com/assets/0bde927b-e412-4fa2-88fd-f083e781c5aa?width=1920&quality=90 |
 | baic-eu5-vs-dongfeng-box | `/blog/baic-eu5-vs-dongfeng-box/portada.webp` | https://baic.com.ar/wp-content/uploads/2024/11/BAIC-EU5-2-scaled.jpg |
 | autos-chinos-hibridos-hev-argentina | `/blog/autos-chinos-hibridos-hev-argentina/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/MAGE-Encabezado.jpg |
+| autos-chinos-usados-argentina-reventa | `/blog/autos-chinos-usados-argentina-reventa/portada.webp` | Chery Himla. Crédito público: Imagen: Chery Argentina. WebP 1600×900, 96.200 bytes. |
+| autos-chinos-usados-argentina-reventa | `/blog/autos-chinos-usados-argentina-reventa/byd-song-pro.webp` | https://www.byd.com/ar/car/song-pro-dmi |
+| byd-song-pro-vs-baic-bj30 | `/blog/byd-song-pro-vs-baic-bj30/portada.webp` | BYD Song Pro. Crédito público: Imagen: BYD Argentina. WebP 1600×900, 64.180 bytes. |
+| byd-song-pro-vs-baic-bj30 | `/blog/byd-song-pro-vs-baic-bj30/baic-bj30.webp` | https://baic.com.ar/baic-bj30/ |
+| byd-song-pro-vs-baic-bj30 | `/blog/byd-song-pro-vs-baic-bj30/song-pro-interior.webp` | https://www.byd.com/ar/car/song-pro-dmi |
+| haval-jolion-hev-vs-baic-x55-ii-hev | `/blog/haval-jolion-hev-vs-baic-x55-ii-hev/portada.webp` | Haval Jolion HEV. Crédito público: Imagen: GWM Argentina. WebP 1600×900, 66.352 bytes. |
+| haval-jolion-hev-vs-baic-x55-ii-hev | `/blog/haval-jolion-hev-vs-baic-x55-ii-hev/baic-x55-ii.webp` | https://baic.com.ar/baic-x55-hybrid/ |
+| concesionarios-autos-chinos-argentina | `/blog/concesionarios-autos-chinos-argentina/portada.webp` | Tank 300. Crédito público: Imagen: GWM Argentina. WebP 1600×900, 128.652 bytes. |
+| concesionarios-autos-chinos-argentina | `/blog/concesionarios-autos-chinos-argentina/baic-bj30.webp` | https://baic.com.ar/baic-bj30/ |
+| autos-chinos-vs-japoneses-argentina | `/blog/autos-chinos-vs-japoneses-argentina/portada.webp` | GWM ORA 5 HEV. Crédito público: Imagen: GWM Argentina. WebP 1600×900, 16.050 bytes. |
+| autos-chinos-vs-japoneses-argentina | `/blog/autos-chinos-vs-japoneses-argentina/byd-song-pro.webp` | https://www.byd.com/ar/car/song-pro-dmi |
+| camiones-chinos-argentina | `/blog/camiones-chinos-argentina/portada.webp` | Foton Aumark. Crédito público: Imagen: Foton Argentina. WebP 1600×900, 47.320 bytes. |
+| camiones-chinos-argentina | `/blog/camiones-chinos-argentina/dongfeng-captain.webp` | https://www.dongfeng.ar/modelos/captain-w-310 |
+| camiones-chinos-argentina | `/blog/camiones-chinos-argentina/kyc-mamut.webp` | https://kyc.com.ar/modelos/mamut-cabina-simple-dual/ |
+| jac-e30x-argentina-electrico | `/blog/jac-e30x-argentina-electrico/portada.webp` | JAC E30X. Crédito público: Imagen: JAC Argentina. WebP 1600×900, 63.820 bytes. |
+| jac-e30x-argentina-electrico | `/blog/jac-e30x-argentina-electrico/interior.webp` | https://jacargentina.com.ar/modelos/jacev-30x/ |
+| autos-chinos-en-cordoba | `/blog/autos-chinos-en-cordoba/portada.webp` | Leapmotor B10. Crédito público: Imagen: Leapmotor Argentina. WebP 1600×900, 115.826 bytes. |
+| autos-chinos-en-cordoba | `/blog/autos-chinos-en-cordoba/chery-himla.webp` | Chery Himla. Crédito público: Imagen: Chery Argentina. WebP 1600×900, 96.200 bytes. |
+| autos-chinos-vs-coreanos-argentina | `/blog/autos-chinos-vs-coreanos-argentina/portada.webp` | GAC EMKOO. Crédito público: Imagen: GAC Motor Argentina. WebP 1600×900, 90.306 bytes. |
+| autos-chinos-vs-coreanos-argentina | `/blog/autos-chinos-vs-coreanos-argentina/byd-song-pro.webp` | https://www.byd.com/ar/car/song-pro-dmi |
+| autos-chinos-caja-automatica-argentina | `/blog/autos-chinos-caja-automatica-argentina/portada.webp` | MG ZS. Crédito público: Imagen: MG Argentina. WebP 1600×900, 84.934 bytes. |
+| autos-chinos-caja-automatica-argentina | `/blog/autos-chinos-caja-automatica-argentina/chery-tiggo-4-hybrid.webp` | Chery Tiggo 4 Hybrid. Crédito público: Imagen: Chery Argentina. WebP 1600×900, 81.462 bytes. |
+| chery-q-argentina-preventa | `/blog/chery-q-argentina-preventa/portada.webp` | Chery Q. Crédito público: Imagen: Chery. WebP 1600×900, 71.682 bytes. |
+| chery-q-argentina-preventa | `/blog/chery-q-argentina-preventa/chery-q-calle.webp` | Chery Q. Crédito público: Imagen: Chery. WebP 1600×900, 129.292 bytes. |
+| marcas-autos-chinos-garantia-red-argentina | `/blog/marcas-autos-chinos-garantia-red-argentina/portada.webp` | Arcfox T1. Crédito público: Imagen: Arcfox Argentina. WebP 1600×900, 85.366 bytes. |
+| marcas-autos-chinos-garantia-red-argentina | `/blog/marcas-autos-chinos-garantia-red-argentina/ora-5.webp` | GWM ORA 5 HEV. Crédito público: Imagen: GWM Argentina. WebP 1600×900, 16.050 bytes. |
 
 Las tres imágenes de `prueba-formato-blog-enero` son fondos neutros generados para el preview. El crédito público es «Imagen de prueba». La nota no entra al sitio publicado.
 
@@ -178,6 +204,58 @@ La foto de Chery en Argentina: Tiggo, Arrizo 8 Hybrid y Himla es el exterior ofi
 La foto de Changan CS55 Plus PHEV en Argentina es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/gal-1.webp (galería de https://changan.com.ar/modelos/cs55). El archivo de origen medía 1920×1080. Se publicó en WebP, sin recorte, sin cambio de tamaño ni texto encima. El crédito público es «Imagen: Changan Argentina».
 
 La foto de Foton Wonder, TM y Aumark es el exterior oficial de la Foton Wonder cabina simple incluido en la ficha técnica https://foton.com.ar/wp-content/uploads/2026/10/FT-Foton-Wonder-CS.pdf. La imagen de origen medía 2511×1677. Se extrajo con su máscara sobre fondo blanco, se recortó a 16:9 por arriba y por abajo, a 2511×1412, se redujo a 1920×1080 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: Foton Argentina».
+
+La foto de Autos chinos usados en Argentina es el exterior de la Chery Himla. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Chery Argentina».
+
+La imagen del cuerpo byd-song-pro.webp de esa nota es el BYD Song Pro publicado en https://www.byd.com/ar/car/song-pro-dmi. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BYD Argentina».
+
+La foto de BYD Song Pro DM-i vs BAIC BJ30 es el exterior del BYD Song Pro. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BYD Argentina».
+
+La imagen del cuerpo baic-bj30.webp de esa nota es el BAIC BJ30 publicado en https://baic.com.ar/baic-bj30/. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BAIC Argentina».
+
+La imagen del cuerpo song-pro-interior.webp es el interior del BYD Song Pro publicado en https://www.byd.com/ar/car/song-pro-dmi. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BYD Argentina».
+
+La foto de Haval Jolion HEV vs BAIC X55 II HEV es el exterior del Haval Jolion HEV. Se publicó en WebP de 1600×900, 66.352 bytes, sin texto promocional superpuesto. El crédito público es «Imagen: GWM Argentina».
+
+La imagen del cuerpo baic-x55-ii.webp es el BAIC X55 II publicado en https://baic.com.ar/baic-x55-hybrid/. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BAIC Argentina».
+
+La foto de Concesionarios de autos chinos en Argentina es el exterior del Tank 300. Se publicó en WebP de 1600×900. El crédito público es «Imagen: GWM Argentina».
+
+La imagen del cuerpo baic-bj30.webp de esa nota es el BAIC BJ30 publicado en https://baic.com.ar/baic-bj30/. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BAIC Argentina».
+
+La foto de Autos chinos vs japoneses en Argentina es el exterior del GWM ORA 5 HEV. Se publicó en WebP de 1600×900. El crédito público es «Imagen: GWM Argentina».
+
+La imagen del cuerpo byd-song-pro.webp de esa nota es el BYD Song Pro publicado en https://www.byd.com/ar/car/song-pro-dmi. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BYD Argentina».
+
+La foto de Camiones chinos en Argentina es el exterior del Foton Aumark. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Foton Argentina».
+
+La imagen del cuerpo dongfeng-captain.webp es el Dongfeng Captain publicado en https://www.dongfeng.ar/modelos/captain-w-310. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Dongfeng Argentina».
+
+La imagen del cuerpo kyc-mamut.webp es el KYC Mamut publicado en https://kyc.com.ar/modelos/mamut-cabina-simple-dual/. Se publicó en WebP de 1600×900. El crédito público es «Imagen: KYC Argentina».
+
+La foto de JAC E30X en Argentina es el exterior del JAC E30X. Se publicó en WebP de 1600×900. El crédito público es «Imagen: JAC Argentina».
+
+La imagen del cuerpo interior.webp es el interior del JAC E30X publicado en https://jacargentina.com.ar/modelos/jacev-30x/. Se publicó en WebP de 1600×900. El crédito público es «Imagen: JAC Argentina».
+
+La foto de Autos chinos en Córdoba es el exterior del Leapmotor B10. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Leapmotor Argentina».
+
+La imagen del cuerpo chery-himla.webp es el exterior de la Chery Himla. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Chery Argentina».
+
+La foto de Autos chinos vs coreanos en Argentina es el exterior del GAC EMKOO. Se publicó en WebP de 1600×900. El crédito público es «Imagen: GAC Motor Argentina».
+
+La imagen del cuerpo byd-song-pro.webp de esa nota es el BYD Song Pro publicado en https://www.byd.com/ar/car/song-pro-dmi. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BYD Argentina».
+
+La foto de Autos chinos con caja automática en Argentina es el exterior del MG ZS. Se publicó en WebP de 1600×900. El crédito público es «Imagen: MG Argentina».
+
+La imagen del cuerpo chery-tiggo-4-hybrid.webp es el exterior del Chery Tiggo 4 Hybrid. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Chery Argentina».
+
+La foto de Chery Q en Argentina: preventa oficial es el exterior del Chery Q. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Chery».
+
+La imagen del cuerpo chery-q-calle.webp es el Chery Q visto de perfil. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Chery».
+
+La foto de Marcas de autos chinos en Argentina: garantía y red oficial es el frente del Arcfox T1. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Arcfox Argentina».
+
+La imagen del cuerpo ora-5.webp es el exterior del GWM ORA 5 HEV. Se publicó en WebP de 1600×900. El crédito público es «Imagen: GWM Argentina».
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

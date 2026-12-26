@@ -1,0 +1,149 @@
+{
+  "slug": "autos-chinos-vs-coreanos-argentina",
+  "title": "Autos chinos vs coreanos en Argentina: garantía y equipamiento",
+  "seoTitle": "GAC y autos chinos vs coreanos en Argentina: garantía y equipo",
+  "date": "2027-01-10",
+  "publishAt": "2027-01-10T10:00:00-03:00",
+  "description": "Autos chinos vs coreanos en Argentina: garantía de Kia, de 5 años o 100.000 km en varios modelos, frente a los plazos de Chery, BYD y Soueast, y equipamiento.",
+  "category": "Comparativas",
+  "tags": [
+    "GAC",
+    "Kia",
+    "Hyundai",
+    "garantía"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-vs-coreanos-argentina/portada.webp",
+    "alt": "GAC EMKOO celeste, visto de frente en tres cuartos, frente a una estructura de hormigón",
+    "credit": "Imagen: GAC Motor Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "Kia Argentina — Sitio oficial",
+      "url": "https://www.kia.com.ar/"
+    },
+    {
+      "title": "Hyundai Argentina — Nueva Creta",
+      "url": "https://www.hyundai.com.ar/modelo/nuevacreta"
+    },
+    {
+      "title": "Chery Argentina — Posventa",
+      "url": "https://chery.com.ar/posventa"
+    },
+    {
+      "title": "BYD Argentina — Política de garantía",
+      "url": "https://www.byd.com/ar/service-maintenance/warranty-policy"
+    },
+    {
+      "title": "Soueast Argentina — Ficha técnica S06 (PDF)",
+      "url": "https://soueast.com.ar/pdfs/SOUEAST_S06_Ficha_Tecnica.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kia publica 5 años o 100.000 km de garantía en varios modelos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La comparación usa datos de los sitios oficiales en Argentina. Kia Argentina informa 5 años o 100.000 km de garantía en varios modelos de pasajeros, entre ellos K3, Seltos, Sportage, Sorento, Carnival y Tasman. El K2500, un comercial, figura con 3 años o 100.000 km."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hyundai Argentina presenta la nueva Creta con pantallas de 10,25 pulgadas, Apple CarPlay, Android Auto y monitor de visión de punto ciego."
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-vs-coreanos-argentina/byd-song-pro.webp",
+          "alt": "BYD Song Pro azul, visto de frente, sobre un fondo claro de estudio",
+          "credit": "Imagen: BYD Argentina",
+          "width": 1600,
+          "height": 900,
+          "creditUrl": "https://www.byd.com/ar/car/song-pro-dmi"
+        }
+      ]
+    },
+    {
+      "heading": "Chery publica 7 años o 150.000 km y Soueast, 7 años o 200.000 km",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Garantías publicadas por marcas chinas y por Kia",
+          "headers": [
+            "Marca",
+            "Garantía del vehículo"
+          ],
+          "rows": [
+            [
+              "Kia",
+              "5 años o 100.000 km en varios modelos de pasajeros"
+            ],
+            [
+              "Kia K2500",
+              "3 años o 100.000 km"
+            ],
+            [
+              "Chery",
+              "7 años o 150.000 km"
+            ],
+            [
+              "BYD",
+              "6 años o 150.000 km, uso no comercial"
+            ],
+            [
+              "Soueast S06",
+              "7 años o 200.000 km"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "El detalle por marca china está en la [garantía de los autos chinos en Argentina](https://www.autoschinos.ar/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "Qué mirar según el uso",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Kia encaja si se compara una garantía de 5 años o 100.000 km en modelos de pasajeros.",
+            "Chery y Soueast encajan si se priorizan plazos de 7 años publicados por esas marcas.",
+            "BYD encaja si se mira una garantía de 6 años o 150.000 km para uso no comercial."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Kia en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "5 años o 100.000 km en varios modelos de pasajeros. El K2500 figura con 3 años o 100.000 km."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Chery?"
+        },
+        {
+          "type": "paragraph",
+          "text": "7 años o 150.000 km."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué pantallas declara la nueva Hyundai Creta?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Panel de instrumentos digital de 10,25 pulgadas integrado a la central multimedia del mismo tamaño."
+        }
+      ]
+    }
+  ]
+}

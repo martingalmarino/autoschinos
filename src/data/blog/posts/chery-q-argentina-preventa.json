@@ -1,0 +1,139 @@
+{
+  "slug": "chery-q-argentina-preventa",
+  "title": "Chery Q en Argentina: preventa oficial del eléctrico de 122 CV",
+  "seoTitle": "Chery Q en Argentina: preventa oficial del hatchback eléctrico",
+  "date": "2027-01-10",
+  "publishAt": "2027-01-10T16:00:00-03:00",
+  "description": "Chery Q en Argentina: preventa exclusiva en el sitio oficial de Chery, eléctrico de 122 CV, hasta 400 km NEDC, carga rápida al 80 % en 17 minutos y 6 airbags.",
+  "category": "Novedades",
+  "tags": [
+    "Chery",
+    "Chery Q",
+    "eléctricos",
+    "preventa"
+  ],
+  "image": {
+    "src": "/blog/chery-q-argentina-preventa/portada.webp",
+    "alt": "Chery Q plateado, visto de frente en tres cuartos, circulando por una ruta costera",
+    "credit": "Imagen: Chery",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "Chery Argentina — Chery Q",
+      "url": "https://chery.com.ar/q"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Chery mantiene abierta la preventa exclusiva del Chery Q",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chery Argentina presenta el [Chery Q](https://www.autoschinos.ar/blog/chery-q-preventa-argentina) en preventa exclusiva. La página oficial invita a dejar los datos para recibir información y permite elegir un concesionario."
+        },
+        {
+          "type": "paragraph",
+          "text": "El modelo figura en el menú de Chery Argentina junto al resto de la gama. La preventa es el paso comercial que la marca publica para este eléctrico."
+        }
+      ]
+    },
+    {
+      "heading": "El Chery Q declara 122 CV y hasta 400 km NEDC",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Chery Q: datos publicados por Chery Argentina",
+          "headers": [
+            "Dato",
+            "Chery Q"
+          ],
+          "rows": [
+            [
+              "Motorización",
+              "100 % eléctrico"
+            ],
+            [
+              "Potencia",
+              "122 CV, 90 kW"
+            ],
+            [
+              "Autonomía",
+              "Hasta 400 km NEDC"
+            ],
+            [
+              "Carga rápida",
+              "Hasta el 80 % en 17 minutos"
+            ],
+            [
+              "Plazas",
+              "5"
+            ],
+            [
+              "Baúl trasero",
+              "375 L"
+            ],
+            [
+              "Baúl delantero",
+              "70 L"
+            ],
+            [
+              "Airbags",
+              "6 de serie"
+            ],
+            [
+              "Pantalla",
+              "15,6 pulgadas"
+            ],
+            [
+              "Cámara",
+              "540°"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/chery-q-argentina-preventa/chery-q-calle.webp",
+          "alt": "Chery Q gris claro, visto de perfil, estacionado frente a un local con flores",
+          "credit": "Imagen: Chery",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "type": "paragraph",
+          "text": "Chery informa 15 asistencias a la conducción y estacionamiento automático. La autonomía de hasta 400 km corresponde al ciclo NEDC."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Dónde se anota la preventa del Chery Q?"
+        },
+        {
+          "type": "paragraph",
+          "text": "En la página oficial del Chery Q, con el formulario de la preventa exclusiva."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántos CV tiene el Chery Q?"
+        },
+        {
+          "type": "paragraph",
+          "text": "122 CV, equivalentes a 90 kW."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía declara el Chery Q?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasta 400 km según el ciclo NEDC."
+        }
+      ]
+    }
+  ]
+}

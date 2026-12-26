@@ -1,0 +1,257 @@
+{
+  "slug": "maxus-argentina-modelos",
+  "title": "Maxus en Argentina: T60, T60 Max, eTerron 9 y D90",
+  "seoTitle": "Maxus T60, T60 Max, eTerron 9 y D90: versiones y fichas 2027",
+  "date": "2027-01-05",
+  "publishAt": "2027-01-05T13:00:00-03:00",
+  "description": "Maxus en Argentina en 2027: pick-ups T60, T60 CS y T60 Max, la eTerron 9 eléctrica, el SUV D90 y los furgones eDeliver, con motor, tracción y capacidad.",
+  "category": "Guías de compra",
+  "tags": [
+    "Maxus",
+    "Maxus T60",
+    "Maxus eTerron 9",
+    "Maxus D90"
+  ],
+  "image": {
+    "src": "/blog/maxus-argentina-modelos/portada.webp",
+    "alt": "Maxus T60 blanca, vista de frente en tres cuartos, en un campo al atardecer",
+    "credit": "Imagen: Maxus Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "relatedModels": [
+    "maxus-t60-ma-2026",
+    "maxus-t60-cs-2026",
+    "maxus-t60-max-2026",
+    "maxus-eterron-9-2026",
+    "maxus-d90-2026",
+    "maxus-edeliver-5-2026",
+    "maxus-edeliver-9-2026"
+  ],
+  "sources": [
+    {
+      "title": "Maxus Argentina — Inicio",
+      "url": "https://www.maxus.com.ar/"
+    },
+    {
+      "title": "Maxus Argentina — T60 Max",
+      "url": "https://www.maxus.com.ar/modelos/maxus-t60-max.html"
+    },
+    {
+      "title": "Maxus Argentina — T60 CS",
+      "url": "https://www.maxus.com.ar/modelos/maxus-t60-cs.html"
+    },
+    {
+      "title": "Maxus Argentina — T60 MA",
+      "url": "https://www.maxus.com.ar/modelos/maxus-t60-ma.html"
+    },
+    {
+      "title": "Maxus Argentina — Ficha T60 Max (PDF)",
+      "url": "https://www.maxus.com.ar/documents/Maxus_FT_T60Max_OCT25.pdf"
+    },
+    {
+      "title": "Maxus Argentina — Ficha T60 (PDF)",
+      "url": "https://www.maxus.com.ar/documents/Maxus_FT_T60_JUL27.pdf"
+    },
+    {
+      "title": "Maxus Argentina — Ficha T60 MA (PDF)",
+      "url": "https://www.maxus.com.ar/documents/t60ma_maxus_expoagro_mar25.pdf"
+    },
+    {
+      "title": "Maxus Argentina — Ficha D90 (PDF)",
+      "url": "https://www.maxus.com.ar/documents/d90_maxus_expoagro_mar25.pdf"
+    },
+    {
+      "title": "Maxus Argentina — Ficha eTerron 9 (PDF)",
+      "url": "https://www.maxus.com.ar/documents/Maxus_FT_eTerron9_OCT25.pdf"
+    },
+    {
+      "title": "Maxus Argentina — eDeliver 5",
+      "url": "https://www.maxus.com.ar/modelos/maxus-edeliver-5.html"
+    },
+    {
+      "title": "Maxus Argentina — eDeliver 9",
+      "url": "https://www.maxus.com.ar/modelos/maxus-edeliver-9.html"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Maxus en Argentina: pick-ups, un SUV y furgones eléctricos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "[Maxus](/marcas/maxus) ofrece en Argentina las pick-ups T60 MA, [T60 CS](/marcas/maxus/t60-cs) y [T60 Max](/marcas/maxus/t60-max), la pick-up eléctrica [eTerron 9](/marcas/maxus/eterron-9), el SUV [D90](/marcas/maxus/d90) y los furgones eléctricos eDeliver 5 y eDeliver 9."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las fichas oficiales describen motor, tracción y capacidades."
+        }
+      ]
+    },
+    {
+      "heading": "La gama Maxus: motor, tracción y uso",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Maxus en Argentina: motor y tracción",
+          "headers": [
+            "Modelo",
+            "Tipo",
+            "Motor",
+            "Tracción"
+          ],
+          "rows": [
+            [
+              "T60 MA",
+              "Pick-up",
+              "2.0 turbo diésel, 163 HP, unos 165 CV",
+              "4x2 o 4x4, manual de 6 marchas"
+            ],
+            [
+              "T60 CS",
+              "Pick-up",
+              "2.0 turbo diésel, 163 HP, unos 165 CV",
+              "4x4, manual de 6 marchas"
+            ],
+            [
+              "T60 Max",
+              "Pick-up",
+              "2.0 turbo diésel, 163 HP, unos 165 CV",
+              "4x4, automática ZF de 8 marchas"
+            ],
+            [
+              "eTerron 9",
+              "Pick-up eléctrica",
+              "Motores eléctricos, 442 HP, unos 448 CV",
+              "4WD"
+            ],
+            [
+              "D90",
+              "SUV de 7 asientos",
+              "2.0 biturbo diésel con 48V, 218 HP, unos 221 CV",
+              "Super 4WD"
+            ],
+            [
+              "eDeliver 5",
+              "Furgón eléctrico",
+              "Motor eléctrico de 120 kW, unos 163 CV",
+              "Delantera"
+            ],
+            [
+              "eDeliver 9",
+              "Furgón eléctrico",
+              "Motor eléctrico, 201 HP máximos, unos 204 CV",
+              "Delantera"
+            ]
+          ],
+          "note": "Datos de las fichas técnicas oficiales de Maxus Argentina. Cuando la marca expresa la potencia en HP o kW, la equivalencia en CV se calculó con 1 HP = 1,014 CV y 1 kW = 1,36 CV."
+        }
+      ]
+    },
+    {
+      "heading": "La T60 Max es 4x4, con caja automática de 8 marchas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La T60 Max usa el diésel SAIC D20 turbo de 1.996 cc, con 163 HP, unos 165 CV, y 400 Nm. La caja es automática ZF de 8 velocidades y la tracción es 4x4. Declara 1.020 kg de carga, 3.000 kg de arrastre con carro frenado y 215 mm de despeje."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hay versiones Elite 4x4 AT8 y Luxury 4x4 AT8. La Luxury suma 6 airbags, cámara 360°, control de crucero adaptativo y techo solar. La garantía del vehículo es de 60 meses o 150.000 km."
+        },
+        {
+          "type": "image",
+          "src": "/blog/maxus-argentina-modelos/t60-max-camino.webp",
+          "alt": "Pick-up Maxus circulando por un camino entre árboles, vista de frente",
+          "credit": "Imagen: Maxus Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "La T60 CS y la T60 MA son pick-ups diésel con caja manual",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La T60 CS es 4x4, con caja manual de 6 velocidades y el mismo diésel 2.0 de 163 HP y 400 Nm. Tiene dos airbags frontales, cámara de retroceso y capacidad de arrastre de hasta 3.000 kg con carro frenado."
+        },
+        {
+          "type": "paragraph",
+          "text": "La T60 MA se ofrece en 4x2 y 4x4, también con caja manual de 6 marchas. La ficha declara 1.110 kg de carga en la 4x2 y 1.050 kg en la 4x4."
+        }
+      ]
+    },
+    {
+      "heading": "La eTerron 9 es una pick-up eléctrica 4WD y el D90 es un SUV de 7 asientos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La eTerron 9 es eléctrica, con dos motores de 250 kW y 150 kW, 442 HP, unos 448 CV, y 700 Nm. La tracción es 4WD y la batería, de 102,2 kWh. Maxus declara 430 km de autonomía WLTP combinada y 566 km en ciclo urbano. La garantía del vehículo es de 60 meses o 150.000 km, y la de la batería, de 96 meses o 150.000 km."
+        },
+        {
+          "type": "paragraph",
+          "text": "El D90 Luxury es un SUV de 7 asientos con motor biturbo 2.0 diésel y sistema de 48V, 218 HP, unos 221 CV, y 500 Nm. La caja es automática de 8 marchas y la tracción, Super 4WD, con bloqueo de diferencial central y trasero."
+        },
+        {
+          "type": "image",
+          "src": "/blog/maxus-argentina-modelos/d90.webp",
+          "alt": "Maxus D90 blanca, vista de frente en tres cuartos, sobre un fondo gris de estudio",
+          "credit": "Imagen: Maxus Argentina",
+          "width": 1313,
+          "height": 738
+        }
+      ]
+    },
+    {
+      "heading": "Los furgones eDeliver 5 y eDeliver 9 son eléctricos de tracción delantera",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El eDeliver 5 es un furgón eléctrico de tracción delantera, con batería de 64 kWh y motor de 120 kW. Maxus declara 335 km WLTP mixtos en la versión L1H1 y 321 km en la L2H1."
+        },
+        {
+          "type": "paragraph",
+          "text": "El eDeliver 9 tiene batería LFP de 88,5 kWh, potencia máxima de 201 HP y tracción delantera. Declara 315 km WLTP mixtos. La garantía de la batería de alto voltaje es de 8 años o 160.000 km. Los utilitarios chinos se pueden ver en [furgones y utilitarios chinos](/blog/furgones-utilitarios-chinos-argentina)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué modelos Maxus se venden en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La gama incluye las pick-ups T60 MA, T60 CS y T60 Max, la pick-up eléctrica eTerron 9, el SUV D90 y los furgones eléctricos eDeliver 5 y eDeliver 9."
+        },
+        {
+          "type": "subheading",
+          "text": "¿La T60 Max es 4x4?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. La ficha oficial indica tracción 4x4 y caja automática ZF de 8 velocidades."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía declara la eTerron 9?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Maxus declara 430 km en ciclo combinado WLTP y 566 km en ciclo urbano WLTP."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántos asientos tiene el D90?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La ficha del D90 Luxury indica 7 asientos, en configuración 2 + 3 + 2."
+        }
+      ]
+    }
+  ]
+}

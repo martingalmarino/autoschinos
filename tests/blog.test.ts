@@ -206,58 +206,65 @@ describe('blog', () => {
     const slug = 'baic-x55-ii-hybrid-argentina-lanzamiento-precio';
     const post = getPostBySlug(slug);
     assert.ok(post);
-    assert.equal(post.title, 'BAIC X55 II Hybrid: precio US$ 34.500, versiones y equipamiento');
-    assert.equal(post.title.length, 63);
+    assert.equal(post.title, 'BAIC X55 II en Argentina: versiones Luxury y HEV, equipamiento y precio');
+    assert.equal(post.title.length, 71);
     assert.equal(post.date, '2026-11-09');
-    assert.equal(post.updated, '2026-12-18');
+    assert.equal(post.updated, '2026-12-26');
     assert.equal(
       post.description,
-      'Precio del BAIC X55 II Hybrid en Argentina: US$ 34.500, lista del lanzamiento del 4/11/2026. Híbrido no enchufable REHEV de 215 HP, equipamiento y gama BAIC.'
+      'BAIC X55 II en Argentina: la Luxury naftera de 183 HP y la HEV híbrida de rango extendido, con equipamiento y la comparación con el Jolion HEV y el Tiggo 4.'
     );
-    assert.equal(post.description.length, 157);
-    assert.equal(post.sources.length, 4);
+    assert.equal(post.description.length, 156);
+    assert.equal(post.sources.length, 10);
+    assert.equal(
+      post.sources.some((source) => /autocosmos/i.test(source.url || '') || /autocosmos/i.test(source.title)),
+      false
+    );
     assert.equal(getPosts().filter((item) => item.slug === slug).length, 1);
 
     const list = indexHtml(undefined, '2');
     assert.match(list, new RegExp(`href="/blog/${slug}"`));
-    assert.match(list, /BAIC X55 II Hybrid/);
+    assert.match(list, /BAIC X55 II en Argentina: versiones Luxury y HEV, equipamiento y precio/);
     assert.match(list, /9 de noviembre de 2026/);
     assert.match(list, /BAIC X55 II Hybrid de perfil, en color gris claro/);
     assert.match(list, /portada\.webp/);
     assert.doesNotMatch(list, /Todavía no hay artículos publicados/);
 
     const html = articleHtml(post);
-    assert.match(html, /<h1[^>]*>BAIC X55 II Hybrid: precio US\$ 34\.500, versiones y equipamiento<\/h1>/);
+    assert.match(html, /<h1[^>]*>BAIC X55 II en Argentina: versiones Luxury y HEV, equipamiento y precio<\/h1>/);
     assert.match(html, /<time dateTime="2026-11-09">9 de noviembre de 2026<\/time>/);
-    assert.match(html, /US\$ 34\.500 en el lanzamiento del 4 de noviembre de 2026/);
-    assert.match(html, /BAIC realizó el lanzamiento formal/);
+    assert.match(html, /La versión híbrida se presentó el 4 de noviembre de 2026/);
     for (const heading of [
-      'Presentación formal en la red BAIC',
-      'Qué dice BAIC sobre la mecánica',
-      'Precio y lugar en la gama BAIC',
-      'Equipamiento destacado',
-      'Cómo encaja con el resto de la oferta BAIC',
+      'BAIC X55 II en Argentina: dos versiones, Luxury naftera y HEV híbrida',
+      'La BAIC X55 II cuesta US\\$ 36\\.900 en sus versiones Luxury y HEV',
+      'La X55 II Luxury tiene un 1.5 turbo de 183 HP y caja 7DCT',
+      'La X55 II HEV declara 215 HP de tracción y 5,8 L/100 km combinados',
+      'Equipamiento de la X55 II HEV: 8 airbags, cámara 360° y pantallas de 12,3 pulgadas',
+      'X55 II frente al Haval Jolion HEV y al Chery Tiggo 4',
+      'La X55 II dentro de la gama BAIC',
       'Preguntas frecuentes',
     ]) {
       assert.match(html, new RegExp(heading));
     }
-    assert.match(html, /¿Cuánto sale el BAIC X55 II Hybrid en Argentina\?/);
+    assert.match(html, /¿Cuánto cuesta el BAIC X55 II en Argentina\?/);
     assert.match(html, /¿El BAIC X55 II Hybrid es enchufable\?/);
     assert.match(html, /híbrida no enchufable de rango extendido/);
-    assert.match(html, /US\$ 25\.600/);
-    assert.match(html, /US\$ 28\.900/);
     assert.match(html, /US\$ 36\.900/);
-    assert.match(html, /US\$ 42\.499/);
-    assert.match(html, /consultado el 18\/12\/2026/);
+    assert.match(html, /US\$ 34\.500/);
+    assert.match(html, /US\$ 28\.990/);
+    assert.match(html, /US\$ 29\.200/);
+    assert.match(html, /US\$ 32\.500/);
+    assert.match(html, /Autocosmos, consultado el 19\/12\/2026/);
+    assert.doesNotMatch(html, /href="[^"]*autocosmos/i);
     assert.match(html, /href="\/marcas\/baic\/x35"/);
     assert.match(html, /href="\/marcas\/baic\/u5-plus"/);
     assert.match(html, /href="\/marcas\/baic\/eu5"/);
-    assert.match(html, /href="\/marcas\/baic\/bj30"/);
     assert.match(html, /href="\/blog\/precios-autos-chinos-argentina-diciembre-2026"/);
-    assert.match(html, /US\$ 34\.500/);
     assert.match(html, /href="\/marcas\/baic"/);
     assert.match(html, /href="\/marcas\/baic\/x55-ii"/);
-    assert.match(html, /modelos de/);
+    assert.match(html, /href="\/marcas\/haval\/jolion-hev"/);
+    assert.match(html, /href="\/marcas\/chery\/tiggo-4-pro"/);
+    assert.match(html, /href="\/marcas\/chery\/tiggo-4-hybrid"/);
     assert.match(html, />BAIC</);
     assert.match(html, />BAIC X55 II</);
     assert.doesNotMatch(html, />https?:\/\//);
@@ -274,14 +281,16 @@ describe('blog', () => {
       /extracto|relevamiento|sin confirmar|no se publica|ficha hist|código interno|pendiente de confirmar/i
     );
 
-    const compare = post.sections.find((section) => section.heading === 'Cómo encaja con el resto de la oferta BAIC');
-    const last = compare?.paragraphs.at(-1) || '';
-    const links = linkifyParagraph(last).flatMap((part) => (part.kind === 'text' ? [] : [part.href]));
+    const compare = post.sections.find((section) => section.heading === 'La X55 II dentro de la gama BAIC');
+    const last = compare?.blocks.find((block) => block.type === 'paragraph');
+    const links = linkifyParagraph(last && last.type === 'paragraph' ? last.text : '').flatMap((part) =>
+      part.kind === 'text' ? [] : [part.href]
+    );
     assert.deepEqual(links, [
       '/marcas/baic',
-      '/marcas/baic/x55-ii',
-      '/marcas/baic/bj30',
-      '/blog/precios-autos-chinos-argentina-diciembre-2026',
+      '/marcas/baic/x35',
+      '/marcas/baic/u5-plus',
+      '/marcas/baic/eu5',
     ]);
 
     const meta = await postMetadata({ params: Promise.resolve({ slug }) });
@@ -305,7 +314,7 @@ describe('blog', () => {
     assert.equal(schema.author.name, 'Autoschinos');
     assert.equal(schema.author.url, 'https://www.autoschinos.ar');
     assert.equal(schema.publisher.logo.url, 'https://www.autoschinos.ar/icon-192.svg');
-    assert.equal(schema.dateModified, '2026-12-18T12:00:00-03:00');
+    assert.equal(schema.dateModified, '2026-12-26T12:00:00-03:00');
     assert.equal(schema.articleSection, 'Lanzamientos');
     assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar/blog/${slug}`);
   });
@@ -437,6 +446,7 @@ describe('blog', () => {
     ]) {
       assert.equal(routes.has(path), true, path);
     }
+    routes.set('/autos-chinos-mas-baratos-argentina', 'landing');
 
     const blogPaths = new Set(getPosts().map((item) => `/blog/${item.slug}`));
     blogPaths.add('/blog');
@@ -459,6 +469,9 @@ describe('blog', () => {
             texts.push(...row);
           }
           if (block.note) texts.push(block.note);
+        } else if (block.type === 'callout') {
+          if (block.title) texts.push(block.title);
+          texts.push(block.text);
         } else {
           assert.fail(`${section.heading}: bloque inesperado ${block.type}`);
         }
@@ -485,6 +498,8 @@ describe('blog', () => {
       }
     }
     assert.deepEqual(internal, [
+      '/blog/precios-autos-chinos-argentina-diciembre-2026',
+      '/autos-chinos-mas-baratos-argentina',
       '/blog',
       '/blog/byd-ti7-argentina-precio-oficial',
       '/marcas/byd',
@@ -520,6 +535,10 @@ describe('blog', () => {
     assert.match(html, /href="\/marcas\/haval\/h6"/);
     assert.match(html, /href="\/marcas\/haval\/jolion-pro-hev"/);
     assert.match(html, /href="\/blog"[^>]*>blog de autos chinos<\/a>/);
+    assert.match(html, /Precios actualizados/);
+    assert.match(html, /href="\/blog\/precios-autos-chinos-argentina-diciembre-2026"/);
+    assert.match(html, /href="\/autos-chinos-mas-baratos-argentina"/);
+    assert.equal(post.updated, '2026-12-26');
     assert.match(html, /<td[^>]*>Gama<\/td>/);
     assert.match(html, /<li[^>]*>Hay precios de lista, sugeridos, de lanzamiento/);
     assert.doesNotMatch(html, /h6-gal1/);

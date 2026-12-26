@@ -287,7 +287,9 @@ describe('catálogo y rutas', () => {
 
     const sorted = sortModels(models, 'precio');
     const priced = sorted.filter((model) => model.precioOrden);
-    assert.equal(priced[0]?.id, 'jmev-easy-3-2026');
+    assert.equal(priced[0]?.id, 'kyc-furgon-v7-2026');
+    assert.equal(priced[0]?.precioOrden?.moneda, 'ARS');
+    assert.equal(priced.find((model) => model.precioOrden?.moneda === 'USD')?.id, 'jmev-easy-3-2026');
     assert.equal(priced.at(-1)?.precioOrden?.moneda, 'USD');
     assert.equal(sorted.at(-1)?.precioOrden, null);
     assert.ok(legacyRedirects.some((item) => item.destination === '/marcas/ora/ora-3-good-cat'));

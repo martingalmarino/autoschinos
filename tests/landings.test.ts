@@ -249,7 +249,7 @@ describe('landings del footer', () => {
     assert.match(html, /Deepal S05/);
 
     const suv = suvRows();
-    assert.equal(suv.length, 66);
+    assert.equal(suv.length, 70);
     assert.equal(suv.some((row) => row.id === 'haval-jolion-2025'), false);
     assert.equal(suv.some((row) => row.id === 'geely-emgrand-gs-2025'), false);
     assert.equal(suv.some((row) => row.href === '/marcas/lifan/x70'), false);
@@ -270,7 +270,7 @@ describe('landings del footer', () => {
     assert.match(suvHtml, /href="\/pick-ups-chinas-argentina"/);
 
     const pickups = pickupRows();
-    assert.equal(pickups.length, 15);
+    assert.equal(pickups.length, 19);
     assert.deepEqual(
       pickups.map((row) => row.id),
       [
@@ -281,7 +281,9 @@ describe('landings del footer', () => {
         'byd-shark-2026',
         'dfsk-c31-2025',
         'dfsk-c32-2025',
+        'dfsk-ec31-2026',
         'foton-tunland-g7-2025',
+        'foton-tunland-v7-2026',
         'jac-t9-2026',
         'jmc-grand-avenue-gl-slx-2026',
         'jmc-grand-avenue-pro-2026',
@@ -289,6 +291,8 @@ describe('landings del footer', () => {
         'maxus-t60-ma-2026',
         'maxus-t60-cs-2026',
         'maxus-t60-max-2026',
+        'rely-r8-2026',
+        'shineray-t32-2026',
       ]
     );
     assert.equal(pickups.find((row) => row.id === 'jac-t8-2024')?.priceLabel, 'US$ 37.900');

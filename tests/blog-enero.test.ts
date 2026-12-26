@@ -282,6 +282,8 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
         assert.ok(bodyImagesOf(post).length >= 1 && bodyImagesOf(post).length <= 3, post.slug);
         continue;
       }
+      assert.ok(post.date < '2027-01-01', post.slug);
+      if (post.publishAt) assert.ok(post.publishAt < '2027-01-01T00:00:00-03:00', post.slug);
       if (post.tags || bodyImagesOf(post).length > 0) {
         assert.ok((post.tags?.length ?? 0) >= 3, post.slug);
         continue;
@@ -393,6 +395,13 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
     for (const post of getAllPosts()) {
       const html = articleHtml(post);
       assert.match(html, new RegExp(post.image.src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), post.slug);
+      const january =
+        (post.publishAt != null && post.publishAt >= '2027-01-01T00:00:00-03:00') ||
+        (post.publishAt == null && post.date >= '2027-01-01');
+      if (january) {
+        assert.ok((post.tags?.length ?? 0) >= 3, post.slug);
+        assert.ok(bodyImagesOf(post).length >= 1, post.slug);
+      }
       if (post.tags || bodyImagesOf(post).length > 0) {
         for (const image of bodyImagesOf(post)) {
           const file = image.src.split('/').pop() ?? image.src;

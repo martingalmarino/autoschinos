@@ -13,6 +13,7 @@ import { jacSheets } from './jac';
 import { jetourSheets } from './jetour';
 import { gama2026Sheets } from './gama-2026';
 import { altaDiciembreSheets } from './alta-diciembre';
+import { alta2612Sheets } from './alta-2612';
 import { forthingSheets } from './forthing';
 import { gacSheets } from './gac';
 import { arcfoxSheets } from './arcfox';
@@ -48,6 +49,7 @@ export const technicalSheets: ModelSheet[] = [
   ...gama2026Sheets,
   ...diciembreSheets,
   ...altaDiciembreSheets,
+  ...alta2612Sheets,
   ...forthingSheets,
   ...gacSheets,
   ...arcfoxSheets,

@@ -1,4 +1,4 @@
-import { CONSULTA_FECHA_CARGA, CONSULTA_FECHA_DIC } from '@/lib/technical/types';
+import { CONSULTA_FECHA_ALTA_2612, CONSULTA_FECHA_CARGA, CONSULTA_FECHA_DIC } from '@/lib/technical/types';
 import { anioDe, basePublic, ficha, fuente, hecho, PEND, precio, seccion } from './helpers';
 
 const C = CONSULTA_FECHA_DIC;
@@ -151,6 +151,15 @@ const attoWeb = fuente(
   'Consultado el 18/12/2026',
   undefined,
   C
+);
+const attoOrden = fuente(
+  'byd-atto2-orden',
+  'Configurador BYD Atto 2 DM-i',
+  'https://www.byd.com/ar/order/order-atto2',
+  'primaria',
+  'Consultado el 26/12/2026',
+  'El configurador muestra YUAN PRO DM-i GS y precio de compra USD 33.990.',
+  CONSULTA_FECHA_ALTA_2612
 );
 const seal5News = fuente(
   'byd-seal5-news',
@@ -649,8 +658,9 @@ export const gama2026Sheets = [
   ficha({
     id: 'byd-atto-2-dm-i-2026',
     cobertura: 'integrada',
-    correspondencia: 'Ficha PDF del 4/3/2026, versión GS. Ni el sitio ni el catálogo de Autocosmos publican un precio.',
-    fuentes: [attoPdf, attoWeb],
+    correspondencia:
+      'Ficha PDF del 4/3/2026, versión GS. El configurador oficial publica USD 33.990 para YUAN PRO DM-i GS.',
+    fuentes: [attoPdf, attoWeb, attoOrden],
     secciones: [
       seccion('motor', 'Motor', [
         hecho('Combustión', '72 kW y 122 Nm', 'byd-atto2-pdf'),
@@ -688,13 +698,23 @@ export const gama2026Sheets = [
     ],
     conflictos: [],
     pendientes: [],
-    precios: [],
+    precios: [
+      precio({
+        version: 'YUAN PRO DM-i GS',
+        lista: 33990,
+        fechaLista: 'no explicitada',
+        vigencia: 'Precio de compra publicado en el configurador oficial, consultado el 26/12/2026.',
+        fuenteId: 'byd-atto2-orden',
+        estado: 'observado-sin-vencimiento',
+      }),
+    ],
     public: basePublic({
       descripcion:
         'SUV híbrido enchufable con 110 km eléctricos NEDC, 1.100 km combinados NEDC y 4,3 L/100 km a batería baja.',
       combustible: 'Híbrido enchufable (DM-i)',
       transmision: 'Sin confirmar',
-      precio: 'Consultar precio',
+      precio: 'USD 33.990 — YUAN PRO DM-i GS, configurador oficial consultado el 26/12/2026.',
+      precioOrden: { moneda: 'USD', monto: 33990 },
       especificaciones: {
         motor: 'Híbrido enchufable DM-i',
         potencia: '145 kW eléctricos y 72 kW de combustión',
@@ -842,7 +862,7 @@ export const gama2026Sheets = [
     id: 'changan-cs55-plus-2026',
     cobertura: 'integrada',
     correspondencia:
-      'Precio sugerido de la página, sin fecha de lista. La ficha PDF no trae medidas exteriores.',
+      'Precio sugerido de la página, sin fecha de lista. El diagrama de la ficha PDF publica 4.539 × 1.865 × 1.680 mm, distancia entre ejes de 2.656 mm y despeje de 190 mm.',
     fuentes: [cs55Web, cs55Pdf],
     secciones: [
       seccion('motor', 'Motor', [
@@ -854,7 +874,10 @@ export const gama2026Sheets = [
         hecho('Caja', 'DHT', 'changan-cs55-pdf'),
         hecho('Modos', 'EV 100 %, HEV Custom, REEV Custom e IEM', 'changan-cs55-pdf'),
       ]),
-      seccion('dimensiones', 'Chasis', [
+      seccion('dimensiones', 'Dimensiones y chasis', [
+        hecho('Medidas', '4.539 × 1.865 × 1.680 mm', 'changan-cs55-pdf'),
+        hecho('Distancia entre ejes', '2.656 mm', 'changan-cs55-pdf'),
+        hecho('Despeje', '190 mm', 'changan-cs55-pdf'),
         hecho('Neumáticos', '225/55 R19', 'changan-cs55-pdf'),
         hecho('Frenos', 'Discos ventilados adelante y discos sólidos atrás', 'changan-cs55-pdf'),
         hecho('Suspensión', 'McPherson adelante y multibrazo atrás', 'changan-cs55-pdf'),

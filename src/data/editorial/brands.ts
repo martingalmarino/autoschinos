@@ -15,7 +15,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   chery: {
     description:
-      'Chery en Argentina: SUV Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 4 Hybrid, Tiggo 7 Pro y Tiggo 8 Pro, y la pick-up Himla, con fichas técnicas.',
+      'Chery en Argentina: SUV Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 4 Hybrid, Tiggo 7 Pro y Tiggo 8 Pro, el sedán Arrizo 8 Hybrid y la pick-up Himla, con fichas técnicas.',
   },
   dfsk: {
     description:
@@ -23,7 +23,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   dongfeng: {
     description:
-      'Dongfeng en Argentina: el hatchback eléctrico BOX 430, camiones Captain y vans 312, 312L y U-Van 414, de carga y minibús, con fichas técnicas.',
+      'Dongfeng en Argentina: el hatchback eléctrico BOX 430, los SUV híbridos MAGE HEV y HUGE HEV, camiones Captain y vans 312, 312L y U-Van 414, con fichas técnicas.',
   },
   faw: {
     description:
@@ -43,7 +43,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   jac: {
     description:
-      'JAC en Argentina: SUV S2 y JS6 PHEV, el hatchback eléctrico E30X, pick-ups T8 y T9, y el utilitario X200, con fichas técnicas.',
+      'JAC en Argentina: SUV S2, JS4, JS8 Pro y JS6 PHEV, el hatchback eléctrico E30X, pick-ups T8 y T9, y el utilitario X200, con fichas técnicas.',
   },
   jetour: {
     description:
@@ -397,7 +397,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   haval: {
     title: 'Haval en Argentina: modelos y fichas técnicas',
     description:
-      'Haval en Argentina: SUV Jolion, Jolion HEV, Jolion PRO HEV, H6, H6 HEV, H6GT, H7 y H7 HEV, con fichas técnicas de cada modelo.',
+      'Haval en Argentina: SUV Jolion, Jolion HEV, Jolion PRO HEV, H6, H6 HEV, H6 PRO HEV, H6GT, H7 y H7 HEV, con fichas técnicas de cada modelo.',
     h1: 'Haval en Argentina: modelos, precios y fichas técnicas',
     sections: [
       {
@@ -412,7 +412,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
               ['[Haval Jolion PRO HEV](/marcas/haval/jolion-pro-hev)', 'SUV compacto híbrido', 'Híbrido'],
               ['[Haval H6](/marcas/haval/h6)', 'SUV mediano', 'Nafta 2.0 turbo, 4WD'],
               ['[Haval H6 HEV](/marcas/haval/h6-hev)', 'SUV mediano híbrido', 'Híbrido'],
-              ['Haval H6 PRO HEV', 'SUV mediano híbrido', 'Híbrido'],
+              ['[Haval H6 PRO HEV](/marcas/haval/h6-pro-hev)', 'SUV mediano híbrido', 'Híbrido'],
               ['[Haval H6GT](/marcas/haval/h6gt)', 'SUV coupé', 'Nafta 2.0 turbo, 4WD'],
               ['[Haval H7](/marcas/haval/h7)', 'SUV grande', 'Nafta 2.0 turbo, 4WD'],
               ['[Haval H7 HEV](/marcas/haval/h7-hev)', 'SUV grande híbrido', 'Híbrido'],

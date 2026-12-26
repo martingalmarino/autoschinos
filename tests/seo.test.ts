@@ -13,6 +13,7 @@ import { BLOG_INDEX_DESCRIPTION, BLOG_INDEX_TITLE } from '../src/lib/blog-seo';
 import { loadIndex } from '../src/lib/blog-proposal';
 import { pageTitle } from '../src/lib/site';
 import { editorialDateTime, getPosts, parsePost, postModifiedDate } from '../src/lib/blog';
+import { lastmodNotAfter, postPublishStamp, postStamp } from '../src/lib/content-dates';
 import {
   CARS_PER_PAGE,
   catalogHref,
@@ -28,11 +29,11 @@ import { llmsTxt } from '../src/lib/llms';
 import { getAllModels } from '../src/lib/models';
 
 describe('catálogo en el HTML', () => {
-  it('enlaza las 169 fichas y pagina con href, sin el texto de carga en cliente', () => {
+  it('enlaza las 175 fichas y pagina con href, sin el texto de carga en cliente', () => {
     const models = getAllModels();
     const query = parseCatalogQuery({});
     const data = catalogPageData(models, query);
-    assert.equal(data.indexModels.length, 169);
+    assert.equal(data.indexModels.length, 175);
     assert.equal(data.pageItems.length, CARS_PER_PAGE);
     assert.ok(data.totalPages > 1);
 
@@ -82,7 +83,7 @@ describe('payload de los listados', () => {
       cards: toListingCards(models),
       choices: toSearchChoices(models),
     });
-    assert.equal(models.length, 169);
+    assert.equal(models.length, 175);
     assert.equal(payload.includes('USD'), false);
     assert.equal(payload.includes('precio'), false);
     assert.equal(payload.includes('preciosPublicos'), false);
@@ -164,9 +165,13 @@ describe('sitemap y schema', () => {
     const prices = items.find((item) =>
       item.url.endsWith('/blog/precios-autos-chinos-argentina-noviembre-2026')
     );
+    const november = getPosts().find(
+      (item) => item.slug === 'precios-autos-chinos-argentina-noviembre-2026'
+    );
+    assert.ok(november);
     assert.equal(
       new Date(prices?.lastModified || 0).toISOString(),
-      new Date(editorialDateTime('2026-11-16')).toISOString()
+      lastmodNotAfter(postStamp(november).at, postPublishStamp(november).at).toISOString()
     );
     const home = items.find((item) => item.url.endsWith('autoschinos.ar/'));
     const blog = items.find((item) => item.url.endsWith('/blog'));
@@ -193,8 +198,8 @@ describe('sitemap y schema', () => {
     assert.equal(data.publisher.logo['@type'], 'ImageObject');
     assert.equal(data.publisher.logo.url, 'https://www.autoschinos.ar/icon-192.svg');
     assert.equal(data.datePublished, '2026-11-16T12:00:00-03:00');
-    assert.equal(data.dateModified, data.datePublished);
-    assert.equal(postModifiedDate(post), '2026-11-16');
+    assert.equal(data.dateModified, '2026-12-26T12:00:00-03:00');
+    assert.equal(postModifiedDate(post), '2026-12-26');
 
     assert.equal(
       blogPostingJsonLd({ ...post, updated: '2026-12-01' }).dateModified,

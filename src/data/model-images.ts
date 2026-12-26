@@ -323,6 +323,46 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'Shineray M7 Van blanca, vista de frente en tres cuartos, sobre piso mojado',
     credit: 'Imagen: Shineray Argentina',
   },
+  'chery-arrizo-8-hybrid-2026': {
+    alt: 'Chery Arrizo 8 Hybrid plateado, de tres cuartos delanteros, sobre un puente rojo',
+    credit: 'Imagen: Chery Argentina',
+  },
+  'jac-js4-2026': {
+    alt: 'JAC JS4 celeste, de frente y de perfil, sobre una terraza con la ciudad de fondo',
+    credit: 'Imagen: JAC Argentina',
+  },
+  'jac-js8-pro-2026': {
+    alt: 'JAC JS8 Pro rojo, de frente y de tres cuartos, sobre una terraza con la ciudad de fondo',
+    credit: 'Imagen: JAC Argentina',
+  },
+  'dongfeng-mage-hev-2026': {
+    alt: 'Dongfeng MAGE HEV negro, de tres cuartos delanteros, en un estudio',
+    credit: 'Imagen: Dongfeng Argentina',
+  },
+  'dongfeng-huge-hev-2026': {
+    alt: 'Dongfeng HUGE HEV blanco, de tres cuartos delanteros, junto al mar',
+    credit: 'Imagen: Dongfeng Argentina',
+  },
+  'haval-h6-pro-hev-2026': {
+    alt: 'Haval H6 PRO HEV blanco, de tres cuartos delanteros, sobre fondo blanco',
+    credit: 'Imagen: GWM Argentina',
+  },
+  'foton-aumark-tm1-cs-2025': {
+    alt: 'Foton Aumark TM1 Cabina Simple blanco, de tres cuartos delanteros, sobre fondo blanco',
+    credit: 'Imagen: Foton Argentina',
+  },
+  'foton-gratour-t3-cs-2025': {
+    alt: 'Foton Gratour T3 Cabina Simple plateado, de tres cuartos delanteros, sobre fondo blanco',
+    credit: 'Imagen: Foton Argentina',
+  },
+  'dongfeng-van-312-2025': {
+    alt: 'Dongfeng Van 312 blanca, de perfil, con la puerta lateral abierta',
+    credit: 'Imagen: Dongfeng Argentina',
+  },
+  'dongfeng-van-312l-cargo-2025': {
+    alt: 'Dongfeng Van 312L Cargo plateada, de tres cuartos delanteros, en un campo',
+    credit: 'Imagen: Dongfeng Argentina',
+  },
   'dfsk-glory-580-2026': {
     alt: 'DFSK Glory 580 azul, vista de frente en tres cuartos, sobre fondo negro',
     credit: 'Imagen: DFSK Argentina',

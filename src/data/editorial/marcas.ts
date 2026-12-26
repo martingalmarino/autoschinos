@@ -42,6 +42,7 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Maxus', grupo: 'Grupo Empresario Prieto' },
   { brand: 'JMC', grupo: 'Ralitor S.A.' },
   { brand: 'Shineray', grupo: 'Ralitor S.A.' },
+  { brand: 'Rely', grupo: 'Grupo La Emilia' },
 ];
 
 export function marcasIntroParagraphs(): string[] {
@@ -57,7 +58,7 @@ export function brandDirectory() {
     slug,
     href: brandPath(name),
     logo: getBrandLogo(name),
-    group: GRUPOS.find(({ brand }) => brand === name)?.grupo ?? 'Sin datos',
+    group: GRUPOS.find(({ brand }) => brand === name)?.grupo ?? '',
     models: published.filter((model) => model.brand === name).map((model) => ({
       name: model.nombre,
       label: displayName(name, model.nombre),

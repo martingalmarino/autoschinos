@@ -20,6 +20,8 @@ const LOGO_FILES = new Set([
   'maxus',
   'jmc',
   'shineray',
+  'rely',
+  'skywell',
   'jetour',
   'kaiyi',
   'kyc',
@@ -48,6 +50,8 @@ const BRAND_LOGO_CREDIT: Record<string, string> = {
   maxus: 'Imagen: Maxus Argentina',
   jmc: 'Imagen: JMC Argentina',
   shineray: 'Imagen: Shineray Argentina',
+  rely: 'Imagen: Rely Argentina',
+  skywell: 'Imagen: Skywell Argentina',
   ora: 'Imagen: ORA',
   soueast: 'Imagen: SOUEAST Argentina',
 };

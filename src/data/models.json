@@ -390,6 +390,120 @@
           "Encendido por botón",
           "Garantía 3 años o 60.000 km"
         ]
+      },
+      {
+        "id": "dfsk-glory-580-2026",
+        "nombre": "Glory 580",
+        "año": "2026",
+        "categoria": "SUV grande / 7 plazas",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dfsk/dfsk-glory-580-2026.webp",
+        "descripcion": "SUV de 7 plazas.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "dfsk-glory-600-2026",
+        "nombre": "Glory 600",
+        "año": "2026",
+        "categoria": "SUV grande / 7 plazas",
+        "combustible": "Nafta",
+        "transmision": "Automática de 6 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dfsk/dfsk-glory-600-2026.webp",
+        "descripcion": "SUV de 7 asientos.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "dfsk-e5-plus-2026",
+        "nombre": "E5 Plus",
+        "año": "2026",
+        "categoria": "SUV híbrido enchufable",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dfsk/dfsk-e5-plus-2026.webp",
+        "descripcion": "SUV híbrido enchufable de 7 plazas.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "dfsk-k01h-2026",
+        "nombre": "K01H",
+        "año": "2026",
+        "categoria": "Vehículo de carga / utilitario",
+        "combustible": "Nafta",
+        "transmision": "Manual de 5 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dfsk/dfsk-k01h-2026.webp",
+        "descripcion": "Minitruck naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "dfsk-ec31-2026",
+        "nombre": "eC31",
+        "año": "2026",
+        "categoria": "Pick-up cabina simple",
+        "combustible": "100% Eléctrico",
+        "transmision": "Automática",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dfsk/dfsk-ec31-2026.webp",
+        "descripcion": "Pick-up eléctrica.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "dfsk-ec35-2026",
+        "nombre": "eC35",
+        "año": "2026",
+        "categoria": "Van carguera / Furgón",
+        "combustible": "100% Eléctrico",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dfsk/dfsk-ec35-2026.webp",
+        "descripcion": "Furgón eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
       }
     ]
   },
@@ -1249,6 +1363,82 @@
           "Airbag conductor",
           "Capacidad de carga ≈ 850 kg"
         ]
+      },
+      {
+        "id": "foton-tunland-v7-2026",
+        "nombre": "Tunland V7",
+        "año": "2026",
+        "categoria": "Pick-up mediana",
+        "combustible": "Mild hybrid (MHEV)",
+        "transmision": "Automática de 8 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/foton/foton-tunland-v7-2026.webp",
+        "descripcion": "Pick-up mild hybrid.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "foton-toano-2026",
+        "nombre": "Toano",
+        "año": "2026",
+        "categoria": "Van carguera / Furgón",
+        "combustible": "Diésel",
+        "transmision": "Manual de 6 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/foton/foton-toano-2026.webp",
+        "descripcion": "Furgón diésel.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "foton-eview-connect-2026",
+        "nombre": "eView Connect",
+        "año": "2026",
+        "categoria": "Van carguera / Furgón",
+        "combustible": "100% Eléctrico",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/foton/foton-eview-connect-2026.webp",
+        "descripcion": "Furgón eléctrico.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "foton-ztruck-2026",
+        "nombre": "Ztruck",
+        "año": "2026",
+        "categoria": "Vehículo de carga / utilitario",
+        "combustible": "Nafta",
+        "transmision": "Manual de 5 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/foton/foton-ztruck-2026.webp",
+        "descripcion": "Minitruck naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
       }
     ]
   },
@@ -2097,6 +2287,44 @@
           "5,8 L/100 km WLTC",
           "Tanque de 52 litros"
         ]
+      },
+      {
+        "id": "dongfeng-captain-t-515-2026",
+        "nombre": "Captain T 515",
+        "año": "2026",
+        "categoria": "Camión liviano",
+        "combustible": "Diésel",
+        "transmision": "Manual de 5 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-t-515-2026.webp",
+        "descripcion": "Camión liviano diésel.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "dongfeng-captain-w-412-cs-caja-2026",
+        "nombre": "Captain W 412 CS Caja",
+        "año": "2026",
+        "categoria": "Camión liviano",
+        "combustible": "Nafta",
+        "transmision": "Manual",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-w-412-cs-caja-2026.webp",
+        "descripcion": "Camión con caja cerrada.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
       }
     ]
   },
@@ -2436,6 +2664,25 @@
           "Pantalla táctil multimedia",
           "Capacidad de carga 1.000 kg"
         ]
+      },
+      {
+        "id": "kyc-furgon-v7-2026",
+        "nombre": "Furgón V7",
+        "año": "2026",
+        "categoria": "Van carguera / Furgón",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/kyc/kyc-furgon-v7-2026.webp",
+        "descripcion": "Furgón naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
       }
     ]
   },
@@ -3031,6 +3278,82 @@
           "peso": ""
         },
         "caracteristicas": []
+      },
+      {
+        "id": "forthing-u-tour-2026",
+        "nombre": "U-Tour",
+        "año": "2026",
+        "categoria": "Monovolumen",
+        "combustible": "Nafta",
+        "transmision": "DCT de 7 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-u-tour-2026.webp",
+        "descripcion": "Monovolumen naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "forthing-u-tour-hev-2026",
+        "nombre": "U-Tour HEV",
+        "año": "2026",
+        "categoria": "Monovolumen híbrido",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "Híbrida",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-u-tour-hev-2026.webp",
+        "descripcion": "Monovolumen híbrido.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "forthing-v9-hev-2026",
+        "nombre": "V9 HEV",
+        "año": "2026",
+        "categoria": "Monovolumen híbrido",
+        "combustible": "Híbrido (HEV)",
+        "transmision": "Híbrida",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-v9-hev-2026.webp",
+        "descripcion": "Monovolumen híbrido.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "forthing-v9-phev-2026",
+        "nombre": "V9 PHEV",
+        "año": "2026",
+        "categoria": "Monovolumen híbrido enchufable",
+        "combustible": "Híbrido enchufable (PHEV)",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/forthing/forthing-v9-phev-2026.webp",
+        "descripcion": "Monovolumen enchufable.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
       }
     ]
   },
@@ -3599,6 +3922,149 @@
         "precio": "Consultar precio",
         "imagen": "/images/models/shineray/shineray-m7-van-2026.jpg",
         "descripcion": "Van naftera de 7 plazas.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-t32-2026",
+        "nombre": "T32",
+        "año": "2026",
+        "categoria": "Pick-up cabina doble",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-t32-2026.webp",
+        "descripcion": "Minitruck de doble cabina.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-x30-furgon-2026",
+        "nombre": "X30 Furgón",
+        "año": "2026",
+        "categoria": "Van carguera / Furgón",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-x30-furgon-2026.webp",
+        "descripcion": "Furgón naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-x30l-furgon-2026",
+        "nombre": "X30L Furgón",
+        "año": "2026",
+        "categoria": "Van carguera / Furgón",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-x30l-furgon-2026.webp",
+        "descripcion": "Furgón naftero.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-x30l-familiar-2026",
+        "nombre": "X30L Familiar",
+        "año": "2026",
+        "categoria": "Van",
+        "combustible": "Nafta",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-x30l-familiar-2026.webp",
+        "descripcion": "Van de 7 plazas.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      },
+      {
+        "id": "shineray-x30l-ev-2026",
+        "nombre": "X30L EV",
+        "año": "2026",
+        "categoria": "Van eléctrica",
+        "combustible": "100% Eléctrico",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/shineray/shineray-x30l-ev-2026.webp",
+        "descripcion": "Van eléctrica.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
+  },
+  "Rely": {
+    "marca": "Rely",
+    "modelos": [
+      {
+        "id": "rely-r8-2026",
+        "nombre": "R8",
+        "año": "2026",
+        "categoria": "Pick-up mediana",
+        "combustible": "Diésel",
+        "transmision": "Manual de 6 marchas o automática de 8 marchas",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/rely/rely-r8-2026.webp",
+        "descripcion": "Pick-up diésel 4WD.",
+        "especificaciones": {
+          "motor": "",
+          "potencia": "",
+          "traccion": "",
+          "capacidad_tanque": "",
+          "peso": ""
+        },
+        "caracteristicas": []
+      }
+    ]
+  },
+  "Skywell": {
+    "marca": "Skywell",
+    "modelos": [
+      {
+        "id": "skywell-et5-2026",
+        "nombre": "ET5",
+        "año": "2026",
+        "categoria": "SUV eléctrico",
+        "combustible": "100% Eléctrico",
+        "transmision": "",
+        "precio": "Consultar precio",
+        "imagen": "/images/models/skywell/skywell-et5-2026.webp",
+        "descripcion": "SUV eléctrico.",
         "especificaciones": {
           "motor": "",
           "potencia": "",

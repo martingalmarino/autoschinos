@@ -27,7 +27,7 @@ function figure(amount: string): string {
 }
 
 describe('moneda visible de la ficha', () => {
-  it('el HTML no muestra USD y el JSON-LD conserva priceCurrency USD', () => {
+  it('el HTML no muestra USD y el JSON-LD conserva la moneda del precio', () => {
     for (const model of getAllModels()) {
       const sheet = getSheet(model.id);
       const prices = publicPrices(sheet);
@@ -41,6 +41,7 @@ describe('moneda visible de la ficha', () => {
       assert.doesNotMatch(`${seo.title} ${seo.description}`, /\bUSD\b/, model.id);
 
       for (const price of prices) {
+        assert.match(price.amount, /^(USD|ARS)\s+[\d.]+$/, model.id);
         if (price.moneda === 'ARS') {
           assert.match(price.amount, /^ARS\s+[\d.]+$/, model.id);
           assert.match(visible, new RegExp(`ARS ${figure(price.amount.slice(4))}`), model.id);
@@ -49,6 +50,7 @@ describe('moneda visible de la ficha', () => {
           assert.match(visible, new RegExp(`US\\$ ${figure(price.amount.slice(4))}`), model.id);
         }
         if (price.bonificado) {
+          assert.match(price.bonificado, /^(USD|ARS)\s+[\d.]+$/, model.id);
           if (price.moneda === 'ARS') {
             assert.match(price.bonificado, /^ARS\s+[\d.]+$/, model.id);
             assert.match(visible, new RegExp(`ARS ${figure(price.bonificado.slice(4))}`), model.id);

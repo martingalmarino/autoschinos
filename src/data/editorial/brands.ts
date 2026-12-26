@@ -19,7 +19,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   dfsk: {
     description:
-      'DFSK en Argentina: pick-ups C31 de cabina simple y C32 Doble Cabina, la van C35 Cargo Van y el SUV Glory 500, con fichas técnicas.',
+      'DFSK en Argentina: Glory 500, Glory 580, Glory 600 y E5 Plus, más C31, C32, C35, K01H, eC31 y eC35, con fichas técnicas.',
   },
   dongfeng: {
     description:
@@ -31,7 +31,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   foton: {
     description:
-      'Foton en Argentina: camiones Aumark, utilitarios Gratour y Wonder, la pick-up Tunland G7 y la van View CS2, con fichas técnicas.',
+      'Foton en Argentina: Aumark, Gratour, Wonder, Tunland G7 y V7, View CS2, Toano, eView Connect y Ztruck, con fichas técnicas.',
   },
   geely: {
     description:
@@ -63,7 +63,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   },
   kyc: {
     description:
-      'KYC en Argentina: el utilitario Mamut, naftero de tracción trasera, con caja manual y ficha técnica de cabina simple, doble y box.',
+      'KYC en Argentina: el utilitario Mamut y el Furgón V7, con fichas técnicas de motor, carga, plazas y medidas de cada modelo.',
   },
   lifan: {
     description:
@@ -76,7 +76,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   forthing: {
     title: 'Forthing Argentina: Modelos y Ficha Técnica',
     description:
-      'Forthing en Argentina: los SUV T5 EVO, T5 HEV y T5 MT, el Friday de autonomía extendida y el sedán S7 REEV, con fichas técnicas.',
+      'Forthing en Argentina: los SUV T5, el Friday y el S7 REEV, más U-Tour, U-Tour HEV, V9 HEV y V9 PHEV, con fichas técnicas.',
     h1: 'Modelos Forthing',
     sections: [
       {
@@ -100,6 +100,10 @@ export const brandEditorial: Record<string, EditorialEntry> = {
               ['[Forthing T5 MT](/marcas/forthing/t5-mt)', 'SUV', 'Nafta 1.6'],
               ['[Forthing Friday](/marcas/forthing/friday)', 'SUV', 'Autonomía extendida'],
               ['[Forthing S7 REEV](/marcas/forthing/s7-reev)', 'Sedán', 'Autonomía extendida'],
+              ['[Forthing U-Tour](/marcas/forthing/u-tour)', 'Monovolumen', 'Nafta 1.5 turbo'],
+              ['[Forthing U-Tour HEV](/marcas/forthing/u-tour-hev)', 'Monovolumen', 'Híbrido'],
+              ['[Forthing V9 HEV](/marcas/forthing/v9-hev)', 'Monovolumen', 'Híbrido'],
+              ['[Forthing V9 PHEV](/marcas/forthing/v9-phev)', 'Monovolumen', 'Híbrido enchufable'],
             ],
             note: 'Fuente: [Forthing Argentina](https://forthing.com.ar/), consultado el 21/12/2026.',
           },
@@ -249,7 +253,7 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   shineray: {
     title: 'Shineray Argentina: Modelos y Ficha Técnica',
     description:
-      'Shineray en Argentina: minitrucks T30, T50 y T52, el T50 Box refrigerado, el furgón M7 y la van M7, con fichas técnicas de cada uno.',
+      'Shineray en Argentina: minitrucks T30, T32, T50 y T52, el T50 Box, los furgones X30 y X30L, y la línea M7, con fichas técnicas.',
     h1: 'Modelos Shineray',
     sections: [
       {
@@ -333,6 +337,62 @@ export const brandEditorial: Record<string, EditorialEntry> = {
   tank: {
     description:
       'Tank en Argentina: el Tank 300, SUV 4x4 con motor 2.0 turbo y caja automática de 8 marchas, con ficha técnica de versiones y medidas.',
+  },
+  rely: {
+    title: 'Rely Argentina: Modelos y Ficha Técnica',
+    description:
+      'Rely en Argentina, de Grupo La Emilia: la pick-up R8 diésel 4WD, en versiones Comfort, Luxury y Limited, con ficha técnica.',
+    h1: 'Modelos Rely',
+    sections: [
+      {
+        heading: 'Rely en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Rely ofrece en Argentina la pick-up R8. El sitio [Rely Argentina](https://relyargentina.com.ar/) publica la ficha técnica y nombra a Grupo La Emilia, con sede en la Ciudad Autónoma de Buenos Aires.',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos Rely en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [['[Rely R8](/marcas/rely/r8)', 'Pick-up', 'Diésel 4WD']],
+            note: 'Fuente: [Rely Argentina](https://relyargentina.com.ar/), consultado el 26/12/2026.',
+          },
+        ],
+      },
+    ],
+  },
+  skywell: {
+    title: 'Skywell Argentina: Modelos y Ficha Técnica',
+    description:
+      'Skywell en Argentina: el SUV eléctrico ET5, con 411 km de autonomía, batería ternaria y ficha técnica de potencia y torque.',
+    h1: 'Modelos Skywell',
+    sections: [
+      {
+        heading: 'Skywell en Argentina',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Skywell presenta en Argentina el SUV eléctrico ET5. La autonomía, la potencia y la batería se publican en [Skywell Argentina](https://skywell.com.ar/) y en la ficha técnica del modelo.',
+          },
+        ],
+      },
+      {
+        heading: 'Modelos Skywell en Argentina',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Modelo', 'Tipo', 'Motorización'],
+            rows: [['[Skywell ET5](/marcas/skywell/et5)', 'SUV', '100 % eléctrico']],
+            note: 'Fuente: [Skywell Argentina](https://skywell.com.ar/), consultado el 26/12/2026.',
+          },
+        ],
+      },
+    ],
   },
   haval: {
     title: 'Haval en Argentina: modelos y fichas técnicas',

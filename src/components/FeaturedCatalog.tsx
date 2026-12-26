@@ -3,6 +3,7 @@ import type { CarModel } from '@/lib/catalog';
 import FilterableCatalog from '@/components/FilterableCatalog';
 import MonthlyPricesLink from '@/components/MonthlyPricesLink';
 import { getPosts, latestMonthlyPricesPost } from '@/lib/blog';
+import { catalogContentStamp, formatCatalogDate } from '@/lib/content-dates';
 import { toListingCards } from '@/lib/listing-card';
 import { getTotalBrandCount } from '@/lib/models';
 
@@ -24,10 +25,15 @@ export default function FeaturedCatalog({ models }: FeaturedCatalogProps) {
           </h2>
           <p className="text-gray-600">
             Explorá modelos de las {getTotalBrandCount()} marcas disponibles en
-            nuestro catálogo.
+            el catálogo.
           </p>
         </div>
-        {prices ? <MonthlyPricesLink post={prices} /> : null}
+        {prices ? (
+          <MonthlyPricesLink
+            post={prices}
+            updatedLabel={formatCatalogDate(catalogContentStamp().at)}
+          />
+        ) : null}
         <div className="mt-5">
           <FilterableCatalog cards={cards} />
         </div>

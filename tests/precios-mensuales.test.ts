@@ -14,6 +14,7 @@ import {
   type BlogPost,
   type BlogSeries,
 } from '../src/lib/blog';
+import { catalogContentStamp, formatCatalogDate } from '../src/lib/content-dates';
 import { getAllModels } from '../src/lib/models';
 
 const NOVEMBER_SLUG = 'precios-autos-chinos-argentina-noviembre-2026';
@@ -93,7 +94,10 @@ describe('enlace al relevamiento mensual de precios', () => {
     const label = 'Precios de autos chinos en Argentina: lista actualizada de diciembre 2026';
     assert.equal(home.includes(label), true);
     assert.match(home, new RegExp(`href="/blog/${DECEMBER_SLUG}"`));
-    assert.match(home, /Actualizado el 16 de diciembre de 2026/);
+    assert.match(
+      home,
+      new RegExp(`Actualizado el ${formatCatalogDate(catalogContentStamp().at)}`)
+    );
     assert.doesNotMatch(home, /https?:\/\//);
     assert.doesNotMatch(home, /USD|Lista del/);
   });

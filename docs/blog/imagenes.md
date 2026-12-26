@@ -58,6 +58,26 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | dongfeng-captain-versiones-w-c | `/blog/dongfeng-captain-versiones-w-c/portada.webp` | https://ar.dfacdongfeng.com/assets/0bde927b-e412-4fa2-88fd-f083e781c5aa?width=1920&quality=90 |
 | baic-eu5-vs-dongfeng-box | `/blog/baic-eu5-vs-dongfeng-box/portada.webp` | https://baic.com.ar/wp-content/uploads/2024/11/BAIC-EU5-2-scaled.jpg |
 | autos-chinos-hibridos-hev-argentina | `/blog/autos-chinos-hibridos-hev-argentina/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/MAGE-Encabezado.jpg |
+| autos-chinos-4x4-traccion-integral-argentina | `/blog/autos-chinos-4x4-traccion-integral-argentina/portada.webp` | https://gwm.com.ar/tank300-1.webp |
+| autos-chinos-4x4-traccion-integral-argentina | `/blog/autos-chinos-4x4-traccion-integral-argentina/bj40.webp` | https://baic.com.ar/wp-content/uploads/2023/11/BJ40-3.jpg |
+| autos-chinos-4x4-traccion-integral-argentina | `/blog/autos-chinos-4x4-traccion-integral-argentina/tank-300-noche.webp` | https://gwm.com.ar/tank300-2.webp |
+| gwm-ora-5-hev-argentina | `/blog/gwm-ora-5-hev-argentina/portada.webp` | https://gwm.com.ar/ora-5-img7.jpg |
+| gwm-ora-5-hev-argentina | `/blog/gwm-ora-5-hev-argentina/ora-5-lateral.webp` | https://gwm.com.ar/ora-5-img1.jpg |
+| baic-bj30-vs-jetour-t1 | `/blog/baic-bj30-vs-jetour-t1/portada.webp` | https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-15.jpg |
+| baic-bj30-vs-jetour-t1 | `/blog/baic-bj30-vs-jetour-t1/jetour-t1.webp` | https://jetour.com.ar/wp-content/uploads/2025/07/1-1-min.png |
+| arcfox-argentina-modelos | `/blog/arcfox-argentina-modelos/portada.webp` | https://arcfox.com.ar/wp-content/uploads/2026/02/Arcfox_KaolaT1-22-scaled.jpg |
+| arcfox-argentina-modelos | `/blog/arcfox-argentina-modelos/kaola-s-perfil.webp` | https://arcfox.com.ar/wp-content/uploads/2026/02/Arcfox_KaolaS-11.jpg |
+| hatchbacks-chinos-argentina | `/blog/hatchbacks-chinos-argentina/portada.webp` | https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-DOLPHIN-MINI-20250829.pdf |
+| hatchbacks-chinos-argentina | `/blog/hatchbacks-chinos-argentina/dolphin-mini-interior.webp` | https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-DOLPHIN-MINI-20250829.pdf |
+| hatchbacks-chinos-argentina | `/blog/hatchbacks-chinos-argentina/aion-ut.webp` | https://gacmotorargentina.com/img/aion-ut-portada-gac-motor-argentina.jpg |
+| maxus-argentina-modelos | `/blog/maxus-argentina-modelos/portada.webp` | https://www.maxus.com.ar/images/t60max-hero.jpg |
+| maxus-argentina-modelos | `/blog/maxus-argentina-modelos/t60-max-camino.webp` | https://www.maxus.com.ar/images/t60max-s1a.jpg |
+| maxus-argentina-modelos | `/blog/maxus-argentina-modelos/d90.webp` | https://www.maxus.com.ar/images/Maxus---d90---1DX_4041.jpg |
+| financiacion-autos-chinos-argentina | `/blog/financiacion-autos-chinos-argentina/portada.webp` | https://baic.com.ar/wp-content/uploads/2023/11/BJ40.jpg |
+| financiacion-autos-chinos-argentina | `/blog/financiacion-autos-chinos-argentina/ora-5.webp` | https://gwm.com.ar/ora-5-img7.jpg |
+| shineray-argentina-modelos | `/blog/shineray-argentina-modelos/portada.webp` | https://www.shineray.com.ar/img/t50.webp |
+| shineray-argentina-modelos | `/blog/shineray-argentina-modelos/t30.webp` | https://www.shineray.com.ar/img/t30.webp |
+| shineray-argentina-modelos | `/blog/shineray-argentina-modelos/m7-furgon.webp` | https://www.shineray.com.ar/img/m7furgon.webp |
 
 Las tres imágenes de `prueba-formato-blog-enero` son fondos neutros generados para el preview. El crédito público es «Imagen de prueba». La nota no entra al sitio publicado.
 
@@ -178,6 +198,22 @@ La foto de Chery en Argentina: Tiggo, Arrizo 8 Hybrid y Himla es el exterior ofi
 La foto de Changan CS55 Plus PHEV en Argentina es el exterior oficial del Changan CS55 Plus PHEV publicado en https://changan.com.ar/gal-1.webp (galería de https://changan.com.ar/modelos/cs55). El archivo de origen medía 1920×1080. Se publicó en WebP, sin recorte, sin cambio de tamaño ni texto encima. El crédito público es «Imagen: Changan Argentina».
 
 La foto de Foton Wonder, TM y Aumark es el exterior oficial de la Foton Wonder cabina simple incluido en la ficha técnica https://foton.com.ar/wp-content/uploads/2026/10/FT-Foton-Wonder-CS.pdf. La imagen de origen medía 2511×1677. Se extrajo con su máscara sobre fondo blanco, se recortó a 16:9 por arriba y por abajo, a 2511×1412, se redujo a 1920×1080 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: Foton Argentina».
+
+La foto de Autos chinos con tracción integral 4x4 o AWD es el exterior oficial del Tank 300 publicado en https://gwm.com.ar/tank300-1.webp. El archivo de origen medía 2560×1706. Se recortó a 16:9 y se redujo a 1920×1080, en WebP, sin texto encima. El crédito público es «Imagen: GWM Argentina». El cuerpo usa el BAIC BJ40 de https://baic.com.ar/wp-content/uploads/2023/11/BJ40-3.jpg (1920×1080, reducido a 1600×900) y el Tank 300 de https://gwm.com.ar/tank300-2.webp (2560×1706, recorte 16:9 y reducción a 1600×900). El crédito de esas fotos es «Imagen: BAIC Argentina» y «Imagen: GWM Argentina».
+
+La foto de GWM Ora 5 HEV en Argentina es el exterior oficial del ORA 5 HEV publicado en https://gwm.com.ar/ora-5-img7.jpg. El archivo de origen ya medía 1920×1080. Se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: GWM Argentina». El cuerpo usa https://gwm.com.ar/ora-5-img1.jpg (1920×1280, recorte 16:9 y reducción a 1600×900).
+
+La foto de BAIC BJ30 vs Jetour T1 es el exterior oficial del BAIC BJ30 publicado en https://baic.com.ar/wp-content/uploads/2025/01/BJ30_BAIC-Argentina-15.jpg. El archivo de origen medía 1920×1076. Se publicó en WebP de 1912×1076, sin texto encima. El crédito público es «Imagen: BAIC Argentina». El cuerpo usa el Jetour T1 de https://jetour.com.ar/wp-content/uploads/2025/07/1-1-min.png (1440×810). El crédito público es «Imagen: Jetour Argentina».
+
+La foto de Arcfox en Argentina es el frente oficial del Arcfox T1 publicado en https://arcfox.com.ar/wp-content/uploads/2026/02/Arcfox_KaolaT1-22-scaled.jpg. El archivo de origen medía 2560×935. Se recortó a 16:9 y se publicó en WebP de 1662×935, sin texto encima. El crédito público es «Imagen: Arcfox Argentina». El cuerpo usa https://arcfox.com.ar/wp-content/uploads/2026/02/Arcfox_KaolaS-11.jpg (1660×820, recorte 16:9, 1457×820).
+
+La foto de Hatchbacks chinos en Argentina es el exterior oficial del BYD Dolphin Mini del brochure https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-DOLPHIN-MINI-20250829.pdf. El archivo de origen medía 2371×2395. Se recortó a 16:9 y se redujo a 1920×1079, en WebP, sin texto encima. El crédito público es «Imagen: BYD Argentina». El cuerpo usa el interior del mismo brochure (recorte 16:9, 1416×797) y el GAC AION UT de https://gacmotorargentina.com/img/aion-ut-portada-gac-motor-argentina.jpg (1920×1080, reducido a 1600×900). El crédito de esa foto es «Imagen: GAC Motor Argentina».
+
+La foto de Maxus en Argentina es el exterior oficial de la Maxus T60 publicado en https://www.maxus.com.ar/images/t60max-hero.jpg. El archivo de origen ya medía 1600×900. Se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: Maxus Argentina». El cuerpo usa https://www.maxus.com.ar/images/t60max-s1a.jpg (recorte 16:9, 1600×900) y https://www.maxus.com.ar/images/Maxus---d90---1DX_4041.jpg (1313×876, recorte 16:9, 1313×738).
+
+La foto de Financiación de autos chinos en Argentina es el exterior oficial del BAIC BJ40 publicado en https://baic.com.ar/wp-content/uploads/2023/11/BJ40.jpg. El archivo de origen medía 1800×1159. Se recortó a 16:9 y se redujo a 1600×900, en WebP, sin texto encima. El crédito público es «Imagen: BAIC Argentina». El cuerpo usa la portada del ORA 5 HEV, reducida a 1600×900. Es imagen de cuerpo, no portada. El crédito público es «Imagen: GWM Argentina».
+
+La foto de Shineray en Argentina es el exterior oficial de la Shineray T50 publicado en https://www.shineray.com.ar/img/t50.webp. El archivo de origen medía 1280×853. Se recortó a 16:9 y se publicó en WebP de 1280×720, sin texto encima. El crédito público es «Imagen: Shineray Argentina». El cuerpo usa https://www.shineray.com.ar/img/t30.webp y https://www.shineray.com.ar/img/m7furgon.webp, con el mismo tratamiento, 1280×720.
 
 ## Logos y fichas de Jetour, Soueast y Omoda
 

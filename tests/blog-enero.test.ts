@@ -273,6 +273,12 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
     const posts = getAllPosts();
     assert.ok(posts.length > 0);
     for (const post of posts) {
+      if (post.date >= '2027-01-01' || (post.publishAt && post.publishAt >= '2027-01-01T00:00:00-03:00')) {
+        assert.ok(post.seoTitle, post.slug);
+        assert.ok((post.tags?.length ?? 0) >= 3, post.slug);
+        assert.ok(bodyImagesOf(post).length >= 1 && bodyImagesOf(post).length <= 3, post.slug);
+        continue;
+      }
       assert.ok(post.date < '2027-01-01', post.slug);
       if (post.publishAt) assert.ok(post.publishAt < '2027-01-01T00:00:00-03:00', post.slug);
       assert.equal(post.tags, undefined, post.slug);
@@ -381,11 +387,21 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
   it('el HTML de publicados y programados no suma tags ni imágenes de cuerpo', () => {
     for (const post of getAllPosts()) {
       const html = articleHtml(post);
+      assert.match(html, new RegExp(post.image.src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), post.slug);
+      if (post.date >= '2027-01-01' || (post.publishAt && post.publishAt >= '2027-01-01T00:00:00-03:00')) {
+        assert.ok((post.tags?.length ?? 0) >= 3, post.slug);
+        assert.ok(bodyImagesOf(post).length >= 1, post.slug);
+        for (const image of bodyImagesOf(post)) {
+          const file = image.src.split('/').pop() ?? image.src;
+          assert.match(html, new RegExp(file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), post.slug);
+          assert.match(html, new RegExp(image.credit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), post.slug);
+        }
+        continue;
+      }
       assert.equal(bodyImagesOf(post).length, 0, post.slug);
       assert.equal(post.tags, undefined, post.slug);
       assert.doesNotMatch(html, /\/blog\/tag\//, post.slug);
       assert.doesNotMatch(html, /cuerpo-\d+\.webp/, post.slug);
-      assert.match(html, new RegExp(post.image.src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), post.slug);
     }
   });
 

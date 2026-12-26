@@ -1,0 +1,402 @@
+{
+  "slug": "autos-chinos-4x4-traccion-integral-argentina",
+  "title": "Autos chinos con tracción integral 4x4 o AWD: SUV, todoterrenos y pick-ups",
+  "seoTitle": "Tank 300, BAIC BJ40 y BYD Shark: autos chinos 4x4 y AWD en 2027",
+  "date": "2027-01-04",
+  "publishAt": "2027-01-04T10:00:00-03:00",
+  "description": "Autos chinos con tracción integral en Argentina en 2027: SUV, todoterrenos y pick-ups 4x4 o AWD, con tipo de tracción, potencia en CV y precios oficiales.",
+  "category": "Guías de compra",
+  "tags": [
+    "Tank 300",
+    "BAIC BJ40",
+    "BYD Shark",
+    "4x4",
+    "Tracción integral"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-4x4-traccion-integral-argentina/portada.webp",
+    "alt": "Tank 300 naranja, visto de frente en tres cuartos, circulando por una ruta de montaña",
+    "credit": "Imagen: GWM Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "relatedModels": [
+    "tank-300-2026",
+    "baic-bj30-2025",
+    "baic-bj40-2025",
+    "baic-bj60-2025",
+    "byd-shark-2026",
+    "haval-h6-2025",
+    "haval-h6gt-2025",
+    "haval-h7-2026",
+    "greatwall-poer-elite-2025",
+    "chery-himla-2026",
+    "jetour-t1-2025",
+    "jetour-t2-2025",
+    "maxus-t60-max-2026",
+    "maxus-d90-2026",
+    "maxus-eterron-9-2026"
+  ],
+  "sources": [
+    {
+      "title": "GWM Argentina — Tank 300",
+      "url": "https://gwm.com.ar/modelos/tank"
+    },
+    {
+      "title": "GWM Argentina — Ficha técnica Tank 300 (PDF)",
+      "url": "https://gwm.com.ar/FT-TANK-300.pdf"
+    },
+    {
+      "title": "GWM Argentina — Haval H6",
+      "url": "https://gwm.com.ar/modelos/h6"
+    },
+    {
+      "title": "GWM Argentina — Haval H6 GT",
+      "url": "https://gwm.com.ar/modelos/h6-gt"
+    },
+    {
+      "title": "GWM Argentina — Haval H7",
+      "url": "https://gwm.com.ar/modelos/h7"
+    },
+    {
+      "title": "GWM Argentina — Poer Elite",
+      "url": "https://gwm.com.ar/modelos/poer-elite"
+    },
+    {
+      "title": "BAIC Argentina — BJ30 4x4",
+      "url": "https://baic.com.ar/baic-bj30/"
+    },
+    {
+      "title": "BAIC Argentina — BJ40",
+      "url": "https://baic.com.ar/baic-bj40/"
+    },
+    {
+      "title": "BAIC Argentina — BJ60",
+      "url": "https://baic.com.ar/baic-bj60/"
+    },
+    {
+      "title": "BYD Argentina — Shark",
+      "url": "https://www.byd.com/ar/byd-shark"
+    },
+    {
+      "title": "BYD Argentina — Configurador Shark",
+      "url": "https://www.byd.com/car/byd/ar/CX016022.json"
+    },
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (04/12/2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "Jetour Argentina — T1",
+      "url": "https://jetour.com.ar/t1/"
+    },
+    {
+      "title": "Jetour Argentina — T2",
+      "url": "https://jetour.com.ar/t2/"
+    },
+    {
+      "title": "Maxus Argentina — T60 Max",
+      "url": "https://www.maxus.com.ar/modelos/maxus-t60-max.html"
+    },
+    {
+      "title": "Maxus Argentina — D90",
+      "url": "https://www.maxus.com.ar/modelos/maxus-d90.html"
+    },
+    {
+      "title": "Maxus Argentina — eTerron 9",
+      "url": "https://www.maxus.com.ar/modelos/maxus-eterron-9.html"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Qué autos chinos tienen tracción integral en Argentina en 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La tracción integral reparte la fuerza entre los dos ejes. En los autos chinos que se venden en Argentina aparece como 4x4, 4WD o AWD, y puede ser permanente, conectable o con reductora para uso todoterreno."
+        },
+        {
+          "type": "paragraph",
+          "text": "Esta guía reúne SUV, todoterrenos y pick-ups cuya ficha o página oficial declara tracción en las cuatro ruedas. Los datos de motor y tracción salen de las marcas. Los precios, cuando la marca los publica, están en la tabla."
+        }
+      ]
+    },
+    {
+      "heading": "SUV, todoterrenos y pick-ups con tracción en las cuatro ruedas",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Autos chinos con tracción integral: tipo de tracción y potencia",
+          "headers": [
+            "Modelo",
+            "Tipo",
+            "Tracción declarada",
+            "Potencia"
+          ],
+          "rows": [
+            [
+              "Tank 300",
+              "Todoterreno",
+              "4x4 con modos 2H, 4H y 4L",
+              "217 HP, unos 220 CV"
+            ],
+            [
+              "BAIC BJ30 4x4",
+              "SUV híbrido",
+              "4WD en tiempo real",
+              "404 HP combinados, unos 410 CV"
+            ],
+            [
+              "BAIC BJ40",
+              "Todoterreno",
+              "2WD o 4WD",
+              "221 CV"
+            ],
+            [
+              "BAIC BJ60",
+              "SUV",
+              "4WD en tiempo parcial",
+              "263 HP, unos 267 CV"
+            ],
+            [
+              "Haval H6",
+              "SUV",
+              "4WD",
+              "235 CV"
+            ],
+            [
+              "Haval H6 GT",
+              "SUV",
+              "4WD inteligente",
+              "201 CV"
+            ],
+            [
+              "Jetour T1",
+              "SUV",
+              "4x4 con sistema XWD",
+              "254 CV"
+            ],
+            [
+              "Jetour T2",
+              "SUV",
+              "4x4",
+              "254 CV"
+            ],
+            [
+              "Chery Himla",
+              "Pick-up",
+              "4x4H, 4x4L y bloqueo trasero en la AT8 Luxury 4x4",
+              "161 CV"
+            ],
+            [
+              "Great Wall Poer Elite",
+              "Pick-up",
+              "4WD en la versión 4WD",
+              "161 CV"
+            ],
+            [
+              "Maxus T60 Max",
+              "Pick-up",
+              "4x4",
+              "163 HP, unos 165 CV"
+            ],
+            [
+              "Maxus D90",
+              "SUV",
+              "Super 4WD",
+              "218 HP, unos 221 CV"
+            ],
+            [
+              "Maxus eTerron 9",
+              "Pick-up eléctrica",
+              "4WD",
+              "442 HP, unos 448 CV"
+            ]
+          ],
+          "note": "Datos de las páginas y fichas oficiales de GWM, BAIC, BYD, Chery, Jetour y Maxus en Argentina. Cuando la marca expresa la potencia en HP, la equivalencia en CV se calculó con 1 HP = 1,014 CV."
+        }
+      ]
+    },
+    {
+      "heading": "Precios oficiales de los modelos con tracción integral",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios oficiales de autos chinos con tracción integral",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Great Wall Poer Elite",
+              "4WD",
+              "US$ 32.700",
+              "Precio sugerido de venta al público",
+              "GWM Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Haval H7",
+              "Desde",
+              "US$ 37.900",
+              "Precio sugerido de venta al público",
+              "GWM Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Haval H6",
+              "4WD",
+              "US$ 39.900",
+              "Precio sugerido de venta al público",
+              "GWM Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Chery Himla",
+              "AT8 Luxury 4x4",
+              "US$ 40.900",
+              "Precio público sugerido",
+              "Chery Argentina, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Haval H6 GT",
+              "4WD",
+              "US$ 44.400",
+              "Precio sugerido de venta al público",
+              "GWM Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Tank 300",
+              "Versión publicada",
+              "US$ 51.900",
+              "Precio sugerido de venta al público",
+              "GWM Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "BYD Shark",
+              "Configuración publicada",
+              "US$ 59.990",
+              "Precio publicado por la marca",
+              "Configurador de BYD Argentina, consultado el 26/12/2026"
+            ]
+          ],
+          "note": "Precios en dólares estadounidenses. GWM publica además un precio con bonificación: US$ 30.700 para la Poer Elite 4WD, US$ 41.990 para la Haval H6 GT 4WD y US$ 49.900 para el Tank 300. No incluyen flete ni patentamiento."
+        },
+        {
+          "type": "paragraph",
+          "text": "El resto de los precios de la oferta china, con fuente y fecha, está en [los precios de autos chinos de diciembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-diciembre-2026). Las pick-ups se pueden comparar también en [pick-ups chinas en Argentina](https://www.autoschinos.ar/pick-ups-chinas-argentina)."
+        }
+      ]
+    },
+    {
+      "heading": "El Tank 300 tiene reductora y modos 2H, 4H y 4L",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [Tank 300](https://www.autoschinos.ar/marcas/tank/tank-300) es un todoterreno con motor turbo de 2.0 litros, 217 HP, unos 220 CV, y 380 Nm. GWM describe tracción en las cuatro ruedas con diferenciales de bloqueo y un selector electrónico 2H, 4H y 4L."
+        },
+        {
+          "type": "list",
+          "items": [
+            "2H: tracción trasera, para ciudad y ruta.",
+            "4H: tracción en las cuatro ruedas, para tierra, ripio o nieve.",
+            "4L: tracción 4x4 con reductora, para uso todoterreno exigente."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-4x4-traccion-integral-argentina/tank-300-noche.webp",
+          "alt": "Tank 300 naranja circulando de noche por una avenida iluminada",
+          "credit": "Imagen: GWM Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "BAIC ofrece el BJ30 4x4 híbrido y los todoterrenos BJ40 y BJ60",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La [BAIC BJ30](https://www.autoschinos.ar/marcas/baic/bj30) 4x4 es híbrida, con motor 1.5 turbo y tracción integral en tiempo real. El brochure oficial declara 404 HP combinados, unos 410 CV, y 685 Nm. La BJ30 también se ofrece en versión 4x2."
+        },
+        {
+          "type": "paragraph",
+          "text": "La [BAIC BJ40](https://www.autoschinos.ar/marcas/baic/bj40) usa un 2.0 turbo de 221 CV y 380 Nm, con sistema de tracción 2WD o 4WD. La [BAIC BJ60](https://www.autoschinos.ar/marcas/baic/bj60) es un SUV mild hybrid 2.0 turbo de 263 HP, unos 267 CV, con tracción 4WD en tiempo parcial y opción de 7 asientos."
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-4x4-traccion-integral-argentina/bj40.webp",
+          "alt": "BAIC BJ40 gris, visto de frente, con los faros encendidos en un camino entre árboles",
+          "credit": "Imagen: BAIC Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "Las pick-ups 4x4 incluyen la Shark, la Himla, la Poer Elite y las Maxus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La [BYD Shark](https://www.autoschinos.ar/marcas/byd/shark) es una pick-up híbrida enchufable con tracción eléctrica inteligente en las cuatro ruedas. La [Chery Himla](https://www.autoschinos.ar/marcas/chery/himla) AT8 Luxury 4x4 tiene motor 2.3 TDI de 161 CV y tracción 4x2, 4x4H y 4x4L, con bloqueo del diferencial trasero."
+        },
+        {
+          "type": "paragraph",
+          "text": "La [Haval H7](https://www.autoschinos.ar/marcas/haval/h7) es un SUV que GWM presenta con tracción integral, pensado para ciudad y caminos de tierra."
+        },
+        {
+          "type": "paragraph",
+          "text": "La [Great Wall Poer Elite](https://www.autoschinos.ar/marcas/great-wall/poer-elite) se vende en 2WD y 4WD, con motor 2.0 diésel de 161 CV. En Maxus, la T60 Max, la T60 CS y la eTerron 9 declaran tracción 4x4 o 4WD, y el SUV D90 declara Super 4WD. La gama está en [Maxus](https://www.autoschinos.ar/marcas/maxus)."
+        }
+      ]
+    },
+    {
+      "heading": "Jetour T1 y T2 son SUV 4x4 con motor 2.0 de 254 CV",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [Jetour T1](https://www.autoschinos.ar/marcas/jetour/t1) y el [Jetour T2](https://www.autoschinos.ar/marcas/jetour/t2) son SUV con tracción 4x4 y motor 2.0 TGDI de 254 CV y 390 Nm. El T1 suma el sistema XWD, que distribuye el torque entre las cuatro ruedas."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué diferencia hay entre 4x4, 4WD y AWD?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Las marcas usan esos nombres para la tracción en las cuatro ruedas. En el Tank 300 el conductor elige 2H, 4H o 4L. En la BJ30 4x4, BAIC describe una tracción integral en tiempo real."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El Tank 300 tiene reductora?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. GWM indica que el modo 4L conecta la tracción 4x4 con reductora para terrenos exigentes."
+        },
+        {
+          "type": "subheading",
+          "text": "¿La BAIC BJ30 es siempre 4x4?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. BAIC ofrece la BJ30 en versiones 4x2 y 4x4. La versión 4x4 es la híbrida con tracción integral en tiempo real."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué pick-ups chinas tienen tracción integral?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entre las que declaran tracción en las cuatro ruedas están la BYD Shark, la Chery Himla AT8 Luxury 4x4, la Great Wall Poer Elite 4WD y las Maxus T60 Max y eTerron 9."
+        }
+      ]
+    }
+  ]
+}

@@ -177,6 +177,30 @@ const INVENTARIO = [
   'shineray/t50-box',
   'shineray/m7-furgon',
   'shineray/m7-van',
+  'dfsk/glory-580',
+  'dfsk/glory-600',
+  'dfsk/e5-plus',
+  'dfsk/k01h',
+  'dfsk/ec31',
+  'dfsk/ec35',
+  'forthing/u-tour',
+  'forthing/u-tour-hev',
+  'forthing/v9-hev',
+  'forthing/v9-phev',
+  'shineray/t32',
+  'shineray/x30-furgon',
+  'shineray/x30l-furgon',
+  'shineray/x30l-familiar',
+  'shineray/x30l-ev',
+  'kyc/furgon-v7',
+  'foton/tunland-v7',
+  'foton/toano',
+  'foton/eview-connect',
+  'foton/ztruck',
+  'dongfeng/captain-t-515',
+  'dongfeng/captain-w-412-cs-caja',
+  'rely/r8',
+  'skywell/et5',
 ];
 
 function byId(id: string): CarModel {
@@ -200,13 +224,13 @@ function ficha(model: CarModel): string {
 }
 
 describe('catálogo y rutas', () => {
-  it('conserva 145 modelos y las rutas, con redirects de marca o nombre', () => {
+  it('conserva 169 modelos y las rutas, con redirects de marca o nombre', () => {
     const models = getAllModels();
-    assert.equal(models.length, 145);
-    assert.equal(new Set(models.map((model) => model.id)).size, 145);
+    assert.equal(models.length, 169);
+    assert.equal(new Set(models.map((model) => model.id)).size, 169);
     assert.deepEqual(getBrandNames().sort(), [...getBrandNames()].sort());
-    assert.equal(getBrandNames().length, 30);
-    assert.equal(getPublishedBrandNames().length, 30);
+    assert.equal(getBrandNames().length, 32);
+    assert.equal(getPublishedBrandNames().length, 32);
     assert.equal(getBrandNames().includes('Jaecoo'), false);
     assert.ok(getModelBySlugs('soueast', 's06'));
     assert.ok(getModelBySlugs('omoda', 'o5'));
@@ -227,7 +251,7 @@ describe('catálogo y rutas', () => {
   it('mantiene filtros, sitemap y orden de precios sin convertir monedas', () => {
     const models = getAllModels();
     assert.equal(filterModels(models, { marca: 'Chery' }).length, 6);
-    assert.equal(filterModels(models, { marca: 'Dongfeng' }).length, 13);
+    assert.equal(filterModels(models, { marca: 'Dongfeng' }).length, 15);
     assert.equal(filterModels(models, { marca: 'ORA' }).length, 2);
     assert.equal(filterModels(models, { combustible: 'Híbrido (HEV)' }).some((m) => m.id === 'baic-bj30-2025'), true);
 
@@ -237,7 +261,7 @@ describe('catálogo y rutas', () => {
     assert.ok(urls.some((url) => url.endsWith('/marcas/changan/m201-cargo-van')));
     assert.equal(urls.some((url) => url.includes('/marcas/haval/ora-3-good-cat')), false);
     assert.equal(urls.some((url) => url.includes('/marcas/lifan/mamut')), false);
-    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 141);
+    assert.equal(models.filter((model) => urls.some((url) => url.endsWith(modelPath(model)))).length, 165);
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/soueast/s06')));
     assert.ok(urls.some((url) => url.endsWith('/marcas/omoda/o5')));
@@ -263,7 +287,9 @@ describe('catálogo y rutas', () => {
 
     const sorted = sortModels(models, 'precio');
     const priced = sorted.filter((model) => model.precioOrden);
-    assert.equal(priced[0]?.id, 'jmev-easy-3-2026');
+    assert.equal(priced[0]?.id, 'kyc-furgon-v7-2026');
+    assert.equal(priced[0]?.precioOrden?.moneda, 'ARS');
+    assert.equal(priced.find((model) => model.precioOrden?.moneda === 'USD')?.id, 'jmev-easy-3-2026');
     assert.equal(priced.at(-1)?.precioOrden?.moneda, 'USD');
     assert.equal(sorted.at(-1)?.precioOrden, null);
     assert.ok(legacyRedirects.some((item) => item.destination === '/marcas/ora/ora-3-good-cat'));
@@ -422,7 +448,7 @@ describe('correcciones críticas', () => {
 
 describe('fuentes, precios y datos pendientes', () => {
   it('fecha cada fuente con la consulta y no la usa como vigencia', () => {
-    assert.equal(getAllSheets().length, 145);
+    assert.equal(getAllSheets().length, 169);
     const ids = new Set(getAllModels().map((model) => model.id));
     for (const sheet of getAllSheets()) {
       assert.ok(ids.has(sheet.id), sheet.id);
@@ -434,7 +460,8 @@ describe('fuentes, precios y datos pendientes', () => {
             fuente.consulta === '2026-12-16' ||
             fuente.consulta === '2026-12-19' ||
             fuente.consulta === '2026-12-20' ||
-            fuente.consulta === '2026-12-21'
+            fuente.consulta === '2026-12-21' ||
+            fuente.consulta === '2026-12-26'
         );
         if (fuente.url) assert.ok(fuente.url.startsWith('http'));
         else assert.match(fuente.titulo, /Autocosmos/);
@@ -451,7 +478,7 @@ describe('fuentes, precios y datos pendientes', () => {
       }
     }
     const counts = coverageCounts();
-    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 145);
+    assert.equal(counts.integrada + counts.historica + counts.retiro + counts.pendiente, 169);
     for (const sheet of getAllSheets()) {
       if (/^(soueast|jetour|kaiyi)-/.test(sheet.id)) {
         assert.ok(sheet.fuentes.every((fuente) => fuente.consulta === '2026-12-16'), sheet.id);

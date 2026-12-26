@@ -1,0 +1,243 @@
+{
+  "slug": "hatchbacks-chinos-argentina",
+  "title": "Hatchbacks chinos en Argentina: MG 3, BYD Dolphin Mini y GAC AION UT",
+  "seoTitle": "MG 3, BYD Dolphin Mini y GAC AION UT: hatchbacks chinos en 2027",
+  "date": "2027-01-05",
+  "publishAt": "2027-01-05T10:00:00-03:00",
+  "description": "Hatchbacks chinos en Argentina en 2027: MG 3, MG 3 Hybrid, BYD Dolphin Mini, GAC AION UT y ORA 03, con motorización, autonomía eléctrica y precios oficiales.",
+  "category": "Guías de compra",
+  "tags": [
+    "MG 3",
+    "BYD Dolphin Mini",
+    "GAC AION UT",
+    "Hatchback",
+    "ORA 03"
+  ],
+  "image": {
+    "src": "/blog/hatchbacks-chinos-argentina/portada.webp",
+    "alt": "BYD Dolphin Mini verde lima, visto de frente en tres cuartos, frente a una construcción de tonos cálidos",
+    "credit": "Imagen: BYD Argentina",
+    "width": 1920,
+    "height": 1079
+  },
+  "relatedModels": [
+    "mg-3-2025",
+    "mg-3-hybrid-2026",
+    "byd-dolphin-mini-2025",
+    "gac-aion-ut-2026",
+    "ora-3-2025"
+  ],
+  "sources": [
+    {
+      "title": "MG Argentina — Inicio",
+      "url": "https://www.mgargentina.ar/"
+    },
+    {
+      "title": "MG Argentina — Brochure New MG 3 (PDF)",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf"
+    },
+    {
+      "title": "MG Argentina — Brochure MG 3 Hybrid+ (PDF)",
+      "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-3-hev.pdf"
+    },
+    {
+      "title": "BYD Argentina — Dolphin Mini",
+      "url": "https://www.byd.com/ar/car/dolphin-mini"
+    },
+    {
+      "title": "BYD Argentina — Configurador Dolphin Mini",
+      "url": "https://www.byd.com/car/byd/ar/CX013016.json"
+    },
+    {
+      "title": "BYD Argentina — Ficha Dolphin Mini (PDF)",
+      "url": "https://www.byd.com/material/byd-site/ar/flyers_argentina/new/AR-BYD-DOLPHIN-MINI-20250829.pdf"
+    },
+    {
+      "title": "GAC Motor Argentina — AION UT",
+      "url": "https://gacmotorargentina.com/modelos/aion-ut"
+    },
+    {
+      "title": "GWM Argentina — ORA 03",
+      "url": "https://gwm.com.ar/modelos/ora"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hatchbacks chinos en Argentina: nafteros, híbridos y eléctricos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Entre los hatchbacks chinos que se venden en Argentina están el [MG 3](/marcas/mg/new-mg-3) naftero, el [MG 3 Hybrid](/marcas/mg/mg-3-hybrid), el [BYD Dolphin Mini](/marcas/byd/dolphin-mini) eléctrico, el [GAC AION UT](/marcas/gac/aion-ut) eléctrico y el [ORA 03](/marcas/ora/ora-3-good-cat) eléctrico."
+        },
+        {
+          "type": "paragraph",
+          "text": "La guía compara carrocería, motorización y, en los eléctricos, la autonomía declarada. Los precios oficiales están en la tabla."
+        }
+      ]
+    },
+    {
+      "heading": "Precios oficiales de los hatchbacks chinos",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Hatchbacks chinos en Argentina: precios oficiales",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "MG 3",
+              "Desde",
+              "US$ 21.900",
+              "Precio publicado por la marca",
+              "MG Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "MG 3 Hybrid",
+              "Desde",
+              "US$ 23.500",
+              "Precio publicado por la marca",
+              "MG Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "BYD Dolphin Mini",
+              "Configuración de US$ 23.990",
+              "US$ 23.990",
+              "Precio publicado por la marca",
+              "Configurador de BYD Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "BYD Dolphin Mini",
+              "Configuración de US$ 24.990",
+              "US$ 24.990",
+              "Precio publicado por la marca",
+              "Configurador de BYD Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "GAC AION UT",
+              "Elite",
+              "US$ 26.490",
+              "Precio de lista sugerido",
+              "GAC Motor Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "GAC AION UT",
+              "Premium",
+              "US$ 27.490",
+              "Precio de lista sugerido",
+              "GAC Motor Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "ORA 03",
+              "Deluxe",
+              "US$ 31.000",
+              "Precio sugerido de venta al público",
+              "GWM Argentina, consultado el 26/12/2026"
+            ]
+          ],
+          "note": "Precios en dólares estadounidenses. GWM publica además un precio con bonificación de US$ 29.000 para el ORA 03. No incluyen flete ni patentamiento."
+        },
+        {
+          "type": "paragraph",
+          "text": "Para ordenar la oferta por precio está [autos chinos más baratos en Argentina](/autos-chinos-mas-baratos-argentina). Los modelos compactos también están en [autos chinos chicos en Argentina](/autos-chinos-chicos-argentina)."
+        }
+      ]
+    },
+    {
+      "heading": "El MG 3 es naftero y el MG 3 Hybrid suma un sistema híbrido",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El MG 3 tiene motor naftero de 114 HP, unos 116 CV, caja CVT, tracción delantera y 6 airbags. Mide 4.120 mm de largo."
+        },
+        {
+          "type": "paragraph",
+          "text": "El MG 3 Hybrid combina un motor naftero de 100 HP con un motor eléctrico. MG declara 191 HP combinados, unos 194 CV, caja automática de 3 marchas, consumo combinado de 4,4 L/100 km y 6 airbags. Mide 4.113 mm de largo."
+        }
+      ]
+    },
+    {
+      "heading": "El Dolphin Mini es un hatchback eléctrico con hasta 380 km NEDC",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "BYD presenta al Dolphin Mini como un hatchback 100% eléctrico. La ficha oficial distingue dos configuraciones de batería Blade: 30,08 kWh, con 280 km NEDC, y 43,2 kWh, con 380 km NEDC. El motor delantero declara 65 kW en ambas."
+        },
+        {
+          "type": "paragraph",
+          "text": "Trae 6 airbags y una pantalla giratoria de 10,1 pulgadas con Apple CarPlay y Android Auto."
+        },
+        {
+          "type": "image",
+          "src": "/blog/hatchbacks-chinos-argentina/dolphin-mini-interior.webp",
+          "alt": "Interior del BYD Dolphin Mini, con volante, pantalla central y asientos claros",
+          "credit": "Imagen: BYD Argentina",
+          "width": 1416,
+          "height": 797
+        }
+      ]
+    },
+    {
+      "heading": "El AION UT declara hasta 500 km NEDC y el ORA 03, hasta 310 km WLTP",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "GAC presenta al AION UT como un hatchback urbano 100% eléctrico, con hasta 500 km de autonomía declarada NEDC, carga rápida del 30% al 80% en 24 minutos y baúl de 440 litros. GAC indica 5 estrellas Euro NCAP."
+        },
+        {
+          "type": "paragraph",
+          "text": "GWM presenta al ORA 03 como un hatchback eléctrico, con 170 HP, unos 172 CV, y 250 Nm. Declara una autonomía de hasta 310 km WLTP y una batería de 48 kWh, con 7 airbags."
+        },
+        {
+          "type": "image",
+          "src": "/blog/hatchbacks-chinos-argentina/aion-ut.webp",
+          "alt": "GAC AION UT beige, visto de frente en tres cuartos, frente a un edificio",
+          "credit": "Imagen: GAC Motor Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué hatchbacks chinos hay en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entre ellos están el MG 3, el MG 3 Hybrid, el BYD Dolphin Mini, el GAC AION UT y el ORA 03."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuáles son eléctricos?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El BYD Dolphin Mini, el GAC AION UT y el ORA 03 son 100% eléctricos. El MG 3 es naftero y el MG 3 Hybrid es híbrido."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía declara el Dolphin Mini?"
+        },
+        {
+          "type": "paragraph",
+          "text": "La ficha oficial declara 280 km NEDC con la batería de 30,08 kWh y 380 km NEDC con la de 43,2 kWh."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El MG 3 Hybrid es enchufable?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. El brochure lo describe como híbrido, con motor naftero y motor eléctrico, y declara un consumo combinado de 4,4 L/100 km."
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import {
   type BlogPost,
 } from '@/lib/blog';
 import { brandPath, modelPath, type CarModel } from '@/lib/catalog';
-import { getModelsByBrand, indexableModels } from '@/lib/models';
+import { getBrands, getModelsByBrand, indexableModels, publishedModels } from '@/lib/models';
 import type { PriceQuote } from '@/lib/technical/types';
 
 /**
@@ -240,4 +240,46 @@ export function staticPageStamp(pathname: string): ContentStamp {
   const value = routes[pathname];
   if (!value) throw new Error(`sitemap: falta lastmod documentado para ${pathname}`);
   return { at: new Date(value), fuente: `página ${pathname}, último cambio registrado` };
+}
+
+/**
+ * Última actualización de contenido del catálogo: el máximo de lastmod
+ * de las fichas indexables y de las marcas que se muestran en /marcas.
+ * Usa la misma fuente que el sitemap. Un día futuro no entra.
+ */
+export function catalogContentStamp(now = new Date()): ContentStamp {
+  const models = publishedModels();
+  if (!models.length) {
+    throw new Error('catálogo: no hay modelos publicados para fechar la home');
+  }
+
+  let best: ContentStamp | null = null;
+  const consider = (stamp: ContentStamp, real: ContentStamp) => {
+    const at = lastmodNotAfter(stamp.at, real.at, now);
+    if (at.getTime() > now.getTime()) return;
+    if (calendarDay(at, 'America/Argentina/Cordoba') > calendarDay(now, 'America/Argentina/Cordoba')) {
+      return;
+    }
+    if (!best || at > best.at) best = { at, fuente: stamp.fuente };
+  };
+
+  for (const model of models) {
+    consider(fichaStamp(model, now), fichaCommitStamp(model));
+  }
+  for (const brand of getBrands()) {
+    consider(brandStamp(brand.name, now), brandCommitStamp(brand.name));
+  }
+
+  if (!best) throw new Error('catálogo: no hay una fecha de contenido usable');
+  return best;
+}
+
+/** Fecha visible de la home, en hora de Córdoba: «16 de diciembre de 2026». */
+export function formatCatalogDate(at: Date): string {
+  return new Intl.DateTimeFormat('es-AR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'America/Argentina/Cordoba',
+  }).format(at);
 }

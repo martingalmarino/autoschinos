@@ -40,7 +40,7 @@ export default function CookieNotice() {
         <p className="text-sm text-slate-200 flex-1">
           Usamos cookies propias y de terceros (incluido Google AdSense) para
           el funcionamiento del sitio y mostrar publicidad. Podés leer más en
-          nuestra{' '}
+          la{' '}
           <Link href="/politica-privacidad" className="underline text-white">
             Política de Privacidad
           </Link>{' '}

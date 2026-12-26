@@ -285,7 +285,7 @@
         },
         {
           "type": "paragraph",
-          "text": "El resto de los precios de la oferta china, con fuente y fecha, está en [los precios de autos chinos de diciembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-diciembre-2026). Las pick-ups se pueden comparar también en [pick-ups chinas en Argentina](https://www.autoschinos.ar/pick-ups-chinas-argentina)."
+          "text": "El resto de los precios de la oferta china, con fuente y fecha, está en [los precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026). Las pick-ups se pueden comparar también en [pick-ups chinas en Argentina](/pick-ups-chinas-argentina)."
         }
       ]
     },
@@ -294,7 +294,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El [Tank 300](https://www.autoschinos.ar/marcas/tank/tank-300) es un todoterreno con motor turbo de 2.0 litros, 217 HP, unos 220 CV, y 380 Nm. GWM describe tracción en las cuatro ruedas con diferenciales de bloqueo y un selector electrónico 2H, 4H y 4L."
+          "text": "El [Tank 300](/marcas/tank/tank-300) es un todoterreno con motor turbo de 2.0 litros, 217 HP, unos 220 CV, y 380 Nm. GWM describe tracción en las cuatro ruedas con diferenciales de bloqueo y un selector electrónico 2H, 4H y 4L."
         },
         {
           "type": "list",
@@ -319,11 +319,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La [BAIC BJ30](https://www.autoschinos.ar/marcas/baic/bj30) 4x4 es híbrida, con motor 1.5 turbo y tracción integral en tiempo real. El brochure oficial declara 404 HP combinados, unos 410 CV, y 685 Nm. La BJ30 también se ofrece en versión 4x2."
+          "text": "La [BAIC BJ30](/marcas/baic/bj30) 4x4 es híbrida, con motor 1.5 turbo y tracción integral en tiempo real. El brochure oficial declara 404 HP combinados, unos 410 CV, y 685 Nm. La BJ30 también se ofrece en versión 4x2."
         },
         {
           "type": "paragraph",
-          "text": "La [BAIC BJ40](https://www.autoschinos.ar/marcas/baic/bj40) usa un 2.0 turbo de 221 CV y 380 Nm, con sistema de tracción 2WD o 4WD. La [BAIC BJ60](https://www.autoschinos.ar/marcas/baic/bj60) es un SUV mild hybrid 2.0 turbo de 263 HP, unos 267 CV, con tracción 4WD en tiempo parcial y opción de 7 asientos."
+          "text": "La [BAIC BJ40](/marcas/baic/bj40) usa un 2.0 turbo de 221 CV y 380 Nm, con sistema de tracción 2WD o 4WD. La [BAIC BJ60](/marcas/baic/bj60) es un SUV mild hybrid 2.0 turbo de 263 HP, unos 267 CV, con tracción 4WD en tiempo parcial y opción de 7 asientos."
         },
         {
           "type": "image",
@@ -340,15 +340,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La [BYD Shark](https://www.autoschinos.ar/marcas/byd/shark) es una pick-up híbrida enchufable con tracción eléctrica inteligente en las cuatro ruedas. La [Chery Himla](https://www.autoschinos.ar/marcas/chery/himla) AT8 Luxury 4x4 tiene motor 2.3 TDI de 161 CV y tracción 4x2, 4x4H y 4x4L, con bloqueo del diferencial trasero."
+          "text": "La [BYD Shark](/marcas/byd/shark) es una pick-up híbrida enchufable con tracción eléctrica inteligente en las cuatro ruedas. La [Chery Himla](/marcas/chery/himla) AT8 Luxury 4x4 tiene motor 2.3 TDI de 161 CV y tracción 4x2, 4x4H y 4x4L, con bloqueo del diferencial trasero."
         },
         {
           "type": "paragraph",
-          "text": "La [Haval H7](https://www.autoschinos.ar/marcas/haval/h7) es un SUV que GWM presenta con tracción integral, pensado para ciudad y caminos de tierra."
+          "text": "La [Haval H7](/marcas/haval/h7) es un SUV que GWM presenta con tracción integral, pensado para ciudad y caminos de tierra."
         },
         {
           "type": "paragraph",
-          "text": "La [Great Wall Poer Elite](https://www.autoschinos.ar/marcas/great-wall/poer-elite) se vende en 2WD y 4WD, con motor 2.0 diésel de 161 CV. En Maxus, la T60 Max, la T60 CS y la eTerron 9 declaran tracción 4x4 o 4WD, y el SUV D90 declara Super 4WD. La gama está en [Maxus](https://www.autoschinos.ar/marcas/maxus)."
+          "text": "La [Great Wall Poer Elite](/marcas/great-wall/poer-elite) se vende en 2WD y 4WD, con motor 2.0 diésel de 161 CV. En Maxus, la T60 Max, la T60 CS y la eTerron 9 declaran tracción 4x4 o 4WD, y el SUV D90 declara Super 4WD. La gama está en [Maxus](/marcas/maxus)."
         }
       ]
     },
@@ -357,7 +357,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El [Jetour T1](https://www.autoschinos.ar/marcas/jetour/t1) y el [Jetour T2](https://www.autoschinos.ar/marcas/jetour/t2) son SUV con tracción 4x4 y motor 2.0 TGDI de 254 CV y 390 Nm. El T1 suma el sistema XWD, que distribuye el torque entre las cuatro ruedas."
+          "text": "El [Jetour T1](/marcas/jetour/t1) y el [Jetour T2](/marcas/jetour/t2) son SUV con tracción 4x4 y motor 2.0 TGDI de 254 CV y 390 Nm. El T1 suma el sistema XWD, que distribuye el torque entre las cuatro ruedas."
         }
       ]
     },

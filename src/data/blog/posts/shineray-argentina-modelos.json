@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "[Shineray](https://www.autoschinos.ar/marcas/shineray) vende en Argentina vehículos de carga y de pasajeros. Entre los minitrucks están la [T30](https://www.autoschinos.ar/marcas/shineray/t30), la [T50](https://www.autoschinos.ar/marcas/shineray/t50) y la [T52](https://www.autoschinos.ar/marcas/shineray/t52). La gama suma la T50 Box refrigerada, el [furgón M7](https://www.autoschinos.ar/marcas/shineray/m7-furgon) y la M7 Van."
+          "text": "[Shineray](/marcas/shineray) vende en Argentina vehículos de carga y de pasajeros. Entre los minitrucks están la [T30](/marcas/shineray/t30), la [T50](/marcas/shineray/t50) y la [T52](/marcas/shineray/t52). La gama suma la T50 Box refrigerada, el [furgón M7](/marcas/shineray/m7-furgon) y la M7 Van."
         },
         {
           "type": "paragraph",
@@ -166,7 +166,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Otros utilitarios están en [furgones y utilitarios chinos](https://www.autoschinos.ar/blog/furgones-utilitarios-chinos-argentina)."
+          "text": "Otros utilitarios están en [furgones y utilitarios chinos](/blog/furgones-utilitarios-chinos-argentina)."
         }
       ]
     },

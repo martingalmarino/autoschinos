@@ -146,7 +146,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Los precios de lista, con fuente y fecha, están en [los precios de autos chinos de diciembre de 2026](https://www.autoschinos.ar/blog/precios-autos-chinos-argentina-diciembre-2026). Para comparar modelos por presupuesto también sirve [autos chinos más baratos en Argentina](https://www.autoschinos.ar/autos-chinos-mas-baratos-argentina). Los SUV están en [SUV chinos en Argentina](https://www.autoschinos.ar/suv-chinos-argentina) y los híbridos, en [autos chinos híbridos en Argentina](https://www.autoschinos.ar/autos-chinos-hibridos-argentina)."
+          "text": "Los precios de lista, con fuente y fecha, están en [los precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026). Para comparar modelos por presupuesto también sirve [autos chinos más baratos en Argentina](/autos-chinos-mas-baratos-argentina). Los SUV están en [SUV chinos en Argentina](/suv-chinos-argentina) y los híbridos, en [autos chinos híbridos en Argentina](/autos-chinos-hibridos-argentina)."
         }
       ]
     },

@@ -423,31 +423,57 @@ export function relatedPosts(post: BlogPost, posts: BlogPost[], limit = 3): Blog
   return [...same, ...others].slice(0, limit);
 }
 
+function sameCallout(block: BlogBlock, lead: BlogCalloutBlock): boolean {
+  return block.type === 'callout' && block.title === lead.title && block.text === lead.text;
+}
+
 /**
  * El primer `keyfacts` se muestra arriba del cuerpo, después del índice.
  * El cuerpo no lo vuelve a pintar, aunque el bloque esté anidado en una sección.
+ * El callout que ya está en `leadCallout` tampoco se vuelve a pintar en el cuerpo.
  */
 export function blocksInArticleBody(
   blocks: BlogBlock[],
-  leadKeyfacts: BlogKeyFactsBlock | null
+  leadKeyfacts: BlogKeyFactsBlock | null,
+  leadCallout: BlogCalloutBlock | null = null
 ): BlogBlock[] {
-  if (!leadKeyfacts) return blocks;
-  return blocks.filter((block) => block.type !== 'keyfacts');
+  return blocks.filter((block) => {
+    if (leadKeyfacts && block.type === 'keyfacts') return false;
+    if (leadCallout && sameCallout(block, leadCallout)) return false;
+    return true;
+  });
+}
+
+/**
+ * El cuerpo lee `view.post.sections`. Se saca solo el callout que ya se muestra
+ * como leadCallout, para que la plantilla no lo pinte otra vez.
+ */
+function postWithoutLeadCallout(post: BlogPost, leadCallout: BlogCalloutBlock | null): BlogPost {
+  if (!leadCallout) return post;
+  let changed = false;
+  const sections = post.sections.map((section) => {
+    const blocks = section.blocks.filter((block) => !sameCallout(block, leadCallout));
+    if (blocks.length === section.blocks.length) return section;
+    changed = true;
+    return { ...section, blocks };
+  });
+  return changed ? { ...post, sections } : post;
 }
 
 export function presentArticle(post: BlogPost): ArticleView {
   const ownKeyfacts = firstBlock(post, 'keyfacts');
   const ownCallout = firstBlock(post, 'callout');
   const extra = LEAD_PREVIEW[post.slug];
+  const leadCallout = ownCallout ?? extra?.callout ?? null;
   const inlineIds = new Set(blockModels(post).map((model) => model.id));
   return {
-    post,
+    post: postWithoutLeadCallout(post, leadCallout),
     author: AUTHOR_NAME,
     series: seriesOf(post),
     minutes: readingMinutes(post),
     sectionIds: sectionIds(post.sections),
     leadKeyfacts: ownKeyfacts ?? extra?.keyfacts ?? null,
-    leadCallout: ownCallout ?? extra?.callout ?? null,
+    leadCallout,
     railModels: withoutNoindex(
       post.relatedModels
         ? mentionedModels(post)

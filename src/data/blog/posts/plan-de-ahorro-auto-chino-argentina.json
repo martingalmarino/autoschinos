@@ -1,0 +1,147 @@
+{
+  "slug": "plan-de-ahorro-auto-chino-argentina",
+  "title": "Plan de ahorro para autos chinos en Argentina: qué marcas lo ofrecen",
+  "seoTitle": "MG Plan de ahorro: planes para autos chinos en Argentina 2027",
+  "date": "2027-01-06",
+  "publishAt": "2027-01-06T19:00:00-03:00",
+  "description": "Plan de ahorro para autos chinos en Argentina en 2027: MG Plan 70/30 administrado por Interplan, modelos incluidos, adjudicación y portales de suscriptores.",
+  "category": "Guías de compra",
+  "tags": [
+    "MG",
+    "MG Plan",
+    "plan de ahorro",
+    "Interplan"
+  ],
+  "image": {
+    "src": "/blog/plan-de-ahorro-auto-chino-argentina/portada.webp",
+    "alt": "MG ZS rojo, visto de frente en tres cuartos, frente a un edificio de hormigón",
+    "credit": "Imagen: MG Argentina",
+    "width": 1253,
+    "height": 705
+  },
+  "relatedModels": [
+    "mg-3-2025",
+    "mg-zs-2025"
+  ],
+  "sources": [
+    {
+      "title": "MGPlan — Planes de ahorro 70/30",
+      "url": "https://mgplan.com.ar/"
+    },
+    {
+      "title": "CheryPlan — Portal de suscriptores",
+      "url": "https://cheryplan.ahorroprevio.com.ar/"
+    },
+    {
+      "title": "DFSKPlan — Portal de suscriptores",
+      "url": "https://dfskplan.ahorroprevio.com.ar/"
+    },
+    {
+      "title": "MG Argentina — Inicio",
+      "url": "https://www.mgargentina.ar/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "MGPlan ofrece un plan 70/30 para el MG 3 y el MG ZS",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "[MG](/marcas/mg) ofrece MGPlan, con planes de ahorro 70/30 administrados por Interplan para el MG 3 1.5 Luxury naftero y el MG ZS 1.5 Comfort. La suscripción se formaliza en un concesionario de la red MGPlan."
+        },
+        {
+          "type": "paragraph",
+          "text": "En ese esquema, el 70% del valor móvil se integra en cuotas y el 30% restante corresponde a la cuota complementaria. Los importes se actualizan con el valor móvil del vehículo."
+        }
+      ]
+    },
+    {
+      "heading": "El plan MG se organiza en 84 cuotas mensuales",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los valores publicados por Interplan para esos dos modelos indican 84 cuotas mensuales. La adjudicación se realiza por sorteo o licitación."
+        },
+        {
+          "type": "paragraph",
+          "text": "La integración de la cuota complementaria y los requisitos de entrega se rigen por la solicitud de suscripción y sus anexos. Las condiciones generales del plan están publicadas por la administradora."
+        },
+        {
+          "type": "image",
+          "src": "/blog/plan-de-ahorro-auto-chino-argentina/mg-zs-interior.webp",
+          "alt": "Interior del MG ZS, con volante, pantalla central y asientos traseros",
+          "credit": "Imagen: MG Argentina",
+          "width": 1400,
+          "height": 787
+        }
+      ]
+    },
+    {
+      "heading": "CheryPlan y DFSKPlan son portales de suscriptores",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Interplan publica CheryPlan como portal informativo para suscriptores de planes Chery. Allí están las condiciones particulares de Chery, las condiciones generales de productos y la lista de precios del plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "DFSKPlan cumple la misma función para suscriptores de planes DFSK administrados por Interplan, con condiciones particulares, condiciones generales y lista de precios del plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "Esos portales sirven para consultar documentación de planes ya suscriptos. Las condiciones de una suscripción nueva se consultan con la administradora y el concesionario."
+        }
+      ]
+    },
+    {
+      "heading": "Qué revisar antes de suscribir un plan de ahorro",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Conviene revisar el modelo y la versión incluidos, la cantidad de cuotas, qué parte del valor móvil se paga en cuotas y qué parte queda como cuota complementaria."
+        },
+        {
+          "type": "paragraph",
+          "text": "También hay que leer cómo se adjudica el vehículo, por sorteo o licitación, y qué gastos de entrega figuran en la solicitud y sus anexos. La financiación de las marcas, cuando la publican, está en otras condiciones distintas del ahorro previo."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué auto chino tiene plan de ahorro publicado para suscribir?"
+        },
+        {
+          "type": "paragraph",
+          "text": "MGPlan publica planes 70/30 para el MG 3 1.5 Luxury naftero y el MG ZS 1.5 Comfort, administrados por Interplan."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cómo se adjudica el plan de MG?"
+        },
+        {
+          "type": "paragraph",
+          "text": "MGPlan indica que la adjudicación se realiza por sorteo o licitación."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué significa un plan 70/30?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El 70% del valor móvil se integra en cuotas y el 30% restante corresponde a la cuota complementaria."
+        },
+        {
+          "type": "subheading",
+          "text": "¿CheryPlan y DFSKPlan publican condiciones?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. Son portales de suscriptores con condiciones particulares, condiciones generales y listas de precios de cada plan."
+        }
+      ]
+    }
+  ]
+}

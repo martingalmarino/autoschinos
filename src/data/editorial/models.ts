@@ -224,6 +224,54 @@ const handwrittenDescriptions: Record<string, string> = {
     'Omoda E5 en Argentina: SUV 100% eléctrico de 208 HP, batería de 58,9 kWh, 505 km NEDC y carga del 20 al 80 % en 26 minutos.',
   'omoda-o7-2026':
     'Omoda O7 en Argentina: SUV híbrido enchufable de 275 CV combinados, con 60 km de autonomía eléctrica y baúl de 590 litros.',
+  'dfsk-glory-580-2026':
+    'DFSK Glory 580 en Argentina: SUV naftero de 7 plazas, motor 1.8 de 131 HP y 176 Nm, tanque de 58 L y baúl de 375 litros.',
+  'dfsk-glory-600-2026':
+    'DFSK Glory 600 en Argentina: SUV de 7 asientos, motor 1.5 turbo de 184 CV y 300 Nm, caja automática de 6 marchas y tracción delantera.',
+  'dfsk-e5-plus-2026':
+    'Precio del DFSK E5 Plus en Argentina: US$ 34.500. SUV híbrido enchufable de 7 plazas, batería de 18 kWh y 97 km eléctricos WLTC.',
+  'dfsk-k01h-2026':
+    'DFSK K01H en Argentina: minitruck naftero 1.2 de 82 HP y 115 Nm, caja manual de 5 marchas, tracción trasera y carga de 907 kg.',
+  'dfsk-ec31-2026':
+    'DFSK eC31 en Argentina: pick-up eléctrica de 60 kW y 200 Nm, batería LFP de 38,7 kWh, dos asientos y peso bruto de 2.600 kg.',
+  'dfsk-ec35-2026':
+    'DFSK eC35 en Argentina: furgón eléctrico de 60 kW y 200 Nm, con batería LFP de 38,7 kWh y peso bruto de 2.600 kg. Ficha técnica.',
+  'forthing-u-tour-2026':
+    'Forthing U-Tour en Argentina: monovolumen naftero con motor 1.5 turbo de 197 HP y 285 Nm, caja DCT de 7 marchas y 10 airbags.',
+  'forthing-u-tour-hev-2026':
+    'Forthing U-Tour HEV en Argentina: monovolumen híbrido de 7 asientos, con 252 hp combinados, motor 1.5 turbo y 10 airbags.',
+  'forthing-v9-hev-2026':
+    'Forthing V9 HEV en Argentina: monovolumen híbrido de 7 asientos, 252 CV combinados, tanque de 55 L y hasta 750 km de autonomía.',
+  'forthing-v9-phev-2026':
+    'Forthing V9 PHEV en Argentina: monovolumen híbrido enchufable de 7 asientos, con 252 CV y 280 Nm combinados y 10 airbags.',
+  'shineray-t32-2026':
+    'Shineray T32 en Argentina: minitruck naftero de doble cabina, motor 1.6 de 115 hp y 155 Nm, con caja de carga de 2.510 mm.',
+  'shineray-x30-furgon-2026':
+    'Shineray X30 Furgón en Argentina: furgón naftero 1.5 de 102 hp, con 2 plazas, 835 kg de carga, 4,2 m³ y frenos ABS con ESP.',
+  'shineray-x30l-furgon-2026':
+    'Shineray X30L Furgón en Argentina: furgón naftero 1.5 de 102 hp y 1.025 kg, en versiones de 2 asientos con 5,0 m³ y de 5 asientos.',
+  'shineray-x30l-familiar-2026':
+    'Shineray X30L Familiar en Argentina: van naftera de 7 plazas, motor 1.5 de 102 hp, doble airbag y aire de doble evaporador.',
+  'shineray-x30l-ev-2026':
+    'Shineray X30L EV en Argentina: van eléctrica de 7 plazas, con 80 hp, 220 Nm y batería de 41,9 kWh. Ficha técnica del modelo.',
+  'kyc-furgon-v7-2026':
+    'Precio del KYC Furgón V7 en Argentina: ARS 37.900.000, precio sugerido. Naftero de 116 CV, carga de 1.005 kg y 5,9 m³ de volumen.',
+  'foton-tunland-v7-2026':
+    'Foton Tunland V7 en Argentina: pick-up 4x4 mild hybrid 48 V, 175 hp combinados, 451 Nm, caja automática de 8 marchas y 6 airbags.',
+  'foton-toano-2026':
+    'Foton Toano en Argentina: furgón diésel 2.5 de 156 HP y 415 Nm, caja manual de 6 marchas, en versiones L2H2 de 9,1 m³ y L3H3.',
+  'foton-eview-connect-2026':
+    'Foton eView Connect en Argentina: furgón eléctrico de hasta 125 kW y 245 Nm, baterías LFP y autonomía de hasta 310 km WLTP.',
+  'foton-ztruck-2026':
+    'Foton Ztruck en Argentina: minitruck naftero de cabina simple o doble, motor 1.25 de 90 HP y 118 Nm, con caja manual de 5 marchas.',
+  'dongfeng-captain-t-515-2026':
+    'Dongfeng Captain T 515 en Argentina: camión liviano diésel de 148 hp y 330 Nm, caja manual de 5 marchas y carga de 2.810 kg.',
+  'dongfeng-captain-w-412-cs-caja-2026':
+    'Dongfeng Captain W 412 CS Caja en Argentina: camión naftero de 122 hp y 161 Nm, con caja cerrada, tanque de 45 L y carga de 1.650 kg.',
+  'rely-r8-2026':
+    'Rely R8 en Argentina: pick-up diésel 4WD de 120 kW y 420 Nm, caja manual de 6 marchas o automática de 8, en Comfort, Luxury y Limited.',
+  'skywell-et5-2026':
+    'Skywell ET5 en Argentina: SUV eléctrico de 150 kW y 320 Nm, batería ternaria de 71,984 kWh, 411 km de autonomía y 6 airbags.',
 };
 
 export const modelEditorial: Record<string, EditorialEntry> = {
@@ -428,6 +476,10 @@ export const modelEditorial: Record<string, EditorialEntry> = {
   'byd-dolphin-mini-2025': {
     title: 'BYD Dolphin Mini: precio desde US$ 23.990 y ficha técnica',
     description: handwrittenDescriptions['byd-dolphin-mini-2025']!,
+  },
+  'kyc-furgon-v7-2026': {
+    title: 'KYC Furgón V7: precio ARS 37.900.000 y ficha técnica',
+    description: handwrittenDescriptions['kyc-furgon-v7-2026']!,
   },
   'mg-zs-2025': {
     description: handwrittenDescriptions['mg-zs-2025']!,

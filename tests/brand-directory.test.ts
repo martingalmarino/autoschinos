@@ -12,7 +12,16 @@ it('incluye en el HTML inicial exactamente las fichas públicas del catálogo', 
   const html = renderToStaticMarkup(createElement(BrandDirectory, { brands }));
   const links = Array.from(html.matchAll(/href="(\/marcas\/[^/"]+\/[^"]+)"/g), m => m[1]);
   assert.deepEqual(links.sort(), publishedModels().map(modelPath).sort());
-  assert.equal(brands.find(b => b.name === 'Foton')?.models.length, 8);
+  assert.equal(brands.find(b => b.name === 'Foton')?.models.length, 12);
+});
+
+it('una marca sin grupo no muestra texto de relleno', () => {
+  const skywell = brands.find((brand) => brand.slug === 'skywell');
+  assert.equal(skywell?.group, '');
+  assert.equal(brands.some((brand) => brand.group === 'Sin datos'), false);
+  const html = renderToStaticMarkup(createElement(BrandDirectory, { brands }));
+  assert.equal(html.includes('Sin datos'), false);
+  assert.match(html, />Skywell</);
 });
 
 it('encuentra grupos, representantes y modelos incluso fuera de los primeros tres', () => {

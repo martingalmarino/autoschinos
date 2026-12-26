@@ -323,6 +323,102 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     alt: 'Shineray M7 Van blanca, vista de frente en tres cuartos, sobre piso mojado',
     credit: 'Imagen: Shineray Argentina',
   },
+  'dfsk-glory-580-2026': {
+    alt: 'DFSK Glory 580 azul, vista de frente en tres cuartos, sobre fondo negro',
+    credit: 'Imagen: DFSK Argentina',
+  },
+  'dfsk-glory-600-2026': {
+    alt: 'DFSK Glory 600 blanco, vista de frente en tres cuartos, sobre fondo verde',
+    credit: 'Imagen: DFSK Argentina',
+  },
+  'dfsk-e5-plus-2026': {
+    alt: 'DFSK E5 Plus azul, vista de frente en tres cuartos, sobre fondo verde',
+    credit: 'Imagen: DFSK Argentina',
+  },
+  'dfsk-k01h-2026': {
+    alt: 'DFSK K01H blanco, vista de frente en tres cuartos, dentro de un depósito',
+    credit: 'Imagen: DFSK Argentina',
+  },
+  'dfsk-ec31-2026': {
+    alt: 'DFSK eC31 blanco, vista trasera, con la caja de carga abierta',
+    credit: 'Imagen: DFSK Argentina',
+  },
+  'dfsk-ec35-2026': {
+    alt: 'DFSK eC35 blanco, vista trasera en tres cuartos, con las puertas abiertas',
+    credit: 'Imagen: DFSK Argentina',
+  },
+  'forthing-u-tour-2026': {
+    alt: 'Forthing U-Tour blanco, vista de frente en tres cuartos, sobre fondo blanco',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'forthing-u-tour-hev-2026': {
+    alt: 'Forthing U-Tour HEV gris, vista de frente en tres cuartos, sobre fondo oscuro',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'forthing-v9-hev-2026': {
+    alt: 'Forthing V9 HEV azul, vista de frente en tres cuartos, sobre el asfalto',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'forthing-v9-phev-2026': {
+    alt: 'Forthing V9 PHEV blanco, vista de frente en tres cuartos, sobre fondo claro',
+    credit: 'Imagen: Forthing Argentina',
+  },
+  'shineray-t32-2026': {
+    alt: 'Shineray T32 blanco, vista de frente en tres cuartos, frente a un muro de ladrillo',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-x30-furgon-2026': {
+    alt: 'Shineray X30 Furgón, vista exterior publicada por la marca',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-x30l-furgon-2026': {
+    alt: 'Shineray X30L Furgón, vista exterior publicada por la marca',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-x30l-familiar-2026': {
+    alt: 'Shineray X30L Familiar, vista exterior publicada por la marca',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'shineray-x30l-ev-2026': {
+    alt: 'Shineray X30L EV, vista exterior publicada por la marca',
+    credit: 'Imagen: Shineray Argentina',
+  },
+  'kyc-furgon-v7-2026': {
+    alt: 'KYC Furgón V7 plateado, vista de frente en tres cuartos, sobre fondo claro',
+    credit: 'Imagen: KYC',
+  },
+  'foton-tunland-v7-2026': {
+    alt: 'Foton Tunland V7 gris, vista de frente en tres cuartos, sobre fondo negro',
+    credit: 'Imagen: Foton Argentina',
+  },
+  'foton-toano-2026': {
+    alt: 'Foton Toano blanco, vista trasera en tres cuartos, sobre una calle',
+    credit: 'Imagen: Foton Argentina',
+  },
+  'foton-eview-connect-2026': {
+    alt: 'Foton eView Connect blanco, vista de frente en tres cuartos, de noche',
+    credit: 'Imagen: Foton Argentina',
+  },
+  'foton-ztruck-2026': {
+    alt: 'Foton Ztruck plateado de cabina doble, vista de frente en tres cuartos',
+    credit: 'Imagen: Foton Argentina',
+  },
+  'dongfeng-captain-t-515-2026': {
+    alt: 'Dongfeng Captain T 515 blanco, vista de frente en tres cuartos, sobre fondo blanco',
+    credit: 'Imagen: Dongfeng Argentina',
+  },
+  'dongfeng-captain-w-412-cs-caja-2026': {
+    alt: 'Dongfeng Captain W 412 CS Caja blanco, vista de frente en tres cuartos, sobre fondo negro',
+    credit: 'Imagen: Dongfeng Argentina',
+  },
+  'rely-r8-2026': {
+    alt: 'Rely R8 negra, vista de frente en tres cuartos, sobre fondo negro',
+    credit: 'Imagen: Rely Argentina',
+  },
+  'skywell-et5-2026': {
+    alt: 'Skywell ET5 gris, vista de frente, sobre fondo negro',
+    credit: 'Imagen: Skywell Argentina',
+  },
 };
 
 export function modelPhotoAlt(model: { id: string; brand: string; nombre: string }): string {

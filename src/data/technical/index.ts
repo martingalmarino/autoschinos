@@ -19,6 +19,7 @@ import { arcfoxSheets } from './arcfox';
 import { maxusSheets } from './maxus';
 import { jmcSheets } from './jmc';
 import { shineraySheets } from './shineray';
+import { mediaBajaDiciembreSheets } from './media-baja-diciembre';
 import { kaiyiSheets } from './kaiyi';
 import { lifanSheets } from './lifan';
 import { mgSheets } from './mg';
@@ -53,6 +54,7 @@ export const technicalSheets: ModelSheet[] = [
   ...maxusSheets,
   ...jmcSheets,
   ...shineraySheets,
+  ...mediaBajaDiciembreSheets,
 ];
 
 const byId = new Map(technicalSheets.map((sheet) => [sheet.id, sheet]));

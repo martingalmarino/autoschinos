@@ -23,7 +23,7 @@ import type { CarModel } from '../src/lib/models';
 
 const DECEMBER = 'precios-autos-chinos-argentina-diciembre-2026';
 const NOVEMBER = 'precios-autos-chinos-argentina-noviembre-2026';
-const FIGURE = /US\$\s*[\d.]+|\bUSD\s+[\d.]+/;
+const FIGURE = /US\$\s*[\d.]+|\bUSD\s+[\d.]+|\bARS\s+[\d.]+/;
 
 function byId(id: string): CarModel {
   const model = getAllModels().find((item) => item.id === id);

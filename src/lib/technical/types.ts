@@ -9,13 +9,16 @@ export const CONSULTA_FECHA_CARGA = '2026-12-19' as const;
 export const CONSULTA_FECHA_ALTA = '2026-12-20' as const;
 /** Alta de Forthing, GAC, Arcfox, Maxus, JMC y Shineray, consulta del 21/12/2026. */
 export const CONSULTA_FECHA_MARCAS = '2026-12-21' as const;
+/** Alta de fichas de prioridad media y baja, consulta del 26/12/2026. */
+export const CONSULTA_FECHA_MEDIA = '2026-12-26' as const;
 export const CONSULTA_ZONA = 'America/Argentina/Cordoba' as const;
 export type ConsultaFecha =
   | typeof CONSULTA_FECHA
   | typeof CONSULTA_FECHA_DIC
   | typeof CONSULTA_FECHA_CARGA
   | typeof CONSULTA_FECHA_ALTA
-  | typeof CONSULTA_FECHA_MARCAS;
+  | typeof CONSULTA_FECHA_MARCAS
+  | typeof CONSULTA_FECHA_MEDIA;
 
 export type SourceKind = 'primaria' | 'secundaria' | 'historica' | 'prensa';
 

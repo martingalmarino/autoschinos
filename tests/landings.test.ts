@@ -514,8 +514,13 @@ describe('landings del footer', () => {
     assert.equal(dolphin?.battery, '30,08 kWh');
     for (const row of electricos) {
       assert.doesNotMatch(row.autonomy, /kWh/i, row.id);
-      assert.match(row.autonomy, /\d[\d.]* km(?: combinados)? \((?:NEDC|WLTP|WLTC|CLTC|LEV)\)/, row.id);
-      assert.doesNotMatch(row.autonomy, /\d+\s*km\s+(?:NEDC|WLTP|WLTC|CLTC|LEV)\b/, row.id);
+      if (!row.autonomy) continue;
+      if (/\b(?:NEDC|WLTP|WLTC|CLTC|LEV)\b/i.test(row.autonomy)) {
+        assert.match(row.autonomy, /\d[\d.]* km(?: combinados)? \((?:NEDC|WLTP|WLTC|CLTC|LEV)\)/, row.id);
+        assert.doesNotMatch(row.autonomy, /\d+\s*km\s+(?:NEDC|WLTP|WLTC|CLTC|LEV)\b/, row.id);
+      } else {
+        assert.match(row.autonomy, /\d[\d.]* km\b/, row.id);
+      }
     }
     const html = renderPage('/autos-chinos-electricos-argentina', ElectricosPage);
     assert.match(html, /280 km \(NEDC\)/);

@@ -42,6 +42,8 @@ const GRUPOS: { brand: string; grupo: string }[] = [
   { brand: 'Maxus', grupo: 'Grupo Empresario Prieto' },
   { brand: 'JMC', grupo: 'Ralitor S.A.' },
   { brand: 'Shineray', grupo: 'Ralitor S.A.' },
+  { brand: 'Rely', grupo: 'Grupo La Emilia' },
+  { brand: 'Skywell', grupo: 'Sin datos' },
 ];
 
 export function marcasIntroParagraphs(): string[] {

@@ -27,7 +27,7 @@ function figure(amount: string): string {
 }
 
 describe('moneda visible de la ficha', () => {
-  it('el HTML no muestra USD y el JSON-LD conserva priceCurrency USD', () => {
+  it('el HTML no muestra USD y el JSON-LD conserva la moneda del precio', () => {
     for (const model of getAllModels()) {
       const sheet = getSheet(model.id);
       const prices = publicPrices(sheet);
@@ -41,11 +41,17 @@ describe('moneda visible de la ficha', () => {
       assert.doesNotMatch(`${seo.title} ${seo.description}`, /\bUSD\b/, model.id);
 
       for (const price of prices) {
-        assert.match(price.amount, /^USD\s+[\d.]+$/, model.id);
-        assert.match(visible, new RegExp(`US\\$ ${figure(price.amount.slice(4))}`), model.id);
+        assert.match(price.amount, /^(USD|ARS)\s+[\d.]+$/, model.id);
+        const visibleAmount = price.amount.startsWith('ARS')
+          ? `ARS ${price.amount.slice(4)}`
+          : `US$ ${price.amount.slice(4)}`;
+        assert.match(visible, new RegExp(visibleAmount.replace(/\./g, '\\.')), model.id);
         if (price.bonificado) {
-          assert.match(price.bonificado, /^USD\s+[\d.]+$/, model.id);
-          assert.match(visible, new RegExp(`US\\$ ${figure(price.bonificado.slice(4))}`), model.id);
+          assert.match(price.bonificado, /^(USD|ARS)\s+[\d.]+$/, model.id);
+          const visibleBonus = price.bonificado.startsWith('ARS')
+            ? `ARS ${price.bonificado.slice(4)}`
+            : `US$ ${price.bonificado.slice(4)}`;
+          assert.match(visible, new RegExp(visibleBonus.replace(/\./g, '\\.')), model.id);
         }
       }
 
@@ -64,7 +70,7 @@ describe('moneda visible de la ficha', () => {
       if (official.length) assert.ok(offers.length > 0, model.id);
       else assert.equal(offers.length, 0, model.id);
       for (const offer of offers) {
-        assert.equal(offer.priceCurrency, 'USD', model.id);
+        assert.ok(offer.priceCurrency === 'USD' || offer.priceCurrency === 'ARS', model.id);
         assert.match(offer.price ?? '', /^\d+$/, model.id);
       }
     }

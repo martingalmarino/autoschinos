@@ -12,7 +12,7 @@ it('incluye en el HTML inicial exactamente las fichas públicas del catálogo', 
   const html = renderToStaticMarkup(createElement(BrandDirectory, { brands }));
   const links = Array.from(html.matchAll(/href="(\/marcas\/[^/"]+\/[^"]+)"/g), m => m[1]);
   assert.deepEqual(links.sort(), publishedModels().map(modelPath).sort());
-  assert.equal(brands.find(b => b.name === 'Foton')?.models.length, 8);
+  assert.equal(brands.find(b => b.name === 'Foton')?.models.length, 12);
 });
 
 it('encuentra grupos, representantes y modelos incluso fuera de los primeros tres', () => {

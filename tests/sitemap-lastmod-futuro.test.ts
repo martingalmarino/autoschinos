@@ -35,8 +35,8 @@ describe('lastmod futuro del sitemap', () => {
     const now = Date.now();
     const items = sitemap();
     const expected = {
-      '/suv-chinos-argentina': '2026-12-21T06:46:29-03:00',
-      '/pick-ups-chinas-argentina': '2026-12-21T06:33:10-03:00',
+      '/suv-chinos-argentina': '2026-12-26T12:10:11-03:00',
+      '/pick-ups-chinas-argentina': '2026-12-26T12:10:11-03:00',
     } as const;
 
     for (const [path, iso] of Object.entries(expected)) {

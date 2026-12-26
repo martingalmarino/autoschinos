@@ -58,6 +58,18 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | dongfeng-captain-versiones-w-c | `/blog/dongfeng-captain-versiones-w-c/portada.webp` | https://ar.dfacdongfeng.com/assets/0bde927b-e412-4fa2-88fd-f083e781c5aa?width=1920&quality=90 |
 | baic-eu5-vs-dongfeng-box | `/blog/baic-eu5-vs-dongfeng-box/portada.webp` | https://baic.com.ar/wp-content/uploads/2024/11/BAIC-EU5-2-scaled.jpg |
 | autos-chinos-hibridos-hev-argentina | `/blog/autos-chinos-hibridos-hev-argentina/portada.webp` | https://www.dongfengmotors.com.ar/wp-content/uploads/2026/03/MAGE-Encabezado.jpg |
+| leapmotor-argentina-b10-c10 | `/blog/leapmotor-argentina-b10-c10/portada.webp` | https://www.leapmotor.com.ar/content/dam/leapmotor/argentina/home/slider-principal/20260611-kv-b10-dk.png |
+| leapmotor-argentina-b10-c10 | `/blog/leapmotor-argentina-b10-c10/b10-interior-techo-panoramico.webp` | https://www.leapmotor.com.ar/content/dam/leapmotor/assets-br/receptiva-b10/premium/galeria/full-10-desk.webp |
+| leapmotor-argentina-b10-c10 | `/blog/leapmotor-argentina-b10-c10/c10-tablero.webp` | https://www.leapmotor.com.ar/content/dam/leapmotor/assets-br/receptiva-c10/premium/galeria/full-06-desk.webp |
+| que-auto-chino-comprar-hasta-30000-dolares-argentina | `/blog/que-auto-chino-comprar-hasta-30000-dolares-argentina/portada.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf |
+| que-auto-chino-comprar-hasta-30000-dolares-argentina | `/blog/que-auto-chino-comprar-hasta-30000-dolares-argentina/mg-3-trasera.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf |
+| que-auto-chino-comprar-hasta-30000-dolares-argentina | `/blog/que-auto-chino-comprar-hasta-30000-dolares-argentina/gac-aion-ut-trasera.webp` | https://gacmotorargentina.com/img/aion-ut-foto-final-gac-motor-argentina.jpg |
+| forthing-argentina-modelos | `/blog/forthing-argentina-modelos/portada.webp` | https://forthing.com.ar/wp-content/uploads/2025/10/t5evoBanner-scaled.jpg |
+| forthing-argentina-modelos | `/blog/forthing-argentina-modelos/t5-hev-negro.webp` | https://forthing.com.ar/wp-content/uploads/2025/10/12.png |
+| forthing-argentina-modelos | `/blog/forthing-argentina-modelos/s7-reev-perfil.webp` | https://forthing.com.ar/wp-content/uploads/2026/10/S7aa3.png |
+| gac-argentina-modelos | `/blog/gac-argentina-modelos/portada.webp` | https://gacmotorargentina.com/img/modelos/emkoo/emkoo-frente-tres-cuartos.jpg |
+| gac-argentina-modelos | `/blog/gac-argentina-modelos/aion-ut-perfil.webp` | https://gacmotorargentina.com/img/aion-ut-portada-gac-motor-argentina.jpg |
+| gac-argentina-modelos | `/blog/gac-argentina-modelos/gs4-hev.webp` | https://gacmotorargentina.com/img/modelos/gs4/gs4-portada.jpg |
 | autos-chinos-usados-argentina-reventa | `/blog/autos-chinos-usados-argentina-reventa/portada.webp` | Chery Himla. Crédito público: Imagen: Chery Argentina. WebP 1600×900, 96.200 bytes. |
 | autos-chinos-usados-argentina-reventa | `/blog/autos-chinos-usados-argentina-reventa/byd-song-pro.webp` | https://www.byd.com/ar/car/song-pro-dmi |
 | byd-song-pro-vs-baic-bj30 | `/blog/byd-song-pro-vs-baic-bj30/portada.webp` | BYD Song Pro. Crédito público: Imagen: BYD Argentina. WebP 1600×900, 64.180 bytes. |
@@ -205,6 +217,29 @@ La foto de Changan CS55 Plus PHEV en Argentina es el exterior oficial del Changa
 
 La foto de Foton Wonder, TM y Aumark es el exterior oficial de la Foton Wonder cabina simple incluido en la ficha técnica https://foton.com.ar/wp-content/uploads/2026/10/FT-Foton-Wonder-CS.pdf. La imagen de origen medía 2511×1677. Se extrajo con su máscara sobre fondo blanco, se recortó a 16:9 por arriba y por abajo, a 2511×1412, se redujo a 1920×1080 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: Foton Argentina».
 
+La foto de Leapmotor en Argentina: B10 y C10, autonomía eléctrica y versiones es el exterior oficial del Leapmotor B10 publicado en https://www.leapmotor.com.ar/content/dam/leapmotor/argentina/home/slider-principal/20260611-kv-b10-dk.png (slider de https://www.leapmotor.com.ar/). El archivo de origen medía 2048×1152. Se redujo a 1920×1080 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: Leapmotor Argentina».
+
+La imagen del cuerpo b10-interior-techo-panoramico.webp es el interior oficial del Leapmotor B10 publicado en https://www.leapmotor.com.ar/content/dam/leapmotor/assets-br/receptiva-b10/premium/galeria/full-10-desk.webp (galería de https://www.leapmotor.com.ar/vehiculos/b10.html). El archivo de origen medía 1920×1067. Se recortó a 16:9 por los costados, a 1896×1067, se redujo a 1600×900 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: Leapmotor».
+
+La imagen del cuerpo c10-tablero.webp es el interior oficial del Leapmotor C10 publicado en https://www.leapmotor.com.ar/content/dam/leapmotor/assets-br/receptiva-c10/premium/galeria/full-06-desk.webp (galería de https://www.leapmotor.com.ar/vehiculos/c10.html). El archivo de origen medía 1920×1067. Se recortó a 16:9 por los costados, a 1896×1067, se redujo a 1600×900 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: Leapmotor».
+
+La foto de Qué auto chino comprar con hasta US$ 30.000 en Argentina según el uso es el exterior oficial del MG 3 incluido en el brochure https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf (página 1). La imagen de origen medía 1920×1080. Se extrajo del PDF y se publicó en WebP, sin recorte, sin cambio de tamaño ni texto encima. El crédito público es «Imagen: MG Argentina».
+
+La imagen del cuerpo mg-3-trasera.webp es la vista trasera oficial del MG 3 incluida en el brochure https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf (página 4). La imagen de origen medía 1892×1080. Se recortó a 16:9 por arriba y por abajo, a 1892×1064, se redujo a 1600×900 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: MG Argentina».
+
+La imagen del cuerpo gac-aion-ut-trasera.webp es el exterior oficial del GAC AION UT publicado en https://gacmotorargentina.com/img/aion-ut-foto-final-gac-motor-argentina.jpg (página https://gacmotorargentina.com/modelos/aion-ut). El archivo de origen medía 1920×1080. Se redujo a 1600×900 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: GAC Motor Argentina».
+
+La foto de Forthing en Argentina: T5 EVO, T5 HEV, T5 MT, Friday y S7 REEV es el exterior oficial del Forthing T5 EVO publicado en https://forthing.com.ar/wp-content/uploads/2025/10/t5evoBanner-scaled.jpg (página https://forthing.com.ar/modelos/t5-evo/). El archivo de origen medía 2560×1893. Se recortó a 16:9 por arriba y por abajo, a 2560×1440, se redujo a 1920×1080 y se publicó en WebP, sin ampliar ni texto encima. El crédito público es «Imagen: Forthing Argentina».
+
+La imagen del cuerpo t5-hev-negro.webp es el exterior oficial del Forthing T5 HEV publicado en https://forthing.com.ar/wp-content/uploads/2025/10/12.png (página https://forthing.com.ar/modelos/t5-hev/). El archivo de origen medía 2560×1442. Se redujo a 1600×901 y se publicó en WebP, sin recorte, sin ampliar ni texto encima. El crédito público es «Imagen: Forthing Argentina».
+
+La imagen del cuerpo s7-reev-perfil.webp es el exterior oficial del Forthing S7 REEV publicado en https://forthing.com.ar/wp-content/uploads/2026/10/S7aa3.png (página https://forthing.com.ar/s7reev/). El archivo de origen medía 2560×1439. Se redujo a 1600×899 y se publicó en WebP, sin recorte, sin ampliar ni texto encima. El crédito público es «Imagen: Forthing Argentina».
+
+La foto de GAC en Argentina: Aion UT, Aion V, Emkoo, GS4 y GS8 es el exterior oficial del GAC EMKOO publicado en https://gacmotorargentina.com/img/modelos/emkoo/emkoo-frente-tres-cuartos.jpg (página https://gacmotorargentina.com/modelos/emkoo). El archivo de origen medía 1920×1080. Se publicó en WebP, sin recorte, sin cambio de tamaño ni texto encima. El crédito público es «Imagen: GAC Motor Argentina».
+
+La imagen del cuerpo aion-ut-perfil.webp es el exterior oficial del GAC AION UT publicado en https://gacmotorargentina.com/img/aion-ut-portada-gac-motor-argentina.jpg (página https://gacmotorargentina.com/modelos/aion-ut). El archivo de origen medía 1920×1080. Se redujo a 1600×900 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: GAC Motor Argentina».
+
+La imagen del cuerpo gs4-hev.webp es el exterior oficial del GAC GS4 publicado en https://gacmotorargentina.com/img/modelos/gs4/gs4-portada.jpg (página https://gacmotorargentina.com/modelos/gs4). El archivo de origen medía 2000×1125. Se redujo a 1600×900 y se publicó en WebP, sin recorte ni texto encima. El crédito público es «Imagen: GAC Motor Argentina».
 La foto de Autos chinos usados en Argentina es el exterior de la Chery Himla. Se publicó en WebP de 1600×900. El crédito público es «Imagen: Chery Argentina».
 
 La imagen del cuerpo byd-song-pro.webp de esa nota es el BYD Song Pro publicado en https://www.byd.com/ar/car/song-pro-dmi. Se publicó en WebP de 1600×900. El crédito público es «Imagen: BYD Argentina».

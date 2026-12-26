@@ -1,0 +1,322 @@
+{
+  "slug": "forthing-argentina-modelos",
+  "title": "Forthing en Argentina: T5 EVO, T5 HEV, T5 MT, Friday y S7 REEV",
+  "seoTitle": "Forthing T5 EVO, T5 HEV y S7 REEV: motores, versiones y equipos",
+  "date": "2027-01-02",
+  "publishAt": "2027-01-02T10:00:00-03:00",
+  "description": "Forthing en Argentina en 2027: SUV T5 EVO, T5 HEV y T5 MT, el Friday REEV y el sedán S7 REEV, con motor, potencia en CV, autonomía, equipamiento y seguridad.",
+  "category": "Guías de compra",
+  "tags": [
+    "Forthing",
+    "Forthing T5 EVO",
+    "Forthing T5 HEV",
+    "Forthing S7 REEV",
+    "Forthing Friday"
+  ],
+  "image": {
+    "src": "/blog/forthing-argentina-modelos/portada.webp",
+    "alt": "Forthing T5 EVO gris, visto de frente en tres cuartos, circulando por un puente con montañas al fondo",
+    "credit": "Imagen: Forthing Argentina",
+    "width": 1920,
+    "height": 1080
+  },
+  "sources": [
+    {
+      "title": "Forthing Argentina — T5 EVO",
+      "url": "https://forthing.com.ar/modelos/t5-evo/"
+    },
+    {
+      "title": "Forthing Argentina — T5 HEV",
+      "url": "https://forthing.com.ar/modelos/t5-hev/"
+    },
+    {
+      "title": "Forthing Argentina — T5 MT",
+      "url": "https://forthing.com.ar/modelos/t5-mt/"
+    },
+    {
+      "title": "Forthing Argentina — Friday",
+      "url": "https://forthing.com.ar/friday/"
+    },
+    {
+      "title": "Forthing Argentina — S7 REEV",
+      "url": "https://forthing.com.ar/s7reev/"
+    },
+    {
+      "title": "Forthing Argentina — Ficha técnica T5 EVO (PDF)",
+      "url": "https://forthing.com.ar/wp-content/uploads/2025/10/Ficha-Tecnica-T5-EVO.pdf"
+    },
+    {
+      "title": "Forthing Argentina — Ficha técnica T5 HEV (PDF)",
+      "url": "https://forthing.com.ar/wp-content/uploads/2025/10/Ficha-tecnica-T5-HEV.pdf"
+    },
+    {
+      "title": "Forthing Argentina — Ficha técnica T5 MT (PDF)",
+      "url": "https://forthing.com.ar/wp-content/uploads/2025/10/ficha-tecnica-t5mt.pdf"
+    },
+    {
+      "title": "Forthing Argentina — Ficha técnica Friday REEV (PDF)",
+      "url": "https://forthing.com.ar/wp-content/uploads/2026/09/FICHA-TECNICA-FRIDAY-REEV.pdf"
+    },
+    {
+      "title": "Forthing Argentina — Ficha técnica S7 REEV (PDF)",
+      "url": "https://forthing.com.ar/wp-content/uploads/2026/10/Ficha-Tecnica-S7-Reev.pdf"
+    },
+    {
+      "title": "Forthing Argentina — U-Tour",
+      "url": "https://forthing.com.ar/modelos/u-tour/"
+    },
+    {
+      "title": "Forthing Argentina — U-Tour HEV",
+      "url": "https://forthing.com.ar/u-tour-hev/"
+    },
+    {
+      "title": "Forthing Argentina — V9 HEV",
+      "url": "https://forthing.com.ar/v9hev/"
+    },
+    {
+      "title": "Forthing Argentina — V9 PHEV",
+      "url": "https://forthing.com.ar/v9phev/"
+    }
+  ],
+  "relatedModels": [
+    "forthing-t5-evo-2026",
+    "forthing-t5-hev-2026",
+    "forthing-t5-mt-2026",
+    "forthing-friday-2026",
+    "forthing-s7-reev-2026"
+  ],
+  "sections": [
+    {
+      "heading": "Forthing en Argentina: SUV nafteros, un híbrido y dos modelos de autonomía extendida",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "[Forthing](/marcas/forthing) presenta en su sitio argentino nueve modelos. Entre ellos están los SUV [Forthing T5 EVO](/marcas/forthing/t5-evo), [Forthing T5 HEV](/marcas/forthing/t5-hev) y [Forthing T5 MT](/marcas/forthing/t5-mt), el SUV de autonomía extendida [Forthing Friday](/marcas/forthing/friday) y el sedán de autonomía extendida [Forthing S7 REEV](/marcas/forthing/s7-reev)."
+        },
+        {
+          "type": "paragraph",
+          "text": "La gama va de un SUV 1.6 manual de 120 CV a un híbrido de 255 CV combinados y a modelos REEV, en los que un motor naftero genera electricidad para el motor eléctrico. El sitio oficial también muestra el U-Tour, el U-Tour HEV, el V9 HEV y el V9 PHEV."
+        }
+      ]
+    },
+    {
+      "heading": "Los modelos Forthing: motorización y potencia",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Modelos Forthing en Argentina: motorización y potencia",
+          "headers": [
+            "Modelo",
+            "Tipo",
+            "Motorización",
+            "Potencia",
+            "Caja"
+          ],
+          "rows": [
+            [
+              "Forthing T5 EVO",
+              "SUV",
+              "1.5 turbo naftero",
+              "197 CV y 285 Nm",
+              "Doble embrague de 7 marchas"
+            ],
+            [
+              "Forthing T5 HEV",
+              "SUV",
+              "Híbrido: 1.5 turbo y motor eléctrico",
+              "255 CV combinados",
+              "Sistema híbrido"
+            ],
+            [
+              "Forthing T5 MT",
+              "SUV",
+              "1.6 naftero",
+              "120 CV y 155 Nm",
+              "Manual"
+            ],
+            [
+              "Forthing Friday",
+              "SUV REEV",
+              "Motor eléctrico y generador 1.5",
+              "163 CV, motor eléctrico",
+              "Eléctrica"
+            ],
+            [
+              "Forthing S7 REEV",
+              "Sedán REEV",
+              "Motor eléctrico y generador 1.5",
+              "209 CV y 310 Nm",
+              "Reductora de una velocidad"
+            ]
+          ],
+          "note": "Datos de las páginas de modelo y de las fichas técnicas oficiales de Forthing Argentina, consultadas el 26/12/2026."
+        }
+      ]
+    },
+    {
+      "heading": "El T5 EVO tiene un 1.5 turbo de 197 CV y caja de doble embrague",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El T5 EVO usa un motor Mitsubishi 1.5 turbo de 197 CV y 285 Nm, asociado a una caja automática de doble embrague Magna de 7 velocidades y tracción delantera. Mide 4.565 mm de largo, 1.860 mm de ancho y 1.690 mm de alto, con 2.715 mm entre ejes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "8 airbags: frontales, laterales, de cortina y laterales traseros.",
+            "Asistencias ADAS: alerta de cambio de carril, alerta de colisión frontal, punto ciego y tráfico cruzado trasero.",
+            "Techo panorámico corredizo eléctrico y portón trasero eléctrico.",
+            "Dos pantallas digitales de 10,25 pulgadas.",
+            "Asiento del conductor con masaje, memoria y ajuste eléctrico de 10 posiciones.",
+            "Baúl de 480 litros, ampliable a 1.480 litros."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "El T5 HEV declara 255 CV combinados y hasta 850 km en ciclo WLTP",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El T5 HEV combina un motor 1.5 turbo de 125 CV y 280 Nm con un motor eléctrico de 188 CV y 300 Nm, para 255 CV combinados. Es un híbrido autorrecargable con batería de litio de 2,0 kWh, y su ficha declara una autonomía combinada de hasta 850 km en ciclo WLTP."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mide 4.565 mm de largo y tiene 5 plazas. Suma 8 airbags, frenado autónomo de emergencia, cámara panorámica de 540°, cámara de reversa y una cámara videograbadora de 1080p. El baúl tiene 480 litros y llega a 1.480 litros con los asientos rebatidos."
+        },
+        {
+          "type": "image",
+          "src": "/blog/forthing-argentina-modelos/t5-hev-negro.webp",
+          "alt": "Forthing T5 HEV negro, visto de frente en tres cuartos, estacionado frente a un concesionario",
+          "credit": "Imagen: Forthing Argentina",
+          "width": 1600,
+          "height": 901
+        }
+      ]
+    },
+    {
+      "heading": "El T5 MT es el SUV 1.6 manual de 120 CV, con pantalla de 13 pulgadas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El T5 MT tiene un motor 1.6 naftero de 120 CV y 155 Nm con caja manual, 5 plazas y un tanque de 45 litros. Mide 4.460 mm de largo, 1.812 mm de ancho y 1.750 mm de alto."
+        },
+        {
+          "type": "paragraph",
+          "text": "Trae 2 airbags frontales, control de estabilidad y tracción, cámara y sensores de reversa, anclajes ISOFIX y una pantalla táctil de 13 pulgadas con Android Auto y Apple CarPlay. El baúl es de 480 litros y llega a 1.480 litros con los asientos plegados."
+        }
+      ]
+    },
+    {
+      "heading": "El Friday REEV declara 200 km eléctricos en ciclo NEDC y hasta 1.050 km combinados",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El Friday es un SUV de autonomía extendida con un motor eléctrico de 163 CV y 240 Nm. Su batería LFP es de 31,94 kWh, y la ficha declara una autonomía eléctrica de 200 km o más en ciclo NEDC y una combinada de hasta 1.050 km."
+        },
+        {
+          "type": "paragraph",
+          "text": "El generador es un motor 1.5 naftero de 101 CV, con un tanque de 43 litros. En carga rápida de corriente continua, la batería pasa del 30 % al 80 % en media hora o menos. En carga lenta, pasa del 10 % al 100 % en 5,5 horas o menos."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Friday mide 4.600 mm de largo y tiene 8 airbags, control de crucero adaptativo y cámara panorámica de 540°."
+        }
+      ]
+    },
+    {
+      "heading": "El S7 REEV declara hasta 1.250 km combinados en ciclo WLTP y tracción trasera",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El S7 REEV es un sedán de autonomía extendida con motor eléctrico trasero de 209 CV y 310 Nm, tracción trasera y una batería LFP de 28,4 kWh. Declara hasta 1.250 km de autonomía combinada en ciclo WLTP y una aceleración de 0 a 100 km/h en 7,2 segundos."
+        },
+        {
+          "type": "paragraph",
+          "text": "El generador es un 1.5 naftero de 101 CV, con un tanque de 45 litros. En carga rápida de 120 kW, la batería pasa del 30 % al 80 % en unos 30 minutos. En carga lenta de 6,6 kW, pasa del 0 % al 100 % en unas 4,5 horas."
+        },
+        {
+          "type": "paragraph",
+          "text": "El S7 REEV tiene función V2L de 3,3 kW, un coeficiente aerodinámico de 0,19 y un baúl de 541 litros, ampliable a 1.303 litros."
+        },
+        {
+          "type": "image",
+          "src": "/blog/forthing-argentina-modelos/s7-reev-perfil.webp",
+          "alt": "Forthing S7 REEV blanco visto de perfil, estacionado en una calle con montañas al fondo",
+          "credit": "Imagen: Forthing Argentina",
+          "width": 1600,
+          "height": 899
+        },
+        {
+          "type": "paragraph",
+          "text": "Cómo funciona este sistema frente a un híbrido enchufable está explicado en [eléctrico, híbrido y enchufable: diferencias](/blog/hibrido-enchufable-electrico-diferencias)."
+        }
+      ]
+    },
+    {
+      "heading": "U-Tour y V9: los Forthing de 7 asientos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El sitio oficial también presenta cuatro modelos de 7 asientos. El U-Tour usa el mismo 1.5 turbo de 197 CV y la caja de doble embrague del T5 EVO, y el U-Tour HEV es su versión híbrida, con 410 litros de baúl con los 7 asientos en uso."
+        },
+        {
+          "type": "paragraph",
+          "text": "El V9 HEV combina un 1.5 turbo y un motor eléctrico, con 252 CV combinados, y el V9 PHEV es la versión enchufable, también con 252 CV combinados y una batería de 50 kWh. Los SUV de tres filas de otras marcas están en [SUV chinos de 7 plazas](/blog/suv-chinos-7-plazas-argentina)."
+        }
+      ]
+    },
+    {
+      "heading": "Qué Forthing elegir según el uso",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Para un SUV con caja manual y motor 1.6: T5 MT, de 120 CV.",
+            "Para un SUV naftero automático con más potencia: T5 EVO, con 197 CV y caja de doble embrague.",
+            "Para un híbrido que no se enchufa: T5 HEV, con 255 CV combinados.",
+            "Para manejar en modo eléctrico y recargar con nafta en viajes largos: Friday REEV, con 200 km eléctricos NEDC, o S7 REEV, el sedán con hasta 1.250 km combinados WLTP.",
+            "Para llevar 7 pasajeros: U-Tour, U-Tour HEV, V9 HEV o V9 PHEV."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué modelos vende Forthing en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El sitio oficial presenta nueve: los SUV T5 EVO, T5 HEV y T5 MT, el Friday REEV, el sedán S7 REEV y los modelos de 7 asientos U-Tour, U-Tour HEV, V9 HEV y V9 PHEV."
+        },
+        {
+          "type": "subheading",
+          "text": "¿En qué se diferencian el T5 EVO, el T5 HEV y el T5 MT?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El T5 EVO tiene un 1.5 turbo de 197 CV y caja de doble embrague; el T5 HEV es híbrido, con 255 CV combinados, y el T5 MT tiene un 1.6 de 120 CV con caja manual y 2 airbags, frente a los 8 de los otros dos."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué es un Forthing REEV?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Es un modelo de autonomía extendida: las ruedas las mueve el motor eléctrico, y un motor naftero funciona como generador para recargar la batería. El Friday y el S7 REEV usan este sistema y se pueden enchufar."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía declara el Forthing S7 REEV?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasta 1.250 km combinados en ciclo WLTP, según Forthing, con una batería LFP de 28,4 kWh y tracción trasera."
+        }
+      ]
+    }
+  ]
+}

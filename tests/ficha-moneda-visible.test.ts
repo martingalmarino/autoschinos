@@ -42,16 +42,22 @@ describe('moneda visible de la ficha', () => {
 
       for (const price of prices) {
         assert.match(price.amount, /^(USD|ARS)\s+[\d.]+$/, model.id);
-        const visibleAmount = price.amount.startsWith('ARS')
-          ? `ARS ${figure(price.amount.slice(4))}`
-          : `US\\$ ${figure(price.amount.slice(4))}`;
-        assert.match(visible, new RegExp(visibleAmount), model.id);
+        if (price.moneda === 'ARS') {
+          assert.match(price.amount, /^ARS\s+[\d.]+$/, model.id);
+          assert.match(visible, new RegExp(`ARS ${figure(price.amount.slice(4))}`), model.id);
+        } else {
+          assert.match(price.amount, /^USD\s+[\d.]+$/, model.id);
+          assert.match(visible, new RegExp(`US\\$ ${figure(price.amount.slice(4))}`), model.id);
+        }
         if (price.bonificado) {
           assert.match(price.bonificado, /^(USD|ARS)\s+[\d.]+$/, model.id);
-          const visibleBonus = price.bonificado.startsWith('ARS')
-            ? `ARS ${figure(price.bonificado.slice(4))}`
-            : `US\\$ ${figure(price.bonificado.slice(4))}`;
-          assert.match(visible, new RegExp(visibleBonus), model.id);
+          if (price.moneda === 'ARS') {
+            assert.match(price.bonificado, /^ARS\s+[\d.]+$/, model.id);
+            assert.match(visible, new RegExp(`ARS ${figure(price.bonificado.slice(4))}`), model.id);
+          } else {
+            assert.match(price.bonificado, /^USD\s+[\d.]+$/, model.id);
+            assert.match(visible, new RegExp(`US\\$ ${figure(price.bonificado.slice(4))}`), model.id);
+          }
         }
       }
 

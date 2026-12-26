@@ -115,7 +115,10 @@ describe('propuesta de blog', () => {
       }
       for (const section of published.sections) {
         for (const block of section.blocks) {
-          assert.equal(['paragraph', 'subheading', 'list', 'table'].includes(block.type), true);
+          assert.equal(
+            ['paragraph', 'subheading', 'list', 'table', 'callout', 'keyfacts'].includes(block.type),
+            true
+          );
         }
       }
     }
@@ -273,7 +276,7 @@ describe('propuesta de blog', () => {
     const schema = proposalArticleSchema(post, blogPath({ slug }), article.author);
     assert.equal(schema['@type'], 'BlogPosting');
     assert.equal(schema.datePublished, '2026-11-16T12:00:00-03:00');
-    assert.equal(schema.dateModified, '2026-11-16T12:00:00-03:00');
+    assert.equal(schema.dateModified, '2026-12-26T12:00:00-03:00');
     assert.equal(schema.author['@type'], 'Organization');
     assert.equal(schema.author.name, 'Autoschinos');
     assert.equal(schema.author.url, 'https://www.autoschinos.ar');

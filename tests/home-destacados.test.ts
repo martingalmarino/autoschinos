@@ -214,7 +214,7 @@ describe('criterio mensual de la home', () => {
       const ficha = models.find((model) => model.id === item.slug);
       assert.ok(ficha);
       assert.notEqual(ficha.imagen, item.imagenSlider);
-      assert.match(ficha.imagen, /\.jpe?g$/);
+      assert.match(ficha.imagen, /\.(jpe?g|webp)$/);
     }
     for (const item of recortes) {
       const file = path.join(process.cwd(), 'public', item.imagenSlider!.slice(1));

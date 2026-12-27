@@ -364,15 +364,15 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     credit: 'Imagen: Dongfeng Argentina',
   },
   'dfsk-glory-580-2026': {
-    alt: 'DFSK Glory 580 azul, vista de frente en tres cuartos, sobre fondo negro',
+    alt: 'DFSK Glory 580 azul, vista de frente en tres cuartos',
     credit: 'Imagen: DFSK Argentina',
   },
   'dfsk-glory-600-2026': {
-    alt: 'DFSK Glory 600 blanco, vista de frente en tres cuartos, sobre fondo verde',
+    alt: 'DFSK Glory 600 blanco, vista de frente en tres cuartos',
     credit: 'Imagen: DFSK Argentina',
   },
   'dfsk-e5-plus-2026': {
-    alt: 'DFSK E5 Plus azul, vista de frente en tres cuartos, sobre fondo verde',
+    alt: 'DFSK E5 Plus azul, vista de frente en tres cuartos',
     credit: 'Imagen: DFSK Argentina',
   },
   'dfsk-k01h-2026': {
@@ -428,7 +428,7 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     credit: 'Imagen: KYC',
   },
   'foton-tunland-v7-2026': {
-    alt: 'Foton Tunland V7 gris, vista de frente en tres cuartos, sobre fondo negro',
+    alt: 'Foton Tunland V7 gris, vista de frente en tres cuartos',
     credit: 'Imagen: Foton Argentina',
   },
   'foton-toano-2026': {
@@ -452,7 +452,7 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     credit: 'Imagen: Dongfeng Argentina',
   },
   'rely-r8-2026': {
-    alt: 'Rely R8 negra, vista de frente en tres cuartos, sobre fondo negro',
+    alt: 'Rely R8 negra, vista de frente en tres cuartos',
     credit: 'Imagen: Rely Argentina',
   },
   'skywell-et5-2026': {

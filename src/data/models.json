@@ -10,7 +10,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / Automática",
         "precio": "$29.500.000 ARS aproximadamente",
-        "imagen": "/images/models/chery/chery-tiggo-2-pro-2025.jpg",
+        "imagen": "/images/models/chery/chery-tiggo-2-pro-2025.webp",
         "descripcion": "SUV compacto con motor 1.5, ideal para uso urbano con buen equipamiento de seguridad y conectividad.",
         "especificaciones": {
           "motor": "1.5L",
@@ -34,7 +34,7 @@
         "combustible": "Nafta",
         "transmision": "Automática CVT",
         "precio": "$29.500.000 ARS aproximadamente",
-        "imagen": "/images/models/chery/tiggo-4-pro-2025.jpg",
+        "imagen": "/images/models/chery/tiggo-4-pro-2025.webp",
         "descripcion": "SUV con motor turbo 1.5, buen nivel de confort y tecnología, versiones Luxury disponibles en Argentina.",
         "especificaciones": {
           "motor": "1.5L Turbo",
@@ -83,7 +83,7 @@
         "combustible": "Nafta",
         "transmision": "Automática doble embrague",
         "precio": "≈ U$S 54.056 • más de $32.000.000 ARS",
-        "imagen": "/images/models/chery/tiggo-8-pro-2025.jpg",
+        "imagen": "/images/models/chery/tiggo-8-pro-2025.webp",
         "descripcion": "SUV de tres filas, versión Luxury, con equipamiento completo, confort, tecnología y muchas ayudas a la conducción.",
         "especificaciones": {
           "motor": "1.6L Turbo",
@@ -109,7 +109,7 @@
         "combustible": "Diésel",
         "transmision": "MT6 4x2 o AT8 4x4, según versión",
         "precio": "Consultar precio",
-        "imagen": "/images/models/chery/chery-himla-2026.jpg",
+        "imagen": "/images/models/chery/chery-himla-2026.webp",
         "descripcion": "Pick-up doble cabina diésel 2.3 de 161 CV y 420 Nm, con caja manual de 6 marchas o automática de 8.",
         "especificaciones": {
           "motor": "2.298 cm³ turbodiésel",
@@ -133,7 +133,7 @@
         "combustible": "Híbrido (MHEV / PHEV)",
         "transmision": "CVT en el MHEV o DHT en el PHEV",
         "precio": "Consultar precio",
-        "imagen": "/images/models/chery/chery-tiggo-7-pro-2026.jpg",
+        "imagen": "/images/models/chery/chery-tiggo-7-pro-2026.webp",
         "descripcion": "SUV híbrido en dos versiones: MHEV 1.5T de 147 CV con CVT, y PHEV 1.5T de 278 CV combinados con DHT.",
         "especificaciones": {
           "motor": "1.5T MHEV de 147 CV o 1.5T PHEV de 278 CV combinados",
@@ -212,7 +212,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / Automática",
         "precio": "≈ ARS $34.850.000 para versión usada de 2025 con pocos km",
-        "imagen": "/images/models/geely/geely-emgrand-x7-sport-2025.jpg",
+        "imagen": "/images/models/geely/geely-emgrand-x7-sport-2025.webp",
         "descripcion": "SUV familiar con versiones 2.0 y 2.4 L, varias opciones de transmisión. Buen espacio interior y equipamiento completo en las versiones superiores.",
         "especificaciones": {
           "motor": "2.0L / 2.4L Nafta",
@@ -238,7 +238,7 @@
         "combustible": "Nafta",
         "transmision": "7-DCT",
         "precio": "",
-        "imagen": "/images/models/geely/geely-icon-2026.jpg",
+        "imagen": "/images/models/geely/geely-icon-2026.webp",
         "descripcion": "SUV con motor turbo 1.5 de 181 CV y 290 Nm, caja 7-DCT y consumo de 6,3 L/100 km en ciclo WLTC.",
         "especificaciones": {
           "motor": "Turbo 1.5TD",
@@ -261,7 +261,7 @@
         "combustible": "Eléctrico",
         "transmision": "Unidad de tracción eléctrica",
         "precio": "",
-        "imagen": "/images/models/geely/geely-ex5-2026.jpg",
+        "imagen": "/images/models/geely/geely-ex5-2026.webp",
         "descripcion": "SUV eléctrico de 214 HP, con batería de 60,2 kWh y 430 km de autonomía combinada WLTP.",
         "especificaciones": {
           "motor": "Eléctrico de 214 HP",
@@ -289,7 +289,7 @@
         "combustible": "Nafta",
         "transmision": "Manual (5 velocidades)",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dfsk/dfsk-c31-2025.jpg",
+        "imagen": "/images/models/dfsk/dfsk-c31-2025.webp",
         "descripcion": "Pick-up de cabina simple con motor 1.5 L, buena capacidad de carga, orientada al trabajo liviano.",
         "especificaciones": {
           "motor": "1.5 L",
@@ -316,7 +316,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "≈ USD 19.500 (precio de lista oficial Argentina)",
-        "imagen": "/images/models/dfsk/dfsk-c32-2025.jpg",
+        "imagen": "/images/models/dfsk/dfsk-c32-2025.webp",
         "descripcion": "Pick-up doble cabina con motor 1.5 L, capacidad de carga de hasta 1.200 kg, ideal para trabajo y transporte en ruta urbana/periférica.",
         "especificaciones": {
           "motor": "1.5 L nafta",
@@ -344,7 +344,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "≈ USD 21.500 (precio de lista estimado Argentina)",
-        "imagen": "/images/models/dfsk/dfsk-c35-2025.jpg",
+        "imagen": "/images/models/dfsk/dfsk-c35-2025.webp",
         "descripcion": "Van de carga con motor 1.5 L, diseño tipo furgón ideal para transporte urbano de mercadería ligera.",
         "especificaciones": {
           "motor": "1.5 L nafta",
@@ -370,7 +370,7 @@
         "combustible": "Nafta",
         "transmision": "Automática CVT",
         "precio": "ARS $31.000.000 (versión base Argentina)",
-        "imagen": "/images/models/dfsk/dfsk-glory-500-2025.jpg",
+        "imagen": "/images/models/dfsk/dfsk-glory-500-2025.webp",
         "descripcion": "SUV segmento B, con motor 1.5 L de 115 CV, buen diseño interior y equipamiento adecuado para ciudad y ruta ligera.",
         "especificaciones": {
           "motor": "1.5 L 4 cilindros nafta",
@@ -518,7 +518,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / CVT",
         "precio": "USD 21.900 (estimado)",
-        "imagen": "/images/models/jac/jac-s2-2025.jpg",
+        "imagen": "/images/models/jac/jac-s2-2025.webp",
         "descripcion": "SUV compacto con motor 1.5 Nafta aspirado, equipamiento moderno, buen espacio interior y garantía extendida en Argentina.",
         "especificaciones": {
           "motor": "1.5L VVT",
@@ -545,7 +545,7 @@
         "combustible": "Diésel",
         "transmision": "Manual de 6 velocidades",
         "precio": "USD 34.900 (estimado)",
-        "imagen": "/images/models/jac/jac-t8-2025.jpg",
+        "imagen": "/images/models/jac/jac-t8-2025.webp",
         "descripcion": "Pick-up robusta doble cabina, tracción 4×4, motor diésel 2.0, ideal para trabajo y terrenos exigentes.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel (Common Rail + Intercooler)",
@@ -573,7 +573,7 @@
         "combustible": "Diésel",
         "transmision": "Manual de 6 velocidades / 5 velocidades según versión",
         "precio": "USD 31.900 (estimado)",
-        "imagen": "/images/models/jac/jac-x200-2025.jpg",
+        "imagen": "/images/models/jac/jac-x200-2025.webp",
         "descripcion": "Utilitario chasis cabina / carga liviana con motor diésel, buena capacidad de carga, útil para uso comercial o de trabajo.",
         "especificaciones": {
           "motor": "2.0 CTI Turbo Diésel / 2.8L diésel según país",
@@ -624,7 +624,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jac/jac-js6-phev-2026.jpg",
+        "imagen": "/images/models/jac/jac-js6-phev-2026.webp",
         "descripcion": "SUV híbrido enchufable con batería de 21,62 kWh, hasta 120 km eléctricos NEDC y hasta 1.150 km combinados NEDC.",
         "especificaciones": {
           "motor": "1.5 Atkinson más eléctrico de 150 kW",
@@ -720,7 +720,7 @@
         "combustible": "Nafta",
         "transmision": "Automática DCT 7 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/haval/haval-h6-2025.jpg",
+        "imagen": "/images/models/haval/haval-h6-2025.webp",
         "descripcion": "SUV mediano, uno de los más vendidos de Haval a nivel global, con motor turbo 2.0 L y alto nivel de equipamiento.",
         "especificaciones": {
           "motor": "2.0L Turbo",
@@ -746,7 +746,7 @@
         "combustible": "Híbrido (Nafta + Eléctrico)",
         "transmision": "E-CVT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/haval/haval-h6-hev-2025.jpg",
+        "imagen": "/images/models/haval/haval-h6-hev-2025.webp",
         "descripcion": "Versión híbrida del H6, combina motor naftero 1.5 turbo y motor eléctrico para mayor eficiencia y menor consumo.",
         "especificaciones": {
           "motor": "1.5L Turbo + motor eléctrico",
@@ -772,7 +772,7 @@
         "combustible": "Nafta",
         "transmision": "DCT 7 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/haval/haval-h6gt-2025.jpg",
+        "imagen": "/images/models/haval/haval-h6gt-2025.webp",
         "descripcion": "Versión coupé deportiva del H6, con diseño fastback, motor turbo 2.0 y tracción AWD.",
         "especificaciones": {
           "motor": "2.0L Turbo",
@@ -798,7 +798,7 @@
         "combustible": "Nafta",
         "transmision": "DCT 7 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/haval/haval-jolion-2025.jpg",
+        "imagen": "/images/models/haval/haval-jolion-2025.webp",
         "descripcion": "SUV compacto con motor 1.5 turbo, gran equipamiento en conectividad y seguridad, ideal para ciudad y viajes.",
         "especificaciones": {
           "motor": "1.5L Turbo",
@@ -824,7 +824,7 @@
         "combustible": "Híbrido (Nafta + Eléctrico)",
         "transmision": "E-CVT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/haval/haval-jolion-pro-hev-2025.jpg",
+        "imagen": "/images/models/haval/haval-jolion-pro-hev-2025.webp",
         "descripcion": "Versión híbrida del Jolion PRO, combina motor 1.5 L turbo y eléctrico para mayor eficiencia y menor consumo.",
         "especificaciones": {
           "motor": "1.5L Turbo + motor eléctrico",
@@ -971,7 +971,7 @@
         "combustible": "Nafta",
         "transmision": "CVT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-x55-plus-2025.jpg",
+        "imagen": "/images/models/baic/baic-x55-plus-2025.webp",
         "descripcion": "Versión mejorada del X55 con diseño renovado, motor 1.5 turbo eficiente y tecnología avanzada de asistencia.",
         "especificaciones": {
           "motor": "1.5L Turbo",
@@ -996,7 +996,7 @@
         "combustible": "Nafta",
         "transmision": "Automática 8 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-bj30-2025.jpg",
+        "imagen": "/images/models/baic/baic-bj30-2025.webp",
         "descripcion": "SUV estilo off-road inspirado en el diseño cuadrado clásico, con tracción AWD y motor turbo.",
         "especificaciones": {
           "motor": "1.5L Turbo",
@@ -1021,7 +1021,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-bj40-2025.jpg",
+        "imagen": "/images/models/baic/baic-bj40-2025.webp",
         "descripcion": "SUV todoterreno estilo Jeep Wrangler, con carrocería robusta, chasis de largueros y tracción 4x4.",
         "especificaciones": {
           "motor": "2.0L Turbo",
@@ -1046,7 +1046,7 @@
         "combustible": "Nafta",
         "transmision": "Automática 8 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-bj60-2025.jpg",
+        "imagen": "/images/models/baic/baic-bj60-2025.webp",
         "descripcion": "SUV todoterreno grande, rival de Prado, con motor turbo 2.0, tracción 4x4 y lujo interior.",
         "especificaciones": {
           "motor": "2.0L Turbo",
@@ -1071,7 +1071,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-eu5-2025.jpg",
+        "imagen": "/images/models/baic/baic-eu5-2025.webp",
         "descripcion": "Sedán eléctrico con hasta 416 km de autonomía, diseñado para movilidad urbana sostenible.",
         "especificaciones": {
           "motor": "Eléctrico",
@@ -1096,7 +1096,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / CVT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-u5-plus-2025.jpg",
+        "imagen": "/images/models/baic/baic-u5-plus-2025.webp",
         "descripcion": "Sedán compacto de estilo urbano con motor 1.5 L y buen nivel de equipamiento.",
         "especificaciones": {
           "motor": "1.5L",
@@ -1121,7 +1121,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-x35-2025.jpg",
+        "imagen": "/images/models/baic/baic-x35-2025.webp",
         "descripcion": "SUV chico urbano con motor 1.5 L, pensado para ciudad y trayectos cortos.",
         "especificaciones": {
           "motor": "1.5L",
@@ -1151,7 +1151,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-aumark-tm1-cd-2025.jpg",
+        "imagen": "/images/models/foton/foton-aumark-tm1-cd-2025.webp",
         "descripcion": "Camión liviano doble cabina con capacidad de carga de hasta 1 tonelada, ideal para trabajo urbano y transporte comercial.",
         "especificaciones": {
           "motor": "1.5L Nafta",
@@ -1200,7 +1200,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-gratour-t3-cd-2025.jpg",
+        "imagen": "/images/models/foton/foton-gratour-t3-cd-2025.webp",
         "descripcion": "Utilitario compacto doble cabina con motor eficiente, pensado para reparto urbano y transporte liviano.",
         "especificaciones": {
           "motor": "1.2L Nafta",
@@ -1224,7 +1224,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-gratour-t3-cs-2025.jpg",
+        "imagen": "/images/models/foton/foton-gratour-t3-cs-2025.webp",
         "descripcion": "Versión cabina simple del Gratour T3, con mayor espacio de carga y diseño compacto para uso urbano.",
         "especificaciones": {
           "motor": "1.2L Nafta",
@@ -1248,7 +1248,7 @@
         "combustible": "Diésel",
         "transmision": "Manual / Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-tunland-g7-2025.jpg",
+        "imagen": "/images/models/foton/foton-tunland-g7-2025.webp",
         "descripcion": "Pick-up mediana con motor diésel Cummins, tracción 4x4 y capacidad de carga para trabajo pesado.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel (Cummins)",
@@ -1274,7 +1274,7 @@
         "combustible": "Diésel",
         "transmision": "Manual / Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-v9-2025.jpg",
+        "imagen": "/images/models/foton/foton-v9-2025.webp",
         "descripcion": "Van de gran tamaño diseñada para transporte de pasajeros o uso ejecutivo, con motor diésel eficiente.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -1299,7 +1299,7 @@
         "combustible": "Diésel",
         "transmision": "Manual",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-view-cs2-2025.jpg",
+        "imagen": "/images/models/foton/foton-view-cs2-2025.webp",
         "descripcion": "Van de uso mixto (pasajeros y carga), ideal para empresas de transporte y logística urbana.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -1348,7 +1348,7 @@
         "combustible": "Nafta",
         "transmision": "Manual",
         "precio": "Consultar precio",
-        "imagen": "/images/models/foton/foton-wonder-cd-2025.jpg",
+        "imagen": "/images/models/foton/foton-wonder-cd-2025.webp",
         "descripcion": "Versión doble cabina del Wonder, con mayor espacio para pasajeros y caja de carga reducida.",
         "especificaciones": {
           "motor": "1.2L Nafta",
@@ -1453,7 +1453,7 @@
         "combustible": "Diésel",
         "transmision": "Automática 8 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/great-wall/greatwall-poer-luxury-2025.jpg",
+        "imagen": "/images/models/great-wall/greatwall-poer-luxury-2025.webp",
         "descripcion": "Versión tope de gama de la Great Wall Poer, una pick-up mediana con motor diésel 2.0 turbo, alto equipamiento de confort y seguridad avanzada.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -1480,7 +1480,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades / Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/great-wall/greatwall-poer-elite-2025.jpg",
+        "imagen": "/images/models/great-wall/greatwall-poer-elite-2025.webp",
         "descripcion": "Versión intermedia de la Great Wall Poer, con motor 2.0L turbo diésel, excelente capacidad de carga y seguridad reforzada.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -1507,7 +1507,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/great-wall/greatwall-wingle-7-2025.jpg",
+        "imagen": "/images/models/great-wall/greatwall-wingle-7-2025.webp",
         "descripcion": "Pick-up robusta orientada al trabajo y carga pesada, equipada con motor diésel 2.0 turbo y tracción 4x4.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -1613,7 +1613,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/changan/changan-cs55-plus-2026.jpg",
+        "imagen": "/images/models/changan/changan-cs55-plus-2026.webp",
         "descripcion": "SUV híbrido enchufable con motor eléctrico de 212 HP, térmico de 109 HP y hasta 1.215 km combinados CLTC.",
         "especificaciones": {
           "motor": "PHEV, eléctrico de 212 HP y térmico de 109 HP",
@@ -1637,7 +1637,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "Triple embrague electrificada",
         "precio": "Consultar precio",
-        "imagen": "/images/models/changan/changan-eado-plus-2026.jpg",
+        "imagen": "/images/models/changan/changan-eado-plus-2026.webp",
         "descripcion": "Sedán híbrido enchufable con batería LFP de 18,4 kWh, 132 km eléctricos NEDC y motor eléctrico de 212 HP.",
         "especificaciones": {
           "motor": "1,5 litros más eléctrico de 212 HP",
@@ -1661,7 +1661,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "Automática de una relación",
         "precio": "",
-        "imagen": "/images/models/deepal/deepal-s05-2026.jpg",
+        "imagen": "/images/models/deepal/deepal-s05-2026.webp",
         "descripcion": "SUV híbrido enchufable, con motor eléctrico de 218 CV, batería LFP de 18,4 kWh y pantalla de 15,4 pulgadas.",
         "especificaciones": {
           "motor": "1.5 atmosférico y eléctrico de 218 CV",
@@ -1689,7 +1689,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / Automática CVT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/mg/mg-3-2025.jpg",
+        "imagen": "/images/models/mg/mg-3-2025.webp",
         "descripcion": "Hatchback urbano renovado, con motor 1.5L eficiente, buen equipamiento tecnológico y diseño juvenil.",
         "especificaciones": {
           "motor": "1.5L Nafta",
@@ -1714,7 +1714,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "AT3",
         "precio": "Consultar precio",
-        "imagen": "/images/models/mg/mg-3-hybrid-2026.jpg",
+        "imagen": "/images/models/mg/mg-3-hybrid-2026.webp",
         "descripcion": "Hatchback híbrido de 191 HP combinados.",
         "especificaciones": {
           "motor": "1.495 cm³ nafta e híbrido",
@@ -1735,7 +1735,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/mg/mg-hs-hybrid-2026.jpg",
+        "imagen": "/images/models/mg/mg-hs-hybrid-2026.webp",
         "descripcion": "SUV híbrido de 221 HP combinados.",
         "especificaciones": {
           "motor": "1.496 cm³ turbo e híbrido",
@@ -1756,7 +1756,7 @@
         "combustible": "Nafta",
         "transmision": "CVT",
         "precio": "",
-        "imagen": "/images/models/mg/mg-zs-2025.jpg",
+        "imagen": "/images/models/mg/mg-zs-2025.webp",
         "descripcion": "SUV naftero con caja CVT: Comfort de 1.498 cm³ y 114 HP, y Luxury turbo de 168 HP.",
         "especificaciones": {
           "motor": "Comfort 1.498 cm³ de 114 HP o Luxury turbo de 168 HP",
@@ -1804,7 +1804,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Automática (e-drive)",
         "precio": "Consultar precio",
-        "imagen": "/images/models/mg/mg-4-2025.jpg",
+        "imagen": "/images/models/mg/mg-4-2025.webp",
         "descripcion": "Hatchback eléctrico con hasta 450 km de autonomía, diseño moderno y prestaciones destacadas en el segmento EV.",
         "especificaciones": {
           "motor": "Motor eléctrico",
@@ -1830,7 +1830,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Automática (e-drive)",
         "precio": "Consultar precio",
-        "imagen": "/images/models/mg/mg-cyberster-2025.jpg",
+        "imagen": "/images/models/mg/mg-cyberster-2025.webp",
         "descripcion": "Roadster eléctrico biplaza de altas prestaciones, diseño futurista y más de 500 km de autonomía.",
         "especificaciones": {
           "motor": "Motores eléctricos duales (versión AWD)",
@@ -1861,7 +1861,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/faw/faw-actis-box-2025.jpg",
+        "imagen": "/images/models/faw/faw-actis-box-2025.webp",
         "descripcion": "Utilitario urbano cerrado con motor 1.0L, pensado para reparto liviano en ciudad.",
         "especificaciones": {
           "motor": "1.0L",
@@ -1886,7 +1886,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/faw/faw-actis-truck-2025.jpg",
+        "imagen": "/images/models/faw/faw-actis-truck-2025.webp",
         "descripcion": "Mini truck de cabina simple con caja abierta, ideal para pequeñas cargas urbanas.",
         "especificaciones": {
           "motor": "1.0L",
@@ -1911,7 +1911,7 @@
         "combustible": "Nafta",
         "transmision": "Automática DCT 7",
         "precio": "Consultar precio",
-        "imagen": "/images/models/faw/faw-t33-2025.jpg",
+        "imagen": "/images/models/faw/faw-t33-2025.webp",
         "descripcion": "SUV compacto de 4,3 metros con motor 1.2L turbo y equipamiento moderno en seguridad y confort.",
         "especificaciones": {
           "motor": "1.2L Turbo",
@@ -1942,7 +1942,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-captain-w310-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-w310-2025.webp",
         "descripcion": "Camión liviano ideal para reparto urbano, con motor diésel eficiente y chasis reforzado.",
         "especificaciones": {
           "motor": "2.5L Turbo Diésel",
@@ -1966,7 +1966,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-captain-w412-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-w412-2025.webp",
         "descripcion": "Camión liviano de mayor porte en la línea W, adecuado para distribución interurbana.",
         "especificaciones": {
           "motor": "3.0L Turbo Diésel",
@@ -1990,7 +1990,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-captain-c615-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-c615-2025.webp",
         "descripcion": "Camión mediano de la serie C, con buena capacidad de carga y eficiencia en consumo.",
         "especificaciones": {
           "motor": "3.8L Turbo Diésel",
@@ -2014,7 +2014,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-captain-c815-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-c815-2025.webp",
         "descripcion": "Camión mediano robusto con motor diésel de mayor potencia y chasis reforzado.",
         "especificaciones": {
           "motor": "4.0L Turbo Diésel",
@@ -2038,7 +2038,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 8 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-captain-c1016-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-c1016-2025.webp",
         "descripcion": "Camión de carga pesada de la serie C, con mayor capacidad para transporte interurbano e industrial.",
         "especificaciones": {
           "motor": "5.9L Turbo Diésel",
@@ -2062,7 +2062,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 8 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-captain-c1217-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-captain-c1217-2025.webp",
         "descripcion": "Camión de la gama más alta de la serie C, con excelente capacidad de carga y robustez.",
         "especificaciones": {
           "motor": "6.7L Turbo Diésel",
@@ -2159,7 +2159,7 @@
         "combustible": "Nafta",
         "transmision": "Manual",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-van-312l-bus-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-van-312l-bus-2025.webp",
         "descripcion": "Versión bus de la Van 312L, con capacidad para pasajeros y motor económico.",
         "especificaciones": {
           "motor": "1.2L Nafta",
@@ -2183,7 +2183,7 @@
         "combustible": "Diésel",
         "transmision": "Manual",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-uvan-414-cargo-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-uvan-414-cargo-2025.webp",
         "descripcion": "Furgón mediano pensado para carga logística con motor diésel de bajo consumo.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -2207,7 +2207,7 @@
         "combustible": "Diésel",
         "transmision": "Manual",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-uvan-414-bus-2025.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-uvan-414-bus-2025.webp",
         "descripcion": "Minibús de pasajeros basado en la U-Van, con capacidad de hasta 15 personas.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -2231,7 +2231,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Relación del motor eléctrico",
         "precio": "Consultar precio",
-        "imagen": "/images/models/dongfeng/dongfeng-box-430-2026.jpg",
+        "imagen": "/images/models/dongfeng/dongfeng-box-430-2026.webp",
         "descripcion": "Hatchback eléctrico de 95 CV.",
         "especificaciones": {
           "motor": "Eléctrico",
@@ -2339,7 +2339,7 @@
         "combustible": "Híbrido enchufable (Nafta + Eléctrico)",
         "transmision": "Automática E-CVT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/byd/byd-song-pro-dm-i-2025.jpg",
+        "imagen": "/images/models/byd/byd-song-pro-dm-i-2025.webp",
         "descripcion": "SUV mediano híbrido enchufable con motor 1.5L y batería Blade, destacando eficiencia y autonomía extendida.",
         "especificaciones": {
           "motor": "1.5L + motor eléctrico",
@@ -2365,7 +2365,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Automática (e-drive)",
         "precio": "Consultar precio",
-        "imagen": "/images/models/byd/byd-dolphin-mini-2025.jpg",
+        "imagen": "/images/models/byd/byd-dolphin-mini-2025.webp",
         "descripcion": "Hatchback eléctrico compacto con diseño Ocean Aesthetics, batería Blade y autonomía urbana destacada.",
         "especificaciones": {
           "motor": "Motor eléctrico",
@@ -2391,7 +2391,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Automática (e-drive)",
         "precio": "Consultar precio",
-        "imagen": "/images/models/byd/byd-yuan-pro-2025.jpg",
+        "imagen": "/images/models/byd/byd-yuan-pro-2025.webp",
         "descripcion": "SUV eléctrico compacto con batería Blade y hasta 401 km de autonomía, ideal para uso urbano y suburbano.",
         "especificaciones": {
           "motor": "Motor eléctrico",
@@ -2417,7 +2417,7 @@
         "combustible": "Híbrido enchufable (DMO)",
         "transmision": "EHS",
         "precio": "Consultar precio",
-        "imagen": "/images/models/byd/byd-shark-2026.jpg",
+        "imagen": "/images/models/byd/byd-shark-2026.webp",
         "descripcion": "Pick-up híbrida enchufable DMO, con 321 kW combinados, 100 km eléctricos NEDC y 840 km combinados NEDC.",
         "especificaciones": {
           "motor": "Híbrido enchufable, 321 kW combinados",
@@ -2441,7 +2441,7 @@
         "combustible": "Híbrido enchufable (DM-i)",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/byd/byd-atto-2-dm-i-2026.jpg",
+        "imagen": "/images/models/byd/byd-atto-2-dm-i-2026.webp",
         "descripcion": "SUV híbrido enchufable con 110 km eléctricos NEDC, 1.100 km combinados NEDC y 4,3 L/100 km a batería baja.",
         "especificaciones": {
           "motor": "Híbrido enchufable DM-i",
@@ -2465,7 +2465,7 @@
         "combustible": "Híbrido enchufable (DM-i)",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/byd/byd-seal-5-dm-i-2026.jpg",
+        "imagen": "/images/models/byd/byd-seal-5-dm-i-2026.webp",
         "descripcion": "Sedán híbrido enchufable con hasta 1.600 km NEDC, consumo de 3,7 L/100 km y 0 a 100 km/h en 8,3 segundos.",
         "especificaciones": {
           "motor": "1,5 litros más sistema eléctrico",
@@ -2489,7 +2489,7 @@
         "combustible": "Híbrido enchufable (DM-i)",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/byd/byd-seal-u-dm-i-2026.jpg",
+        "imagen": "/images/models/byd/byd-seal-u-dm-i-2026.webp",
         "descripcion": "SUV híbrido enchufable con batería Blade de 18,3 kWh, hasta 105 km eléctricos y hasta 1.105 km combinados NEDC.",
         "especificaciones": {
           "motor": "Híbrido enchufable DM-i",
@@ -2513,7 +2513,7 @@
         "combustible": "Híbrido enchufable (DM-p)",
         "transmision": "Híbrida DM-p",
         "precio": "",
-        "imagen": "/images/models/byd/byd-ti7-2026.jpg",
+        "imagen": "/images/models/byd/byd-ti7-2026.webp",
         "descripcion": "SUV híbrido enchufable DM-p, con 354 CV, tracción integral y batería de 26,6 kWh.",
         "especificaciones": {
           "motor": "1.5 turbo y dos motores eléctricos",
@@ -2541,7 +2541,7 @@
         "combustible": "Nafta",
         "transmision": "Manual / Automática CVT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/lifan/lifan-x70-2025.jpg",
+        "imagen": "/images/models/lifan/lifan-x70-2025.webp",
         "descripcion": "SUV mediano con motor 2.0L, amplio espacio interior y buena relación precio-equipamiento.",
         "especificaciones": {
           "motor": "2.0L Nafta",
@@ -2566,7 +2566,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/lifan/lifan-myway-2025.jpg",
+        "imagen": "/images/models/lifan/lifan-myway-2025.webp",
         "descripcion": "SUV familiar de 7 plazas, con motor 1.8L y un diseño práctico pensado para viajes y uso urbano.",
         "especificaciones": {
           "motor": "1.8L Nafta",
@@ -2648,7 +2648,7 @@
         "combustible": "Diésel",
         "transmision": "Manual / Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/lifan/lifan-mamut-2025.jpg",
+        "imagen": "/images/models/lifan/lifan-mamut-2025.webp",
         "descripcion": "Pickup full size de Lifan, equipada con motor 2.0 turbo diésel, gran capacidad de carga y tracción 4x4.",
         "especificaciones": {
           "motor": "2.0L Turbo Diésel",
@@ -2697,7 +2697,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "Automática 1-DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/soueast/soueast-s06-2026.jpg",
+        "imagen": "/images/models/soueast/soueast-s06-2026.webp",
         "descripcion": "SUV híbrido enchufable de cinco plazas, con 265 CV combinados.",
         "especificaciones": {
           "motor": "1.5 turbo y motor eléctrico",
@@ -2724,7 +2724,7 @@
         "combustible": "Sin confirmar",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/omoda/omoda-o5-2026.jpg",
+        "imagen": "/images/models/omoda/omoda-o5-2026.webp",
         "descripcion": "SUV de la línea Omoda, presentado con Super Hybrid System.",
         "especificaciones": {
           "motor": "Por especificar",
@@ -2745,7 +2745,7 @@
         "combustible": "Sin confirmar",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/omoda/omoda-e5-2026.jpg",
+        "imagen": "/images/models/omoda/omoda-e5-2026.webp",
         "descripcion": "SUV de la línea Omoda.",
         "especificaciones": {
           "motor": "Por especificar",
@@ -2766,7 +2766,7 @@
         "combustible": "Sin confirmar",
         "transmision": "Sin confirmar",
         "precio": "Consultar precio",
-        "imagen": "/images/models/omoda/omoda-o7-2026.jpg",
+        "imagen": "/images/models/omoda/omoda-o7-2026.webp",
         "descripcion": "SUV de la línea Omoda.",
         "especificaciones": {
           "motor": "Por especificar",
@@ -2792,7 +2792,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 6 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-x50-2025.jpg",
+        "imagen": "/images/models/jetour/jetour-x50-2025.webp",
         "descripcion": "SUV con motor 1.5 turbo de 156 CV y tracción delantera.",
         "especificaciones": {
           "motor": "1.5 turbo",
@@ -2814,7 +2814,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 6 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-x70-fl-2026.jpg",
+        "imagen": "/images/models/jetour/jetour-x70-fl-2026.webp",
         "descripcion": "SUV de siete plazas con motor 1.5 turbo de 156 CV.",
         "especificaciones": {
           "motor": "1.5 turbo",
@@ -2836,7 +2836,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 7 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-x70-plus-2025.jpg",
+        "imagen": "/images/models/jetour/jetour-x70-plus-2025.webp",
         "descripcion": "SUV de siete plazas con motor 1.6 turbo de 197 CV.",
         "especificaciones": {
           "motor": "1.6 turbo",
@@ -2858,7 +2858,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 6 o de 7 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-dashing-2026.jpg",
+        "imagen": "/images/models/jetour/jetour-dashing-2026.webp",
         "descripcion": "SUV de cinco plazas con versiones 1.5 turbo y 1.6 turbo.",
         "especificaciones": {
           "motor": "1.5 turbo o 1.6 turbo",
@@ -2879,7 +2879,7 @@
         "combustible": "Nafta",
         "transmision": "Automática de 8 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-t1-2025.jpg",
+        "imagen": "/images/models/jetour/jetour-t1-2025.webp",
         "descripcion": "SUV con motor 2.0 turbo de 254 CV y tracción integral.",
         "especificaciones": {
           "motor": "2.0 turbo",
@@ -2901,7 +2901,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "DHT de 1 marcha",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-t1-hibrido-2026.jpg",
+        "imagen": "/images/models/jetour/jetour-t1-hibrido-2026.webp",
         "descripcion": "SUV híbrido enchufable con naftero de 140 CV y motor eléctrico de 150 kW.",
         "especificaciones": {
           "motor": "1.5 turbo y motor eléctrico",
@@ -2922,7 +2922,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 7 marchas",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-t2-2025.jpg",
+        "imagen": "/images/models/jetour/jetour-t2-2025.webp",
         "descripcion": "SUV con motor 2.0 turbo de 254 CV y tracción integral.",
         "especificaciones": {
           "motor": "2.0 turbo",
@@ -2943,7 +2943,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jetour/jetour-t2-hibrido-2026.jpg",
+        "imagen": "/images/models/jetour/jetour-t2-hibrido-2026.webp",
         "descripcion": "SUV híbrido enchufable con versión delantera y versión 4WD.",
         "especificaciones": {
           "motor": "1.5 turbo y motores eléctricos",
@@ -2970,7 +2970,7 @@
         "combustible": "Nafta",
         "transmision": "CVT",
         "precio": "",
-        "imagen": "/images/models/kaiyi/kaiyi-x3-2026.jpg",
+        "imagen": "/images/models/kaiyi/kaiyi-x3-2026.webp",
         "descripcion": "SUV naftero de cinco plazas, con motor 1.5 y caja CVT.",
         "especificaciones": {
           "motor": "1.5 naftero",
@@ -2991,7 +2991,7 @@
         "combustible": "Nafta",
         "transmision": "CVT",
         "precio": "",
-        "imagen": "/images/models/kaiyi/kaiyi-x3-pro-2026.jpg",
+        "imagen": "/images/models/kaiyi/kaiyi-x3-pro-2026.webp",
         "descripcion": "SUV naftero de cinco plazas, con motor 1.5 turbo y caja CVT.",
         "especificaciones": {
           "motor": "1.5 turbo",
@@ -3012,7 +3012,7 @@
         "combustible": "Nafta",
         "transmision": "DCT de 7 marchas",
         "precio": "",
-        "imagen": "/images/models/kaiyi/kaiyi-x7-pro-2026.jpg",
+        "imagen": "/images/models/kaiyi/kaiyi-x7-pro-2026.webp",
         "descripcion": "SUV naftero de siete plazas, con motor 2.0 turbo, caja DCT y tracción delantera.",
         "especificaciones": {
           "motor": "2.0 turbo",
@@ -3033,7 +3033,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "DHT",
         "precio": "",
-        "imagen": "/images/models/kaiyi/kaiyi-x7-hybrid-2026.jpg",
+        "imagen": "/images/models/kaiyi/kaiyi-x7-hybrid-2026.webp",
         "descripcion": "SUV híbrido enchufable de siete plazas, con tracción delantera y caja DHT.",
         "especificaciones": {
           "motor": "1.5 turbo e híbrido enchufable",
@@ -3082,7 +3082,7 @@
         "combustible": "Híbrido enchufable (REEV)",
         "transmision": "Motor eléctrico, tracción trasera",
         "precio": "",
-        "imagen": "/images/models/leapmotor/leapmotor-c10-2026.jpg",
+        "imagen": "/images/models/leapmotor/leapmotor-c10-2026.webp",
         "descripcion": "SUV ultra híbrido de 215 CV y 320 Nm, con batería de 28,4 kWh, 7 airbags y 1.150 km de autonomía NEDC.",
         "especificaciones": {
           "motor": "Eléctrico de 215 CV y generador 1.5",
@@ -3138,7 +3138,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "3DHT Evo",
         "precio": "",
-        "imagen": "/images/models/lynk-co/lynk-co-06-2026.jpg",
+        "imagen": "/images/models/lynk-co/lynk-co-06-2026.webp",
         "descripcion": "SUV híbrido enchufable de 299 CV y 445 Nm, con batería de 19,09 kWh y pantalla de 14,6 pulgadas.",
         "especificaciones": {
           "motor": "1.5 híbrido enchufable",
@@ -3166,7 +3166,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Relación del motor eléctrico",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jmev/jmev-easy-3-2026.jpg",
+        "imagen": "/images/models/jmev/jmev-easy-3-2026.webp",
         "descripcion": "Hatchback eléctrico de 68 CV.",
         "especificaciones": {
           "motor": "Eléctrico",
@@ -3192,7 +3192,7 @@
         "combustible": "Nafta",
         "transmision": "DCT 7 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/forthing/forthing-t5-evo-2026.jpg",
+        "imagen": "/images/models/forthing/forthing-t5-evo-2026.webp",
         "descripcion": "SUV naftero 1.5 turbo de 197 HP.",
         "especificaciones": {
           "motor": "",
@@ -3211,7 +3211,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "Híbrida",
         "precio": "Consultar precio",
-        "imagen": "/images/models/forthing/forthing-t5-hev-2026.jpg",
+        "imagen": "/images/models/forthing/forthing-t5-hev-2026.webp",
         "descripcion": "SUV híbrido de 255 CV combinados.",
         "especificaciones": {
           "motor": "",
@@ -3230,7 +3230,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/forthing/forthing-t5-mt-2026.jpg",
+        "imagen": "/images/models/forthing/forthing-t5-mt-2026.webp",
         "descripcion": "SUV naftero 1.6 de 120 CV.",
         "especificaciones": {
           "motor": "",
@@ -3268,7 +3268,7 @@
         "combustible": "Híbrido enchufable (REEV)",
         "transmision": "Reductora de una marcha",
         "precio": "Consultar precio",
-        "imagen": "/images/models/forthing/forthing-s7-reev-2026.jpg",
+        "imagen": "/images/models/forthing/forthing-s7-reev-2026.webp",
         "descripcion": "Sedán de autonomía extendida.",
         "especificaciones": {
           "motor": "",
@@ -3387,7 +3387,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Eléctrica",
         "precio": "Consultar precio",
-        "imagen": "/images/models/gac/gac-aion-v-2026.jpg",
+        "imagen": "/images/models/gac/gac-aion-v-2026.webp",
         "descripcion": "SUV eléctrico.",
         "especificaciones": {
           "motor": "",
@@ -3425,7 +3425,7 @@
         "combustible": "Híbrido enchufable (PHEV)",
         "transmision": "Híbrida",
         "precio": "Consultar precio",
-        "imagen": "/images/models/gac/gac-s7-2026.jpg",
+        "imagen": "/images/models/gac/gac-s7-2026.webp",
         "descripcion": "SUV híbrido enchufable.",
         "especificaciones": {
           "motor": "",
@@ -3444,7 +3444,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/gac/gac-emkoo-2026.jpg",
+        "imagen": "/images/models/gac/gac-emkoo-2026.webp",
         "descripcion": "SUV híbrido.",
         "especificaciones": {
           "motor": "",
@@ -3463,7 +3463,7 @@
         "combustible": "Híbrido (HEV)",
         "transmision": "2 DHT",
         "precio": "Consultar precio",
-        "imagen": "/images/models/gac/gac-gs4-2026.jpg",
+        "imagen": "/images/models/gac/gac-gs4-2026.webp",
         "descripcion": "SUV híbrido.",
         "especificaciones": {
           "motor": "",
@@ -3482,7 +3482,7 @@
         "combustible": "Nafta",
         "transmision": "Automática 8 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/gac/gac-gs8-2026.jpg",
+        "imagen": "/images/models/gac/gac-gs8-2026.webp",
         "descripcion": "SUV naftero de 7 asientos.",
         "especificaciones": {
           "motor": "",
@@ -3520,7 +3520,7 @@
         "combustible": "Nafta",
         "transmision": "Doble embrague 7 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/gac/gac-gs3-emzoom-2026.jpg",
+        "imagen": "/images/models/gac/gac-gs3-emzoom-2026.webp",
         "descripcion": "SUV naftero.",
         "especificaciones": {
           "motor": "",
@@ -3544,7 +3544,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Una marcha",
         "precio": "Consultar precio",
-        "imagen": "/images/models/arcfox/arcfox-t1-2026.jpg",
+        "imagen": "/images/models/arcfox/arcfox-t1-2026.webp",
         "descripcion": "Hatchback eléctrico.",
         "especificaciones": {
           "motor": "",
@@ -3563,7 +3563,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Eléctrica",
         "precio": "Consultar precio",
-        "imagen": "/images/models/arcfox/arcfox-s5-2026.jpg",
+        "imagen": "/images/models/arcfox/arcfox-s5-2026.webp",
         "descripcion": "Sedán eléctrico.",
         "especificaciones": {
           "motor": "",
@@ -3601,7 +3601,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Eléctrica",
         "precio": "Consultar precio",
-        "imagen": "/images/models/arcfox/arcfox-kaola-s-2026.jpg",
+        "imagen": "/images/models/arcfox/arcfox-kaola-s-2026.webp",
         "descripcion": "Monovolumen eléctrico.",
         "especificaciones": {
           "motor": "",
@@ -3644,7 +3644,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/maxus/maxus-t60-cs-2026.jpg",
+        "imagen": "/images/models/maxus/maxus-t60-cs-2026.webp",
         "descripcion": "Pick-up diésel de cabina simple.",
         "especificaciones": {
           "motor": "",
@@ -3663,7 +3663,7 @@
         "combustible": "Diésel",
         "transmision": "Manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/maxus/maxus-t60-ma-2026.jpg",
+        "imagen": "/images/models/maxus/maxus-t60-ma-2026.webp",
         "descripcion": "Pick-up diésel.",
         "especificaciones": {
           "motor": "",
@@ -3682,7 +3682,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Automática",
         "precio": "Consultar precio",
-        "imagen": "/images/models/maxus/maxus-eterron-9-2026.jpg",
+        "imagen": "/images/models/maxus/maxus-eterron-9-2026.webp",
         "descripcion": "Pick-up eléctrica.",
         "especificaciones": {
           "motor": "",
@@ -3701,7 +3701,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Eléctrica",
         "precio": "Consultar precio",
-        "imagen": "/images/models/maxus/maxus-edeliver-5-2026.jpg",
+        "imagen": "/images/models/maxus/maxus-edeliver-5-2026.webp",
         "descripcion": "Furgón eléctrico.",
         "especificaciones": {
           "motor": "",
@@ -3739,7 +3739,7 @@
         "combustible": "Mild hybrid (MHEV)",
         "transmision": "Automática 8 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/maxus/maxus-d90-2026.jpg",
+        "imagen": "/images/models/maxus/maxus-d90-2026.webp",
         "descripcion": "SUV diésel mild hybrid.",
         "especificaciones": {
           "motor": "",
@@ -3763,7 +3763,7 @@
         "combustible": "Nafta / Diésel",
         "transmision": "Automática 8 velocidades o manual 6 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/jmc/jmc-grand-avenue-gl-slx-2026.jpg",
+        "imagen": "/images/models/jmc/jmc-grand-avenue-gl-slx-2026.webp",
         "descripcion": "Pick-up naftera o diésel.",
         "especificaciones": {
           "motor": "",
@@ -3825,7 +3825,7 @@
         "combustible": "Nafta",
         "transmision": "",
         "precio": "Consultar precio",
-        "imagen": "/images/models/shineray/shineray-t30-2026.jpg",
+        "imagen": "/images/models/shineray/shineray-t30-2026.webp",
         "descripcion": "Minitruck naftero.",
         "especificaciones": {
           "motor": "",
@@ -3844,7 +3844,7 @@
         "combustible": "Nafta",
         "transmision": "",
         "precio": "Consultar precio",
-        "imagen": "/images/models/shineray/shineray-t50-2026.jpg",
+        "imagen": "/images/models/shineray/shineray-t50-2026.webp",
         "descripcion": "Minitruck naftero.",
         "especificaciones": {
           "motor": "",
@@ -3863,7 +3863,7 @@
         "combustible": "Nafta",
         "transmision": "",
         "precio": "Consultar precio",
-        "imagen": "/images/models/shineray/shineray-t52-2026.jpg",
+        "imagen": "/images/models/shineray/shineray-t52-2026.webp",
         "descripcion": "Minitruck naftero.",
         "especificaciones": {
           "motor": "",
@@ -3882,7 +3882,7 @@
         "combustible": "Nafta",
         "transmision": "",
         "precio": "Consultar precio",
-        "imagen": "/images/models/shineray/shineray-t50-box-2026.jpg",
+        "imagen": "/images/models/shineray/shineray-t50-box-2026.webp",
         "descripcion": "Utilitario refrigerado.",
         "especificaciones": {
           "motor": "",
@@ -3901,7 +3901,7 @@
         "combustible": "Nafta",
         "transmision": "",
         "precio": "Consultar precio",
-        "imagen": "/images/models/shineray/shineray-m7-furgon-2026.jpg",
+        "imagen": "/images/models/shineray/shineray-m7-furgon-2026.webp",
         "descripcion": "Furgón naftero.",
         "especificaciones": {
           "motor": "",
@@ -3920,7 +3920,7 @@
         "combustible": "Nafta",
         "transmision": "Manual 5 velocidades",
         "precio": "Consultar precio",
-        "imagen": "/images/models/shineray/shineray-m7-van-2026.jpg",
+        "imagen": "/images/models/shineray/shineray-m7-van-2026.webp",
         "descripcion": "Van naftera de 7 plazas.",
         "especificaciones": {
           "motor": "",

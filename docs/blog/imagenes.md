@@ -393,7 +393,7 @@ JPEG de 800×600, recorte 4:3. Foto oficial del importador o de la marca en su s
 | `/images/models/byd/byd-atto-2-dm-i-2026.webp` | https://www.byd.com/material/byd-site/ar/atto-2-dmi/new-product-page/banner1-pc.jpg | Imagen: BYD Argentina | Exterior publicado en https://www.byd.com/ar/car/BYDATTO2DM-i. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
 | `/images/models/byd/byd-seal-5-dm-i-2026.webp` | https://www.byd.com/material/__CN/byd-site/ar/seal5dmi/PC.jpg | Imagen: BYD Argentina | Exterior publicado en https://www.byd.com/ar/byd-seal-5. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
 | `/images/models/byd/byd-seal-u-dm-i-2026.webp` | https://www.byd.com/material/byd-site/ar/sealudmi/detai-page/banner-key-vision-adjust-pc.jpg | Imagen: BYD Argentina | Exterior publicado en https://www.byd.com/ar/seal-u-dmi. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
-| `/images/models/changan/changan-cs55-plus-2026.webp` | https://changan.com.ar/CS55-Sinfondo.png | Imagen: Changan Argentina | Foto oficial publicada en https://changan.com.ar/modelos/cs55. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
+| `/images/models/changan/changan-cs55-plus-2026.jpg` | https://changan.com.ar/CS55-Sinfondo.png | Imagen: Changan Argentina | Foto oficial publicada en https://changan.com.ar/modelos/cs55. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
 | `/images/models/changan/changan-eado-plus-2026.webp` | https://changan.com.ar/eado-principal.jpg | Imagen: Changan Argentina | Foto oficial publicada en https://changan.com.ar/modelos/eado-plus. No hay licencia Creative Commons. Se recortó a 4:3 y se exportó a JPEG de 800×600. |
 
 ## Fichas nuevas de diciembre
@@ -421,8 +421,8 @@ JPEG de 800×600, recorte 4:3. Fotos oficiales. No hay licencia Creative Commons
 | `/images/models/haval/ora-5-hev-2026.jpg` | https://gwm.com.ar/ora-5-img2.jpg | Imagen: GWM Argentina | Recorte vertical a 16:9 y salida de 1920×1080, sin ampliar. Versión 4:3 de 800×600 para el catálogo. No repite ora5-banner.jpg, portada de la nota ¿Conviene comprar un auto chino? Página de origen: https://gwm.com.ar/modelos/ora-5. |
 | `/images/models/jac/jac-e30x-2026.jpg` | https://jacargentina.com.ar/wp-content/uploads/2025/11/jac_ev30x_hero1-1.jpg | Imagen: JAC Argentina | Recorte lateral centrado a 16:9, sin cambio de tamaño ni ampliación: 1422×800. Versión 4:3 de 800×600 para el catálogo. Origen de 1920 px de ancho, sin texto encima. Página de origen: https://jacargentina.com.ar/modelos/jacev-30x/. |
 | `/images/models/forthing/forthing-t5-evo-2026.webp` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
-| `/images/models/forthing/forthing-t5-hev-2026.webp` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
-| `/images/models/forthing/forthing-t5-mt-2026.webp` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/forthing/forthing-t5-hev-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/forthing/forthing-t5-mt-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/forthing/forthing-friday-2026.jpg` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/forthing/forthing-s7-reev-2026.webp` | sitio oficial de la marca | Imagen: Forthing Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/gac/gac-aion-ut-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
@@ -430,14 +430,14 @@ JPEG de 800×600, recorte 4:3. Fotos oficiales. No hay licencia Creative Commons
 | `/images/models/gac/gac-aion-es-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/gac/gac-s7-2026.webp` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/gac/gac-emkoo-2026.webp` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
-| `/images/models/gac/gac-gs4-2026.webp` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/gac/gac-gs4-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/gac/gac-gs8-2026.webp` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/gac/gac-empow-2026.jpg` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/gac/gac-gs3-emzoom-2026.webp` | sitio oficial de la marca | Imagen: GAC Motor Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/arcfox/arcfox-t1-2026.webp` | sitio oficial de la marca | Imagen: Arcfox Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/arcfox/arcfox-s5-2026.webp` | https://arcfox.com.ar/wp-content/uploads/2026/02/S5_Banner_1_web.jpg | Imagen: Arcfox Argentina | Banner de https://arcfox.com.ar/arcfox-s5/. Se recortó a 4:3 desde la derecha, sin el texto de otras fotos del modelo, y se exportó a 800×600. |
 | `/images/models/arcfox/arcfox-t5-2026.jpg` | sitio oficial de la marca | Imagen: Arcfox Argentina | Foto oficial recortada a 800×600 para el catálogo. |
-| `/images/models/arcfox/arcfox-kaola-s-2026.webp` | sitio oficial de la marca | Imagen: Arcfox Argentina | Foto oficial recortada a 800×600 para el catálogo. |
+| `/images/models/arcfox/arcfox-kaola-s-2026.jpg` | sitio oficial de la marca | Imagen: Arcfox Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/maxus/maxus-t60-max-2026.jpg` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/maxus/maxus-t60-cs-2026.webp` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |
 | `/images/models/maxus/maxus-t60-ma-2026.webp` | sitio oficial de la marca | Imagen: Maxus Argentina | Foto oficial recortada a 800×600 para el catálogo. |

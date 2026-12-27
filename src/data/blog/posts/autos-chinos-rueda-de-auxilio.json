@@ -1,0 +1,260 @@
+{
+  "slug": "autos-chinos-rueda-de-auxilio",
+  "title": "Rueda de auxilio en autos chinos: qué modelos la traen según sus fichas",
+  "seoTitle": "GAC AION V y Maxus T60: rueda de auxilio en autos chinos 2027",
+  "date": "2027-01-07",
+  "publishAt": "2027-01-07T19:00:00-03:00",
+  "description": "Rueda de auxilio en autos chinos en Argentina en 2027: modelos con auxilio normal o temporal y modelos con kit de reparación, según sus fichas oficiales.",
+  "category": "Guías de compra",
+  "tags": [
+    "GAC",
+    "GAC AION V",
+    "Maxus T60",
+    "rueda de auxilio"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-rueda-de-auxilio/portada.webp",
+    "alt": "GAC AION V beige, visto de frente en tres cuartos, en un estudio con paredes naranjas",
+    "credit": "Imagen: GAC Motor Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "relatedModels": [
+    "gac-aion-v-2026",
+    "maxus-t60-max-2026",
+    "maxus-t60-ma-2026"
+  ],
+  "sources": [
+    {
+      "title": "GAC Motor Argentina — AION V",
+      "url": "https://gacmotorargentina.com/modelos/aion-v"
+    },
+    {
+      "title": "GAC Motor Argentina — AION UT",
+      "url": "https://gacmotorargentina.com/modelos/aion-ut"
+    },
+    {
+      "title": "Maxus Argentina — Ficha T60 Max (PDF)",
+      "url": "https://www.maxus.com.ar/documents/Maxus_FT_T60Max_OCT25.pdf"
+    },
+    {
+      "title": "Chery Argentina — Ficha Tiggo 4 CSH",
+      "url": "https://chery.com.ar/tiggo4csh"
+    },
+    {
+      "title": "JAC Motors Argentina — Ficha técnica JAC T9 (PDF)",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/11/20250922_jac_t9_fichatecnica.pdf"
+    },
+    {
+      "title": "Leapmotor Argentina",
+      "url": "https://www.leapmotor.com.ar/"
+    },
+    {
+      "title": "Soueast Argentina — Ficha S06",
+      "url": "https://soueast.com.ar/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Las fichas distinguen auxilio normal, temporal y kit de reparación",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Las fichas oficiales de autos chinos no usan siempre la misma solución ante un pinchazo. Algunas indican rueda de auxilio de tamaño normal, otras auxilio temporal y otras un kit de reparación de neumáticos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Esta guía lista solo lo que cada ficha declara. El [GAC AION V](/marcas/gac/aion-v) figura con neumático de repuesto de tamaño normal."
+        }
+      ]
+    },
+    {
+      "heading": "Modelos con rueda de auxilio según la ficha",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Modelo",
+            "Lo que declara la ficha"
+          ],
+          "rows": [
+            [
+              "GAC AION V",
+              "Neumático de repuesto de tamaño normal"
+            ],
+            [
+              "GAC AION UT",
+              "Rueda de auxilio de serie"
+            ],
+            [
+              "GAC Empow",
+              "Rueda de auxilio de serie"
+            ],
+            [
+              "GAC GS4",
+              "Rueda de auxilio de serie"
+            ],
+            [
+              "GAC Emkoo",
+              "Rueda de auxilio temporal"
+            ],
+            [
+              "Maxus T60",
+              "Rueda de repuesto 245/70 R16"
+            ],
+            [
+              "Maxus T60 Max",
+              "Rueda de repuesto 265/60 R18 HT"
+            ],
+            [
+              "Maxus eDeliver 5",
+              "Neumáticos y rueda de auxilio 195/65 R16C"
+            ],
+            [
+              "JAC X200",
+              "Rueda de auxilio tamaño original"
+            ],
+            [
+              "JAC T9",
+              "Llanta de auxilio de chapa"
+            ],
+            [
+              "JAC E30X",
+              "Rueda de auxilio temporal 125/80 R16"
+            ],
+            [
+              "DFSK C31 y C32",
+              "Rueda de auxilio tamaño original"
+            ],
+            [
+              "Chery Tiggo 4 Pro",
+              "Auxilio temporal"
+            ],
+            [
+              "Chery Tiggo 4 Hybrid",
+              "Auxilio temporal"
+            ],
+            [
+              "ORA 5 HEV",
+              "Cubierta de auxilio temporal"
+            ],
+            [
+              "Haval H6 4WD",
+              "Rueda de auxilio T155/85 R18"
+            ]
+          ],
+          "caption": "Autos chinos con rueda de auxilio declarada"
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-rueda-de-auxilio/maxus-t60-max.webp",
+          "alt": "Maxus T60 Max, vista de frente en tres cuartos, circulando por un camino",
+          "credit": "Imagen: Maxus Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "Otros modelos declaran kit de reparación en lugar de auxilio",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Modelo",
+            "Lo que declara la ficha"
+          ],
+          "rows": [
+            [
+              "Deepal S05",
+              "Kit de reparación de pinchazos"
+            ],
+            [
+              "Soueast S06",
+              "Kit de reparación de pinchazos"
+            ],
+            [
+              "Leapmotor B10",
+              "Kit de reparación de neumáticos y bomba"
+            ],
+            [
+              "Leapmotor C10",
+              "Kit de reparación de neumáticos y bomba"
+            ],
+            [
+              "Forthing Friday REEV",
+              "Kit de reparación de neumáticos"
+            ],
+            [
+              "Forthing S7 REEV",
+              "Kit de reparación rápida"
+            ],
+            [
+              "MG 3 Hybrid",
+              "Kit de reparación de neumáticos"
+            ],
+            [
+              "MG HS Hybrid",
+              "Kit de reparación de cubierta"
+            ],
+            [
+              "Haval H6 HEV",
+              "Kit de reparación de neumáticos"
+            ]
+          ],
+          "caption": "Autos chinos con kit de reparación declarado"
+        }
+      ]
+    },
+    {
+      "heading": "El auxilio temporal no tiene la misma medida que las ruedas de uso",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cuando la ficha dice auxilio temporal, la rueda de repuesto es más chica que las de uso. El JAC E30X declara 125/80 R16 y el Haval H6 4WD, T155/85 R18."
+        },
+        {
+          "type": "paragraph",
+          "text": "En las pick-ups Maxus, la ficha indica una rueda de repuesto con la misma medida que los neumáticos de uso: 245/70 R16 en la T60 y 265/60 R18 HT en la T60 Max."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué auto chino trae auxilio de tamaño normal?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El GAC AION V declara neumático de repuesto de tamaño normal. El JAC X200 y los DFSK C31 y C32 declaran rueda de auxilio de tamaño original."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué modelos traen auxilio temporal?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entre ellos, el GAC Emkoo, el Chery Tiggo 4 Pro, el Chery Tiggo 4 Hybrid, el ORA 5 HEV y el JAC E30X."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué modelos traen kit de reparación?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Entre ellos, el Deepal S05, el Soueast S06, el Leapmotor B10, el Leapmotor C10, el MG 3 Hybrid y el Haval H6 HEV."
+        },
+        {
+          "type": "subheading",
+          "text": "¿La Maxus T60 Max trae rueda de repuesto?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. La ficha indica rueda de repuesto 265/60 R18 HT."
+        }
+      ]
+    }
+  ]
+}

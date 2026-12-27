@@ -90,6 +90,23 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | shineray-argentina-modelos | `/blog/shineray-argentina-modelos/portada.webp` | https://www.shineray.com.ar/img/t50.webp |
 | shineray-argentina-modelos | `/blog/shineray-argentina-modelos/t30.webp` | https://www.shineray.com.ar/img/t30.webp |
 | shineray-argentina-modelos | `/blog/shineray-argentina-modelos/m7-furgon.webp` | https://www.shineray.com.ar/img/m7furgon.webp |
+| autos-chinos-mas-potentes-argentina | `/blog/autos-chinos-mas-potentes-argentina/portada.webp` | https://jetour.com.ar/wp-content/uploads/2026/07/Hero-desktop-T2-iDM.jpg |
+| autos-chinos-mas-potentes-argentina | `/blog/autos-chinos-mas-potentes-argentina/byd-shark.webp` | https://www.byd.com/material/byd-site/pe/product/byd-shark/bydshark-mainpage-PC.jpg |
+| autos-chinos-mas-potentes-argentina | `/blog/autos-chinos-mas-potentes-argentina/t2-hibrido-carga.webp` | https://jetour.com.ar/wp-content/uploads/2026/05/Jetour-T2-Cargando.jpg |
+| jmc-argentina-modelos | `/blog/jmc-argentina-modelos/portada.webp` | https://www.jmcargentina.com.ar/templates/yootheme/cache/e8/slider_grand_avenue-e8cb204b.jpeg |
+| jmc-argentina-modelos | `/blog/jmc-argentina-modelos/n900.webp` | https://www.jmcargentina.com.ar/templates/yootheme/cache/af/slider_n900-afb8ec45.jpeg |
+| chery-tiggo-4-hybrid-argentina | `/blog/chery-tiggo-4-hybrid-argentina/portada.webp` | https://chery.com.ar/storage/uploads/version/1446b0dbc0ace3746.24611984.webp |
+| chery-tiggo-4-hybrid-argentina | `/blog/chery-tiggo-4-hybrid-argentina/interior.webp` | https://chery.com.ar/storage/uploads/version_feature_slider/2356b0dce9e3bc5f7.50575746.webp |
+| plan-de-ahorro-auto-chino-argentina | `/blog/plan-de-ahorro-auto-chino-argentina/portada.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf |
+| plan-de-ahorro-auto-chino-argentina | `/blog/plan-de-ahorro-auto-chino-argentina/mg-zs-interior.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf |
+| autos-chinos-nafteros-argentina | `/blog/autos-chinos-nafteros-argentina/portada.webp` | https://api.wbsuite.app/public/9b638ae47780949-compressed.webp |
+| autos-chinos-nafteros-argentina | `/blog/autos-chinos-nafteros-argentina/mg-zs-interior.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-zs.pdf |
+| jac-t9-vs-foton-tunland-g7 | `/blog/jac-t9-vs-foton-tunland-g7/portada.webp` | Imagen ya preparada de la JAC T9, 1422×800, recomprimida a 1422×799. |
+| jac-t9-vs-foton-tunland-g7 | `/blog/jac-t9-vs-foton-tunland-g7/foton-tunland-g7.webp` | https://foton.com.ar/wp-content/uploads/2026/07/pick-ups_g7.png |
+| autos-chinos-vs-alemanes-argentina | `/blog/autos-chinos-vs-alemanes-argentina/portada.webp` | Imagen oficial del Soueast S06, 3842×2160, reducción a 1600×900. |
+| autos-chinos-vs-alemanes-argentina | `/blog/autos-chinos-vs-alemanes-argentina/chery-interior.webp` | Interior Chery, 1600×900. |
+| autos-chinos-rueda-de-auxilio | `/blog/autos-chinos-rueda-de-auxilio/portada.webp` | https://gacmotorargentina.com/img/aion-v-portada-gac-motor-argentina.jpg |
+| autos-chinos-rueda-de-auxilio | `/blog/autos-chinos-rueda-de-auxilio/maxus-t60-max.webp` | Imagen de cuerpo ya usada en la tanda del 05/01, 1600×900. No es portada. |
 | autos-chinos-usados-argentina-reventa | `/blog/autos-chinos-usados-argentina-reventa/portada.webp` | Chery Himla. Crédito público: Imagen: Chery Argentina. WebP 1600×900, 96.200 bytes. |
 | autos-chinos-usados-argentina-reventa | `/blog/autos-chinos-usados-argentina-reventa/byd-song-pro.webp` | https://www.byd.com/ar/car/song-pro-dmi |
 | byd-song-pro-vs-baic-bj30 | `/blog/byd-song-pro-vs-baic-bj30/portada.webp` | BYD Song Pro. Crédito público: Imagen: BYD Argentina. WebP 1600×900, 64.180 bytes. |

@@ -62,12 +62,12 @@ describe('prioridad de la imagen LCP', () => {
     const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.ok(images.length > 1);
-    assert.match(images[0], /byd-dolphin-mini-2025\.jpg/);
+    assert.match(images[0], /byd-dolphin-mini-2025\.webp/);
     assert.match(images[0], /fetchpriority="high"/i);
     assert.doesNotMatch(images[0], /srcset=/i);
     assert.doesNotMatch(images[0], /sizes=/i);
     assert.doesNotMatch(images[0], /loading="lazy"/);
-    assert.match(html, /rel="preload"[\s\S]*byd-dolphin-mini-2025\.jpg/);
+    assert.match(html, /rel="preload"[\s\S]*byd-dolphin-mini-2025\.webp/);
     assert.match(html, /fetchpriority="high"/i);
     assert.ok(images.slice(1).every((image) => /loading="lazy"/.test(image)));
   });

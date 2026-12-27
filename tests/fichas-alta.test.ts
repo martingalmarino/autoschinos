@@ -89,7 +89,7 @@ describe('fichas sumadas en diciembre', () => {
       assert.equal(modelPath(model), `/marcas/${item.brand}/${item.slug}`);
       assert.equal(model.combustible, item.fuel);
       assert.notEqual(model.imagen, '/images/models/placeholder.svg');
-      assert.match(model.imagen, /^\/images\/models\/.+\.jpg$/);
+      assert.match(model.imagen, /^\/images\/models\/.+\.(jpg|webp)$/);
 
       const sheet = getSheet(item.id);
       assert.ok(sheet, item.id);

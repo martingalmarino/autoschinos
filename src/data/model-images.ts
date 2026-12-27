@@ -456,7 +456,7 @@ export const modelPhotoMeta: Record<string, ModelPhotoMeta> = {
     credit: 'Imagen: Rely Argentina',
   },
   'skywell-et5-2026': {
-    alt: 'Skywell ET5 gris, vista de frente, sobre fondo negro',
+    alt: 'Skywell ET5 gris, vista de frente',
     credit: 'Imagen: Skywell Argentina',
   },
 };

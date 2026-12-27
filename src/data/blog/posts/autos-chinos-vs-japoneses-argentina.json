@@ -1,0 +1,226 @@
+{
+  "slug": "autos-chinos-vs-japoneses-argentina",
+  "title": "Autos chinos vs japoneses en Argentina: precios, garantía y equipamiento",
+  "seoTitle": "ORA 5: autos chinos vs japoneses en Argentina, precios y garantía",
+  "date": "2027-01-09",
+  "publishAt": "2027-01-09T10:00:00-03:00",
+  "description": "Autos chinos vs japoneses en Argentina: precios oficiales de Suzuki, Chery, BYD y GWM, y garantías de Suzuki, Toyota, Chery y BYD publicadas por cada marca.",
+  "category": "Comparativas",
+  "tags": [
+    "ORA",
+    "Suzuki",
+    "Toyota",
+    "garantía",
+    "precios"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-vs-japoneses-argentina/portada.webp",
+    "alt": "GWM ORA 5 HEV plateado, visto de perfil, sobre un fondo oscuro",
+    "credit": "Imagen: GWM Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "Suzuki Argentina — Modelos y precios",
+      "url": "https://www.suzuki.com.ar/"
+    },
+    {
+      "title": "Suzuki Argentina — Garantías y mantenimientos",
+      "url": "https://www.suzuki.com.ar/programa-de-mantenimiento/"
+    },
+    {
+      "title": "Toyota Argentina — Garantía",
+      "url": "https://www.toyota.com.ar/"
+    },
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (04/12/2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "BYD Argentina — Configurador Song Pro",
+      "url": "https://www.byd.com/ar/order/order-song-pro"
+    },
+    {
+      "title": "GWM Argentina — Haval Jolion HEV",
+      "url": "https://gwm.com.ar/modelos/jolion-hev"
+    },
+    {
+      "title": "Chery Argentina — Posventa",
+      "url": "https://chery.com.ar/posventa"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Suzuki publica precios desde y una garantía de 3 años o 100.000 km",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La comparación usa datos de los sitios oficiales en Argentina. Suzuki Argentina publica precios desde para el Swift Hybrid, el Across Hybrid y el Jimny. La garantía de los vehículos vendidos por Distribuidora Automotriz Argentina es de 3 años o 100.000 km, lo que ocurra primero."
+        },
+        {
+          "type": "paragraph",
+          "text": "Toyota Argentina informa un programa de garantía de hasta 10 años o 200.000 km."
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-vs-japoneses-argentina/byd-song-pro.webp",
+          "alt": "BYD Song Pro azul, visto de perfil, sobre un fondo claro de estudio",
+          "credit": "Imagen: BYD Argentina",
+          "width": 1600,
+          "height": 900,
+          "creditUrl": "https://www.byd.com/ar/car/song-pro-dmi"
+        }
+      ]
+    },
+    {
+      "heading": "Precios oficiales de modelos chinos y de Suzuki",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Precios publicados por Suzuki y por marcas chinas",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Suzuki Swift Hybrid",
+              "GL desde",
+              "US$ 18.400",
+              "Precio desde publicado por la marca",
+              "Suzuki Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Chery Tiggo 2 Pro Max",
+              "1.5L CVT Comfort",
+              "US$ 25.500",
+              "Precio público sugerido",
+              "Chery Argentina, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Suzuki Across Hybrid",
+              "Desde",
+              "US$ 26.900",
+              "Precio desde publicado por la marca",
+              "Suzuki Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Haval Jolion HEV",
+              "Supreme",
+              "US$ 28.990",
+              "Precio sugerido de venta al público",
+              "GWM Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Suzuki Jimny",
+              "Desde",
+              "US$ 31.000",
+              "Precio desde publicado por la marca",
+              "Suzuki Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "Suzuki Jimny 5 Puertas",
+              "Desde",
+              "US$ 33.900",
+              "Precio desde publicado por la marca",
+              "Suzuki Argentina, consultado el 26/12/2026"
+            ],
+            [
+              "BYD Song Pro DM-i",
+              "GL",
+              "US$ 35.490",
+              "Precio publicado por la marca",
+              "BYD Argentina, configurador, consultado el 26/12/2026"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Las garantías chinas publicadas van de 6 a 7 años en varios modelos",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Garantías publicadas",
+          "headers": [
+            "Marca",
+            "Garantía del vehículo"
+          ],
+          "rows": [
+            [
+              "Suzuki",
+              "3 años o 100.000 km"
+            ],
+            [
+              "Toyota",
+              "Hasta 10 años o 200.000 km"
+            ],
+            [
+              "Chery",
+              "7 años o 150.000 km"
+            ],
+            [
+              "BYD",
+              "6 años o 150.000 km, uso no comercial"
+            ],
+            [
+              "Haval Jolion HEV",
+              "7 años o 150.000 km"
+            ]
+          ],
+          "note": "Según los sitios oficiales de cada marca en Argentina."
+        },
+        {
+          "type": "paragraph",
+          "text": "El detalle por marca china está en la [garantía de los autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "Qué mirar según el uso",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Suzuki encaja si se mira un precio de entrada publicado desde y una garantía de 3 años o 100.000 km.",
+            "Toyota encaja si se prioriza el programa de garantía de hasta 10 años o 200.000 km.",
+            "Chery, BYD y el Haval Jolion HEV encajan si se priorizan los plazos de 6 o 7 años publicados por esas marcas."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Suzuki en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "3 años o 100.000 km, lo que ocurra primero."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía informa Toyota Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un programa de garantía de hasta 10 años o 200.000 km."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Chery?"
+        },
+        {
+          "type": "paragraph",
+          "text": "7 años o 150.000 km para toda la gama."
+        }
+      ]
+    }
+  ]
+}

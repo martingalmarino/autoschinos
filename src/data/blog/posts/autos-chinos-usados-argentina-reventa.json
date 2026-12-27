@@ -1,0 +1,172 @@
+{
+  "slug": "autos-chinos-usados-argentina-reventa",
+  "title": "Autos chinos usados en Argentina: qué revisar y cómo influye la garantía",
+  "seoTitle": "Chery y autos chinos usados en Argentina: garantía y reventa",
+  "date": "2027-01-08",
+  "publishAt": "2027-01-08T10:00:00-03:00",
+  "description": "Autos chinos usados en Argentina: documentos de la transferencia ante la DNRPA, verificación física y plazos de garantía que corren por años y kilómetros.",
+  "category": "Guías de compra",
+  "tags": [
+    "Chery",
+    "usados",
+    "garantía",
+    "DNRPA"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-usados-argentina-reventa/portada.webp",
+    "alt": "Chery Himla gris, vista de frente en tres cuartos, circulando por una ruta con montañas al fondo",
+    "credit": "Imagen: Chery Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "relatedModels": [
+    "chery-himla"
+  ],
+  "sources": [
+    {
+      "title": "DNRPA — Requisitos de la transferencia digital",
+      "url": "https://www.dnrpa.gov.ar/portal_dnrpa/informacion/requisitos.php"
+    },
+    {
+      "title": "Chery Argentina — Garantía y servicio oficial",
+      "url": "https://chery.com.ar/posventa"
+    },
+    {
+      "title": "Geely Argentina — Posventa",
+      "url": "https://geelyargentina.com.ar/posventa/"
+    },
+    {
+      "title": "BYD Argentina — Política de garantía",
+      "url": "https://www.byd.com/ar/service-maintenance/warranty-policy"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC EV 30X",
+      "url": "https://jacargentina.com.ar/modelos/jacev-30x/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "La transferencia de un usado pide título, cédulas y verificación física",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Antes de cerrar la compra de un auto chino usado, conviene revisar la documentación que la Dirección Nacional de los Registros Nacionales de la Propiedad del Automotor exige para la transferencia. El trámite pide el documento de identidad del comprador y del vendedor, y el del cónyuge si el bien es ganancial."
+        },
+        {
+          "type": "paragraph",
+          "text": "También hay que presentar el título de propiedad o la constancia de asignación de título, y todas las cédulas del vehículo. En los automotores inscriptos desde el 01/01/2001 corresponde la verificación física. Si la transferencia se presenta ante el registro de la futura radicación, esa verificación se hace sin importar el año de inscripción."
+        },
+        {
+          "type": "paragraph",
+          "text": "El comprador debe acreditar CUIT o CUIL, salvo que el dato figure en el reverso del DNI. La transferencia digital se inicia en el sitio de la DNRPA."
+        }
+      ]
+    },
+    {
+      "heading": "La garantía se mide en años o kilómetros, lo que ocurra primero",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "En un usado, el plazo que queda depende de la fecha de patentamiento y de los kilómetros recorridos. Las marcas publican la cobertura hasta que se cumpla el primero de esos dos límites."
+        },
+        {
+          "type": "table",
+          "caption": "Garantías publicadas por marcas chinas en Argentina",
+          "headers": [
+            "Marca",
+            "Alcance",
+            "Garantía del vehículo"
+          ],
+          "rows": [
+            [
+              "Chery",
+              "Toda la gama",
+              "7 años o 150.000 km"
+            ],
+            [
+              "Geely",
+              "Toda la gama",
+              "5 años o 100.000 km"
+            ],
+            [
+              "BYD",
+              "Uso no comercial",
+              "6 años o 150.000 km"
+            ],
+            [
+              "JAC",
+              "E30X",
+              "6 años o 150.000 km"
+            ],
+            [
+              "Haval",
+              "Jolion HEV",
+              "7 años o 150.000 km"
+            ],
+            [
+              "Jetour",
+              "Toda la gama",
+              "3 años o 60.000 km"
+            ]
+          ],
+          "note": "Plazos según las fuentes oficiales de cada marca. El JAC E30X suma 8 años o 150.000 km de garantía para la batería."
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-usados-argentina-reventa/byd-song-pro.webp",
+          "alt": "BYD Song Pro azul, visto de frente en tres cuartos, sobre un fondo claro de estudio",
+          "credit": "Imagen: BYD Argentina",
+          "width": 1600,
+          "height": 900,
+          "creditUrl": "https://www.byd.com/ar/car/song-pro-dmi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chery cubre toda su gama durante 7 años o 150.000 km. Geely publica 5 años o 100.000 km. BYD, para vehículos de uso no comercial, publica 6 años o 150.000 km. El [JAC E30X](/marcas/jac/e30x) tiene 6 años o 150.000 km, y 8 años o 150.000 km para la batería."
+        }
+      ]
+    },
+    {
+      "heading": "El mantenimiento en la red oficial forma parte de las condiciones",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chery recomienda cumplir el programa de mantenimiento en talleres autorizados para conservar la garantía. Geely indica que los trabajos de garantía se realizan en concesionarios y talleres oficiales."
+        },
+        {
+          "type": "paragraph",
+          "text": "Al revisar un usado, sirve pedir el historial de services y comprobar que coincida con el plan de la marca. El detalle de plazos por modelo está en la [garantía de los autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué documentos pide la DNRPA para transferir un auto usado?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Documento de identidad del comprador y del vendedor, título de propiedad o constancia de asignación de título, todas las cédulas y, en los automotores inscriptos desde el 01/01/2001, la verificación física."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cómo se cuenta la garantía de un auto chino usado?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Por años o por kilómetros, lo que ocurra primero."
+        },
+        {
+          "type": "subheading",
+          "text": "¿El service fuera de la red oficial afecta la garantía?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Las marcas vinculan la garantía con el mantenimiento en su red. Chery recomienda los talleres autorizados y Geely indica que los trabajos de garantía se hacen en concesionarios y talleres oficiales."
+        }
+      ]
+    }
+  ]
+}

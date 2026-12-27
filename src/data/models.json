@@ -946,7 +946,7 @@
         "combustible": "Nafta",
         "transmision": "Automática DCT 7",
         "precio": "Consultar precio",
-        "imagen": "/images/models/baic/baic-x55-ii-2025.jpg",
+        "imagen": "/images/models/baic/baic-x55-ii-2025.webp",
         "descripcion": "SUV compacto de nueva generación con diseño moderno, motor turbo 1.5 L y alto nivel de equipamiento.",
         "especificaciones": {
           "motor": "1.5L Turbo",
@@ -2596,7 +2596,7 @@
         "combustible": "100% Eléctrico",
         "transmision": "Automática (e-drive)",
         "precio": "Consultar precio",
-        "imagen": "/images/models/haval/ora-3-2025.jpg",
+        "imagen": "/images/models/haval/ora-3-2025.webp",
         "descripcion": "Hatchback 100% eléctrico de la marca ORA (GWM), con diseño retro-futurista y hasta 400 km de autonomía.",
         "especificaciones": {
           "motor": "Motor eléctrico 105 kW",

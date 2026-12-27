@@ -1,0 +1,147 @@
+{
+  "slug": "jac-e30x-argentina-electrico",
+  "title": "JAC E30X en Argentina: eléctrico de 135 CV, autonomía y carga rápida",
+  "seoTitle": "JAC E30X en Argentina: eléctrico de 135 CV, autonomía y carga",
+  "date": "2027-01-09",
+  "publishAt": "2027-01-09T16:00:00-03:00",
+  "description": "JAC E30X en Argentina: eléctrico de 135 CV, batería de 41 kWh, autonomía de hasta 405 km CLTC, 356 km NEDC y 293 km WLTP, y carga rápida del 30 % al 80 %.",
+  "category": "Guías de compra",
+  "tags": [
+    "JAC",
+    "E30X",
+    "eléctricos"
+  ],
+  "image": {
+    "src": "/blog/jac-e30x-argentina-electrico/portada.webp",
+    "alt": "JAC E30X verde claro, visto de frente, sobre un escenario con luces de colores",
+    "credit": "Imagen: JAC Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "relatedModels": [
+    "jac-e30x"
+  ],
+  "sources": [
+    {
+      "title": "JAC Motors Argentina — JAC EV 30X",
+      "url": "https://jacargentina.com.ar/modelos/jacev-30x/"
+    },
+    {
+      "title": "JAC Motors Argentina — Ficha técnica EV 30X (PDF)",
+      "url": "https://jacargentina.com.ar/wp-content/uploads/2025/11/20250922_jac_ev30x_fichatecnica.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "El JAC E30X declara 135 CV y una batería de 41 kWh",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El [JAC E30X](/marcas/jac/e30x) es un hatchback 100 % eléctrico. JAC Argentina declara un motor de 100 kW, equivalentes a 135 CV, y 175 Nm de torque. La batería es de 41 kWh."
+        },
+        {
+          "type": "paragraph",
+          "text": "La marca informa autonomía de hasta 405 km CLTC, 356 km NEDC y 293 km WLTP. Esas cifras corresponden a ciclos de homologación y no equivalen a una medición de uso real."
+        }
+      ]
+    },
+    {
+      "heading": "La carga DC del 30 % al 80 % toma 30 minutos",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "JAC E30X: autonomía, carga y garantía",
+          "headers": [
+            "Dato",
+            "JAC E30X"
+          ],
+          "rows": [
+            [
+              "Potencia",
+              "100 kW, 135 CV"
+            ],
+            [
+              "Torque",
+              "175 Nm"
+            ],
+            [
+              "Batería",
+              "41 kWh"
+            ],
+            [
+              "Autonomía",
+              "Hasta 405 km CLTC, 356 km NEDC y 293 km WLTP"
+            ],
+            [
+              "Carga AC 0 % a 100 %",
+              "7,5 h, referencia 6,6 kW"
+            ],
+            [
+              "Carga DC 30 % a 80 %",
+              "30 min, referencia 41 kW"
+            ],
+            [
+              "Garantía del vehículo",
+              "6 años o 150.000 km"
+            ],
+            [
+              "Garantía de la batería",
+              "8 años o 150.000 km"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/jac-e30x-argentina-electrico/interior.webp",
+          "alt": "Asientos traseros del JAC E30X, tapizados en negro y gris claro",
+          "credit": "Imagen: JAC Argentina",
+          "width": 1600,
+          "height": 900,
+          "creditUrl": "https://jacargentina.com.ar/modelos/jacev-30x/"
+        }
+      ]
+    },
+    {
+      "heading": "El equipamiento incluye cámaras 360° y 540°",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JAC menciona cámaras de visión 360° y 540°, frenado regenerativo adaptable, techo panorámico y pantalla de 15,6 pulgadas con Apple CarPlay y Android Auto inalámbricos. El tablero digital es de 6,2 pulgadas."
+        },
+        {
+          "type": "paragraph",
+          "text": "El asiento del conductor tiene ajuste eléctrico de 6 posiciones, memoria, calefacción y ventilación. Otros eléctricos están en la guía de [autos chinos eléctricos](/blog/autos-chinos-electricos-argentina)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Cuántos CV tiene el JAC E30X?"
+        },
+        {
+          "type": "paragraph",
+          "text": "135 CV, equivalentes a 100 kW."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué autonomía declara el JAC E30X?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasta 405 km CLTC, 356 km NEDC y 293 km WLTP."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía tiene el JAC E30X?"
+        },
+        {
+          "type": "paragraph",
+          "text": "6 años o 150.000 km para el vehículo, y 8 años o 150.000 km para la batería."
+        }
+      ]
+    }
+  ]
+}

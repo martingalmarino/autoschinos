@@ -1,0 +1,214 @@
+{
+  "slug": "autos-chinos-en-cordoba",
+  "title": "Autos chinos en Córdoba: marcas con concesionario oficial",
+  "seoTitle": "Leapmotor y autos chinos en Córdoba: concesionarios oficiales",
+  "date": "2027-01-09",
+  "publishAt": "2027-01-09T19:00:00-03:00",
+  "description": "Autos chinos en Córdoba: concesionarios oficiales de Chery, GWM, BAIC, JAC, BYD, Jetour, GAC, DFSK, Dongfeng, Soueast y KYC, según los listados de cada marca.",
+  "category": "Guías de compra",
+  "tags": [
+    "Leapmotor",
+    "Córdoba",
+    "concesionarios"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-en-cordoba/portada.webp",
+    "alt": "Leapmotor B10 celeste, visto de frente en tres cuartos, estacionado sobre adoquines frente a un edificio",
+    "credit": "Imagen: Leapmotor Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "Chery Argentina — Concesionarios",
+      "url": "https://chery.com.ar/concesionarios"
+    },
+    {
+      "title": "GWM Argentina — Concesionarios",
+      "url": "https://gwm.com.ar/concesionarios"
+    },
+    {
+      "title": "BAIC Argentina — Concesionarios",
+      "url": "https://baic.com.ar/concesionarios/"
+    },
+    {
+      "title": "JAC Motors Argentina — Concesionarios",
+      "url": "https://jacargentina.com.ar/concesionarios/"
+    },
+    {
+      "title": "BYD Argentina — Apertura en Córdoba",
+      "url": "https://www.byd.com/ar/news-list/byd-apertura-cordoba"
+    },
+    {
+      "title": "Jetour Argentina — Concesionarios",
+      "url": "https://jetour.com.ar/concesionarios/"
+    },
+    {
+      "title": "GAC Motor Argentina — Concesionarios",
+      "url": "https://gacmotorargentina.com/concesionarios"
+    },
+    {
+      "title": "DFSK Argentina — Concesionarios",
+      "url": "https://dfsk.ar/concesionarios/"
+    },
+    {
+      "title": "Dongfeng Argentina — Concesionarios",
+      "url": "https://www.dongfeng.ar/concesionarios"
+    },
+    {
+      "title": "Soueast Argentina — Concesionarios",
+      "url": "https://soueast.com.ar/concesionarios/"
+    },
+    {
+      "title": "KYC Argentina — Concesionarios",
+      "url": "https://kyc.com.ar/concesionarios/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Varias marcas chinas listan concesionarios oficiales en Córdoba",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los listados oficiales de concesionarios permiten ver qué marcas chinas tienen punto de atención en Córdoba. Los datos siguientes salen de esas páginas, consultadas el 26/12/2026."
+        },
+        {
+          "type": "table",
+          "caption": "Concesionarios oficiales en Córdoba",
+          "headers": [
+            "Marca",
+            "Concesionario",
+            "Ubicación publicada"
+          ],
+          "rows": [
+            [
+              "Chery",
+              "Vespasiani",
+              "Córdoba, zona norte"
+            ],
+            [
+              "Chery",
+              "Citydrive",
+              "Villa Cabrera, Córdoba"
+            ],
+            [
+              "Chery",
+              "Citydrive",
+              "Río Cuarto"
+            ],
+            [
+              "GWM",
+              "Valparaíso Motors",
+              "Av. Ciudad de Valparaíso 4380, Córdoba"
+            ],
+            [
+              "GWM",
+              "Car Line",
+              "Av. Emilio Caraffa 2640, Córdoba"
+            ],
+            [
+              "BAIC",
+              "BAIC Center",
+              "Av. Colón 4875, Córdoba capital"
+            ],
+            [
+              "BAIC",
+              "Familia Parra",
+              "Av. Castro Barros 1250, Córdoba capital"
+            ],
+            [
+              "JAC",
+              "ALT MOTORS",
+              "Av. Emilio Caraffa 2365, Córdoba capital"
+            ],
+            [
+              "BYD",
+              "Familia Parra",
+              "Av. Monseñor Pablo Cabrera 1835, Córdoba"
+            ],
+            [
+              "Jetour",
+              "Citydrive",
+              "Córdoba capital"
+            ],
+            [
+              "GAC",
+              "Montironi",
+              "Av. Emilio Caraffa 1868, Córdoba"
+            ],
+            [
+              "DFSK",
+              "Vespasiani DFSK",
+              "La Rioja 4200, Córdoba capital"
+            ],
+            [
+              "Dongfeng",
+              "Armando del Rio",
+              "Av. Juan B. Justo 5181, Córdoba"
+            ],
+            [
+              "Soueast",
+              "Citydrive",
+              "Colectora Circunvalación Agustín Tosco 3371, Córdoba"
+            ],
+            [
+              "KYC",
+              "Citydrive",
+              "Córdoba capital"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-en-cordoba/chery-himla.webp",
+          "alt": "Chery Himla gris, vista de frente en tres cuartos, circulando por una ruta con montañas al fondo",
+          "credit": "Imagen: Chery Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "BYD abrió en Córdoba un concesionario de venta y posventa",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "BYD informó la apertura de un concesionario oficial en Córdoba junto a Familia Parra, en Av. Monseñor Pablo Cabrera 1835, con venta y posventa. El localizador oficial también lista BYD Circunvalación Service en Córdoba."
+        },
+        {
+          "type": "paragraph",
+          "text": "La red nacional de cada marca se consulta en su buscador oficial de concesionarios."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué marcas chinas publican concesionario en Córdoba capital?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chery, GWM, BAIC, JAC, BYD, Jetour, GAC, DFSK, Dongfeng, Soueast y KYC, según sus listados oficiales."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Chery tiene concesionario en Río Cuarto?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sí. El listado oficial de Chery incluye Citydrive en Río Cuarto."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Dónde está el concesionario BYD de Familia Parra en Córdoba?"
+        },
+        {
+          "type": "paragraph",
+          "text": "En Av. Monseñor Pablo Cabrera 1835."
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,9 @@ describe('sitemap en runtime con el reloj real', () => {
   it('arma el mapa sin tirar error, con unas 267 URLs y ningún lastmod futuro', () => {
     const generatedAt = Date.now();
     const items = withRealClock(() => sitemap());
+    assert.ok(items.length >= 200 && items.length <= 270, `urls ${items.length}`);
     assert.ok(items.length >= 200 && items.length <= 280, `urls ${items.length}`);
+    assert.ok(items.length >= 200 && items.length <= 300, `urls ${items.length}`);
     const future = items.filter((item) => new Date(item.lastModified || 0).getTime() > generatedAt);
     assert.deepEqual(
       future.map((item) => `${item.url} ${new Date(item.lastModified || 0).toISOString()}`),
@@ -54,7 +56,9 @@ describe('sitemap en runtime con el reloj real', () => {
     assert.equal(response.status, 200);
     const xml = await response.text();
     const urls = xml.match(/<loc>/g) ?? [];
+    assert.ok(urls.length >= 200 && urls.length <= 270, `urls ${urls.length}`);
     assert.ok(urls.length >= 200 && urls.length <= 280, `urls ${urls.length}`);
+    assert.ok(urls.length >= 200 && urls.length <= 300, `urls ${urls.length}`);
     assert.match(xml, /<loc>https:\/\/www\.autoschinos\.ar\/<\/loc>\s*<lastmod>2026-12-19T01:31:18\.000Z<\/lastmod>/);
     const generatedAt = Date.now();
     for (const stamp of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {

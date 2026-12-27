@@ -1,0 +1,176 @@
+{
+  "slug": "marcas-autos-chinos-garantia-red-argentina",
+  "title": "Marcas de autos chinos en Argentina: garantía y red oficial",
+  "seoTitle": "Arcfox y marcas chinas: garantía y red oficial en Argentina 2027",
+  "date": "2027-01-10",
+  "publishAt": "2027-01-10T19:00:00-03:00",
+  "description": "Marcas de autos chinos en Argentina: años y kilómetros de garantía publicados por Chery, BYD, Geely, JAC y GWM, y la red oficial de concesionarios y talleres.",
+  "category": "Guías de compra",
+  "tags": [
+    "Arcfox",
+    "garantía",
+    "red oficial",
+    "posventa"
+  ],
+  "image": {
+    "src": "/blog/marcas-autos-chinos-garantia-red-argentina/portada.webp",
+    "alt": "Frente de un Arcfox T1 violeta, con la inscripción ARCFOX T1, sobre adoquines",
+    "credit": "Imagen: Arcfox Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "sources": [
+    {
+      "title": "Chery Argentina — Posventa",
+      "url": "https://chery.com.ar/posventa"
+    },
+    {
+      "title": "Geely Argentina — Posventa",
+      "url": "https://geelyargentina.com.ar/posventa/"
+    },
+    {
+      "title": "BYD Argentina — Política de garantía",
+      "url": "https://www.byd.com/ar/service-maintenance/warranty-policy"
+    },
+    {
+      "title": "JAC Motors Argentina — JAC EV 30X",
+      "url": "https://jacargentina.com.ar/modelos/jacev-30x/"
+    },
+    {
+      "title": "GWM Argentina — Haval Jolion HEV",
+      "url": "https://gwm.com.ar/modelos/jolion-hev"
+    },
+    {
+      "title": "Jetour Argentina — Legales",
+      "url": "https://jetour.com.ar/legales-modelos/"
+    },
+    {
+      "title": "GWM Argentina — Concesionarios",
+      "url": "https://gwm.com.ar/concesionarios"
+    },
+    {
+      "title": "Soueast Argentina — Ficha técnica S06 (PDF)",
+      "url": "https://soueast.com.ar/pdfs/SOUEAST_S06_Ficha_Tecnica.pdf"
+    },
+    {
+      "title": "GWM Argentina — ORA 5",
+      "url": "https://gwm.com.ar/modelos/ora-5"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "La garantía publicada va de 3 a 8 años según la marca y el modelo",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Las marcas chinas publican la garantía en años o kilómetros, lo que ocurra primero. El plazo cambia entre marcas y, en algunos casos, entre modelos de la misma marca."
+        },
+        {
+          "type": "table",
+          "caption": "Garantía del vehículo por marca",
+          "headers": [
+            "Marca",
+            "Alcance",
+            "Garantía del vehículo"
+          ],
+          "rows": [
+            [
+              "Chery",
+              "Toda la gama",
+              "7 años o 150.000 km"
+            ],
+            [
+              "Geely",
+              "Toda la gama",
+              "5 años o 100.000 km"
+            ],
+            [
+              "BYD",
+              "Uso no comercial",
+              "6 años o 150.000 km"
+            ],
+            [
+              "JAC E30X",
+              "Eléctrico",
+              "6 años o 150.000 km"
+            ],
+            [
+              "Haval Jolion HEV",
+              "Híbrido",
+              "7 años o 150.000 km"
+            ],
+            [
+              "Jetour",
+              "Toda la gama",
+              "3 años o 60.000 km"
+            ],
+            [
+              "Soueast S06",
+              "Híbrido enchufable",
+              "7 años o 200.000 km"
+            ],
+            [
+              "ORA 5 HEV",
+              "Híbrido",
+              "8 años o 150.000 km"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/marcas-autos-chinos-garantia-red-argentina/ora-5.webp",
+          "alt": "GWM ORA 5 HEV plateado, visto de perfil, sobre un fondo oscuro",
+          "credit": "Imagen: GWM Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "La red oficial atiende la garantía y el mantenimiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Geely indica que todos los trabajos de garantía se realizan en concesionarios y talleres oficiales. Chery recomienda cumplir el mantenimiento en talleres autorizados para conservar la garantía."
+        },
+        {
+          "type": "paragraph",
+          "text": "GWM, Chery, BAIC, JAC, Jetour y otras marcas publican un buscador de concesionarios. Esa red es el lugar donde se consulta el service y la atención de garantía."
+        },
+        {
+          "type": "paragraph",
+          "text": "Los plazos completos están en la [garantía de los autos chinos por marca](/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Chery en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "7 años o 150.000 km, lo que ocurra primero."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Geely?"
+        },
+        {
+          "type": "paragraph",
+          "text": "5 años o 100.000 km, lo que ocurra primero."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Dónde se hacen los trabajos de garantía?"
+        },
+        {
+          "type": "paragraph",
+          "text": "En la red oficial. Geely indica que se realizan en sus concesionarios y talleres oficiales."
+        }
+      ]
+    }
+  ]
+}

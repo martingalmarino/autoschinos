@@ -1,0 +1,219 @@
+{
+  "slug": "autos-chinos-vs-alemanes-argentina",
+  "title": "Autos chinos vs alemanes en Argentina: equipamiento y garantía",
+  "seoTitle": "Soueast S06 y Volkswagen: autos chinos vs alemanes en Argentina",
+  "date": "2027-01-07",
+  "publishAt": "2027-01-07T16:00:00-03:00",
+  "description": "Autos chinos vs alemanes en Argentina en 2027: equipamiento del Volkswagen Tera y garantía de Mercedes-Benz, frente a la garantía de Chery, BYD y Soueast.",
+  "category": "Comparativas",
+  "tags": [
+    "Soueast",
+    "Chery",
+    "Volkswagen",
+    "garantía"
+  ],
+  "image": {
+    "src": "/blog/autos-chinos-vs-alemanes-argentina/portada.webp",
+    "alt": "Dos Soueast S06, uno gris oscuro y otro gris claro, vistos de frente y de atrás en una calle de noche",
+    "credit": "Imagen: Soueast Argentina",
+    "width": 1600,
+    "height": 900
+  },
+  "relatedModels": [
+    "soueast-s06-2026",
+    "chery-tiggo-4-hybrid-2026"
+  ],
+  "sources": [
+    {
+      "title": "Volkswagen Argentina — Flyer Tera MY27 (PDF)",
+      "url": "https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/tera/2027/VW_Flyer_Tera_MY27.pdf"
+    },
+    {
+      "title": "Volkswagen Argentina — Manual Tera 2026 (PDF)",
+      "url": "https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/postventa/manuales-garantias-cuidados/2026/Tera-2026_ES_ARG.pdf"
+    },
+    {
+      "title": "Mercedes-Benz Argentina — Garantía",
+      "url": "https://www.mercedes-benz.com.ar/services/warranty/"
+    },
+    {
+      "title": "Chery Argentina — Posventa y garantía",
+      "url": "https://chery.com.ar/posventa"
+    },
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (04/12/2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "Soueast Argentina",
+      "url": "https://soueast.com.ar/"
+    },
+    {
+      "title": "Jetour Argentina — Legales y garantía",
+      "url": "https://jetour.com.ar/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "El Volkswagen Tera declara 110 CV o 101 CV según la versión",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La comparación usa datos publicados por marcas chinas y por Volkswagen y Mercedes-Benz en Argentina. El flyer oficial del Volkswagen Tera MY27 distingue la versión Trend MSI, con 110 CV y caja manual de 5 velocidades, y las versiones 170 TSI, con 101 CV y caja Tiptronic de 6 velocidades."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Tera tiene 6 airbags: dos frontales, dos laterales y dos de cortina. El freno autónomo de emergencia con detección de peatones figura en las versiones High y Outfit."
+        }
+      ]
+    },
+    {
+      "heading": "Equipamiento de seguridad en modelos chinos y en el Tera",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Modelo",
+            "Airbags",
+            "Asistencias destacadas"
+          ],
+          "rows": [
+            [
+              "Volkswagen Tera",
+              "6",
+              "Freno autónomo de emergencia en High y Outfit"
+            ],
+            [
+              "Chery Tiggo 4 Hybrid",
+              "7",
+              "Cámara 360°, crucero adaptativo y frenado automático"
+            ],
+            [
+              "Soueast S06",
+              "6",
+              "Airbags frontales, laterales y de cortina"
+            ]
+          ],
+          "caption": "Equipamiento declarado por Volkswagen y por marcas chinas"
+        },
+        {
+          "type": "paragraph",
+          "text": "El [Chery Tiggo 4 Hybrid](/marcas/chery/tiggo-4-hybrid) suma 7 airbags, cámara 360° y asistencias ADAS, entre ellas control de crucero adaptativo y frenado automático de precolisión."
+        },
+        {
+          "type": "image",
+          "src": "/blog/autos-chinos-vs-alemanes-argentina/chery-interior.webp",
+          "alt": "Interior trasero de un Chery, con asientos de cuero negro y apoyacabezas",
+          "credit": "Imagen: Chery Argentina",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "heading": "Mercedes-Benz da 3 años de garantía sin límite de kilometraje",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mercedes-Benz Argentina indica que, desde el 1 de junio de 2020, sus vehículos 0 km tienen 3 años de garantía sin límite de kilometraje. La cobertura pide hacer los servicios programados en la red oficial y rige en el territorio nacional."
+        },
+        {
+          "type": "paragraph",
+          "text": "El manual del Volkswagen Tera indica una garantía contra perforaciones por corrosión de la carrocería de 6 años. Las condiciones de la garantía del vehículo remiten al contrato de compraventa."
+        }
+      ]
+    },
+    {
+      "heading": "Varias marcas chinas publican 5 a 7 años de garantía",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Marca",
+            "Garantía del vehículo"
+          ],
+          "rows": [
+            [
+              "Mercedes-Benz",
+              "3 años sin límite de kilometraje"
+            ],
+            [
+              "Chery",
+              "7 años o 150.000 km"
+            ],
+            [
+              "Soueast S06",
+              "7 años o 200.000 km"
+            ],
+            [
+              "BYD, uso no comercial",
+              "6 años o 150.000 km"
+            ],
+            [
+              "Haval H6",
+              "5 años o 150.000 km"
+            ],
+            [
+              "Jetour",
+              "3 años o 60.000 km; tren de potencia, 5 años o 150.000 km"
+            ]
+          ],
+          "caption": "Garantías publicadas por marcas chinas y por Mercedes-Benz"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chery garantiza todos sus vehículos por 7 años o 150.000 km. El Tiggo 4 Hybrid agrega 8 años o 150.000 km en el tren motriz. El resumen por marca está en [garantía de los autos chinos en Argentina](/blog/garantia-autos-chinos-argentina-por-marca)."
+        }
+      ]
+    },
+    {
+      "heading": "Qué mirar según el uso",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Si se prioriza el plazo de garantía, Chery y Soueast publican 7 años, con tope de kilómetros, y Mercedes-Benz publica 3 años sin límite de kilometraje.",
+            "Si se prioriza el equipamiento de seguridad, el Tiggo 4 Hybrid declara 7 airbags y cámara 360°, y el Tera declara 6 airbags."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Mercedes-Benz en Argentina?"
+        },
+        {
+          "type": "paragraph",
+          "text": "3 años sin límite de kilometraje para vehículos 0 km, desde el 1 de junio de 2020."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Qué garantía da Chery?"
+        },
+        {
+          "type": "paragraph",
+          "text": "7 años o 150.000 km, lo que ocurra primero."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántos airbags tiene el Volkswagen Tera?"
+        },
+        {
+          "type": "paragraph",
+          "text": "6 airbags: frontales, laterales y de cortina."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Cuántos CV declara el Tera?"
+        },
+        {
+          "type": "paragraph",
+          "text": "110 CV en la Trend MSI y 101 CV en las versiones 170 TSI."
+        }
+      ]
+    }
+  ]
+}

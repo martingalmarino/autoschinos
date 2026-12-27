@@ -20,7 +20,7 @@ function withRealClock<T>(run: () => T): T {
 }
 
 describe('sitemap en runtime con el reloj real', () => {
-  it('arma el mapa sin tirar error, con unas 267 URLs y ningún lastmod futuro', () => {
+  it('arma el mapa sin tirar error, con unas 270 URLs y ningún lastmod futuro', () => {
     const generatedAt = Date.now();
     const items = withRealClock(() => sitemap());
     assert.ok(items.length >= 200 && items.length <= 270, `urls ${items.length}`);

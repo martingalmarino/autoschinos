@@ -41,7 +41,7 @@ function presentKeys(params: CatalogSearchParams): string[] {
 
 /** Catálogo filtrado solo por el segmento SUV, con o sin page. */
 export function catalogSuvRedirectPath(params: CatalogSearchParams): string | null {
-  if (firstValue(params.segmento) !== 'SUV') return null;
+  if (firstValue(params.segmento).toLowerCase() !== 'suv') return null;
   const extras = presentKeys(params).filter((key) => !SUV_REDIRECT_KEYS.has(key));
   if (extras.length > 0) return null;
   return '/suv-chinos-argentina';

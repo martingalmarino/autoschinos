@@ -88,14 +88,23 @@ describe('D1 catálogo: sets, redirects, noindex, canonical y 404', () => {
 
   it('redirige 301 /catalogo?segmento=SUV, con o sin page, a la landing sin query', () => {
     assert.equal(catalogSuvRedirectPath({ segmento: 'SUV' }), '/suv-chinos-argentina');
+    assert.equal(catalogSuvRedirectPath({ segmento: 'suv' }), '/suv-chinos-argentina');
+    assert.equal(catalogSuvRedirectPath({ segmento: 'Suv' }), '/suv-chinos-argentina');
     assert.equal(catalogSuvRedirectPath({ segmento: 'SUV', page: '2' }), '/suv-chinos-argentina');
+    assert.equal(catalogSuvRedirectPath({ segmento: 'suv', page: '2' }), '/suv-chinos-argentina');
+    assert.equal(catalogSuvRedirectPath({ segmento: 'Suv', page: '2' }), '/suv-chinos-argentina');
     assert.equal(catalogSuvRedirectPath({ segmento: 'SUV', page: '999' }), '/suv-chinos-argentina');
     assert.equal(catalogSuvRedirectPath({ segmento: 'SUV', marca: 'BYD' }), null);
+    assert.equal(catalogSuvRedirectPath({ segmento: 'suv', marca: 'BYD' }), null);
     assert.equal(catalogSuvRedirectPath({ segmento: 'SUV compacto' }), null);
 
     for (const url of [
       'https://www.autoschinos.ar/catalogo?segmento=SUV',
+      'https://www.autoschinos.ar/catalogo?segmento=suv',
+      'https://www.autoschinos.ar/catalogo?segmento=Suv',
       'https://www.autoschinos.ar/catalogo?segmento=SUV&page=2',
+      'https://www.autoschinos.ar/catalogo?segmento=suv&page=2',
+      'https://www.autoschinos.ar/catalogo?segmento=Suv&page=2',
       'https://www.autoschinos.ar/catalogo?page=3&segmento=SUV',
     ]) {
       const response = request(url);

@@ -66,7 +66,16 @@ export interface ModelFilters {
   segmento?: string;
 }
 
+function matchesSegmento(categoria: string, segmento: string, ignoreCase: boolean): boolean {
+  if (!ignoreCase) return categoria.includes(segmento);
+  return categoria.toLowerCase().includes(segmento.toLowerCase());
+}
+
 export function filterModels(models: CarModel[], filters: ModelFilters): CarModel[] {
+  const segmento = filters.segmento;
+  const ignoreSegmentoCase = Boolean(
+    segmento && !models.some((model) => model.categoria.includes(segmento))
+  );
   return models.filter((model) => {
     const marcaMatch =
       !filters.marca || model.brand.toLowerCase() === filters.marca.toLowerCase();
@@ -82,7 +91,7 @@ export function filterModels(models: CarModel[], filters: ModelFilters): CarMode
       !filters.combustible || model.combustible.includes(filters.combustible);
     const transmisionMatch =
       !filters.transmision || model.transmision.includes(filters.transmision);
-    const segmentoMatch = !filters.segmento || model.categoria.includes(filters.segmento);
+    const segmentoMatch = !segmento || matchesSegmento(model.categoria, segmento, ignoreSegmentoCase);
     return marcaMatch && searchMatch && modeloMatch && combustibleMatch && transmisionMatch && segmentoMatch;
   });
 }

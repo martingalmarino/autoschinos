@@ -57,6 +57,9 @@ export function llmsTxt(): string {
 
   lines.push(
     '',
+    '## Opcional',
+    link('/llms-full.txt', 'Versión completa', 'marcas, fichas, landings y notas publicadas, con los datos que muestra cada página'),
+    '',
     '## Cómo citar y qué fuentes usa',
     `- Cada nota del blog lista sus fuentes al final. Las fichas técnicas resumen datos publicados por la marca, el importador o la cobertura del sitio.`,
     '- Los precios y las especificaciones cambian. Antes de una compra hay que confirmarlos con el fabricante o el importador oficial.',

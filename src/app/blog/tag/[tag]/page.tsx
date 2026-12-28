@@ -10,7 +10,7 @@ interface PageProps {
 
 export const dynamicParams = false;
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return tagRoutes(getAllPosts()).filter((route) => !route.page).map((route) => ({ tag: route.tag }));

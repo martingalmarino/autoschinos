@@ -2,7 +2,7 @@
   "slug": "precios-autos-chinos-argentina-diciembre-2026",
   "title": "Precios de autos chinos en Argentina: diciembre 2026",
   "date": "2026-12-16",
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "description": "Cuánto sale cada auto chino en Argentina en diciembre de 2026: precios por marca y versión, cambios frente a noviembre y qué incluye cada precio.",
   "category": "Precios",
   "series": "precios-mensuales",
@@ -175,7 +175,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Estos son los precios de lista de BAIC que figuran en el catálogo de Autocosmos. La X55 II HEV figura con el precio de la lista difundida en su presentación del 4/11/2026. Fichas técnicas: [BAIC X55 II](/marcas/baic/x55-ii), [BAIC BJ30](/marcas/baic/bj30) y [BAIC U5 Plus](/marcas/baic/u5-plus)."
+          "text": "Estos son los precios de lista de BAIC que figuran en el catálogo de Autocosmos. La X55 II HEV figura con precio de lista del catálogo de Autocosmos, consultado el 19/12/2026. Fichas técnicas: [BAIC X55 II](/marcas/baic/x55-ii), [BAIC BJ30](/marcas/baic/bj30) y [BAIC U5 Plus](/marcas/baic/u5-plus)."
         },
         {
           "type": "table",
@@ -188,13 +188,13 @@
             ["BJ30", "1.5T 4x2", "35.800", "Lista"],
             ["BJ30", "1.5T 4x4", "42.499", "Lista"],
             ["X55 II", "Luxury", "36.900", "Lista"],
-            ["X55 II", "HEV", "34.500", "Lanzamiento"],
+            ["X55 II", "HEV", "36.900", "Lista"],
             ["X55 Plus", "1.5T", "42.500", "Lista (desde)"],
             ["BJ40 Pro", "Pro", "54.500", "Lista (desde)"],
             ["BJ40", "2.0T Plus", "63.900", "Lista (desde)"],
             ["BJ60", "2.0L", "78.599", "Lista (desde)"]
           ],
-          "note": "Catálogo de Autocosmos, consultado el 16/12/2026. X55 II HEV: lista difundida en la presentación del 4/11/2026. Precios de lista en dólares."
+          "note": "Catálogo de Autocosmos, consultado el 16/12/2026. X55 II HEV: precio de lista del catálogo de Autocosmos, consultado el 19/12/2026. Precios de lista en dólares."
         },
         {
           "type": "paragraph",

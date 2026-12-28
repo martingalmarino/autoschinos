@@ -682,7 +682,7 @@ describe('blog', () => {
       baicTable.rows.filter((row) => row[0] === 'X55 II'),
       [
         ['X55 II', 'Luxury', '36.900', 'Lista'],
-        ['X55 II', 'HEV', '34.500', 'Lanzamiento'],
+        ['X55 II', 'HEV', '36.900', 'Lista'],
       ]
     );
     assert.equal(baicTable.headers[2], 'Precio (US$)');
@@ -691,7 +691,7 @@ describe('blog', () => {
     assert.ok(deepalText && deepalText.type === 'paragraph');
     assert.match(deepalText.text, /SUV híbrido enchufable \(PHEV\)/);
     assert.match(deepalText.text, /motor naftero 1\.5 de 86 CV/);
-    assert.equal(post.updated, '2026-12-18');
+    assert.equal(post.updated, '2026-12-28');
 
     const links: string[] = [];
     for (const text of texts) {

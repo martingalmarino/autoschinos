@@ -127,7 +127,8 @@ export function ProposalArticleBody({ view, path }: { view: ArticleView; path: s
                 height={post.image.height}
                 priority
                 fetchPriority="high"
-                sizes="(min-width: 1024px) 600px, 100vw"
+                decoding="sync"
+                sizes="(min-width: 1024px) 600px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
                 className={`h-auto w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
               />
             </div>

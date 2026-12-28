@@ -158,7 +158,7 @@ const attoOrden = fuente(
   'https://www.byd.com/ar/order/order-atto2',
   'primaria',
   'Consultado el 26/12/2026',
-  'El configurador muestra Atto 2 DM-i y precio de compra USD 33.990.',
+  'El configurador muestra la versión YUAN PRO DM-i GS, que el sitio presenta como Atto 2 DM-i, y precio de compra USD 33.990.',
   CONSULTA_FECHA_ALTA_2612
 );
 const seal5News = fuente(
@@ -659,7 +659,7 @@ export const gama2026Sheets = [
     id: 'byd-atto-2-dm-i-2026',
     cobertura: 'integrada',
     correspondencia:
-      'Ficha PDF del 4/3/2026, versión GS. El configurador oficial publica USD 33.990 para Atto 2 DM-i.',
+      'Ficha PDF del 4/3/2026, versión GS. El configurador oficial publica USD 33.990 para la versión YUAN PRO DM-i GS, que el sitio presenta como Atto 2 DM-i.',
     fuentes: [attoPdf, attoWeb, attoOrden],
     secciones: [
       seccion('motor', 'Motor', [
@@ -713,7 +713,7 @@ export const gama2026Sheets = [
         'SUV híbrido enchufable con 110 km eléctricos NEDC, 1.100 km combinados NEDC y 4,3 L/100 km a batería baja.',
       combustible: 'Híbrido enchufable (DM-i)',
       transmision: 'Sin confirmar',
-      precio: 'USD 33.990 — Atto 2 DM-i, configurador oficial consultado el 26/12/2026.',
+      precio: 'USD 33.990 — versión YUAN PRO DM-i GS (presentada en el sitio como Atto 2 DM-i), configurador oficial consultado el 26/12/2026.',
       precioOrden: { moneda: 'USD', monto: 33990 },
       especificaciones: {
         motor: 'Híbrido enchufable DM-i',

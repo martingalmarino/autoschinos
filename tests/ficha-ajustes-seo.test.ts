@@ -116,17 +116,7 @@ describe('precios de Poer Elite y Song Pro', () => {
     const post = latestMonthlyPricesPost(getPosts());
     assert.ok(post);
     const mismatches = priceMismatches(getAllModels(), post);
-    assert.deepEqual(mismatches, [
-      {
-        ficha: 'baic-x55-ii-2025',
-        version: 'HEV',
-        fichaAmount: 36900,
-        postModel: 'X55 II',
-        postVersion: 'HEV',
-        postAmount: 34500,
-        campo: 'lista',
-      },
-    ]);
+    assert.deepEqual(mismatches, []);
 
     const poer = publicPrices(getSheet('greatwall-poer-elite-2025'));
     assert.deepEqual(
@@ -254,21 +244,11 @@ describe('BAIC X55 II HEV', () => {
     const raw = compareVersions(model.id, prices, rows);
     assert.deepEqual(
       raw.map((item) => [item.version, item.fichaAmount, item.postAmount]),
-      [['HEV', 36900, 34500]]
+      []
     );
-    assert.equal(rows.some((row) => row.version === 'HEV' && row.amount === 34500), true);
+    assert.equal(rows.some((row) => row.version === 'HEV' && row.amount === 36900), true);
     assert.equal(rows.some((row) => row.version === 'Luxury' && row.amount === 36900), true);
-    assert.deepEqual(priceMismatches(getAllModels(), post), [
-      {
-        ficha: 'baic-x55-ii-2025',
-        version: 'HEV',
-        fichaAmount: 36900,
-        postModel: 'X55 II',
-        postVersion: 'HEV',
-        postAmount: 34500,
-        campo: 'lista',
-      },
-    ]);
+    assert.deepEqual(priceMismatches(getAllModels(), post), []);
   });
 });
 

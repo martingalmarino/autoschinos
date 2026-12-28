@@ -198,6 +198,17 @@ function priceKind(price: PublicPrice): string {
   return 'Publicado por la marca';
 }
 
+/** En las tablas sin columna de tipo, el precio de concesionaria lleva la etiqueta en la misma celda. */
+export function landingPriceCell(
+  row: Pick<LandingRow, 'priceLabel' | 'priceKind'>,
+  path: LandingPath
+): string {
+  if (!row.priceLabel) return '';
+  if (path === '/autos-chinos-mas-baratos-argentina') return row.priceLabel;
+  if (row.priceKind === 'Precio de concesionaria') return `${row.priceLabel} · ${row.priceKind}`;
+  return row.priceLabel;
+}
+
 function shortSource(fuente: string): string {
   if (/lista pública chery argentina n°16/i.test(fuente)) return 'Lista Chery N°16';
   if (/autocosmos/i.test(fuente)) return 'Autocosmos';

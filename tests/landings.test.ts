@@ -24,6 +24,7 @@ import {
   hibridosHevRows,
   hibridosPhevRows,
   landingCopy,
+  landingPriceCell,
   landingView,
   pickupRows,
   suvRows,
@@ -181,6 +182,49 @@ describe('landings del footer', () => {
       assert.match(cuales.respuesta, new RegExp(String(expectedCount)));
       assert.equal(copy.seo.title, spec.title);
     }
+  });
+
+  it('pone Precio de concesionaria en la celda del Dolphin Mini cuando la tabla no tiene columna de tipo', () => {
+    const labeled = 'US$ 23.990 · Precio de concesionaria';
+    for (const spec of PAGES) {
+      const html = renderPage(spec.path, spec.Page);
+      const tables = [...html.matchAll(/<table[\s\S]*?<\/table>/g)].map((match) => match[0]).join('\n');
+      const dolphinRows = [...tables.matchAll(/<tr\b[\s\S]*?<\/tr>/g)]
+        .map((match) => match[0])
+        .filter((row) => row.includes('/marcas/byd/dolphin-mini'));
+      const view = landingView(spec.path);
+      const dolphin = view.rows.find((row) => row.id === 'byd-dolphin-mini-2025');
+      if (!dolphin) {
+        assert.equal(dolphinRows.length, 0, spec.path);
+        continue;
+      }
+      assert.ok(dolphinRows.length > 0, spec.path);
+      const cell = landingPriceCell(dolphin, spec.path);
+      if (spec.path === '/autos-chinos-mas-baratos-argentina') {
+        assert.equal(cell, 'US$ 23.990');
+        for (const row of dolphinRows) {
+          assert.match(row, /US\$ 23\.990/);
+          assert.match(row, /Precio de concesionaria/);
+        }
+        continue;
+      }
+      assert.equal(cell, labeled, spec.path);
+      for (const row of dolphinRows) {
+        assert.match(row, /US\$ 23\.990 · Precio de concesionaria/);
+        assert.doesNotMatch(row, />US\$ 23\.990</);
+      }
+    }
+
+    const chicos = renderPage('/autos-chinos-chicos-argentina', ChicosPage);
+    const chicosTables = [...chicos.matchAll(/<table[\s\S]*?<\/table>/g)].map((match) => match[0]).join('\n');
+    assert.match(chicosTables, /US\$ 23\.990 · Precio de concesionaria/);
+    const otherChicos = chicosRows().find((row) => row.id !== 'byd-dolphin-mini-2025' && row.priceLabel);
+    assert.ok(otherChicos);
+    assert.equal(landingPriceCell(otherChicos, '/autos-chinos-chicos-argentina'), otherChicos.priceLabel);
+
+    const electricos = renderPage('/autos-chinos-electricos-argentina', ElectricosPage);
+    const electricTables = [...electricos.matchAll(/<table[\s\S]*?<\/table>/g)].map((match) => match[0]).join('\n');
+    assert.match(electricTables, /US\$ 23\.990 · Precio de concesionaria/);
   });
 
   it('muestra precios solo en la tabla y no en las cards', () => {

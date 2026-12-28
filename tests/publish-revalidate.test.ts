@@ -9,7 +9,7 @@ const SRC = path.join(ROOT, 'src');
 
 const ROUTE_FILE = /^(page|layout|route|sitemap|robots)\.(tsx|ts)$/;
 const PUBLISH_READ =
-  /\b(getPosts|getPostBySlug|isPostLive|hasPendingPosts|blogNow|latestMonthlyPricesPost|notesForModel|postsAboutModel|landingView|landingMetadata|loadIndex|loadTagIndex|llmsTxt|homeTeaserPosts|syncPublishClock|proposalIndexMetadata|proposalTagMetadata|proposalPostMetadata)\b/;
+  /\b(getPosts|getPostBySlug|isPostLive|hasPendingPosts|blogNow|latestMonthlyPricesPost|notesForModel|postsAboutModel|landingView|landingMetadata|loadIndex|loadTagIndex|llmsTxt|llmsFullTxt|homeTeaserPosts|syncPublishClock|proposalIndexMetadata|proposalTagMetadata|proposalPostMetadata)\b/;
 const REVALIDATE = /export const revalidate\s*=\s*(\d+)/;
 const FORCE_DYNAMIC = /export const dynamic\s*=\s*['"]force-dynamic['"]/;
 const REQUEST_DYNAMIC = /\b(syncPublishClock|connection\s*\(|searchParams|cookies\s*\(|headers\s*\(|draftMode\s*\()/;

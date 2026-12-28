@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import type { Metadata } from 'next';
 import { metadata as homeMetadata } from '../src/app/page';
-import { metadata as catalogMetadata } from '../src/app/catalogo/page';
+import { generateMetadata as catalogMetadata } from '../src/app/catalogo/page';
 import { metadata as marcasMetadata } from '../src/app/marcas/page';
 import { metadata as aboutMetadata } from '../src/app/acerca-de/page';
 import { metadata as calculatorMetadata } from '../src/app/calculadora-ahorro/page';
@@ -86,7 +86,7 @@ function publicFile(url: string): string {
 async function collect(): Promise<PageMeta[]> {
   const pages: PageMeta[] = [
     readMeta('/', homeMetadata),
-    readMeta('/catalogo', catalogMetadata),
+    readMeta('/catalogo', await catalogMetadata({ searchParams: Promise.resolve({}) })),
     readMeta('/marcas', marcasMetadata),
     readMeta('/acerca-de', aboutMetadata),
     readMeta('/calculadora-ahorro', calculatorMetadata),
@@ -168,7 +168,7 @@ describe('metadatos de longitud, title, og:image e idioma', () => {
   });
 
   it('las marcas, la home, /marcas y /catalogo no ponen precios en la meta', async () => {
-    const clean = [readMeta('/', homeMetadata), readMeta('/catalogo', catalogMetadata), readMeta('/marcas', marcasMetadata)];
+    const clean = [readMeta('/', homeMetadata), readMeta('/catalogo', await catalogMetadata({ searchParams: Promise.resolve({}) })), readMeta('/marcas', marcasMetadata)];
     for (const brand of getPublishedBrandNames()) {
       const slug = brandSlug(brand);
       clean.push(

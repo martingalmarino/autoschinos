@@ -11,7 +11,7 @@ const POSTS_DIR = path.join(ROOT, 'src/data/blog/posts');
 
 const ROUTE_FILE = /^(page|route|sitemap)\.(tsx|ts)$/;
 const POST_READ =
-  /\b(getPosts|getPostBySlug|getAllPosts|getPostForPreview|getPreviewOnlyPosts|hasPendingPosts|latestMonthlyPricesPost|notesForModel|postsAboutModel|landingView|loadIndex|loadTagIndex|llmsTxt|homeTeaserPosts|syncPublishClock|currentPricePost|categoryPageExists|categoryIsLinked|tagPageExists|tagIsLinked)\b/;
+  /\b(getPosts|getPostBySlug|getAllPosts|getPostForPreview|getPreviewOnlyPosts|hasPendingPosts|latestMonthlyPricesPost|notesForModel|postsAboutModel|landingView|loadIndex|loadTagIndex|llmsTxt|llmsFullTxt|homeTeaserPosts|syncPublishClock|currentPricePost|categoryPageExists|categoryIsLinked|tagPageExists|tagIsLinked)\b/;
 const REVALIDATE = /export const revalidate\s*=\s*(\d+)/;
 const FORCE_DYNAMIC = /export const dynamic\s*=\s*['"]force-dynamic['"]/;
 const REQUEST_DYNAMIC = /\b(syncPublishClock|connection\s*\(|searchParams|cookies\s*\(|headers\s*\(|draftMode\s*\()/;

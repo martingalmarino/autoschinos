@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, it } from 'node:test';
@@ -82,9 +84,47 @@ describe('prioridad de la imagen LCP', () => {
     const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
     assert.ok(images.length > 1);
     assert.match(images[0], /fetchpriority="high"/i);
-    assert.match(images[0], /sizes="\(min-width: 1024px\) 600px, 100vw"/);
+    assert.match(images[0], /decoding="sync"/);
+    assert.match(
+      images[0],
+      /sizes="\(min-width: 1024px\) 600px, \(min-width: 640px\) calc\(100vw - 3rem\), calc\(100vw - 2rem\)"/
+    );
     assert.doesNotMatch(images[0], /loading="lazy"/);
     assert.match(html, /rel="preload"/);
     assert.ok(images.slice(1).every((image) => /loading="lazy"/.test(image)));
+  });
+
+  it('prioriza la portada de furgones y deja el blog en ISR, sin la serif sin uso', () => {
+    const post = getPostBySlug(
+      'furgones-utilitarios-chinos-argentina',
+      Date.parse('2026-12-20T12:00:00-03:00')
+    );
+    assert.ok(post);
+    const html = renderToStaticMarkup(createElement(ProposalArticleBody, {
+      view: presentArticle(post),
+      path: '/blog/furgones-utilitarios-chinos-argentina',
+    }));
+    const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+    assert.match(images[0], /furgones-utilitarios-chinos-argentina/);
+    assert.match(images[0], /fetchpriority="high"/i);
+    assert.match(images[0], /decoding="sync"/);
+    assert.doesNotMatch(images[0], /loading="lazy"/);
+    assert.match(html, /rel="preload"[\s\S]*furgones-utilitarios-chinos-argentina/);
+    assert.match(html, /fetchpriority="high"/i);
+    assert.ok(images.slice(1).every((image) => /loading="lazy"/.test(image)));
+
+    const root = path.resolve(__dirname, '..');
+    const clock = fs.readFileSync(path.join(root, 'src/lib/publish-clock.ts'), 'utf8');
+    assert.doesNotMatch(clock, /await connection/);
+    assert.doesNotMatch(clock, /from 'next\/server'/);
+    const page = fs.readFileSync(path.join(root, 'src/app/blog/[slug]/page.tsx'), 'utf8');
+    assert.match(page, /export const revalidate = 60/);
+    assert.doesNotMatch(page, /connection\s*\(/);
+    const layout = fs.readFileSync(path.join(root, 'src/app/blog/layout.tsx'), 'utf8');
+    assert.doesNotMatch(layout, /Source_Serif|next\/font/);
+    const rootLayout = fs.readFileSync(path.join(root, 'src/app/layout.tsx'), 'utf8');
+    assert.match(rootLayout, /display:\s*'swap'/);
+    assert.match(rootLayout, /subsets:\s*\['latin'\]/);
+    assert.match(rootLayout, /preload:\s*true/);
   });
 });

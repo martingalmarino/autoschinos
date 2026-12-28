@@ -1,35 +1,33 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import SiteShell from '@/components/SiteShell';
 import CatalogFilters from '@/components/CatalogFilters';
 import CatalogResults from '@/components/CatalogResults';
-import { catalogPageData, parseCatalogQuery } from '@/lib/catalog';
+import { catalogPageData } from '@/lib/catalog';
+import { catalogMetadata, resolveCatalogRequest, type CatalogSearchParams } from '@/lib/catalog-seo';
 import { toListingCards } from '@/lib/listing-card';
 import { catalogFilterOptions } from '@/lib/catalog-options';
 import { publishedModels } from '@/lib/models';
-import { absoluteUrl, ogImage } from '@/lib/site';
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: 'Catálogo Autos Chinos Argentina: Precios y Fichas 2026',
-  description:
-    'Catálogo de autos chinos en Argentina: fichas técnicas de SUV, sedanes, pick-ups, eléctricos e híbridos, con filtros por marca y segmento.',
-  alternates: { canonical: absoluteUrl('/catalogo') },
-  openGraph: {
-    title: 'Catálogo Autos Chinos Argentina: Precios y Fichas 2026 | autoschinos.ar',
-    url: absoluteUrl('/catalogo'),
-    images: ogImage(),
-  },
-};
-
-type SearchParams = Record<string, string | string[] | undefined>;
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<CatalogSearchParams>;
+}): Promise<Metadata> {
+  return catalogMetadata(await searchParams);
+}
 
 export default async function CatalogoPage({
   searchParams,
 }: {
-  searchParams: Promise<SearchParams>;
+  searchParams: Promise<CatalogSearchParams>;
 }) {
-  const query = parseCatalogQuery(await searchParams);
+  const request = resolveCatalogRequest(await searchParams);
+  if (request.status === 404) notFound();
+
+  const query = request.query;
   const models = publishedModels();
   const { filtered, totalPages, page, pageItems, indexModels } = catalogPageData(models, query);
 

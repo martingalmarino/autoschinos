@@ -192,7 +192,7 @@ function formatPrice(price: PublicPrice): string {
 
 function priceKind(price: PublicPrice): string {
   const blob = `${price.condiciones ?? ''} ${price.fuente ?? ''} ${price.note}`;
-  if (/concesionaria oficial/i.test(blob)) return 'Concesionaria oficial';
+  if (/concesionaria oficial|precio de concesionaria|argendre/i.test(blob)) return 'Precio de concesionaria';
   if (/sugerido/i.test(blob)) return 'Sugerido';
   if (price.secundaria || price.listaFechada) return 'Lista';
   return 'Publicado por la marca';

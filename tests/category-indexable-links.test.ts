@@ -10,11 +10,13 @@ import { slugify } from '../src/lib/catalog';
 import { categoryIsIndexable } from '../src/lib/blog-seo';
 import {
   articleCrumbs,
+  articleSchemaCrumbs,
   blogPath,
   categoryIsLinked,
   categoryPageExists,
   crumbSchema,
   indexCrumbs,
+  indexSchemaCrumbs,
   indexRoutes,
   loadIndex,
   presentArticle,
@@ -65,7 +67,7 @@ function renderIndex(posts: BlogPost[]): string {
     const crumbs = indexCrumbs(view);
     chunks.push(renderToStaticMarkup(createElement(ProposalIndexBody, { view })));
     chunks.push(renderToStaticMarkup(createElement(Breadcrumbs, { items: crumbs })));
-    chunks.push(JSON.stringify(crumbSchema(crumbs)));
+    chunks.push(JSON.stringify(crumbSchema(indexSchemaCrumbs(view))));
   }
   return chunks.join('\n');
 }
@@ -81,7 +83,7 @@ function renderArticles(posts: BlogPost[]): string {
       )
     );
     chunks.push(renderToStaticMarkup(createElement(Breadcrumbs, { items: crumbs })));
-    chunks.push(JSON.stringify(crumbSchema(crumbs)));
+    chunks.push(JSON.stringify(crumbSchema(articleSchemaCrumbs(post, path, posts))));
   }
   return chunks.join('\n');
 }
@@ -102,8 +104,22 @@ describe('enlaces a categorías del blog', () => {
     for (const instant of instants) {
       await withClock(instant, () => {
         const posts = getPosts();
-        assertOnlyExistingCategories(renderIndex(posts), posts, instant);
-        assertOnlyIndexableCategories(renderArticles(posts), posts, instant);
+        const view = loadIndex();
+        assert.ok(view, instant);
+        const indexHtml = renderToStaticMarkup(createElement(ProposalIndexBody, { view }));
+        assertOnlyExistingCategories(indexHtml, posts, instant);
+        const visualArticles = posts
+          .map((post) => {
+            const path = blogPath({ slug: post.slug });
+            const crumbs = articleCrumbs(post, path, posts);
+            return renderToStaticMarkup(createElement(Breadcrumbs, { items: crumbs }));
+          })
+          .join('\n');
+        assertOnlyIndexableCategories(visualArticles, posts, instant);
+        const schemaArticles = posts
+          .map((post) => JSON.stringify(crumbSchema(articleSchemaCrumbs(post, blogPath({ slug: post.slug }), posts))))
+          .join('\n');
+        assertOnlyExistingCategories(schemaArticles, posts, instant);
       });
     }
   });

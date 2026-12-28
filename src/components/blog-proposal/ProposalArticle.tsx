@@ -8,6 +8,7 @@ import { previousPricesLinkText } from '@/lib/blog-seo';
 import { slugify } from '@/lib/catalog';
 import {
   articleCrumbs,
+  articleSchemaCrumbs,
   blogPath,
   blocksInArticleBody,
   crumbSchema,
@@ -69,12 +70,11 @@ function Toc({ view, className }: { view: ArticleView; className?: string }) {
 
 export function ProposalArticleBody({ view, path }: { view: ArticleView; path: string }) {
   const { post } = view;
-  const crumbs = articleCrumbs(post, path);
   const fit = imageFit(post.image);
 
   return (
     <>
-      <JsonLd data={crumbSchema(crumbs)} />
+      <JsonLd data={crumbSchema(articleSchemaCrumbs(post, path))} />
       <JsonLd data={proposalArticleSchema(post, path, view.author)} />
       <article className="pb-16 ac-article">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 grid lg:grid-cols-2 gap-5 lg:gap-10 items-center">

@@ -179,7 +179,7 @@ describe('precios de Poer Elite y Song Pro', () => {
     for (const offer of list) {
       assert.equal((offer as { priceValidUntil?: string }).priceValidUntil, undefined);
       assert.equal((offer as { validFrom?: string }).validFrom, '2026-12-16');
-      assert.equal((offer as { availability?: string }).availability, undefined);
+      assert.equal((offer as { availability?: string }).availability, 'https://schema.org/InStock');
     }
 
     for (const model of getAllModels()) {
@@ -410,21 +410,28 @@ describe('faq, titles, vigencia e imágenes', () => {
     assert.doesNotMatch(html, /precios-autos-chinos-argentina-noviembre-2026/);
   });
 
-  it('agrega priceValidUntil solo cuando la fuente fecha el fin, y no inventa availability', () => {
+  it('agrega priceValidUntil solo cuando la fuente fecha el fin, y availability en cada Offer', () => {
     for (const model of getAllModels()) {
       const data = vehicleJsonLd(model, modelPath(model));
-      const json = JSON.stringify(data);
-      assert.equal(json.includes('availability'), false, model.id);
       const offers = data.offers;
       const list = offers == null ? [] : Array.isArray(offers) ? offers : [offers];
       const backed = publicPrices(getSheet(model.id)).some(
         (price) => price.validoHasta && price.secundaria !== true
       );
+      if (list.length === 0) {
+        assert.equal(JSON.stringify(data).includes('availability'), false, model.id);
+        continue;
+      }
       for (const offer of list) {
-        const typed = offer as { priceValidUntil?: string; validFrom?: string };
+        const typed = offer as { priceValidUntil?: string; validFrom?: string; availability?: string };
         if (backed) assert.equal(typed.priceValidUntil, '2026-12-31', model.id);
         else assert.equal(typed.priceValidUntil, undefined, model.id);
         assert.ok(typed.priceValidUntil || typed.validFrom, model.id);
+        assert.ok(
+          typed.availability === 'https://schema.org/InStock' ||
+            typed.availability === 'https://schema.org/PreOrder',
+          model.id
+        );
       }
     }
     const jetour = getSheet('jetour-x50-2025');

@@ -28,7 +28,10 @@ const FILTER_KEYS = [
   'sort',
 ] as const;
 
+const KNOWN_KEYS = new Set<string>([...FILTER_KEYS, 'page']);
 const SUV_REDIRECT_KEYS = new Set(['segmento', 'page']);
+const CAMPAIGN_KEYS = new Set(['gclid', 'fbclid', 'msclkid']);
+const SUV_LANDING_PATH = '/suv-chinos-argentina';
 
 function firstValue(value: string | string[] | undefined): string {
   const raw = Array.isArray(value) ? value[0] : value;
@@ -39,12 +42,57 @@ function presentKeys(params: CatalogSearchParams): string[] {
   return Object.keys(params).filter((key) => firstValue(params[key]) !== '');
 }
 
+function presentKnownKeys(params: CatalogSearchParams): string[] {
+  return presentKeys(params).filter((key) => KNOWN_KEYS.has(key));
+}
+
+function isCampaignKey(key: string): boolean {
+  return key.startsWith('utm_') || CAMPAIGN_KEYS.has(key);
+}
+
+function campaignSearchFromEntries(entries: Iterable<[string, string]>): string {
+  const kept = new URLSearchParams();
+  for (const [key, value] of entries) {
+    if (isCampaignKey(key)) kept.append(key, value);
+  }
+  return kept.toString();
+}
+
+function campaignSearchFromParams(params: CatalogSearchParams): string {
+  const entries: [string, string][] = [];
+  for (const key of Object.keys(params)) {
+    const raw = params[key];
+    if (Array.isArray(raw)) {
+      for (const value of raw) entries.push([key, value]);
+    } else if (raw !== undefined) {
+      entries.push([key, raw]);
+    }
+  }
+  return campaignSearchFromEntries(entries);
+}
+
+function isSuvOnlyCatalog(params: CatalogSearchParams): boolean {
+  if (firstValue(params.segmento).toLowerCase() !== 'suv') return false;
+  const extras = presentKnownKeys(params).filter((key) => !SUV_REDIRECT_KEYS.has(key));
+  return extras.length === 0;
+}
+
 /** Catálogo filtrado solo por el segmento SUV, con o sin page. */
 export function catalogSuvRedirectPath(params: CatalogSearchParams): string | null {
-  if (firstValue(params.segmento).toLowerCase() !== 'suv') return null;
-  const extras = presentKeys(params).filter((key) => !SUV_REDIRECT_KEYS.has(key));
-  if (extras.length > 0) return null;
-  return '/suv-chinos-argentina';
+  if (!isSuvOnlyCatalog(params)) return null;
+  return SUV_LANDING_PATH;
+}
+
+/** Location del 301 SUV: landing y, si hay, solo parámetros de campaña en el orden original. */
+export function catalogSuvRedirectLocation(
+  params: CatalogSearchParams,
+  searchParams?: URLSearchParams
+): string | null {
+  if (!isSuvOnlyCatalog(params)) return null;
+  const search = searchParams
+    ? campaignSearchFromEntries(searchParams.entries())
+    : campaignSearchFromParams(params);
+  return search ? `${SUV_LANDING_PATH}?${search}` : SUV_LANDING_PATH;
 }
 
 export function catalogPageParam(
@@ -116,7 +164,7 @@ export function resolveCatalogRequest(params: CatalogSearchParams): CatalogReque
   const totalPages = Math.max(1, Math.ceil(filtered.length / CARS_PER_PAGE));
   if (page.page > totalPages) return { status: 404 };
 
-  const filterKeys = presentKeys(params).filter((key) => key !== 'page');
+  const filterKeys = presentKnownKeys(params).filter((key) => key !== 'page');
   const hasFilters = filterKeys.length > 0;
   const paginationOnly = page.present && !hasFilters;
   return { status: 200, query: { ...query, page: page.page }, paginationOnly, hasFilters };

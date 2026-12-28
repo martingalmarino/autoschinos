@@ -11,6 +11,7 @@ import {
   blogPath,
   crumbSchema,
   indexCrumbs,
+  indexSchemaCrumbs,
   proposalListSchema,
   seriesOf,
   type IndexView,
@@ -141,7 +142,6 @@ function Empty({ posts }: { posts: BlogPost[] }) {
 }
 
 export function ProposalIndexBody({ view }: { view: IndexView }) {
-  const crumbs = indexCrumbs(view);
   const heading = view.tag?.name ?? view.category?.name ?? BLOG_INDEX_H1;
   const pricePost = view.category || view.tag ? undefined : currentPricePost(view.posts);
   const intro = view.tag
@@ -152,7 +152,7 @@ export function ProposalIndexBody({ view }: { view: IndexView }) {
 
   return (
     <>
-      <JsonLd data={crumbSchema(crumbs)} />
+      <JsonLd data={crumbSchema(indexSchemaCrumbs(view))} />
       <JsonLd data={proposalListSchema(view)} />
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
         <h1 className="font-extrabold text-3xl md:text-4xl">{heading}</h1>

@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { getSheet } from '../src/data/technical';
-import { officialVehicleOffers, vehicleJsonLd } from '../src/lib/json-ld';
+import {
+  OFFER_IN_STOCK,
+  OFFER_PRE_ORDER,
+  isProductSnippetType,
+  offerAvailability,
+  officialVehicleOffers,
+  vehicleJsonLd,
+} from '../src/lib/json-ld';
 import { getAllModels, modelPath, type CarModel } from '../src/lib/models';
 import { absoluteUrl } from '../src/lib/site';
 import { publicPrices } from '../src/lib/technical/editorial';
@@ -56,7 +63,15 @@ describe('Offer del schema Vehicle', () => {
         assert.match(String(offer.price), /^\d+$/, model.id);
         assert.ok(offer.priceCurrency === 'USD' || offer.priceCurrency === 'ARS', model.id);
         assert.equal(offer.url, absoluteUrl(path), model.id);
-        assert.equal(offer.availability, undefined, model.id);
+        assert.equal(
+          offer.availability,
+          offerAvailability(model, sheet),
+          model.id
+        );
+        assert.ok(
+          offer.availability === OFFER_IN_STOCK || offer.availability === OFFER_PRE_ORDER,
+          model.id
+        );
         assert.ok(offer.priceValidUntil || offer.validFrom, model.id);
         if (offer.priceValidUntil) assert.match(String(offer.priceValidUntil), /^\d{4}-\d{2}-\d{2}$/, model.id);
         if (offer.validFrom) assert.match(String(offer.validFrom), /^\d{4}-\d{2}-\d{2}$/, model.id);
@@ -112,7 +127,7 @@ describe('Offer del schema Vehicle', () => {
     assert.equal(publicPrices(getSheet('omoda-o5-2026')).length, 0);
   });
 
-  it('no inventa availability ni una fecha que no esté en la cotización o en su fuente', () => {
+  it('declara availability respaldada y no inventa una fecha que no esté en la cotización o en su fuente', () => {
     const song = offersOf(byId('byd-song-pro-dmi-2025'));
     assert.deepEqual(
       song.map((offer) => offer.price),
@@ -121,7 +136,7 @@ describe('Offer del schema Vehicle', () => {
     for (const offer of song) {
       assert.equal(offer.validFrom, '2026-12-16');
       assert.equal(offer.priceValidUntil, undefined);
-      assert.equal(offer.availability, undefined);
+      assert.equal(offer.availability, OFFER_IN_STOCK);
     }
 
     const poer = offersOf(byId('greatwall-poer-elite-2025'));
@@ -129,7 +144,88 @@ describe('Offer del schema Vehicle', () => {
     assert.ok(poer.some((offer) => offer.price === '28000'));
     for (const offer of poer) {
       assert.equal(offer.validFrom, '2026-12-16');
+      assert.equal(offer.availability, OFFER_IN_STOCK);
       assert.equal((offer.seller as { name: string }).name, 'Great Wall');
     }
+  });
+
+  it('el Tiggo 4 Pro y el Atto 2 DM-i llevan Offer con availability, y las fichas sin precio no son product snippet', () => {
+    const tiggo = vehicleJsonLd(byId('chery-tiggo-4-pro-2025'), '/marcas/chery/tiggo-4-pro');
+    assert.equal(tiggo['@type'], 'Vehicle');
+    const tiggoOffers = offersOf(byId('chery-tiggo-4-pro-2025'));
+    assert.ok(tiggoOffers.length >= 1);
+    assert.equal(tiggoOffers[0]?.availability, OFFER_IN_STOCK);
+    assert.equal(tiggoOffers[0]?.price, '29200');
+
+    const atto = vehicleJsonLd(byId('byd-atto-2-dm-i-2026'), '/marcas/byd/atto-2-dm-i');
+    assert.equal(atto['@type'], 'Vehicle');
+    const attoOffers = offersOf(byId('byd-atto-2-dm-i-2026'));
+    assert.equal(attoOffers.length, 1);
+    assert.equal(attoOffers[0]?.price, '33990');
+    assert.equal(attoOffers[0]?.priceCurrency, 'USD');
+    assert.equal(attoOffers[0]?.availability, OFFER_IN_STOCK);
+    assert.equal(attoOffers[0]?.validFrom, '2026-12-26');
+    assert.equal(attoOffers[0]?.url, absoluteUrl('/marcas/byd/atto-2-dm-i'));
+
+    for (const id of ['haval-jolion-2025', 'leapmotor-c10-2026', 'jac-t9-2026', 'leapmotor-b10-2026']) {
+      const model = byId(id);
+      const data = vehicleJsonLd(model, modelPath(model));
+      assert.equal(offersOf(model).length, 0, id);
+      assert.equal(data['@type'], 'WebPage', id);
+      assert.equal(isProductSnippetType(data['@type']), false, id);
+      assert.equal(JSON.stringify(data).includes('"Offer"'), false, id);
+      assert.equal(JSON.stringify(data).includes('"Product"'), false, id);
+      assert.equal(JSON.stringify(data).includes('"Vehicle"'), false, id);
+      const about = data.about as Record<string, unknown> | undefined;
+      assert.equal(about?.['@type'], 'Thing', id);
+      assert.ok(about?.name, id);
+      const allowed = new Set(['@type', 'name', 'image', 'url', 'description', 'sameAs']);
+      for (const key of Object.keys(about ?? {})) {
+        assert.equal(allowed.has(key), true, `${id} ${key}`);
+      }
+      assert.equal('brand' in (about ?? {}), false, id);
+      assert.equal('model' in (about ?? {}), false, id);
+      assert.equal(JSON.stringify(about).includes('"Car"'), false, id);
+    }
+
+    const jolion = vehicleJsonLd(byId('haval-jolion-2025'), '/marcas/haval/jolion');
+    const jolionAbout = jolion.about as Record<string, unknown>;
+    assert.equal(jolionAbout.sameAs, undefined);
+    const c10 = vehicleJsonLd(byId('leapmotor-c10-2026'), '/marcas/leapmotor/c10');
+    assert.equal((c10.about as Record<string, unknown>).sameAs, undefined);
+    const t9 = vehicleJsonLd(byId('jac-t9-2026'), '/marcas/jac/t9');
+    assert.equal((t9.about as Record<string, unknown>).sameAs, 'https://jacargentina.com.ar/modelos/jact9/');
+    assert.equal(tiggo.brand != null, true);
+    assert.equal(tiggo.model, 'Tiggo 4 Pro');
+  });
+
+  it('el Thing de las fichas sin Offer solo lleva name, image, url, description y sameAs', () => {
+    const allowed = new Set(['@type', 'name', 'image', 'url', 'description', 'sameAs']);
+    for (const model of getAllModels()) {
+      const data = vehicleJsonLd(model, modelPath(model));
+      if (data['@type'] !== 'WebPage') continue;
+      const about = data.about as Record<string, unknown>;
+      assert.equal(about['@type'], 'Thing', model.id);
+      for (const key of Object.keys(about)) {
+        assert.equal(allowed.has(key), true, `${model.id} ${key}`);
+      }
+      assert.equal(typeof about.name, 'string', model.id);
+      assert.equal(typeof about.url, 'string', model.id);
+      if (about.sameAs != null) assert.match(String(about.sameAs), /^https?:\/\//, model.id);
+    }
+  });
+
+  it('usa PreOrder solo cuando la ficha habla de preventa', () => {
+    const model = byId('chery-tiggo-4-pro-2025');
+    const sheet = getSheet(model.id);
+    assert.ok(sheet);
+    assert.equal(offerAvailability(model, sheet), OFFER_IN_STOCK);
+    assert.equal(
+      offerAvailability(model, {
+        ...sheet,
+        public: { ...sheet.public, descripcion: `${sheet.public.descripcion} Preventa oficial.` },
+      }),
+      OFFER_PRE_ORDER
+    );
   });
 });

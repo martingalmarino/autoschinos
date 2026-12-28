@@ -97,6 +97,8 @@ describe('D1 catálogo: sets, redirects, noindex, canonical y 404', () => {
     assert.equal(catalogSuvRedirectPath({ segmento: 'SUV', marca: 'BYD' }), null);
     assert.equal(catalogSuvRedirectPath({ segmento: 'suv', marca: 'BYD' }), null);
     assert.equal(catalogSuvRedirectPath({ segmento: 'SUV compacto' }), null);
+    assert.equal(catalogSuvRedirectPath({ segmento: 'SUV', x: '1' }), '/suv-chinos-argentina');
+    assert.equal(catalogSuvRedirectPath({ segmento: 'suv', x: '1' }), '/suv-chinos-argentina');
 
     for (const url of [
       'https://www.autoschinos.ar/catalogo?segmento=SUV',
@@ -122,6 +124,7 @@ describe('D1 catálogo: sets, redirects, noindex, canonical y 404', () => {
       { marca: 'BYD' },
       { search: 'tiggo' },
       { segmento: 'SUV', marca: 'BYD' },
+      { segmento: 'suv', marca: 'BYD' },
       { combustible: 'Nafta', page: '2' },
     ];
     for (const params of cases) {

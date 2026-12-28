@@ -15,6 +15,7 @@ import { pageTitle } from '../src/lib/site';
 import { crumbSchema } from '../src/lib/blog-proposal';
 import {
   articleCrumbs,
+  articleSchemaCrumbs,
   blogPath,
   categoryPageExists,
   loadIndex,
@@ -249,6 +250,7 @@ describe('propuesta de blog', () => {
     assert.match(html, /data-block="table"/);
     assert.match(html, /data-label="Precio \(US\$\)"/);
     const crumbs = articleCrumbs(post, blogPath({ slug }));
+    const schemaItems = articleSchemaCrumbs(post, blogPath({ slug }));
     assert.deepEqual(
       crumbs.map((item) => item.name),
       ['Inicio', 'Blog', 'Precios', post.title]
@@ -286,14 +288,14 @@ describe('propuesta de blog', () => {
     assert.equal(schema.image.width >= 1200, true);
     assert.equal(schema.mainEntityOfPage['@id'], `https://www.autoschinos.ar${blogPath({ slug })}`);
     assert.equal(schema.articleSection, 'Precios');
-    const schemaCrumbs = crumbSchema(crumbs);
+    const schemaCrumbs = crumbSchema(schemaItems);
     assert.deepEqual(
       schemaCrumbs.itemListElement.map((item) => item.name),
-      crumbs.map((item) => item.name)
+      schemaItems.map((item) => item.name)
     );
     assert.deepEqual(
       schemaCrumbs.itemListElement.map((item) => item.item),
-      crumbs.map((item) => `https://www.autoschinos.ar${item.href}`)
+      schemaItems.map((item) => `https://www.autoschinos.ar${item.href}`)
     );
 
     const news = renderArticle('renault-geely-distribuidor-oficial-argentina');
@@ -404,7 +406,7 @@ describe('propuesta de blog', () => {
       );
       const crumbs = articleCrumbs(post, path);
       const crumbHtml = renderToStaticMarkup(createElement(Breadcrumbs, { items: crumbs }));
-      const schema = JSON.stringify(crumbSchema(crumbs));
+      const schema = JSON.stringify(crumbSchema(articleSchemaCrumbs(post, path)));
       for (const href of [...categoryHrefs(html), ...categoryHrefs(crumbHtml)]) {
         const slug = href.slice('/blog/categoria/'.length).split('/')[0];
         assert.equal(categoryPageExists(slug, live), true, `${post.slug} ${href}`);
@@ -426,7 +428,14 @@ describe('propuesta de blog', () => {
     const crumbs = articleCrumbs(scheduled, path);
     assert.equal(crumbs[2]?.name, 'Comparativas');
     assert.equal(crumbs[2]?.href, undefined);
-    assert.equal(JSON.stringify(crumbSchema(crumbs)).includes('/blog/categoria/comparativas'), false);
+    const schemaCrumbs = articleSchemaCrumbs(scheduled, path);
+    if (categoryPageExists('comparativas', live)) {
+      assert.equal(schemaCrumbs[2]?.href, '/blog/categoria/comparativas');
+      assert.equal(JSON.stringify(crumbSchema(schemaCrumbs)).includes('/blog/categoria/comparativas'), true);
+    } else {
+      assert.equal(schemaCrumbs.some((item) => item.name === 'Comparativas'), false);
+      assert.equal(JSON.stringify(crumbSchema(schemaCrumbs)).includes('/blog/categoria/comparativas'), false);
+    }
     const published = getPosts(Date.parse('2026-12-17T14:00:00-03:00'));
     assert.equal(loadIndex('comparativas', undefined, Date.parse('2026-12-17T14:00:00-03:00')) != null, true);
     assert.equal(articleCrumbs(scheduled, path, published)[2]?.name, 'Comparativas');

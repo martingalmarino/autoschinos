@@ -192,10 +192,21 @@ function formatPrice(price: PublicPrice): string {
 
 function priceKind(price: PublicPrice): string {
   const blob = `${price.condiciones ?? ''} ${price.fuente ?? ''} ${price.note}`;
-  if (/concesionaria oficial/i.test(blob)) return 'Concesionaria oficial';
+  if (/concesionaria oficial|precio de concesionaria|argendre/i.test(blob)) return 'Precio de concesionaria';
   if (/sugerido/i.test(blob)) return 'Sugerido';
   if (price.secundaria || price.listaFechada) return 'Lista';
   return 'Publicado por la marca';
+}
+
+/** En las tablas sin columna de tipo, el precio de concesionaria lleva la etiqueta en la misma celda. */
+export function landingPriceCell(
+  row: Pick<LandingRow, 'priceLabel' | 'priceKind'>,
+  path: LandingPath
+): string {
+  if (!row.priceLabel) return '';
+  if (path === '/autos-chinos-mas-baratos-argentina') return row.priceLabel;
+  if (row.priceKind === 'Precio de concesionaria') return `${row.priceLabel} · ${row.priceKind}`;
+  return row.priceLabel;
 }
 
 function shortSource(fuente: string): string {

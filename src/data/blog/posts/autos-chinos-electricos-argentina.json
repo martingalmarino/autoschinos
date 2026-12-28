@@ -5,8 +5,8 @@
   "shortTitle": "Autos chinos eléctricos en Argentina: modelos, autonomía y carga",
   "date": "2026-12-19",
   "publishAt": "2026-12-19T10:00:00-03:00",
-  "updated": "2026-12-20",
-  "description": "Qué autos chinos 100% eléctricos se venden en Argentina: BYD, Ora, JAC, BAIC, Omoda, Dongfeng, Chery, Geely y MG, con autonomía, carga y precios oficiales.",
+  "updated": "2026-12-28",
+  "description": "Qué autos chinos 100% eléctricos se venden en Argentina: BYD, Ora, JAC, BAIC, Omoda, Dongfeng, Chery, Geely y MG, con autonomía, carga y precios publicados.",
   "category": "Guías de compra",
   "image": {
     "src": "/blog/autos-chinos-electricos-argentina/portada.webp",
@@ -85,7 +85,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Once autos chinos 100% eléctricos se venden o están en preventa en Argentina en diciembre de 2026, de JMEV, BYD, GWM, JAC, BAIC, Omoda, Dongfeng, Chery, Geely y MG. El eléctrico más barato hoy es el [JMEV Easy 3](/marcas/jmev/easy-3), a US$ 17.900 (precio sugerido por la marca). El BYD Dolphin Mini arranca en US$ 23.990 en la concesionaria oficial BYD ArgenDreams. Le sigue el Dongfeng BOX 430, a US$ 24.990 sugerido hasta el 31/12/2026, y el más caro es el MG Cyberster, desde US$ 130.000."
+          "text": "Once autos chinos 100% eléctricos se venden o están en preventa en Argentina en diciembre de 2026, de JMEV, BYD, GWM, JAC, BAIC, Omoda, Dongfeng, Chery, Geely y MG. El eléctrico más barato hoy es el [JMEV Easy 3](/marcas/jmev/easy-3), a US$ 17.900 (precio sugerido por la marca). El BYD Dolphin Mini arranca en US$ 23.990, precio de concesionaria de ArgenDreams consultado el 19/12/2026. Le sigue el Dongfeng BOX 430, a US$ 24.990 sugerido hasta el 31/12/2026, y el más caro es el MG Cyberster, desde US$ 130.000."
         },
         {
           "type": "paragraph",
@@ -118,7 +118,7 @@
               "BYD Dolphin Mini",
               "GL",
               "23.990",
-              "Precio de concesionaria oficial",
+              "Precio de concesionaria",
               "BYD ArgenDreams, consultado el 19/12/2026"
             ],
             [
@@ -171,7 +171,7 @@
               "MG Motor Argentina, consultado el 17/12/2026"
             ]
           ],
-          "note": "Precios en dólares estadounidenses. El JMEV Easy 3 figura a US$ 17.900, precio sugerido por la marca, según JMEV Argentina consultado el 20/12/2026. El Dolphin Mini GL figura a US$ 23.990 según la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026. El precio de Dongfeng rige para compras en concesionarios oficiales de Logimport S.A. GWM aclara que el importe del Ora se toma según la cotización oficial del BNA. No incluyen patentamiento ni flete. El precio del EU5 es el de lista que publica Autocosmos para BAIC. El [BYD Yuan Pro](/marcas/byd/yuan-pro) figura desde US$ 30.990 en GL y US$ 31.990 en GS en el [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-yuan-pro), consultado el 19 de diciembre de 2026. BYD indica que esos importes están sujetos a cambios."
+          "note": "Precios en dólares estadounidenses. El JMEV Easy 3 figura a US$ 17.900, precio sugerido por la marca, según JMEV Argentina consultado el 20/12/2026. El Dolphin Mini GL figura a US$ 23.990, precio de concesionaria de ArgenDreams consultado el 19/12/2026. BYD no publica un precio de lista vigente para el Dolphin Mini en Argentina. El precio de Dongfeng rige para compras en concesionarios oficiales de Logimport S.A. GWM aclara que el importe del Ora se toma según la cotización oficial del BNA. No incluyen patentamiento ni flete. El precio del EU5 es el de lista que publica Autocosmos para BAIC. El [BYD Yuan Pro](/marcas/byd/yuan-pro) figura desde US$ 30.990 en GL y US$ 31.990 en GS en el [configurador oficial de BYD Argentina](https://www.byd.com/ar/order/order-yuan-pro), consultado el 19 de diciembre de 2026. BYD indica que esos importes están sujetos a cambios."
         },
         {
           "type": "paragraph",
@@ -450,7 +450,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Entre los que tienen precio publicado, el [JMEV Easy 3](/marcas/jmev/easy-3), a US$ 17.900 (precio sugerido por la marca). Le sigue el BYD Dolphin Mini, que arranca en US$ 23.990 en la concesionaria oficial BYD ArgenDreams, consultada el 19 de diciembre de 2026."
+          "text": "Entre los que tienen precio publicado, el [JMEV Easy 3](/marcas/jmev/easy-3), a US$ 17.900 (precio sugerido por la marca). Le sigue el BYD Dolphin Mini, que arranca en US$ 23.990, precio de concesionaria de ArgenDreams consultado el 19 de diciembre de 2026."
         },
         {
           "type": "subheading",

@@ -101,7 +101,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'lifan-mamut-2025':
     'Precio del KYC Mamut en Argentina: desde ARS 36.600.000 (cabina simple dual), precio sugerido. Utilitario naftero 1.6 de 122 CV y caja manual de 5 marchas.',
   'byd-dolphin-mini-2025':
-    'Precio del BYD Dolphin Mini en Argentina: desde US$ 23.990 (GL), dato de la concesionaria oficial BYD ArgenDreams. Hatchback eléctrico de 65 kW.',
+    'Precio del BYD Dolphin Mini en Argentina: desde US$ 23.990 (GL), precio de concesionaria (ArgenDreams, 19/12/2026). Hatchback eléctrico de 65 kW.',
   'byd-yuan-pro-2025':
     'Precio del BYD Yuan Pro en Argentina: desde US$ 30.990 (GL), precio oficial. SUV eléctrico; la GS tiene 130 kW, batería de 45,12 kWh y 380 km de autonomía.',
   'dongfeng-captain-c815-2025':

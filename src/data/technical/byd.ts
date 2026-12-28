@@ -57,7 +57,7 @@ const dolphinDealer = fuente(
   'https://bydargendreams.com.ar/modelos/dolphinmini/',
   'secundaria',
   'Consultado el 19/12/2026',
-  'GL USD 23.990 y GS USD 24.990.',
+  'Precio de concesionaria: GL USD 23.990 y GS USD 24.990. BYD Argentina no informa un precio de lista vigente para el Dolphin Mini.',
   CONSULTA_FECHA_DIC
 );
 const precios = fuente(
@@ -127,8 +127,8 @@ export const bydSheets = [
         version: 'Dolphin Mini GL',
         lista: 23990,
         fechaLista: '19/12/2026',
-        vigencia: 'Página de la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026. La página no imprime un vencimiento.',
-        exclusiones: 'Informado por la concesionaria oficial BYD ArgenDreams.',
+        vigencia: 'Precio de concesionaria. Página de ArgenDreams, consultada el 19/12/2026. La página no imprime un vencimiento.',
+        exclusiones: 'Precio de concesionaria informado por ArgenDreams. BYD Argentina no informa un precio de lista vigente para el Dolphin Mini.',
         fuenteId: 'byd-dolphin-argendreams',
         estado: 'lista-fechada',
       }),
@@ -136,8 +136,8 @@ export const bydSheets = [
         version: 'Dolphin Mini GS',
         lista: 24990,
         fechaLista: '19/12/2026',
-        vigencia: 'Página de la concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026. La página no imprime un vencimiento.',
-        exclusiones: 'Informado por la concesionaria oficial BYD ArgenDreams.',
+        vigencia: 'Precio de concesionaria. Página de ArgenDreams, consultada el 19/12/2026. La página no imprime un vencimiento.',
+        exclusiones: 'Precio de concesionaria informado por ArgenDreams. BYD Argentina no informa un precio de lista vigente para el Dolphin Mini.',
         fuenteId: 'byd-dolphin-argendreams',
         estado: 'lista-fechada',
       }),
@@ -148,7 +148,7 @@ export const bydSheets = [
       combustible: '100% Eléctrico',
       transmision: 'Sin confirmar',
       precio:
-        'Concesionaria oficial BYD ArgenDreams, consultada el 19/12/2026: GL USD 23.990 y GS USD 24.990.',
+        'Precio de concesionaria. ArgenDreams, consultada el 19/12/2026: GL USD 23.990 y GS USD 24.990.',
       precioOrden: { moneda: 'USD', monto: 23990 },
       especificaciones: {
         motor: 'Eléctrico',

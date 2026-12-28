@@ -16,6 +16,7 @@ import {
 } from '@/lib/json-ld';
 import {
   landingDateLine,
+  landingPriceCell,
   landingView,
   plainFaqAnswer,
   type LandingPath,
@@ -65,11 +66,13 @@ function RankingTable({
   rows,
   kind,
   numbered,
+  path,
 }: {
   label: string;
   rows: LandingRow[];
   kind: 'baratos' | 'electricos' | 'hibridos' | 'chicos' | 'suv' | 'pickups';
   numbered: boolean;
+  path: LandingPath;
 }) {
   const priceSecond = kind !== 'chicos';
   const headers = [
@@ -112,7 +115,7 @@ function RankingTable({
                 const modelLabel = numbered ? `${index + 1}. ${row.name}` : row.name;
                 const values = [
                   modelLabel,
-                  priceSecond ? row.priceLabel : null,
+                  priceSecond ? landingPriceCell(row, path) : null,
                   kind === 'hibridos' ? row.system : null,
                   kind === 'suv' ? row.body : null,
                   kind === 'pickups' ? row.pickupKind : null,
@@ -123,7 +126,7 @@ function RankingTable({
                   kind === 'suv' || kind === 'pickups' ? row.traction : null,
                   kind === 'pickups' ? row.payload : null,
                   kind !== 'chicos' ? row.version : null,
-                  priceSecond ? null : row.priceLabel,
+                  priceSecond ? null : landingPriceCell(row, path),
                   kind === 'baratos' ? row.priceKind : null,
                   kind === 'electricos' ? row.autonomy : null,
                   kind === 'electricos' ? row.battery : null,
@@ -192,7 +195,7 @@ function RankingTable({
                       {row.name}
                     </Link>
                   </td>
-                  {kind !== 'chicos' ? <td>{row.priceLabel}</td> : null}
+                  {kind !== 'chicos' ? <td>{landingPriceCell(row, path)}</td> : null}
                   {kind === 'hibridos' ? <td>{row.system}</td> : null}
                   {kind === 'suv' ? <td>{row.body}</td> : null}
                   {kind === 'pickups' ? <td>{row.pickupKind}</td> : null}
@@ -203,7 +206,7 @@ function RankingTable({
                   {kind === 'suv' || kind === 'pickups' ? <td>{row.traction}</td> : null}
                   {kind === 'pickups' ? <td>{row.payload}</td> : null}
                   {kind !== 'chicos' ? <td>{row.version}</td> : null}
-                  {kind === 'chicos' ? <td>{row.priceLabel}</td> : null}
+                  {kind === 'chicos' ? <td>{landingPriceCell(row, path)}</td> : null}
                   {kind === 'baratos' ? <td>{row.priceKind}</td> : null}
                   {kind === 'electricos' ? <td>{row.autonomy}</td> : null}
                   {kind === 'electricos' ? <td>{row.battery}</td> : null}
@@ -333,6 +336,7 @@ export default function LandingPage({ path }: { path: LandingPath }) {
                     rows={hev}
                     kind="hibridos"
                     numbered={false}
+                    path={path}
                   />
                   <div className="mt-6">
                     <ModelTexts rows={hev} textos={copy.textos} />
@@ -345,6 +349,7 @@ export default function LandingPage({ path }: { path: LandingPath }) {
                     rows={phev}
                     kind="hibridos"
                     numbered={false}
+                    path={path}
                   />
                   <div className="mt-6">
                     <ModelTexts rows={phev} textos={copy.textos} />
@@ -369,6 +374,7 @@ export default function LandingPage({ path }: { path: LandingPath }) {
                   rows={rows}
                   kind={kind}
                   numbered={kind === 'baratos'}
+                  path={path}
                 />
               </section>
             )}

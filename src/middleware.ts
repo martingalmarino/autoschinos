@@ -1,9 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { catalogSuvRedirectPath } from '@/lib/catalog-seo';
 import { guideHttpResult } from '@/lib/guide-redirects';
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === '/catalogo') {
+    const params = Object.fromEntries(request.nextUrl.searchParams.entries());
+    const destination = catalogSuvRedirectPath(params);
+    if (destination) {
+      const url = request.nextUrl.clone();
+      url.pathname = destination;
+      url.search = '';
+      return NextResponse.redirect(url, 301);
+    }
+  }
 
   // Legacy slug with parentheses (and common encodings)
   if (
@@ -38,5 +50,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/marcas/haval/:path*', '/guias/:path*'],
+  matcher: ['/marcas/haval/:path*', '/guias/:path*', '/catalogo'],
 };

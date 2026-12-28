@@ -73,6 +73,12 @@ describe('catálogo en el HTML', () => {
     assert.ok(suv.filtered.length < models.length);
     assert.ok(suv.filtered.every((model) => model.categoria.includes('SUV')));
     assert.equal(suv.indexModels.length, models.length);
+
+    const suvLower = catalogPageData(models, parseCatalogQuery({ segmento: 'suv' }));
+    assert.deepEqual(
+      suvLower.filtered.map((model) => model.id),
+      suv.filtered.map((model) => model.id)
+    );
   });
 });
 

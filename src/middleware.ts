@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { catalogSuvRedirectPath } from '@/lib/catalog-seo';
+import { catalogSuvRedirectLocation } from '@/lib/catalog-seo';
 import { guideHttpResult } from '@/lib/guide-redirects';
 
 export function middleware(request: NextRequest) {
@@ -8,11 +8,12 @@ export function middleware(request: NextRequest) {
 
   if (pathname === '/catalogo') {
     const params = Object.fromEntries(request.nextUrl.searchParams.entries());
-    const destination = catalogSuvRedirectPath(params);
+    const destination = catalogSuvRedirectLocation(params, request.nextUrl.searchParams);
     if (destination) {
       const url = request.nextUrl.clone();
-      url.pathname = destination;
-      url.search = '';
+      const target = new URL(destination, request.url);
+      url.pathname = target.pathname;
+      url.search = target.search;
       return NextResponse.redirect(url, 301);
     }
   }

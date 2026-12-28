@@ -5,7 +5,7 @@
   "seoTitle": "MG, Chery y BYD: qué auto chino comprar hasta US$ 30.000 en 2027",
   "date": "2027-01-01",
   "publishAt": "2027-01-01T10:00:00-03:00",
-  "description": "Autos chinos de hasta US$ 30.000 en Argentina según el uso: ciudad, SUV, híbridos, eléctricos y trabajo, con precios oficiales, garantía por marca y versiones.",
+  "description": "Autos chinos de hasta US$ 30.000 en Argentina según el uso: ciudad, SUV, híbridos, eléctricos y trabajo, con precios publicados, garantía por marca y versiones.",
   "category": "Guías de compra",
   "tags": [
     "MG",
@@ -60,8 +60,8 @@
       "url": "https://www.kaiyiauto.com.ar/postventa.html"
     },
     {
-      "title": "BYD Argentina — Configurador: BYD Dolphin Mini",
-      "url": "https://www.byd.com/car/byd/ar/CX013016.json"
+      "title": "ArgenDreams — Dolphin Mini",
+      "url": "https://bydargendreams.com.ar/modelos/dolphinmini/"
     },
     {
       "title": "BYD Argentina — Política de garantía",
@@ -94,16 +94,16 @@
         },
         {
           "type": "paragraph",
-          "text": "La elección depende del uso: un auto chico para la ciudad, un SUV para la familia, un híbrido para gastar menos combustible, un eléctrico para cargar en casa o una pick-up para trabajar. Cada apartado ordena los modelos por ese criterio, con precios oficiales y la garantía de cada marca."
+          "text": "La elección depende del uso: un auto chico para la ciudad, un SUV para la familia, un híbrido para gastar menos combustible, un eléctrico para cargar en casa o una pick-up para trabajar. Cada apartado ordena los modelos por ese criterio, con precios publicados y la garantía de cada marca. El Dolphin Mini figura con precio de concesionaria de ArgenDreams."
         }
       ]
     },
     {
-      "heading": "Precios oficiales de los autos chinos de hasta US$ 30.000",
+      "heading": "Precios de los autos chinos de hasta US$ 30.000",
       "blocks": [
         {
           "type": "table",
-          "caption": "Autos chinos de hasta US$ 30.000 en Argentina: precios oficiales",
+          "caption": "Autos chinos de hasta US$ 30.000 en Argentina: precios publicados",
           "headers": [
             "Modelo",
             "Versión",
@@ -149,10 +149,10 @@
             ],
             [
               "BYD Dolphin Mini",
-              "Configuración de US$ 23.990",
+              "GL",
               "US$ 23.990",
-              "Precio publicado por la marca",
-              "26/12/2026 (configurador de BYD Argentina)"
+              "Precio de concesionaria",
+              "19/12/2026 (ArgenDreams)"
             ],
             [
               "MG ZS",
@@ -163,10 +163,10 @@
             ],
             [
               "BYD Dolphin Mini",
-              "Configuración de US$ 24.990",
+              "GS",
               "US$ 24.990",
-              "Precio publicado por la marca",
-              "26/12/2026 (configurador de BYD Argentina)"
+              "Precio de concesionaria",
+              "19/12/2026 (ArgenDreams)"
             ],
             [
               "Chery Tiggo 2 Pro Max",
@@ -239,7 +239,7 @@
               "26/12/2026 (sitio de Changan Argentina)"
             ]
           ],
-          "note": "Precios en dólares estadounidenses, consultados el 26/12/2026 en los sitios oficiales de cada marca y en la lista N°16 de Chery, del 04/12/2026. No incluyen flete, patentamiento ni gastos administrativos. El precio del Changan EADO Plus PHEV es el de lanzamiento publicado por la marca. GWM publica además un precio final con bonificación de US$ 28.000 para la Poer Elite 2WD."
+          "note": "Precios en dólares estadounidenses, consultados el 26/12/2026 en los sitios oficiales de cada marca y en la lista N°16 de Chery, del 04/12/2026. El Dolphin Mini figura con precio de concesionaria de ArgenDreams, consultado el 19/12/2026. BYD no publica un precio de lista vigente para el Dolphin Mini en Argentina. No incluyen flete, patentamiento ni gastos administrativos. El precio del Changan EADO Plus PHEV es el de lanzamiento publicado por la marca. GWM publica además un precio final con bonificación de US$ 28.000 para la Poer Elite 2WD."
         },
         {
           "type": "paragraph",
@@ -311,7 +311,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Dos eléctricos entran en los US$ 30.000 con precio oficial. El [BYD Dolphin Mini](/marcas/byd/dolphin-mini) figura en el configurador de BYD Argentina en dos configuraciones, de US$ 23.990 y US$ 24.990."
+          "text": "Dos eléctricos entran en los US$ 30.000. El [BYD Dolphin Mini](/marcas/byd/dolphin-mini) figura con precio de concesionaria de ArgenDreams, consultado el 19/12/2026: US$ 23.990 la GL y US$ 24.990 la GS."
         },
         {
           "type": "paragraph",
@@ -433,7 +433,7 @@
             "Para la ciudad con el menor precio de entrada: MG 3, desde US$ 21.900, o Kaiyi X3, desde US$ 22.000.",
             "Para un SUV compacto con más equipamiento de seguridad: Chery Tiggo 4 Pro, a US$ 29.200, con 6 airbags y cámara 360°.",
             "Para gastar menos combustible sin enchufar: MG 3 Hybrid, desde US$ 23.500, o Haval Jolion HEV, a US$ 28.990.",
-            "Para un eléctrico con carga en casa: BYD Dolphin Mini, desde US$ 23.990, o GAC AION UT, desde US$ 26.490.",
+            "Para un eléctrico con carga en casa: BYD Dolphin Mini, desde US$ 23.990 (precio de concesionaria, ArgenDreams), o GAC AION UT, desde US$ 26.490.",
             "Para trabajo con caja de carga: Great Wall Poer Elite 2WD, a US$ 28.700."
           ]
         },
@@ -460,7 +460,7 @@
         },
         {
           "type": "paragraph",
-          "text": "El BYD Dolphin Mini, con configuraciones de US$ 23.990 y US$ 24.990 en el configurador oficial de BYD, y el GAC AION UT, con precio de lista de US$ 26.490 en la versión Elite y US$ 27.490 en la Premium."
+          "text": "El BYD Dolphin Mini, con precio de concesionaria de ArgenDreams de US$ 23.990 la GL y US$ 24.990 la GS, consultado el 19/12/2026, y el GAC AION UT, con precio de lista de US$ 26.490 en la versión Elite y US$ 27.490 en la Premium."
         },
         {
           "type": "subheading",

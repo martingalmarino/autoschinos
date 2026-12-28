@@ -24,6 +24,7 @@ import {
   hibridosHevRows,
   hibridosPhevRows,
   landingCopy,
+  landingPriceCell,
   landingView,
   pickupRows,
   suvRows,
@@ -74,7 +75,7 @@ const PAGES = [
     title: 'Autos chinos más baratos en Argentina 2026: ranking de precios | autoschinos.ar',
     h1: 'Autos chinos más baratos en Argentina',
     description:
-      'Ranking de los autos chinos más baratos en Argentina en diciembre de 2026, por precio de lista oficial, con la versión de entrada y enlace a cada ficha.',
+      'Ranking de los autos chinos más baratos en Argentina en diciembre de 2026, por precio publicado, con la versión de entrada y enlace a cada ficha.',
   },
   {
     path: '/autos-chinos-electricos-argentina' as const,
@@ -83,7 +84,7 @@ const PAGES = [
     title: 'Autos chinos eléctricos en Argentina 2026: modelos y precios | autoschinos.ar',
     h1: 'Autos chinos eléctricos en Argentina',
     description:
-      'Autos chinos 100% eléctricos en Argentina, ordenados por precio de lista: autonomía declarada, batería y enlace a la ficha técnica de cada modelo.',
+      'Autos chinos 100% eléctricos en Argentina, ordenados por precio publicado: autonomía declarada, batería y enlace a la ficha técnica de cada modelo.',
   },
   {
     path: '/autos-chinos-hibridos-argentina' as const,
@@ -101,7 +102,7 @@ const PAGES = [
     title: 'Autos chinos chicos en Argentina 2026: modelos y precios | autoschinos.ar',
     h1: 'Autos chinos chicos en Argentina',
     description:
-      'Autos chinos chicos en Argentina: hatchbacks y SUV de hasta 4,35 m de largo, con medidas oficiales, motorización y precio de lista de cada modelo.',
+      'Autos chinos chicos en Argentina: hatchbacks y SUV de hasta 4,35 m de largo, con medidas oficiales, motorización y precio publicado de cada modelo.',
   },
   {
     path: '/suv-chinos-argentina' as const,
@@ -181,6 +182,49 @@ describe('landings del footer', () => {
       assert.match(cuales.respuesta, new RegExp(String(expectedCount)));
       assert.equal(copy.seo.title, spec.title);
     }
+  });
+
+  it('pone Precio de concesionaria en la celda del Dolphin Mini cuando la tabla no tiene columna de tipo', () => {
+    const labeled = 'US$ 23.990 · Precio de concesionaria';
+    for (const spec of PAGES) {
+      const html = renderPage(spec.path, spec.Page);
+      const tables = [...html.matchAll(/<table[\s\S]*?<\/table>/g)].map((match) => match[0]).join('\n');
+      const dolphinRows = [...tables.matchAll(/<tr\b[\s\S]*?<\/tr>/g)]
+        .map((match) => match[0])
+        .filter((row) => row.includes('/marcas/byd/dolphin-mini'));
+      const view = landingView(spec.path);
+      const dolphin = view.rows.find((row) => row.id === 'byd-dolphin-mini-2025');
+      if (!dolphin) {
+        assert.equal(dolphinRows.length, 0, spec.path);
+        continue;
+      }
+      assert.ok(dolphinRows.length > 0, spec.path);
+      const cell = landingPriceCell(dolphin, spec.path);
+      if (spec.path === '/autos-chinos-mas-baratos-argentina') {
+        assert.equal(cell, 'US$ 23.990');
+        for (const row of dolphinRows) {
+          assert.match(row, /US\$ 23\.990/);
+          assert.match(row, /Precio de concesionaria/);
+        }
+        continue;
+      }
+      assert.equal(cell, labeled, spec.path);
+      for (const row of dolphinRows) {
+        assert.match(row, /US\$ 23\.990 · Precio de concesionaria/);
+        assert.doesNotMatch(row, />US\$ 23\.990</);
+      }
+    }
+
+    const chicos = renderPage('/autos-chinos-chicos-argentina', ChicosPage);
+    const chicosTables = [...chicos.matchAll(/<table[\s\S]*?<\/table>/g)].map((match) => match[0]).join('\n');
+    assert.match(chicosTables, /US\$ 23\.990 · Precio de concesionaria/);
+    const otherChicos = chicosRows().find((row) => row.id !== 'byd-dolphin-mini-2025' && row.priceLabel);
+    assert.ok(otherChicos);
+    assert.equal(landingPriceCell(otherChicos, '/autos-chinos-chicos-argentina'), otherChicos.priceLabel);
+
+    const electricos = renderPage('/autos-chinos-electricos-argentina', ElectricosPage);
+    const electricTables = [...electricos.matchAll(/<table[\s\S]*?<\/table>/g)].map((match) => match[0]).join('\n');
+    assert.match(electricTables, /US\$ 23\.990 · Precio de concesionaria/);
   });
 
   it('muestra precios solo en la tabla y no en las cards', () => {
@@ -485,7 +529,7 @@ describe('landings del footer', () => {
       ['chery-tiggo-2-pro-2025', 'Lista', 'Lista Chery N°16'],
       ['mg-3-hybrid-2026', 'Publicado por la marca', 'MG Motor Argentina'],
       ['jac-s2-2025', 'Sugerido', 'JAC Motors Argentina'],
-      ['byd-dolphin-mini-2025', 'Concesionaria oficial', 'BYD ArgenDreams'],
+      ['byd-dolphin-mini-2025', 'Precio de concesionaria', 'BYD ArgenDreams'],
       ['mg-zs-2025', 'Publicado por la marca', 'MG Motor Argentina'],
       ['dongfeng-box-430-2026', 'Publicado por la marca', 'Dongfeng Argentina · válido hasta el 31/12/2026'],
       ['baic-u5-plus-2025', 'Lista', 'Autocosmos'],
@@ -509,7 +553,7 @@ describe('landings del footer', () => {
     assert.doesNotMatch(tables, /Precio sugerido|Precio de lista|Precio de concesionaria oficial|Precio publicado por la marca/);
     assert.match(tables, />Sugerido</);
     assert.match(tables, />Lista</);
-    assert.match(tables, />Concesionaria oficial</);
+    assert.match(tables, />Precio de concesionaria</);
     assert.match(tables, />Publicado por la marca</);
   });
 

@@ -250,7 +250,11 @@ export function priceIntro(prices: PublicPrice[]): string | undefined {
   const source = sources.length === 1 ? `, fuente ${sources[0]}` : '';
   if (prices.every((price) => price.secundaria)) {
     const when = months.length === 1 ? `, consultado en ${months[0]}` : '';
-    return `Precio de lista en ${moneda}${when}${source}.`;
+    const dealer = prices.every((price) =>
+      /argendre/i.test(`${price.fuente ?? ''} ${price.condiciones ?? ''}`)
+    );
+    const kind = dealer ? 'Precio de concesionaria' : 'Precio de lista';
+    return `${kind} en ${moneda}${when}${source}.`;
   }
   const kind = prices.every((price) => price.listaFechada)
     ? 'Precio de lista oficial'

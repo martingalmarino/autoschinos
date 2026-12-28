@@ -94,14 +94,14 @@
               "BYD Dolphin Mini",
               "GL",
               "US$ 23.990",
-              "Precio informado por la concesionaria oficial",
+              "Precio de concesionaria",
               "19/12/2026 (BYD ArgenDreams)"
             ],
             [
               "BYD Dolphin Mini",
               "GS",
               "US$ 24.990",
-              "Precio informado por la concesionaria oficial",
+              "Precio de concesionaria",
               "19/12/2026 (BYD ArgenDreams)"
             ],
             [
@@ -175,7 +175,7 @@
               "16/10/2026 (comunicado de lanzamiento de BYD)"
             ]
           ],
-          "note": "Precios en dólares estadounidenses. Los configuradores oficiales de BYD Argentina se consultaron el 19/12/2026. Los valores del Dolphin Mini son los informados por la concesionaria oficial BYD ArgenDreams el 19/12/2026. Los US$ 59.990 del Ti7 corresponden al precio de lanzamiento del 16/10/2026, cuando BYD informó un rango de lanzamiento de US$ 59.990 a US$ 62.990; no es un precio de lista vigente. BYD indica que los precios están sujetos a cambios."
+          "note": "Precios en dólares estadounidenses. Los configuradores oficiales de BYD Argentina se consultaron el 19/12/2026. Los valores del Dolphin Mini son precio de concesionaria de ArgenDreams, consultado el 19/12/2026. BYD no publica un precio de lista vigente para el Dolphin Mini en Argentina. Los US$ 59.990 del Ti7 corresponden al precio de lanzamiento del 16/10/2026, cuando BYD informó un rango de lanzamiento de US$ 59.990 a US$ 62.990; no es un precio de lista vigente. BYD indica que los precios están sujetos a cambios."
         },
         {
           "type": "paragraph",
@@ -300,7 +300,7 @@
         },
         {
           "type": "paragraph",
-          "text": "El Dolphin Mini GL, a US$ 23.990 según lo informado por la concesionaria oficial BYD ArgenDreams el 19/12/2026."
+          "text": "El Dolphin Mini GL, a US$ 23.990, precio de concesionaria de ArgenDreams consultado el 19/12/2026."
         },
         {
           "type": "subheading",

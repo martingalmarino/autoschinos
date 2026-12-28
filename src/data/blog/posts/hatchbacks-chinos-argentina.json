@@ -4,7 +4,7 @@
   "seoTitle": "MG 3, BYD Dolphin Mini y GAC AION UT: hatchbacks chinos en 2027",
   "date": "2027-01-05",
   "publishAt": "2027-01-05T10:00:00-03:00",
-  "description": "Hatchbacks chinos en Argentina en 2027: MG 3, MG 3 Hybrid, BYD Dolphin Mini, GAC AION UT y ORA 03, con motorización, autonomía eléctrica y precios oficiales.",
+  "description": "Hatchbacks chinos en Argentina en 2027: MG 3, MG 3 Hybrid, BYD Dolphin Mini, GAC AION UT y ORA 03, con motorización, autonomía eléctrica y precios publicados.",
   "category": "Guías de compra",
   "tags": [
     "MG 3",
@@ -45,8 +45,8 @@
       "url": "https://www.byd.com/ar/car/dolphin-mini"
     },
     {
-      "title": "BYD Argentina — Configurador Dolphin Mini",
-      "url": "https://www.byd.com/car/byd/ar/CX013016.json"
+      "title": "ArgenDreams — Dolphin Mini",
+      "url": "https://bydargendreams.com.ar/modelos/dolphinmini/"
     },
     {
       "title": "BYD Argentina — Ficha Dolphin Mini (PDF)",
@@ -71,16 +71,16 @@
         },
         {
           "type": "paragraph",
-          "text": "La guía compara carrocería, motorización y, en los eléctricos, la autonomía declarada. Los precios oficiales están en la tabla."
+          "text": "La guía compara carrocería, motorización y, en los eléctricos, la autonomía declarada. Los precios están en la tabla. El Dolphin Mini figura con precio de concesionaria de ArgenDreams."
         }
       ]
     },
     {
-      "heading": "Precios oficiales de los hatchbacks chinos",
+      "heading": "Precios de los hatchbacks chinos",
       "blocks": [
         {
           "type": "table",
-          "caption": "Hatchbacks chinos en Argentina: precios oficiales",
+          "caption": "Hatchbacks chinos en Argentina: precios publicados",
           "headers": [
             "Modelo",
             "Versión",
@@ -105,17 +105,17 @@
             ],
             [
               "BYD Dolphin Mini",
-              "Configuración de US$ 23.990",
+              "GL",
               "US$ 23.990",
-              "Precio publicado por la marca",
-              "Configurador de BYD Argentina, consultado el 26/12/2026"
+              "Precio de concesionaria",
+              "ArgenDreams, consultado el 19/12/2026"
             ],
             [
               "BYD Dolphin Mini",
-              "Configuración de US$ 24.990",
+              "GS",
               "US$ 24.990",
-              "Precio publicado por la marca",
-              "Configurador de BYD Argentina, consultado el 26/12/2026"
+              "Precio de concesionaria",
+              "ArgenDreams, consultado el 19/12/2026"
             ],
             [
               "GAC AION UT",
@@ -139,7 +139,7 @@
               "GWM Argentina, consultado el 26/12/2026"
             ]
           ],
-          "note": "Precios en dólares estadounidenses. GWM publica además un precio con bonificación de US$ 29.000 para el ORA 03. No incluyen flete ni patentamiento."
+          "note": "Precios en dólares estadounidenses. El Dolphin Mini figura con precio de concesionaria de ArgenDreams, consultado el 19/12/2026. BYD no publica un precio de lista vigente para el Dolphin Mini en Argentina. GWM publica además un precio con bonificación de US$ 29.000 para el ORA 03. No incluyen flete ni patentamiento."
         },
         {
           "type": "paragraph",

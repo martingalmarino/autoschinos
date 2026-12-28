@@ -113,12 +113,52 @@ export function accreditedVehicleModelDate(model: CarModel): string | undefined 
   return year || undefined;
 }
 
-export function vehicleJsonLd(model: CarModel, path: string) {
+const PRODUCT_SNIPPET_TYPES = new Set([
+  'Product',
+  'Vehicle',
+  'Car',
+  'BusOrCoach',
+  'Motorcycle',
+  'MotorizedBicycle',
+  'IndividualProduct',
+  'ProductCollection',
+  'ProductGroup',
+  'ProductModel',
+  'SomeProducts',
+]);
+
+export const OFFER_IN_STOCK = 'https://schema.org/InStock';
+export const OFFER_PRE_ORDER = 'https://schema.org/PreOrder';
+
+const PRESALE = /\bpre-?venta\b/i;
+
+function schemaTextBits(model: CarModel, sheet: ModelSheet | undefined): string[] {
+  const profile = publicProfile(model, sheet);
+  return [
+    model.nombre,
+    model.descripcion,
+    profile.descripcion,
+    sheet?.public.descripcion,
+    sheet?.public.aviso,
+    sheet?.public.avisoCorto,
+    sheet?.public.precio,
+    ...(sheet?.precios.flatMap((quote) => [quote.version, quote.vigencia, quote.nota, quote.exclusiones]) ?? []),
+    ...(sheet?.fuentes.flatMap((source) => [source.titulo, source.edicion, source.nota]) ?? []),
+  ].filter((value): value is string => Boolean(value));
+}
+
+/** Preventa solo si la ficha o el catálogo lo dicen. El precio oficial vigente es venta. */
+export function offerAvailability(
+  model: CarModel,
+  sheet: ModelSheet | undefined
+): typeof OFFER_IN_STOCK | typeof OFFER_PRE_ORDER {
+  return schemaTextBits(model, sheet).some((text) => PRESALE.test(text)) ? OFFER_PRE_ORDER : OFFER_IN_STOCK;
+}
+
+function vehicleFacts(model: CarModel, path: string) {
   const sheet = getSheet(model.id);
   const profile = publicProfile(model, sheet);
   const data: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Vehicle',
     name: displayName(model.brand, model.nombre),
     brand: {
       '@type': 'Brand',
@@ -135,12 +175,99 @@ export function vehicleJsonLd(model: CarModel, path: string) {
   if (modelYear) data.vehicleModelDate = modelYear;
   if (profile.combustible) data.fuelType = profile.combustible;
   if (profile.transmision) data.vehicleTransmission = profile.transmision;
+  return { sheet, data };
+}
 
+const NON_MODEL_PAGE =
+  /\/(?:legal|legales|news-list|centro-de-descargas|novedad)(?:\/|$)/i;
+
+function parsedHttpUrl(value: string): URL | undefined {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return undefined;
+    return url;
+  } catch {
+    return undefined;
+  }
+}
+
+function isOfficialModelPage(source: Source): boolean {
+  if (source.tipo !== 'primaria' || !source.url) return false;
+  const url = parsedHttpUrl(source.url);
+  if (!url) return false;
+  const path = url.pathname.toLowerCase();
+  if (path.endsWith('.pdf') || path.endsWith('.js') || path.endsWith('.css')) return false;
+  if (path === '/' || path === '') return false;
+  if (NON_MODEL_PAGE.test(path)) return false;
+  if (/^(índice|indice|centro|legales|comunicado|novedad)\b/i.test(source.titulo)) return false;
+  return true;
+}
+
+/** URL de la página oficial del modelo, solo si la ficha ya la trae. Un PDF no alcanza. */
+export function officialModelPageUrl(sheet: ModelSheet | undefined): string | undefined {
+  if (!sheet) return undefined;
+  const candidates = sheet.fuentes.filter(isOfficialModelPage);
+  const named = candidates.find((source) => /^página\b/i.test(source.titulo));
+  if (named?.url) return named.url;
+  const pathed = candidates.find((source) => {
+    const url = source.url ? parsedHttpUrl(source.url) : undefined;
+    return Boolean(url && /\/(?:modelos|vehiculos|car|modelo)\b/i.test(url.pathname));
+  });
+  if (pathed?.url) return pathed.url;
+  if (candidates.length === 1) return candidates[0]?.url;
+  return undefined;
+}
+
+function thingAbout(data: Record<string, unknown>, sheet: ModelSheet | undefined): Record<string, unknown> {
+  const about: Record<string, unknown> = {
+    '@type': 'Thing',
+    name: data.name,
+  };
+  if (typeof data.image === 'string') about.image = data.image;
+  if (typeof data.url === 'string') about.url = data.url;
+  if (typeof data.description === 'string') about.description = data.description;
+  const sameAs = officialModelPageUrl(sheet);
+  if (sameAs) about.sameAs = sameAs;
+  return about;
+}
+
+/**
+ * Ficha con Offer: Vehicle, subtipo de Product.
+ * Sin precio oficial fechado no hay Offer (regla del PR #91) y Google exige
+ * offers, review o aggregateRating en un product snippet. En ese caso la
+ * entidad pasa a WebPage, que no entra en esa evaluación, y el modelo queda
+ * en `about` como Thing. Thing no admite brand ni model.
+ */
+export function vehicleJsonLd(model: CarModel, path: string): Record<string, unknown> {
+  const { sheet, data } = vehicleFacts(model, path);
   const offers = officialVehicleOffers(model, sheet, path);
-  if (offers.length === 1) data.offers = offers[0];
-  else if (offers.length > 1) data.offers = offers;
+  if (offers.length === 0) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: data.name,
+      url: data.url,
+      inLanguage: 'es-AR',
+      ...(typeof data.description === 'string' ? { description: data.description } : {}),
+      ...(typeof data.image === 'string' ? { image: data.image } : {}),
+      about: thingAbout(data, sheet),
+    };
+  }
 
-  return data;
+  const vehicle: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Vehicle',
+    ...data,
+  };
+  if (offers.length === 1) vehicle.offers = offers[0];
+  else vehicle.offers = offers;
+  return vehicle;
+}
+
+export function isProductSnippetType(type: unknown): boolean {
+  if (typeof type === 'string') return PRODUCT_SNIPPET_TYPES.has(type);
+  if (Array.isArray(type)) return type.some((item) => isProductSnippetType(item));
+  return false;
 }
 
 interface VehicleOffer {
@@ -149,6 +276,7 @@ interface VehicleOffer {
   price: string;
   priceCurrency: 'USD' | 'ARS';
   url: string;
+  availability: typeof OFFER_IN_STOCK | typeof OFFER_PRE_ORDER;
   seller: {
     '@type': 'Organization';
     name: string;
@@ -217,7 +345,8 @@ function offerFromQuote(
   name: string,
   source: Source,
   brand: string,
-  url: string
+  url: string,
+  availability: VehicleOffer['availability']
 ): VehicleOffer | undefined {
   if (!Number.isInteger(amount) || amount <= 0) return undefined;
   const dates = offerDates(quote, source);
@@ -228,6 +357,7 @@ function offerFromQuote(
     price: String(amount),
     priceCurrency: quote.moneda,
     url,
+    availability,
     seller: {
       '@type': 'Organization',
       name: officialSeller(brand, source, quote),
@@ -244,10 +374,11 @@ export function officialVehicleOffers(
 ): VehicleOffer[] {
   if (!sheet) return [];
   const url = absoluteUrl(path);
+  const availability = offerAvailability(model, sheet);
   return sheet.precios.flatMap((quote) => {
     const source = sheet.fuentes.find((item) => item.id === quote.fuenteId);
     if (!isOfficialPublicQuote(quote, source) || quote.lista == null) return [];
-    const listed = offerFromQuote(quote, quote.lista, quote.version, source, model.brand, url);
+    const listed = offerFromQuote(quote, quote.lista, quote.version, source, model.brand, url, availability);
     const discounted =
       quote.bonificado != null
         ? offerFromQuote(
@@ -256,7 +387,8 @@ export function officialVehicleOffers(
             `${quote.version} con bonificación`,
             source,
             model.brand,
-            url
+            url,
+            availability
           )
         : undefined;
     return [listed, discounted].filter((offer): offer is VehicleOffer => Boolean(offer));

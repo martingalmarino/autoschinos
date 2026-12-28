@@ -514,6 +514,52 @@ export function articleCrumbs(post: BlogPost, path: string, posts: BlogPost[] = 
   ];
 }
 
+/**
+ * JSON-LD de la nota. La miga visible sigue sin enlace si la categoría no es
+ * indexable; el schema sí lleva `item` cuando `/blog/categoria/...` responde 200.
+ * Si la categoría no tiene notas publicadas (404), se omite ese nivel.
+ */
+export function articleSchemaCrumbs(
+  post: BlogPost,
+  path: string,
+  posts: BlogPost[] = getPosts()
+): BreadcrumbItem[] {
+  const category = slugify(post.category);
+  const items: BreadcrumbItem[] = [
+    { name: 'Inicio', href: '/' },
+    { name: 'Blog', href: blogPath() },
+  ];
+  if (categoryPageExists(category, posts)) {
+    items.push({ name: post.category, href: blogPath({ category }) });
+  }
+  items.push({ name: post.title, href: path });
+  return items;
+}
+
+/** JSON-LD del listado. El último ítem puede ser la página actual; igual lleva URL si existe. */
+export function indexSchemaCrumbs(view: Pick<IndexView, 'category' | 'tag' | 'page'>): BreadcrumbItem[] {
+  const items: BreadcrumbItem[] = [
+    { name: 'Inicio', href: '/' },
+    { name: 'Blog', href: blogPath() },
+  ];
+  if (view.category) {
+    items.push({
+      name: view.category.name,
+      href: blogPath({
+        category: view.category.slug,
+        page: view.tag ? undefined : view.page,
+      }),
+    });
+  }
+  if (view.tag) {
+    items.push({
+      name: view.tag.name,
+      href: blogPath({ tag: view.tag.slug, page: view.page }),
+    });
+  }
+  return items;
+}
+
 export function crumbSchema(items: BreadcrumbItem[]) {
   return breadcrumbJsonLd(items.map((item) => ({ name: item.name, path: item.href })));
 }

@@ -309,6 +309,8 @@ describe('blog, hero, indexnow y llms.txt', () => {
     assert.match(text, /## Páginas principales/);
     assert.match(text, /## Marcas/);
     assert.match(text, /## Precios/);
+    assert.match(text, /## Opcional/);
+    assert.match(text, /https:\/\/www\.autoschinos\.ar\/llms-full\.txt/);
     assert.match(text, /## Cómo citar y qué fuentes usa/);
     assert.match(text, /https:\/\/www\.autoschinos\.ar\/catalogo/);
     assert.match(text, /https:\/\/www\.autoschinos\.ar\/marcas\/haval/);

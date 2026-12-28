@@ -178,12 +178,65 @@ function vehicleFacts(model: CarModel, path: string) {
   return { sheet, data };
 }
 
+const NON_MODEL_PAGE =
+  /\/(?:legal|legales|news-list|centro-de-descargas|novedad)(?:\/|$)/i;
+
+function parsedHttpUrl(value: string): URL | undefined {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return undefined;
+    return url;
+  } catch {
+    return undefined;
+  }
+}
+
+function isOfficialModelPage(source: Source): boolean {
+  if (source.tipo !== 'primaria' || !source.url) return false;
+  const url = parsedHttpUrl(source.url);
+  if (!url) return false;
+  const path = url.pathname.toLowerCase();
+  if (path.endsWith('.pdf') || path.endsWith('.js') || path.endsWith('.css')) return false;
+  if (path === '/' || path === '') return false;
+  if (NON_MODEL_PAGE.test(path)) return false;
+  if (/^(índice|indice|centro|legales|comunicado|novedad)\b/i.test(source.titulo)) return false;
+  return true;
+}
+
+/** URL de la página oficial del modelo, solo si la ficha ya la trae. Un PDF no alcanza. */
+export function officialModelPageUrl(sheet: ModelSheet | undefined): string | undefined {
+  if (!sheet) return undefined;
+  const candidates = sheet.fuentes.filter(isOfficialModelPage);
+  const named = candidates.find((source) => /^página\b/i.test(source.titulo));
+  if (named?.url) return named.url;
+  const pathed = candidates.find((source) => {
+    const url = source.url ? parsedHttpUrl(source.url) : undefined;
+    return Boolean(url && /\/(?:modelos|vehiculos|car|modelo)\b/i.test(url.pathname));
+  });
+  if (pathed?.url) return pathed.url;
+  if (candidates.length === 1) return candidates[0]?.url;
+  return undefined;
+}
+
+function thingAbout(data: Record<string, unknown>, sheet: ModelSheet | undefined): Record<string, unknown> {
+  const about: Record<string, unknown> = {
+    '@type': 'Thing',
+    name: data.name,
+  };
+  if (typeof data.image === 'string') about.image = data.image;
+  if (typeof data.url === 'string') about.url = data.url;
+  if (typeof data.description === 'string') about.description = data.description;
+  const sameAs = officialModelPageUrl(sheet);
+  if (sameAs) about.sameAs = sameAs;
+  return about;
+}
+
 /**
  * Ficha con Offer: Vehicle, subtipo de Product.
  * Sin precio oficial fechado no hay Offer (regla del PR #91) y Google exige
  * offers, review o aggregateRating en un product snippet. En ese caso la
  * entidad pasa a WebPage, que no entra en esa evaluación, y el modelo queda
- * en `about` como Thing.
+ * en `about` como Thing. Thing no admite brand ni model.
  */
 export function vehicleJsonLd(model: CarModel, path: string): Record<string, unknown> {
   const { sheet, data } = vehicleFacts(model, path);
@@ -197,10 +250,7 @@ export function vehicleJsonLd(model: CarModel, path: string): Record<string, unk
       inLanguage: 'es-AR',
       ...(typeof data.description === 'string' ? { description: data.description } : {}),
       ...(typeof data.image === 'string' ? { image: data.image } : {}),
-      about: {
-        '@type': 'Thing',
-        ...data,
-      },
+      about: thingAbout(data, sheet),
     };
   }
 

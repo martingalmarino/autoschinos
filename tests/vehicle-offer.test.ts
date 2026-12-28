@@ -176,9 +176,42 @@ describe('Offer del schema Vehicle', () => {
       assert.equal(JSON.stringify(data).includes('"Offer"'), false, id);
       assert.equal(JSON.stringify(data).includes('"Product"'), false, id);
       assert.equal(JSON.stringify(data).includes('"Vehicle"'), false, id);
-      const about = data.about as { '@type'?: string; name?: string } | undefined;
+      const about = data.about as Record<string, unknown> | undefined;
       assert.equal(about?.['@type'], 'Thing', id);
       assert.ok(about?.name, id);
+      const allowed = new Set(['@type', 'name', 'image', 'url', 'description', 'sameAs']);
+      for (const key of Object.keys(about ?? {})) {
+        assert.equal(allowed.has(key), true, `${id} ${key}`);
+      }
+      assert.equal('brand' in (about ?? {}), false, id);
+      assert.equal('model' in (about ?? {}), false, id);
+      assert.equal(JSON.stringify(about).includes('"Car"'), false, id);
+    }
+
+    const jolion = vehicleJsonLd(byId('haval-jolion-2025'), '/marcas/haval/jolion');
+    const jolionAbout = jolion.about as Record<string, unknown>;
+    assert.equal(jolionAbout.sameAs, undefined);
+    const c10 = vehicleJsonLd(byId('leapmotor-c10-2026'), '/marcas/leapmotor/c10');
+    assert.equal((c10.about as Record<string, unknown>).sameAs, undefined);
+    const t9 = vehicleJsonLd(byId('jac-t9-2026'), '/marcas/jac/t9');
+    assert.equal((t9.about as Record<string, unknown>).sameAs, 'https://jacargentina.com.ar/modelos/jact9/');
+    assert.equal(tiggo.brand != null, true);
+    assert.equal(tiggo.model, 'Tiggo 4 Pro');
+  });
+
+  it('el Thing de las fichas sin Offer solo lleva name, image, url, description y sameAs', () => {
+    const allowed = new Set(['@type', 'name', 'image', 'url', 'description', 'sameAs']);
+    for (const model of getAllModels()) {
+      const data = vehicleJsonLd(model, modelPath(model));
+      if (data['@type'] !== 'WebPage') continue;
+      const about = data.about as Record<string, unknown>;
+      assert.equal(about['@type'], 'Thing', model.id);
+      for (const key of Object.keys(about)) {
+        assert.equal(allowed.has(key), true, `${model.id} ${key}`);
+      }
+      assert.equal(typeof about.name, 'string', model.id);
+      assert.equal(typeof about.url, 'string', model.id);
+      if (about.sameAs != null) assert.match(String(about.sameAs), /^https?:\/\//, model.id);
     }
   });
 

@@ -76,7 +76,7 @@ export const ENLACES_PERMITIDOS = new Set([
   '/marcas/haval/jolion-pro-hev',
   '/marcas',
   '/catalogo',
-  '/blog/precios-autos-chinos-argentina-diciembre-2026',
+  '/blog/precios-autos-chinos-argentina-enero-2027',
 ]);
 
 export interface PatentamientosData {

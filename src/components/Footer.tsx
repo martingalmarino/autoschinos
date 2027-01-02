@@ -53,7 +53,7 @@ const toolLinks = [
 ];
 
 const guideLinks = [
-  { name: 'Lista mensual de autos chinos: diciembre 2026', href: '/blog/precios-autos-chinos-argentina-diciembre-2026' },
+  { name: 'Lista mensual de autos chinos: enero 2027', href: '/blog/precios-autos-chinos-argentina-enero-2027' },
   { name: 'Sedanes chinos en Argentina', href: '/blog/sedanes-chinos-argentina' },
   { name: 'Furgones y utilitarios chinos', href: '/blog/furgones-utilitarios-chinos-argentina' },
   { name: 'Autonomía y carga de los eléctricos chinos', href: '/blog/autos-chinos-electricos-argentina' },

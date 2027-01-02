@@ -64,7 +64,7 @@ describe('/marcas', () => {
     assert.equal(hrefs.includes('/marcas/baic'), true);
     assert.equal(hrefs.includes('/marcas/geely'), true);
     assert.equal(hrefs.includes('/marcas/ora'), true);
-    assert.equal(hrefs.includes('/blog/precios-autos-chinos-argentina-diciembre-2026'), true);
+    assert.equal(hrefs.includes('/blog/precios-autos-chinos-argentina-enero-2027'), true);
     assert.equal(hrefs.includes('/marcas/deepal'), false);
 
     for (const href of hrefs) {
@@ -132,7 +132,7 @@ describe('/marcas', () => {
       '/marcas/baic',
       '/marcas/geely',
       '/marcas/ora',
-      '/blog/precios-autos-chinos-argentina-diciembre-2026',
+      '/blog/precios-autos-chinos-argentina-enero-2027',
     ]) {
       const anchor = introHtml.match(new RegExp(`<a[^>]*href="${href}"[^>]*>`))?.[0];
       assert.ok(anchor, href);
@@ -142,7 +142,7 @@ describe('/marcas', () => {
     assert.match(introHtml, />BAIC</);
     assert.match(introHtml, />Geely</);
     assert.match(introHtml, />ORA</);
-    assert.match(introHtml, />precios de autos chinos de diciembre de 2026</);
+    assert.match(introHtml, />precios de autos chinos de enero de 2027</);
     assert.equal((introHtml.match(/<p\b/g) || []).length, 0);
   });
 });

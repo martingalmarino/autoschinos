@@ -272,7 +272,7 @@ export default function PatentamientosAutosChinosPage() {
                   </Link>{' '}
                   y los{' '}
                   <Link
-                    href="/blog/precios-autos-chinos-argentina-diciembre-2026"
+                    href="/blog/precios-autos-chinos-argentina-enero-2027"
                     className="text-primary-600 font-semibold underline"
                   >
                     precios de autos chinos

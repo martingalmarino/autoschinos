@@ -133,6 +133,9 @@ Registro interno del origen de cada foto. Estas URLs no se publican en el sitio.
 | chery-q-argentina-preventa | `/blog/chery-q-argentina-preventa/chery-q-calle.webp` | Chery Q. Crédito público: Imagen: Chery. WebP 1600×900, 129.292 bytes. |
 | marcas-autos-chinos-garantia-red-argentina | `/blog/marcas-autos-chinos-garantia-red-argentina/portada.webp` | Arcfox T1. Crédito público: Imagen: Arcfox Argentina. WebP 1600×900, 85.366 bytes. |
 | marcas-autos-chinos-garantia-red-argentina | `/blog/marcas-autos-chinos-garantia-red-argentina/ora-5.webp` | GWM ORA 5 HEV. Crédito público: Imagen: GWM Argentina. WebP 1600×900, 16.050 bytes. |
+| precios-autos-chinos-argentina-enero-2027 | `/blog/precios-autos-chinos-argentina-enero-2027/portada.webp` | https://www.kaiyiauto.com.ar/assets/img/x3pro/x3_7.jpg |
+| precios-autos-chinos-argentina-enero-2027 | `/blog/precios-autos-chinos-argentina-enero-2027/mg-hs-hybrid.webp` | https://d32t3vbefah0xk.cloudfront.net/AR/brochure/mg-hs-hev.pdf |
+| precios-autos-chinos-argentina-enero-2027 | `/blog/precios-autos-chinos-argentina-enero-2027/kyc-mamut.webp` | https://kyc.com.ar/wp-content/uploads/2025/05/mamut-cabina-simple-perfil.jpg |
 
 Las tres imágenes de `prueba-formato-blog-enero` son fondos neutros generados para el preview. El crédito público es «Imagen de prueba». La nota no entra al sitio publicado.
 

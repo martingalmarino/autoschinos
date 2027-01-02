@@ -2,14 +2,14 @@
   "slug": "autos-chinos-hibridos-argentina",
   "path": "/autos-chinos-hibridos-argentina",
   "anioVigente": 2027,
-  "actualizado": "2026-12-20",
+  "actualizado": "2027-01-02",
   "seo": {
     "title": "Autos chinos híbridos en Argentina 2027: modelos y precios | autoschinos.ar",
     "h1": "Autos chinos híbridos en Argentina",
     "description": "Autos chinos híbridos en Argentina: autorrecargables (HEV), enchufables (PHEV) y REEV, ordenados por precio de lista, con enlace a la ficha de cada modelo."
   },
-  "fechaVisible": "20/12/2026",
-  "intro": "Los autos chinos híbridos que se venden en Argentina se dividen en autorrecargables (HEV), que no se enchufan, y enchufables (PHEV), que incluyen los de autonomía extendida (REEV). En diciembre de 2026, el HEV más accesible con precio oficial es el MG 3 Hybrid y el enchufable más accesible es el Changan EADO Plus. Cada grupo está ordenado por precio.",
+  "fechaVisible": "02/01/2027",
+  "intro": "Los autos chinos híbridos que se venden en Argentina se dividen en autorrecargables (HEV), que no se enchufan, y enchufables (PHEV), que incluyen los de autonomía extendida (REEV). En enero de 2027, el HEV más accesible con precio oficial es el MG 3 Hybrid y el enchufable más accesible es el Changan EADO Plus. Cada grupo está ordenado por precio.",
   "metodologia": {
     "tipo": "FIJO",
     "heading": "Cómo armamos la lista",
@@ -18,7 +18,7 @@
   "faq": [
     {
       "pregunta": "¿Cuál es el auto chino híbrido más barato en Argentina?",
-      "respuesta": "En diciembre de 2026, el híbrido autorrecargable más accesible con precio oficial es el MG 3 Hybrid, y el enchufable más accesible es el Changan EADO Plus PHEV."
+      "respuesta": "En enero de 2027, el híbrido autorrecargable más accesible con precio oficial es el MG 3 Hybrid, y el enchufable más accesible es el Changan EADO Plus PHEV."
     },
     {
       "pregunta": "¿Qué diferencia hay entre un híbrido HEV y uno enchufable?",
@@ -40,11 +40,11 @@
   "fuentes": [
     {
       "title": "MG Motor Argentina — MG 3 Hybrid",
-      "url": "https://www.mgargentina.ar/model/MG-3-HEV"
+      "url": "https://www.mgargentina.ar/modelo/mg3"
     },
     {
       "title": "MG Motor Argentina — MG HS Hybrid",
-      "url": "https://www.mgargentina.ar/model/MG-HS-HEV"
+      "url": "https://www.mgargentina.ar/modelo/mg-hs"
     },
     {
       "title": "GWM Argentina — Ora 5",

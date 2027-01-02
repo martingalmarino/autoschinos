@@ -20,8 +20,8 @@ const mamutCs = fuente(
   'KYC Mamut Cabina Simple Dual',
   'https://kyc.com.ar/modelos/mamut-cabina-simple-dual/',
   'primaria',
-  'Consultado el 26/12/2026',
-  'Precio sugerido $36.600.000.',
+  'Consultado el 02/01/2027',
+  'Precio sugerido $39.700.000.',
   CONSULTA_FECHA_ALTA_2612
 );
 const mamutCd = fuente(
@@ -29,8 +29,8 @@ const mamutCd = fuente(
   'KYC Mamut Cabina Doble',
   'https://kyc.com.ar/modelos/mamut-cabina-doble/',
   'primaria',
-  'Consultado el 26/12/2026',
-  'Precio sugerido $38.200.000. La página dice 4 pasajeros; la ficha PDF dice 5.',
+  'Consultado el 02/01/2027',
+  'Precio sugerido $41.400.000. La página dice 4 pasajeros; la ficha PDF dice 5.',
   CONSULTA_FECHA_ALTA_2612
 );
 const mamutBox = fuente(
@@ -38,8 +38,8 @@ const mamutBox = fuente(
   'KYC Mamut Box Refrigerado Dual',
   'https://kyc.com.ar/modelos/mamut-box-refrigerado-dual/',
   'primaria',
-  'Consultado el 26/12/2026',
-  'Precio sugerido $52.700.000.',
+  'Consultado el 02/01/2027',
+  'Precio sugerido $58.700.000.',
   CONSULTA_FECHA_ALTA_2612
 );
 
@@ -197,9 +197,9 @@ export const lifanSheets = [
       precio({
         version: 'Cabina simple dual',
         moneda: 'ARS',
-        lista: 36600000,
+        lista: 39700000,
         fechaLista: 'no explicitada',
-        vigencia: 'Precio sugerido publicado por KYC, consultado el 26/12/2026.',
+        vigencia: 'Precio sugerido publicado por KYC, consultado el 02/01/2027.',
         exclusiones: 'Precio sugerido no vinculante. El concesionario fija el precio final.',
         fuenteId: 'kyc-mamut-cs',
         estado: 'observado-sin-vencimiento',
@@ -207,9 +207,9 @@ export const lifanSheets = [
       precio({
         version: 'Cabina doble',
         moneda: 'ARS',
-        lista: 38200000,
+        lista: 41400000,
         fechaLista: 'no explicitada',
-        vigencia: 'Precio sugerido publicado por KYC, consultado el 26/12/2026.',
+        vigencia: 'Precio sugerido publicado por KYC, consultado el 02/01/2027.',
         exclusiones: 'Precio sugerido no vinculante. El concesionario fija el precio final.',
         fuenteId: 'kyc-mamut-cd',
         estado: 'observado-sin-vencimiento',
@@ -217,9 +217,9 @@ export const lifanSheets = [
       precio({
         version: 'Box refrigerado dual',
         moneda: 'ARS',
-        lista: 52700000,
+        lista: 58700000,
         fechaLista: 'no explicitada',
-        vigencia: 'Precio sugerido publicado por KYC, consultado el 26/12/2026.',
+        vigencia: 'Precio sugerido publicado por KYC, consultado el 02/01/2027.',
         exclusiones: 'Precio sugerido no vinculante. El concesionario fija el precio final.',
         fuenteId: 'kyc-mamut-box',
         estado: 'observado-sin-vencimiento',
@@ -231,8 +231,8 @@ export const lifanSheets = [
       combustible: 'Nafta',
       transmision: 'Manual 5 velocidades',
       categoria: 'Utilitario',
-      precio: 'ARS 36.600.000 — cabina simple dual, precio sugerido publicado por KYC.',
-      precioOrden: { moneda: 'ARS', monto: 36600000 },
+      precio: 'ARS 39.700.000 — cabina simple dual, precio sugerido publicado por KYC.',
+      precioOrden: { moneda: 'ARS', monto: 39700000 },
       especificaciones: {
         motor: '1.6 nafta',
         potencia: '122 CV',
@@ -245,7 +245,7 @@ export const lifanSheets = [
         'Tanque de 45 litros',
         'Frenos de disco adelante y campana atrás',
       ],
-      anioNota: anioDe('ficha técnica KYC de octubre 2026 y páginas de modelo consultadas el 26/12/2026'),
+      anioNota: anioDe('ficha técnica KYC de octubre 2026 y páginas de modelo consultadas el 02/01/2027'),
     }),
   }),
 ];

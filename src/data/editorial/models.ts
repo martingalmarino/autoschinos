@@ -81,7 +81,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'mg-3-2025':
     'Precio del MG 3 (New MG 3) en Argentina: US$ 21.900, precio oficial. Hatchback naftero Luxury de 1.498 cm³, 114 HP y caja CVT. Versiones y ficha técnica.',
   'mg-zs-2025':
-    'Precio del MG ZS (New MG ZS) en Argentina: US$ 24.900, precio oficial. SUV naftero Comfort de 114 HP y Luxury turbo de 168 HP, con caja CVT.',
+    'Precio del MG ZS (New MG ZS) en Argentina: US$ 23.900, precio oficial. SUV naftero Comfort de 114 HP y Luxury turbo de 168 HP, con caja CVT.',
   'mg-cyberster-2025':
     'Precio del MG Cyberster en Argentina: US$ 130.000, precio oficial. Roadster eléctrico de tracción integral, con 375 kW, 77 kWh y 446 km WLTP.',
   'faw-actis-box-2025':
@@ -99,7 +99,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'dongfeng-uvan-414-bus-2025':
     'Dongfeng U-Van 414 Bus en Argentina: minibús con motor Renault 2.3 diésel de 136 HP y 14+1 plazas. Medidas y ficha técnica.',
   'lifan-mamut-2025':
-    'Precio del KYC Mamut en Argentina: desde ARS 36.600.000 (cabina simple dual), precio sugerido. Utilitario naftero 1.6 de 122 CV y caja manual de 5 marchas.',
+    'Precio del KYC Mamut en Argentina: desde ARS 39.700.000 (cabina simple dual), precio sugerido. Utilitario naftero 1.6 de 122 CV y caja manual de 5 marchas.',
   'byd-dolphin-mini-2025':
     'Precio del BYD Dolphin Mini en Argentina: desde US$ 23.990 (GL), precio de concesionaria (ArgenDreams, 19/12/2026). Hatchback eléctrico de 65 kW.',
   'byd-yuan-pro-2025':
@@ -123,7 +123,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'jetour-t2-2025':
     'Precio del Jetour T2 en Argentina: US$ 56.500, precio oficial. SUV con motor 2.0 turbo de 254 CV, doble embrague de 7 marchas y tracción integral.',
   'jetour-t2-hibrido-2026':
-    'Precio del Jetour T2 Híbrido en Argentina: US$ 66.500, precio oficial. SUV híbrido enchufable, con versión delantera de 156 CV y 4WD de 600 CV combinados.',
+    'Precio del Jetour T2 Híbrido en Argentina: desde US$ 66.900, precio oficial. SUV híbrido enchufable, con versión delantera de 156 CV y 4WD de 600 CV combinados.',
   'chery-tiggo-4-hybrid-2026':
     'Precio del Chery Tiggo 4 Hybrid en Argentina: US$ 32.500, precio oficial. Híbrido 1.5 DHT de 160 CV combinados, con batería de 5,2 Ah y 7 airbags.',
   'haval-h7-2026':
@@ -151,11 +151,11 @@ const handwrittenDescriptions: Record<string, string> = {
   'soueast-s06-2026':
     'Precio del Soueast S06 en Argentina: US$ 30.900 (Comfort), precio oficial. SUV híbrido enchufable de 265 CV combinados y batería LFP de 19,5 kWh.',
   'mg-3-hybrid-2026':
-    'Precio del MG 3 Hybrid en Argentina: desde US$ 23.500 (Comfort), precio oficial. Hatchback híbrido de 191 HP combinados, caja AT3 y consumo de 4,4 L/100 km.',
+    'Precio del MG 3 Hybrid en Argentina: US$ 25.900 (Luxury), precio oficial. Hatchback híbrido de 191 HP combinados, caja AT3 y consumo de 4,4 L/100 km.',
   'mg-hs-hybrid-2026':
     'Precio del MG HS Hybrid en Argentina: US$ 33.900, precio oficial. SUV híbrido de 221 HP combinados, con motor 1.5 turbo, batería de 1,8 kWh y 5,5 L/100 km.',
   'dongfeng-box-430-2026':
-    'Precio del Dongfeng BOX 430 en Argentina: US$ 24.990 sugerido, vigente hasta el 31/12/2026. Hatchback eléctrico de 95 CV, batería de 43,9 kWh y 310 km WLTC.',
+    'Precio del Dongfeng BOX 430 en Argentina: US$ 24.990 sugerido, vigente hasta el 31/01/2027. Hatchback eléctrico de 95 CV, batería de 43,9 kWh y 310 km WLTC.',
   'ora-5-hev-2026':
     'Precio del ORA 5 HEV en Argentina: US$ 30.990, precio oficial. SUV híbrido de GWM con 223 CV combinados, motor 1.5 turbo, 7 airbags y garantía de 8 años.',
   'jac-e30x-2026':
@@ -267,7 +267,7 @@ const handwrittenDescriptions: Record<string, string> = {
   'shineray-x30l-ev-2026':
     'Shineray X30L EV en Argentina: van eléctrica de 7 plazas, con 80 hp, 220 Nm y batería de 41,9 kWh. Ficha técnica del modelo.',
   'kyc-furgon-v7-2026':
-    'Precio del KYC Furgón V7 en Argentina: ARS 37.900.000, precio sugerido. Naftero de 116 CV, carga de 1.005 kg y 5,9 m³ de volumen.',
+    'Precio del KYC Furgón V7 en Argentina: ARS 41.400.000, precio sugerido. Naftero de 116 CV, carga de 1.005 kg y 5,9 m³ de volumen.',
   'foton-tunland-v7-2026':
     'Foton Tunland V7 en Argentina: pick-up 4x4 mild hybrid 48 V, 175 hp combinados, 451 Nm, caja automática de 8 marchas y 6 airbags.',
   'foton-toano-2026':
@@ -291,9 +291,9 @@ export const modelEditorial: Record<string, EditorialEntry> = {
     Object.entries(handwrittenDescriptions).map(([id, description]) => [id, { description }])
   ),
   'lifan-mamut-2025': {
-    title: 'KYC Mamut: desde ARS 36.600.000 y ficha técnica',
+    title: 'KYC Mamut: desde ARS 39.700.000 y ficha técnica',
     description:
-      'Precio del KYC Mamut en Argentina: desde ARS 36.600.000 (cabina simple dual), precio sugerido. Utilitario naftero 1.6 de 122 CV y caja manual de 5 marchas.',
+      'Precio del KYC Mamut en Argentina: desde ARS 39.700.000 (cabina simple dual), precio sugerido. Utilitario naftero 1.6 de 122 CV y caja manual de 5 marchas.',
   },
   'baic-x55-ii-2025': {
     title: 'BAIC X55 II: precio US$ 36.900 y ficha técnica',
@@ -495,7 +495,7 @@ export const modelEditorial: Record<string, EditorialEntry> = {
     description: handwrittenDescriptions['byd-dolphin-mini-2025']!,
   },
   'kyc-furgon-v7-2026': {
-    title: 'KYC Furgón V7: precio ARS 37.900.000 y ficha técnica',
+    title: 'KYC Furgón V7: precio ARS 41.400.000 y ficha técnica',
     description: handwrittenDescriptions['kyc-furgon-v7-2026']!,
   },
   'mg-zs-2025': {

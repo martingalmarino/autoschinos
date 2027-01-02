@@ -3,23 +3,22 @@ import type { EditorialEntry } from '@/lib/content-blocks';
 export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
   'mg-3-hybrid-2026': {
     description:
-      'Precio del MG 3 Hybrid en Argentina: desde US$ 23.500 (Comfort), precio oficial. Hatchback híbrido de 191 HP combinados, caja AT3 y consumo de 4,4 L/100 km.',
+      'Precio del MG 3 Hybrid en Argentina: US$ 25.900 (1.5L HEV Luxury), precio oficial. Hatchback híbrido de 191 HP combinados, caja AT3 y consumo de 4,4 L/100 km.',
     sections: [
       {
         heading: 'Precio del MG 3 Hybrid en Argentina',
         blocks: [
           {
             type: 'paragraph',
-            text: 'El MG 3 Hybrid es el hatchback híbrido autorrecargable que MG Motor Argentina vende en versiones 1.5L HEV Comfort y 1.5L HEV Luxury, desde US$ 23.500, según el precio publicado por la marca y consultado el 20/12/2026.',
+            text: 'El MG 3 Hybrid es el hatchback híbrido autorrecargable que MG Motor Argentina vende en versión 1.5L HEV Luxury, a US$ 25.900, según el precio publicado por la marca y consultado el 02/01/2027.',
           },
           {
             type: 'table',
             headers: ['Versión', 'Precio (US$)', 'Tipo de precio', 'Fuente y fecha'],
             rows: [
-              ['1.5L HEV Comfort', '23.500', 'Precio oficial', 'MG Motor Argentina, consultado el 20/12/2026'],
-              ['1.5L HEV Luxury', '25.900', 'Precio oficial', 'MG Motor Argentina, consultado el 20/12/2026'],
+              ['1.5L HEV Luxury', '25.900', 'Precio oficial', 'MG Motor Argentina, consultado el 02/01/2027'],
             ],
-            note: 'Precios publicados por [MG Motor Argentina](https://www.mgargentina.ar/model/MG-3-HEV), consultados el 20/12/2026.',
+            note: 'Precio publicado por [MG Motor Argentina](https://www.mgargentina.ar/modelo/mg3), consultado el 02/01/2027.',
           },
         ],
       },
@@ -95,7 +94,7 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
       {
         question: '¿Cuánto sale el MG 3 Hybrid en Argentina?',
         answer:
-          'US$ 23.500 la versión 1.5L HEV Comfort y US$ 25.900 la 1.5L HEV Luxury, según MG Motor Argentina, consultado el 20/12/2026.',
+          'US$ 25.900 la versión 1.5L HEV Luxury, según MG Motor Argentina, consultado el 02/01/2027.',
       },
       {
         question: '¿Hay que enchufar el MG 3 Hybrid?',
@@ -213,20 +212,20 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
   },
   'dongfeng-box-430-2026': {
     description:
-      'Precio del Dongfeng BOX 430 en Argentina: US$ 24.990 sugerido, vigente hasta el 31/12/2026. Hatchback eléctrico de 95 CV, batería de 43,9 kWh y 310 km WLTC.',
+      'Precio del Dongfeng BOX 430 en Argentina: US$ 24.990 sugerido, vigente hasta el 31/01/2027. Hatchback eléctrico de 95 CV, batería de 43,9 kWh y 310 km WLTC.',
     sections: [
       {
         heading: 'Precio del Dongfeng BOX 430 en Argentina',
         blocks: [
           {
             type: 'paragraph',
-            text: 'El Dongfeng BOX 430 es el hatchback 100 % eléctrico que Dongfeng vende en Argentina a través de Logimport S.A., con un precio sugerido de US$ 24.990 según la lista oficial vigente hasta el 31/12/2026 inclusive.',
+            text: 'El Dongfeng BOX 430 es el hatchback 100 % eléctrico que Dongfeng vende en Argentina a través de Logimport S.A., con un precio sugerido de US$ 24.990 según la lista oficial vigente hasta el 31/01/2027 inclusive.',
           },
           {
             type: 'table',
             headers: ['Versión', 'Precio (US$)', 'Tipo de precio', 'Vigencia'],
-            rows: [['430', '24.990', 'Precio sugerido', 'Hasta el 31/12/2026 inclusive']],
-            note: 'Lista de precios sugerida de [Dongfeng Motors Argentina](https://www.dongfengmotors.com.ar/legales-modelos/), válida para compras en concesionarios oficiales de Logimport S.A. hasta el 31/12/2026 inclusive. Incluye IVA, pero no flete, formularios ni patentamiento. Dongfeng aclara que el precio final lo fija el concesionario.',
+            rows: [['430', '24.990', 'Precio sugerido', 'Hasta el 31/01/2027 inclusive']],
+            note: 'Lista de precios sugerida de [Dongfeng Motors Argentina](https://www.dongfengmotors.com.ar/legales-modelos/), válida para compras en concesionarios oficiales de Logimport S.A. hasta el 31/01/2027 inclusive. Incluye IVA, pero no flete, formularios ni patentamiento. Dongfeng aclara que el precio final lo fija el concesionario.',
           },
         ],
       },
@@ -292,7 +291,7 @@ export const fichasDiciembreEditorial: Record<string, EditorialEntry> = {
     faqs: [
       {
         question: '¿Cuánto sale el Dongfeng BOX 430?',
-        answer: 'US$ 24.990 sugerido, según la lista oficial de Dongfeng vigente hasta el 31/12/2026 inclusive.',
+        answer: 'US$ 24.990 sugerido, según la lista oficial de Dongfeng vigente hasta el 31/01/2027 inclusive.',
       },
       {
         question: '¿Qué autonomía tiene?',

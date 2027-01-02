@@ -22,10 +22,10 @@ const FICHAS = [
     slug: 'mg-3-hybrid',
     id: 'mg-3-hybrid-2026',
     nombre: 'MG 3 Hybrid',
-    title: 'MG 3 Hybrid: desde US$ 23.500 y ficha técnica',
+    title: 'MG 3 Hybrid: precio US$ 25.900 y ficha técnica',
     fuel: 'Híbrido (HEV)',
     length: '4.113',
-    price: 23500,
+    price: 25900,
   },
   {
     brand: 'mg',

@@ -75,7 +75,7 @@ const PAGES = [
     title: 'Autos chinos más baratos en Argentina 2027: ranking de precios | autoschinos.ar',
     h1: 'Autos chinos más baratos en Argentina',
     description:
-      'Ranking de los autos chinos más baratos en Argentina en diciembre de 2026, por precio publicado, con la versión de entrada y enlace a cada ficha.',
+      'Ranking de los autos chinos más baratos en Argentina en enero de 2027, por precio publicado, con la versión de entrada y enlace a cada ficha.',
   },
   {
     path: '/autos-chinos-electricos-argentina' as const,
@@ -157,11 +157,7 @@ describe('landings del footer', () => {
       assert.equal(spec.metadata.description, spec.description);
       assert.match(html, new RegExp(`<h1[^>]*>${spec.h1}</h1>`));
       assert.equal(spec.h1.includes('2026'), false);
-      if (spec.path === '/suv-chinos-argentina' || spec.path === '/pick-ups-chinas-argentina') {
-        assert.match(html, /Precios de diciembre de 2026 · Actualizado el 21\/12\/2026/);
-      } else {
-        assert.match(html, /Precios actualizados al 20\/12\/2026/);
-      }
+      assert.match(html, /Precios de enero de 2027 · Actualizado el 02\/01\/2027/);
       assert.match(html, /"@type":"CollectionPage"/);
       assert.match(html, /"@type":"ItemList"/);
       assert.match(html, /"@type":"FAQPage"/);
@@ -527,12 +523,12 @@ describe('landings del footer', () => {
       ['mg-3-2025', 'Publicado por la marca', 'MG Motor Argentina'],
       ['kaiyi-x3-2026', 'Publicado por la marca', 'Kaiyi Argentina'],
       ['chery-tiggo-2-pro-2025', 'Lista', 'Lista Chery N°16'],
-      ['mg-3-hybrid-2026', 'Publicado por la marca', 'MG Motor Argentina'],
       ['jac-s2-2025', 'Sugerido', 'JAC Motors Argentina'],
-      ['byd-dolphin-mini-2025', 'Precio de concesionaria', 'BYD ArgenDreams'],
       ['mg-zs-2025', 'Publicado por la marca', 'MG Motor Argentina'],
-      ['dongfeng-box-430-2026', 'Publicado por la marca', 'Dongfeng Argentina · válido hasta el 31/12/2026'],
+      ['byd-dolphin-mini-2025', 'Precio de concesionaria', 'BYD ArgenDreams'],
+      ['dongfeng-box-430-2026', 'Publicado por la marca', 'Dongfeng Argentina · válido hasta el 31/01/2027'],
       ['baic-u5-plus-2025', 'Lista', 'Autocosmos'],
+      ['mg-3-hybrid-2026', 'Publicado por la marca', 'MG Motor Argentina'],
     ] as const;
     assert.equal(rows.length, expected.length);
     for (const [id, kind, source] of expected) {
@@ -544,8 +540,7 @@ describe('landings del footer', () => {
     }
     assert.match(html, /Consultado el 16 de diciembre de 2026/);
     assert.match(html, /Consultado el 19 de diciembre de 2026/);
-    assert.match(html, /Consultado el 20 de diciembre de 2026/);
-    assert.match(html, /Consultado el 18 de diciembre de 2026/);
+    assert.match(html, /Consultado el 2 de enero de 2027/);
     assert.match(html, /Lista del 4 de diciembre de 2026/);
     assert.match(html, /Lista pública Chery Argentina N°16/);
     assert.match(html, /Legales de modelos Dongfeng Argentina/);

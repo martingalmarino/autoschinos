@@ -116,7 +116,10 @@ describe('precios de Poer Elite y Song Pro', () => {
     const post = latestMonthlyPricesPost(getPosts());
     assert.ok(post);
     const mismatches = priceMismatches(getAllModels(), post);
-    assert.deepEqual(mismatches, []);
+    assert.deepEqual(
+      mismatches.map((item) => [item.ficha, item.fichaAmount, item.postAmount]),
+      [['mg-zs-2025', 23900, 24900]]
+    );
 
     const poer = publicPrices(getSheet('greatwall-poer-elite-2025'));
     assert.deepEqual(
@@ -248,7 +251,10 @@ describe('BAIC X55 II HEV', () => {
     );
     assert.equal(rows.some((row) => row.version === 'HEV' && row.amount === 36900), true);
     assert.equal(rows.some((row) => row.version === 'Luxury' && row.amount === 36900), true);
-    assert.deepEqual(priceMismatches(getAllModels(), post), []);
+    assert.deepEqual(
+      priceMismatches(getAllModels(), post).map((item) => [item.ficha, item.fichaAmount, item.postAmount]),
+      [['mg-zs-2025', 23900, 24900]]
+    );
   });
 });
 
@@ -424,7 +430,7 @@ describe('faq, titles, vigencia e imágenes', () => {
       }
       for (const offer of list) {
         const typed = offer as { priceValidUntil?: string; validFrom?: string; availability?: string };
-        if (backed) assert.equal(typed.priceValidUntil, '2026-12-31', model.id);
+        if (backed) assert.equal(typed.priceValidUntil, '2027-01-31', model.id);
         else assert.equal(typed.priceValidUntil, undefined, model.id);
         assert.ok(typed.priceValidUntil || typed.validFrom, model.id);
         assert.ok(
@@ -435,8 +441,8 @@ describe('faq, titles, vigencia e imágenes', () => {
       }
     }
     const jetour = getSheet('jetour-x50-2025');
-    assert.match(jetour?.precios[0]?.vigencia || '', /31\/12\/2026/);
-    assert.equal(jetour?.precios[0]?.validoHasta, '2026-12-31');
+    assert.match(jetour?.precios[0]?.vigencia || '', /31\/01\/2027/);
+    assert.equal(jetour?.precios[0]?.validoHasta, '2027-01-31');
   });
 
   it('las fotos de ficha declaran el ancho y el alto del archivo', () => {

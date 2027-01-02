@@ -115,7 +115,7 @@ const dfLegales = fuente(
   'https://www.dongfengmotors.com.ar/legales-modelos/',
   'primaria',
   'Consultado el 26/12/2026',
-  'Lista sugerida válida hasta el 31/12/2026 inclusive. MAGE HEV USD 30.990 y HUGE HEV USD 33.990. Garantía de vehículo 5 años o 150.000 km y de tren de potencia 8 años o 200.000 km.',
+  'Lista sugerida válida hasta el 31/01/2027 inclusive. MAGE HEV USD 30.990 y HUGE HEV USD 33.990. Garantía de vehículo 5 años o 150.000 km y de tren de potencia 8 años o 200.000 km.',
   C
 );
 
@@ -359,7 +359,7 @@ export const alta2612Sheets = [
     id: 'dongfeng-mage-hev-2026',
     cobertura: 'integrada',
     correspondencia:
-      'Precio sugerido USD 30.990, lista válida hasta el 31/12/2026. La ficha publica 292 CV y 565 Nm combinados.',
+      'Precio sugerido USD 30.990, lista válida hasta el 31/01/2027. La ficha publica 292 CV y 565 Nm combinados.',
     fuentes: [mageWeb, magePdf, dfLegales],
     secciones: [
       seccion('motor', 'Motor', [
@@ -395,11 +395,11 @@ export const alta2612Sheets = [
         version: 'MAGE HEV',
         lista: 30990,
         fechaLista: 'no explicitada',
-        vigencia: 'Lista sugerida válida hasta el 31/12/2026 inclusive.',
+        vigencia: 'Lista sugerida válida hasta el 31/01/2027 inclusive.',
         exclusiones: 'Incluye IVA. No incluye flete, formularios ni patentamiento. Excepto Tierra del Fuego.',
         fuenteId: 'dongfeng-legales-20261226',
         estado: 'observado-sin-vencimiento',
-        validoHasta: '2026-12-31',
+        validoHasta: '2027-01-31',
       }),
     ],
     public: basePublic({
@@ -407,7 +407,7 @@ export const alta2612Sheets = [
       combustible: 'Híbrido (HEV)',
       transmision: 'Híbrida inteligente de 4 velocidades',
       categoria: 'SUV mediano',
-      precio: 'USD 30.990 — precio sugerido, lista válida hasta el 31/12/2026.',
+      precio: 'USD 30.990 — precio sugerido, lista válida hasta el 31/01/2027.',
       precioOrden: { moneda: 'USD', monto: 30990 },
       especificaciones: {
         motor: 'Híbrido 1.5T',
@@ -429,7 +429,7 @@ export const alta2612Sheets = [
     id: 'dongfeng-huge-hev-2026',
     cobertura: 'integrada',
     correspondencia:
-      'Precio sugerido USD 33.990, lista válida hasta el 31/12/2026. La ficha publica 245 CV y 540 Nm combinados.',
+      'Precio sugerido USD 33.990, lista válida hasta el 31/01/2027. La ficha publica 245 CV y 540 Nm combinados.',
     fuentes: [hugeWeb, hugePdf, dfLegales],
     secciones: [
       seccion('motor', 'Motor', [
@@ -464,11 +464,11 @@ export const alta2612Sheets = [
         version: 'HUGE HEV',
         lista: 33990,
         fechaLista: 'no explicitada',
-        vigencia: 'Lista sugerida válida hasta el 31/12/2026 inclusive.',
+        vigencia: 'Lista sugerida válida hasta el 31/01/2027 inclusive.',
         exclusiones: 'Incluye IVA. No incluye flete, formularios ni patentamiento. Excepto Tierra del Fuego.',
         fuenteId: 'dongfeng-legales-20261226',
         estado: 'observado-sin-vencimiento',
-        validoHasta: '2026-12-31',
+        validoHasta: '2027-01-31',
       }),
     ],
     public: basePublic({
@@ -476,7 +476,7 @@ export const alta2612Sheets = [
       combustible: 'Híbrido (HEV)',
       transmision: 'Multimodo',
       categoria: 'SUV mediano',
-      precio: 'USD 33.990 — precio sugerido, lista válida hasta el 31/12/2026.',
+      precio: 'USD 33.990 — precio sugerido, lista válida hasta el 31/01/2027.',
       precioOrden: { moneda: 'USD', monto: 33990 },
       especificaciones: {
         motor: 'Híbrido 1.5T',

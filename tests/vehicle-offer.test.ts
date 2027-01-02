@@ -98,12 +98,12 @@ describe('Offer del schema Vehicle', () => {
 
     const jetour = offersOf(byId('jetour-x50-2025'));
     assert.equal(jetour[0]?.price, '26900');
-    assert.equal(jetour[0]?.priceValidUntil, '2026-12-31');
+    assert.equal(jetour[0]?.priceValidUntil, '2027-01-31');
     assert.equal((jetour[0]?.seller as { name: string }).name, 'Lifcar S.A.');
 
     const box = offersOf(byId('dongfeng-box-430-2026'));
     assert.equal(box[0]?.price, '24990');
-    assert.equal(box[0]?.priceValidUntil, '2026-12-31');
+    assert.equal(box[0]?.priceValidUntil, '2027-01-31');
     assert.equal(box[0]?.validFrom, '2026-12-20');
     assert.equal((box[0]?.seller as { name: string }).name, 'Dongfeng');
   });

@@ -72,7 +72,7 @@ const PAGES = [
     path: '/autos-chinos-mas-baratos-argentina' as const,
     Page: BaratosPage,
     metadata: baratosMeta,
-    title: 'Autos chinos más baratos en Argentina 2026: ranking de precios | autoschinos.ar',
+    title: 'Autos chinos más baratos en Argentina 2027: ranking de precios | autoschinos.ar',
     h1: 'Autos chinos más baratos en Argentina',
     description:
       'Ranking de los autos chinos más baratos en Argentina en diciembre de 2026, por precio publicado, con la versión de entrada y enlace a cada ficha.',
@@ -81,7 +81,7 @@ const PAGES = [
     path: '/autos-chinos-electricos-argentina' as const,
     Page: ElectricosPage,
     metadata: electricosMeta,
-    title: 'Autos chinos eléctricos en Argentina 2026: modelos y precios | autoschinos.ar',
+    title: 'Autos chinos eléctricos en Argentina 2027: modelos y precios | autoschinos.ar',
     h1: 'Autos chinos eléctricos en Argentina',
     description:
       'Autos chinos 100% eléctricos en Argentina, ordenados por precio publicado: autonomía declarada, batería y enlace a la ficha técnica de cada modelo.',
@@ -90,7 +90,7 @@ const PAGES = [
     path: '/autos-chinos-hibridos-argentina' as const,
     Page: HibridosPage,
     metadata: hibridosMeta,
-    title: 'Autos chinos híbridos en Argentina 2026: modelos y precios | autoschinos.ar',
+    title: 'Autos chinos híbridos en Argentina 2027: modelos y precios | autoschinos.ar',
     h1: 'Autos chinos híbridos en Argentina',
     description:
       'Autos chinos híbridos en Argentina: autorrecargables (HEV), enchufables (PHEV) y REEV, ordenados por precio de lista, con enlace a la ficha de cada modelo.',
@@ -99,7 +99,7 @@ const PAGES = [
     path: '/autos-chinos-chicos-argentina' as const,
     Page: ChicosPage,
     metadata: chicosMeta,
-    title: 'Autos chinos chicos en Argentina 2026: modelos y precios | autoschinos.ar',
+    title: 'Autos chinos chicos en Argentina 2027: modelos y precios | autoschinos.ar',
     h1: 'Autos chinos chicos en Argentina',
     description:
       'Autos chinos chicos en Argentina: hatchbacks y SUV de hasta 4,35 m de largo, con medidas oficiales, motorización y precio publicado de cada modelo.',
@@ -108,7 +108,7 @@ const PAGES = [
     path: '/suv-chinos-argentina' as const,
     Page: SuvPage,
     metadata: suvMeta,
-    title: 'SUV chinos en Argentina 2026: modelos y precios | autoschinos.ar',
+    title: 'SUV chinos en Argentina 2027: modelos y precios | autoschinos.ar',
     h1: 'SUV chinos en Argentina',
     description:
       'SUV chinos en Argentina: modelos compactos, medianos, de 7 plazas y todoterreno, nafteros, híbridos y eléctricos, con precio de lista y enlace a la ficha.',
@@ -117,7 +117,7 @@ const PAGES = [
     path: '/pick-ups-chinas-argentina' as const,
     Page: PickupsPage,
     metadata: pickupsMeta,
-    title: 'Pick-ups chinas en Argentina 2026: modelos y 4x4 | autoschinos.ar',
+    title: 'Pick-ups chinas en Argentina 2027: modelos y 4x4 | autoschinos.ar',
     h1: 'Pick-ups chinas en Argentina',
     description:
       'Pick-ups chinas en Argentina: modelos diésel, nafteros, híbridos y eléctricos, con cabina, tracción 4x4, carga útil y precio de lista, y enlace a cada ficha.',

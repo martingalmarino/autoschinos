@@ -241,7 +241,7 @@ describe('textos de fichas, marcas y home', () => {
       homeDescription()
     );
     assert.equal(homeMetadata.twitter?.description, homeDescription());
-    assert.equal(pageTitle(HOME_TITLE), 'Autos chinos en Argentina 2026: marcas y precios | autoschinos.ar');
+    assert.equal(pageTitle(HOME_TITLE), 'Autos chinos en Argentina 2027: marcas y precios | autoschinos.ar');
     assert.doesNotMatch(homeDescription(), /US\$|\d{2}\.\d{3}|\d+\s+marcas/);
     const teaser = renderToStaticMarkup(createElement(BlogTeaser, { posts: getPosts() }));
     assert.doesNotMatch(teaser, /US\$|\bUSD\b|\d{2}\.\d{3}/);

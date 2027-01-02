@@ -28,6 +28,14 @@
       "url": "https://www.mgargentina.ar/"
     },
     {
+      "title": "MG Argentina — MG 3 (02/01/2027)",
+      "url": "https://www.mgargentina.ar/modelo/mg3"
+    },
+    {
+      "title": "MG Argentina — MG ZS naftero (02/01/2027)",
+      "url": "https://www.mgargentina.ar/modelo/mg_zsice"
+    },
+    {
       "title": "MG Argentina — Brochure New MG 3 (PDF)",
       "url": "https://d32t3vbefah0xk.cloudfront.net/AR/brochure/new-mg-3_2025.pdf"
     },
@@ -134,13 +142,6 @@
               "Lista N°16, 04/12/2026"
             ],
             [
-              "MG 3 Hybrid",
-              "Desde",
-              "US$ 23.500",
-              "Precio publicado por la marca",
-              "26/12/2026 (sitio de MG Argentina)"
-            ],
-            [
               "JAC S2",
               "—",
               "US$ 23.900",
@@ -148,18 +149,18 @@
               "26/12/2026 (sitio de JAC Argentina)"
             ],
             [
+              "MG ZS",
+              "Desde",
+              "US$ 23.900",
+              "Precio publicado por la marca",
+              "02/01/2027 (sitio de MG Argentina)"
+            ],
+            [
               "BYD Dolphin Mini",
               "GL",
               "US$ 23.990",
               "Precio de concesionaria",
               "19/12/2026 (ArgenDreams)"
-            ],
-            [
-              "MG ZS",
-              "Desde",
-              "US$ 24.900",
-              "Precio publicado por la marca",
-              "26/12/2026 (sitio de MG Argentina)"
             ],
             [
               "BYD Dolphin Mini",
@@ -174,6 +175,13 @@
               "US$ 25.500",
               "Precio público sugerido",
               "Lista N°16, 04/12/2026"
+            ],
+            [
+              "MG 3 Hybrid",
+              "Luxury, desde",
+              "US$ 25.900",
+              "Precio publicado por la marca",
+              "02/01/2027 (sitio de MG Argentina)"
             ],
             [
               "Kaiyi X3 Pro",
@@ -281,7 +289,7 @@
         },
         {
           "type": "paragraph",
-          "text": "La JAC S2 cuesta US$ 23.900 y la JAC JS4, US$ 27.900, según el sitio oficial de [JAC](/marcas/jac). El [MG ZS](/marcas/mg/new-mg-zs) parte de US$ 24.900 y el Kaiyi X3 Pro, de US$ 26.000, con motor 1.5 turbo de 145 HP, unos 147 CV, y cámara 360°."
+          "text": "La JAC S2 cuesta US$ 23.900 y la JAC JS4, US$ 27.900, según el sitio oficial de [JAC](/marcas/jac). El [MG ZS](/marcas/mg/new-mg-zs) parte de US$ 23.900 y el Kaiyi X3 Pro, de US$ 26.000, con motor 1.5 turbo de 145 HP, unos 147 CV, y cámara 360°."
         },
         {
           "type": "paragraph",
@@ -290,11 +298,11 @@
       ]
     },
     {
-      "heading": "Híbridos: MG 3 Hybrid desde US$ 23.500 y Jolion HEV a US$ 28.990",
+      "heading": "Híbridos: MG 3 Hybrid Luxury desde US$ 25.900 y Jolion HEV a US$ 28.990",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Los híbridos no enchufables (HEV) cargan su batería con el motor naftero y en las frenadas. El [MG 3 Hybrid](/marcas/mg/mg-3-hybrid) parte de US$ 23.500 y declara 191 HP combinados, unos 194 CV, y un consumo combinado de 4,4 L/100 km, según el brochure oficial."
+          "text": "Los híbridos no enchufables (HEV) cargan su batería con el motor naftero y en las frenadas. El [MG 3 Hybrid](/marcas/mg/mg-3-hybrid) queda en la versión Luxury, desde US$ 25.900, y declara 191 HP combinados, unos 194 CV, y un consumo combinado de 4,4 L/100 km, según el brochure oficial."
         },
         {
           "type": "paragraph",
@@ -432,7 +440,7 @@
           "items": [
             "Para la ciudad con el menor precio de entrada: MG 3, desde US$ 21.900, o Kaiyi X3, desde US$ 22.000.",
             "Para un SUV compacto con más equipamiento de seguridad: Chery Tiggo 4 Pro, a US$ 29.200, con 6 airbags y cámara 360°.",
-            "Para gastar menos combustible sin enchufar: MG 3 Hybrid, desde US$ 23.500, o Haval Jolion HEV, a US$ 28.990.",
+            "Para gastar menos combustible sin enchufar: MG 3 Hybrid Luxury, desde US$ 25.900, o Haval Jolion HEV, a US$ 28.990.",
             "Para un eléctrico con carga en casa: BYD Dolphin Mini, desde US$ 23.990 (precio de concesionaria, ArgenDreams), o GAC AION UT, desde US$ 26.490.",
             "Para trabajo con caja de carga: Great Wall Poer Elite 2WD, a US$ 28.700."
           ]
@@ -480,5 +488,6 @@
         }
       ]
     }
-  ]
+  ],
+  "updated": "2027-01-02"
 }

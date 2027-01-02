@@ -1,0 +1,1388 @@
+{
+  "slug": "precios-autos-chinos-argentina-enero-2027",
+  "title": "Precios de autos chinos en Argentina: enero 2027",
+  "seoTitle": "BYD, Chery y MG: precios de autos chinos en Argentina, enero 2027",
+  "date": "2027-01-04",
+  "publishAt": "2027-01-04T10:00:00-03:00",
+  "description": "Lista de precios de autos chinos en Argentina en enero de 2027: valores por marca y versión, cambios frente a diciembre y vigencia de cada fuente oficial.",
+  "category": "Precios",
+  "series": "precios-mensuales",
+  "tags": [
+    "Kaiyi",
+    "precios",
+    "Jetour",
+    "MG",
+    "KYC"
+  ],
+  "image": {
+    "src": "/blog/precios-autos-chinos-argentina-enero-2027/portada.webp",
+    "alt": "Kaiyi X3 Pro blanco, de tres cuartos delanteros, sobre una calle urbana",
+    "credit": "Imagen: Kaiyi Argentina",
+    "width": 1920,
+    "height": 1280
+  },
+  "sources": [
+    {
+      "title": "Chery Argentina — Lista de precios N°16 (04/12/2026)",
+      "url": "https://chery.com.ar/lista_de_precios"
+    },
+    {
+      "title": "Jetour Argentina — Legales modelos",
+      "url": "https://jetour.com.ar/legales-modelos/"
+    },
+    {
+      "title": "Dongfeng Motors Argentina — Legales modelos",
+      "url": "https://www.dongfengmotors.com.ar/legales-modelos/"
+    },
+    {
+      "title": "MG Motor Argentina",
+      "url": "https://www.mgargentina.ar/"
+    },
+    {
+      "title": "MG Motor Argentina — MG 3",
+      "url": "https://www.mgargentina.ar/modelo/mg3"
+    },
+    {
+      "title": "KYC Argentina — Mamut cabina simple dual",
+      "url": "https://kyc.com.ar/modelos/mamut-cabina-simple-dual/"
+    },
+    {
+      "title": "KYC Argentina — Mamut cabina doble",
+      "url": "https://kyc.com.ar/modelos/mamut-cabina-doble/"
+    },
+    {
+      "title": "KYC Argentina — Mamut box refrigerado dual",
+      "url": "https://kyc.com.ar/modelos/mamut-box-refrigerado-dual/"
+    },
+    {
+      "title": "KYC Argentina — Furgón V7",
+      "url": "https://kyc.com.ar/furgon-v7/"
+    },
+    {
+      "title": "BYD Argentina — Configurador",
+      "url": "https://www.byd.com/ar/order/order-song-pro"
+    },
+    {
+      "title": "ArgenDreams — Dolphin Mini",
+      "url": "https://bydargendreams.com.ar/modelos/dolphinmini/"
+    },
+    {
+      "title": "GWM Argentina — Modelos",
+      "url": "https://gwm.com.ar/modelos"
+    },
+    {
+      "title": "Autocosmos — Catálogo BAIC"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Los precios de enero mantienen la mayoría de los valores de diciembre",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "En enero de 2027, la mayoría de las marcas chinas mantiene los precios de diciembre. Los cambios confirmados por fuentes oficiales están en Jetour, MG y KYC."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las tablas siguen el orden por marca del [relevamiento de precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026). Cada fila indica el modelo, la versión, el precio, el tipo de precio y la fuente con su fecha."
+        },
+        {
+          "type": "paragraph",
+          "text": "El orden de menor a mayor precio de toda la oferta está en [autos chinos más baratos en Argentina](/autos-chinos-mas-baratos-argentina). Las fichas están en el [catálogo de autos chinos](/catalogo)."
+        }
+      ]
+    },
+    {
+      "heading": "Jetour, MG y KYC concentran los cambios frente a diciembre",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Cambios de precios entre diciembre de 2026 y enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Diciembre",
+            "Enero",
+            "Cambio"
+          ],
+          "rows": [
+            [
+              "Jetour T2 Híbrido",
+              "2WD (antes «T2 Híbrido»)",
+              "US$ 66.500",
+              "US$ 66.900",
+              "Suba"
+            ],
+            [
+              "Jetour T2 Híbrido",
+              "4WD",
+              "—",
+              "US$ 69.900",
+              "Versión nueva"
+            ],
+            [
+              "MG ZS",
+              "Naftero, desde",
+              "US$ 24.900",
+              "US$ 23.900",
+              "Baja"
+            ],
+            [
+              "MG 3 Hybrid",
+              "Comfort",
+              "US$ 23.500",
+              "—",
+              "Discontinuada"
+            ],
+            [
+              "MG 3 Hybrid",
+              "Luxury",
+              "US$ 25.900",
+              "US$ 25.900",
+              "Sin cambio; queda como única versión"
+            ],
+            [
+              "KYC Mamut",
+              "Cabina simple dual",
+              "ARS 36.600.000",
+              "ARS 39.700.000",
+              "Suba"
+            ],
+            [
+              "KYC Mamut",
+              "Cabina doble",
+              "ARS 38.200.000",
+              "ARS 41.400.000",
+              "Suba"
+            ],
+            [
+              "KYC Mamut",
+              "Box refrigerado dual",
+              "ARS 52.700.000",
+              "ARS 58.700.000",
+              "Suba"
+            ],
+            [
+              "KYC Furgón V7",
+              "Furgón V7",
+              "ARS 37.900.000",
+              "ARS 41.400.000",
+              "Suba"
+            ]
+          ],
+          "note": "Jetour: legales oficiales, vigente hasta el 31/01/2027. MG: sitio oficial de MG Argentina, consultado el 02/01/2027. KYC: sitio oficial de KYC Argentina, consultado el 02/01/2027. Dongfeng y el resto de Jetour renovaron la vigencia hasta el 31/01/2027 sin cambiar el importe."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Jetour desdobló el T2 Híbrido en 2WD y 4WD. La 2WD sube y la 4WD aparece como versión nueva.",
+            "El MG ZS naftero baja. El MG 3 Hybrid queda solo en Luxury.",
+            "KYC sube los precios en pesos del Mamut y del Furgón V7.",
+            "Chery sigue con la lista N°16 del 04/12/2026. BAIC no publica una lista nueva."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/precios-autos-chinos-argentina-enero-2027/mg-hs-hybrid.webp",
+          "alt": "MG HS Hybrid gris, visto de frente en tres cuartos, en un espacio moderno con paredes color terracota",
+          "credit": "Imagen: MG Argentina",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "heading": "BAIC: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "BAIC no publica una lista de precios en su sitio. Los valores son los últimos precios de lista de Autocosmos, con la fecha real de cada consulta. La [BAIC X55 II](/marcas/baic/x55-ii) figura en Luxury y HEV."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de BAIC en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "BJ30",
+              "1.5T 4x2",
+              "US$ 35.800",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "BJ30",
+              "1.5T 4x4",
+              "US$ 42.499",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "BJ40",
+              "2.0T Plus",
+              "US$ 63.900",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "BJ40",
+              "Pro",
+              "US$ 54.500",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "BJ60",
+              "2.0L",
+              "US$ 78.599",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "EU5",
+              "163HP",
+              "US$ 28.900",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "U5 Plus",
+              "1.5T",
+              "US$ 25.600",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "X35",
+              "1.5 Luxury Aut",
+              "US$ 28.200",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "X55 II",
+              "HEV",
+              "US$ 36.900",
+              "Precio de lista",
+              "Autocosmos, consultado el 19/12/2026"
+            ],
+            [
+              "X55 II",
+              "Luxury",
+              "US$ 36.900",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ],
+            [
+              "X55 Plus",
+              "1.5T",
+              "US$ 42.500",
+              "Precio de lista",
+              "Autocosmos, consultado el 16/12/2026"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "BYD: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "BYD mantiene los precios del configurador oficial en los modelos que lo tienen. El Dolphin Mini figura con precio de la concesionaria oficial ArgenDreams, porque BYD no publica ese precio en su configurador. La gama está en la [página de BYD](/marcas/byd)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de BYD en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Atto 2 DM-i",
+              "Atto 2 DM-i",
+              "US$ 33.990",
+              "Precio publicado por la marca",
+              "BYD, consultado el 02/01/2027"
+            ],
+            [
+              "Dolphin Mini",
+              "Dolphin Mini GL",
+              "US$ 23.990",
+              "Precio de concesionaria",
+              "ArgenDreams, consultado el 02/01/2027"
+            ],
+            [
+              "Dolphin Mini",
+              "Dolphin Mini GS",
+              "US$ 24.990",
+              "Precio de concesionaria",
+              "ArgenDreams, consultado el 02/01/2027"
+            ],
+            [
+              "Seal 5 DM-i",
+              "Seal 5 DM-i",
+              "US$ 31.990",
+              "Precio de lanzamiento",
+              "BYD, 03/09/2026"
+            ],
+            [
+              "Seal U DM-i",
+              "Seal U DM-i",
+              "US$ 47.990",
+              "Precio publicado por la marca",
+              "BYD, 26/06/2026"
+            ],
+            [
+              "Shark",
+              "Shark 6",
+              "US$ 59.990",
+              "Precio publicado por la marca",
+              "BYD, 18/12/2026"
+            ],
+            [
+              "Song Pro DM-i",
+              "Song Pro GL",
+              "US$ 35.490",
+              "Precio publicado por la marca",
+              "BYD, consultado el 02/01/2027"
+            ],
+            [
+              "Song Pro DM-i",
+              "Song Pro GS, interior Black",
+              "US$ 37.490",
+              "Precio publicado por la marca",
+              "BYD, consultado el 02/01/2027"
+            ],
+            [
+              "Song Pro DM-i",
+              "Song Pro GS, interior Gravel Beige",
+              "US$ 36.990",
+              "Precio publicado por la marca",
+              "BYD, consultado el 02/01/2027"
+            ],
+            [
+              "Ti7",
+              "DM-p",
+              "US$ 59.990",
+              "Precio de lanzamiento",
+              "BYD, 16/12/2026"
+            ],
+            [
+              "Ti7",
+              "DM-p con más equipamiento",
+              "US$ 62.990",
+              "Precio de lanzamiento",
+              "BYD, 16/12/2026"
+            ],
+            [
+              "Yuan Pro",
+              "Yuan Pro GL",
+              "US$ 30.990",
+              "Precio publicado por la marca",
+              "BYD, consultado el 02/01/2027"
+            ],
+            [
+              "Yuan Pro",
+              "Yuan Pro GS",
+              "US$ 31.990",
+              "Precio publicado por la marca",
+              "BYD, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Changan: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Changan mantiene los precios de sus híbridos enchufables. La página de la marca es [Changan](/marcas/changan)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Changan en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "CS55 Plus",
+              "CS55 Plus PHEV",
+              "US$ 31.990",
+              "Precio publicado por la marca",
+              "Changan, consultado el 02/01/2027"
+            ],
+            [
+              "EADO Plus",
+              "EADO Plus PHEV",
+              "US$ 29.990",
+              "Precio de lanzamiento",
+              "Changan, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Chery: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chery sigue publicando la lista N°16 del 04/12/2026, sin una lista nueva de enero. La gama está en la [página de Chery](/marcas/chery)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Chery en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Arrizo 8 Hybrid",
+              "1.5T PHEV Comfort",
+              "US$ 34.600",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Arrizo 8 Hybrid",
+              "1.5T PHEV Luxury",
+              "US$ 36.800",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Himla",
+              "Comfort MT6 4x2",
+              "US$ 32.500",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Himla",
+              "Luxury AT8 4x4",
+              "US$ 40.900",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Tiggo 2 Pro",
+              "Tiggo 2 PRO MAX Comfort CVT",
+              "US$ 25.500",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Tiggo 2 Pro",
+              "Tiggo 2 PRO MAX Comfort MT",
+              "US$ 23.000",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Tiggo 4 Hybrid",
+              "1.5L DHT HEV Premium",
+              "US$ 32.500",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Tiggo 4 Pro",
+              "Tiggo 4 PRO Luxury FL CVT",
+              "US$ 29.200",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Tiggo 7 Pro",
+              "1.5T MHEV Premium",
+              "US$ 30.500",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Tiggo 7 Pro",
+              "1.5T PHEV Premium",
+              "US$ 38.100",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ],
+            [
+              "Tiggo 8 Pro",
+              "Tiggo 8 PRO 290T 1.6T 7DCT Luxury",
+              "US$ 42.800",
+              "Precio público sugerido",
+              "Chery, lista N°16 del 04/12/2026"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Deepal: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deepal mantiene el precio de lanzamiento del S05."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Deepal en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Deepal S05",
+              "S05",
+              "US$ 33.990",
+              "Precio de lanzamiento",
+              "Deepal, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DFSK: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "DFSK publica el precio del E5 Plus en su sitio oficial."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de DFSK en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "E5 Plus",
+              "E5 Plus",
+              "US$ 34.500",
+              "Precio publicado por la marca",
+              "DFSK, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Dongfeng: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dongfeng renovó la vigencia de sus precios sugeridos hasta el 31/01/2027, sin cambiar el importe. Utilitarios de la marca: [Dongfeng](/marcas/dongfeng)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Dongfeng en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "BOX 430",
+              "BOX 430",
+              "US$ 24.990",
+              "Precio sugerido",
+              "Dongfeng, vigente hasta el 31/01/2027"
+            ],
+            [
+              "HUGE HEV",
+              "HUGE HEV",
+              "US$ 33.990",
+              "Precio sugerido",
+              "Dongfeng, vigente hasta el 31/01/2027"
+            ],
+            [
+              "MAGE HEV",
+              "MAGE HEV",
+              "US$ 30.990",
+              "Precio sugerido",
+              "Dongfeng, vigente hasta el 31/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "GAC: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "GAC mantiene los precios de lista sugeridos de su gama."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de GAC en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "AION ES",
+              "Versión única",
+              "US$ 33.800",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "AION UT",
+              "Elite",
+              "US$ 26.490",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "AION UT",
+              "Premium",
+              "US$ 27.490",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "AION V",
+              "Luxury",
+              "US$ 36.990",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "EMKOO",
+              "GE",
+              "US$ 33.800",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "EMKOO",
+              "GL",
+              "US$ 36.000",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "EMPOW",
+              "GE",
+              "US$ 33.000",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "GS3 EMZOOM",
+              "GB",
+              "US$ 31.900",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "GS3 EMZOOM",
+              "GL+",
+              "US$ 34.000",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "GS3 EMZOOM",
+              "R STYLE",
+              "US$ 36.000",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "GS4",
+              "GL",
+              "US$ 34.990",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "GS8",
+              "AWD",
+              "US$ 60.000",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ],
+            [
+              "S7",
+              "AWD",
+              "US$ 79.990",
+              "Precio de lista sugerido",
+              "GAC, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Geely: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Geely mantiene el precio del ICON."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Geely en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "ICON",
+              "ICON",
+              "US$ 30.800",
+              "Precio publicado por la marca",
+              "Geely, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Great Wall: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Great Wall publica precio sugerido y, en estos modelos, un precio con bonificación."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Great Wall en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Poer Elite",
+              "Poer Elite 2WD",
+              "US$ 28.700 (bonif. US$ 28.000)",
+              "Precio sugerido de venta al público",
+              "Great Wall, consultado el 02/01/2027"
+            ],
+            [
+              "Poer Elite",
+              "Poer Elite 4WD",
+              "US$ 32.700 (bonif. US$ 30.700)",
+              "Precio sugerido de venta al público",
+              "Great Wall, consultado el 02/01/2027"
+            ],
+            [
+              "Poer Luxury",
+              "Poer Super Luxury 8AT",
+              "US$ 41.990 (bonif. US$ 39.990)",
+              "Precio sugerido de venta al público",
+              "Great Wall, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Haval: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Haval mantiene los precios sugeridos de GWM."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Haval en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "H6",
+              "H6 4WD",
+              "US$ 39.900",
+              "Precio sugerido de venta al público",
+              "Haval, consultado el 02/01/2027"
+            ],
+            [
+              "H6 PRO HEV",
+              "H6 PRO HEV",
+              "US$ 35.500",
+              "Precio sugerido de venta al público",
+              "Haval, consultado el 02/01/2027"
+            ],
+            [
+              "H6GT",
+              "H6GT",
+              "US$ 44.400 (bonif. US$ 41.990)",
+              "Precio sugerido de venta al público",
+              "Haval, consultado el 02/01/2027"
+            ],
+            [
+              "H7",
+              "H7",
+              "US$ 37.900",
+              "Precio sugerido de venta al público",
+              "Haval, consultado el 02/01/2027"
+            ],
+            [
+              "H7 HEV",
+              "H7 HEV",
+              "US$ 37.900",
+              "Precio sugerido de venta al público",
+              "Haval, consultado el 02/01/2027"
+            ],
+            [
+              "Jolion HEV",
+              "Supreme",
+              "US$ 28.990",
+              "Precio sugerido de venta al público",
+              "Haval, consultado el 02/01/2027"
+            ],
+            [
+              "Jolion PRO HEV",
+              "Jolion PRO HEV Supreme",
+              "US$ 32.990 (bonif. US$ 30.990)",
+              "Precio sugerido de venta al público",
+              "Haval, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "JAC: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JAC mantiene los precios sugeridos de su red."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de JAC en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "JS4",
+              "JS4",
+              "US$ 27.900",
+              "Precio publicado por la marca",
+              "JAC, consultado el 02/01/2027"
+            ],
+            [
+              "S2",
+              "S2",
+              "US$ 23.900",
+              "Precio publicado por la marca",
+              "JAC, consultado el 02/01/2027"
+            ],
+            [
+              "T8",
+              "T8 Intelligent 4x4 MT",
+              "US$ 37.900",
+              "Precio publicado por la marca",
+              "JAC, consultado el 02/01/2027"
+            ],
+            [
+              "X200",
+              "X200",
+              "US$ 31.900",
+              "Precio publicado por la marca",
+              "JAC, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Jetour: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Jetour renovó la vigencia hasta el 31/01/2027. El T2 Híbrido queda separado en 2WD y 4WD. La gama está en [Jetour](/marcas/jetour)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Jetour en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Dashing",
+              "Dashing 1.5T",
+              "US$ 29.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "Dashing",
+              "Dashing 1.5T+",
+              "US$ 33.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "Dashing",
+              "Dashing 1.6T",
+              "US$ 38.500",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "T1",
+              "T1",
+              "US$ 47.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "T1 Híbrido",
+              "T1 Híbrido",
+              "US$ 35.800",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "T2",
+              "T2",
+              "US$ 56.500",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "T2 Híbrido",
+              "T2 Híbrido 2WD",
+              "US$ 66.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "T2 Híbrido",
+              "T2 Híbrido 4WD",
+              "US$ 69.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "X50",
+              "X50",
+              "US$ 26.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "X70 FL",
+              "X70 FL",
+              "US$ 31.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ],
+            [
+              "X70 Plus",
+              "X70 Plus",
+              "US$ 37.900",
+              "Precio sugerido",
+              "Jetour, vigente hasta el 31/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "JMEV: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "JMEV mantiene el precio del Easy 3."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de JMEV en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Easy 3",
+              "Easy 3",
+              "US$ 17.900",
+              "Precio publicado por la marca",
+              "JMEV, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Kaiyi: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Kaiyi mantiene los precios de entrada de su gama."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Kaiyi en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "X3",
+              "1.5 CVT",
+              "US$ 22.000",
+              "Precio publicado por la marca",
+              "Kaiyi, consultado el 02/01/2027"
+            ],
+            [
+              "X3 Pro",
+              "1.5 turbo CVT",
+              "US$ 26.000",
+              "Precio publicado por la marca",
+              "Kaiyi, consultado el 02/01/2027"
+            ],
+            [
+              "X7 Hybrid",
+              "1.5 turbo DHT",
+              "US$ 34.500",
+              "Precio publicado por la marca",
+              "Kaiyi, consultado el 02/01/2027"
+            ],
+            [
+              "X7 Pro",
+              "2.0 turbo DCT",
+              "US$ 38.000",
+              "Precio publicado por la marca",
+              "Kaiyi, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "KYC: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "KYC publica sus precios en pesos y los subió en enero. Los utilitarios están en [KYC](/marcas/kyc)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de KYC en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Furgón V7",
+              "Furgón V7",
+              "ARS 41.400.000",
+              "Precio publicado por la marca",
+              "KYC, consultado el 02/01/2027"
+            ],
+            [
+              "Mamut",
+              "Box refrigerado dual",
+              "ARS 58.700.000",
+              "Precio publicado por la marca",
+              "KYC, consultado el 02/01/2027"
+            ],
+            [
+              "Mamut",
+              "Cabina doble",
+              "ARS 41.400.000",
+              "Precio publicado por la marca",
+              "KYC, consultado el 02/01/2027"
+            ],
+            [
+              "Mamut",
+              "Cabina simple dual",
+              "ARS 39.700.000",
+              "Precio publicado por la marca",
+              "KYC, consultado el 02/01/2027"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/blog/precios-autos-chinos-argentina-enero-2027/kyc-mamut.webp",
+          "alt": "KYC Mamut cabina simple blanco con caja de carga, visto de perfil en un depósito con paredes de ladrillo",
+          "credit": "Imagen: KYC Argentina",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "heading": "MG: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "MG publica precios desde. El MG 3 Hybrid queda solo en Luxury y el MG ZS naftero baja. La gama está en [MG](/marcas/mg)."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de MG en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "MG 3 Hybrid",
+              "Luxury",
+              "US$ 25.900",
+              "Precio publicado por la marca",
+              "MG, consultado el 02/01/2027"
+            ],
+            [
+              "MG Cyberster",
+              "MG Cyberster",
+              "US$ 130.000",
+              "Precio publicado por la marca",
+              "MG, consultado el 02/01/2027"
+            ],
+            [
+              "MG HS Hybrid",
+              "MG HS Hybrid",
+              "US$ 33.900",
+              "Precio publicado por la marca",
+              "MG, consultado el 02/01/2027"
+            ],
+            [
+              "MG ZS Hybrid+",
+              "Comfort",
+              "US$ 27.500",
+              "Precio publicado por la marca",
+              "MG, consultado el 02/01/2027"
+            ],
+            [
+              "MG ZS Hybrid+",
+              "Luxury",
+              "US$ 29.900",
+              "Precio publicado por la marca",
+              "MG, 16/12/2026"
+            ],
+            [
+              "New MG 3",
+              "MG 3",
+              "US$ 21.900",
+              "Precio publicado por la marca",
+              "MG, consultado el 02/01/2027"
+            ],
+            [
+              "New MG ZS",
+              "MG ZS",
+              "US$ 23.900",
+              "Precio publicado por la marca",
+              "MG, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ORA: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ORA mantiene los precios sugeridos de GWM."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de ORA en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "ORA 3 (Good Cat)",
+              "ORA 03 Deluxe",
+              "US$ 31.000 (bonif. US$ 29.000)",
+              "Precio sugerido de venta al público",
+              "ORA, consultado el 02/01/2027"
+            ],
+            [
+              "ORA 5 HEV",
+              "ORA 5 HEV",
+              "US$ 30.990",
+              "Precio sugerido de venta al público",
+              "ORA, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Soueast: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Soueast mantiene el precio del S06 Comfort."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Soueast en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "S06",
+              "Comfort",
+              "US$ 30.900",
+              "Precio publicado por la marca",
+              "Soueast, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Tank: precios de enero de 2027",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tank mantiene el precio sugerido del Tank 300 y su precio con bonificación."
+        },
+        {
+          "type": "table",
+          "caption": "Precios de Tank en enero de 2027",
+          "headers": [
+            "Modelo",
+            "Versión",
+            "Precio",
+            "Tipo de precio",
+            "Fuente y fecha"
+          ],
+          "rows": [
+            [
+              "Tank 300",
+              "Tank 300",
+              "US$ 51.900 (bonif. US$ 49.900)",
+              "Precio sugerido de venta al público",
+              "Tank, consultado el 02/01/2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Modelos de pasajeros ordenados por uso y presupuesto",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los modelos de pasajeros con precio publicado dentro de ese rango están ordenados por uso en [qué auto chino comprar con hasta US$ 30.000](/blog/que-auto-chino-comprar-hasta-30000-dolares-argentina)."
+        }
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "subheading",
+          "text": "¿Qué precios cambiaron en enero de 2027?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Subieron el Jetour T2 Híbrido 2WD y los KYC Mamut y Furgón V7. Bajó el MG ZS naftero. Apareció el Jetour T2 Híbrido 4WD. El MG 3 Hybrid quedó solo en Luxury."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Hasta cuándo rigen los precios de Jetour y Dongfeng?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hasta el 31/01/2027 inclusive, según las páginas oficiales de legales de cada marca."
+        },
+        {
+          "type": "subheading",
+          "text": "¿Chery publicó una lista nueva en enero?"
+        },
+        {
+          "type": "paragraph",
+          "text": "No. Sigue vigente la lista N°16 del 04/12/2026."
+        }
+      ]
+    }
+  ]
+}

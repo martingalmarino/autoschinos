@@ -27,7 +27,7 @@ describe('MG ZS naftero y MG ZS Hybrid+', () => {
     assert.match(model.especificaciones.potencia, /114 HP/);
     assert.match(model.especificaciones.potencia, /168 HP/);
     assert.equal(publicPrices(getSheet(model.id)).length, 1);
-    assert.equal(publicPrices(getSheet(model.id))[0]?.amount, 'USD 24.900');
+    assert.equal(publicPrices(getSheet(model.id))[0]?.amount, 'USD 23.900');
 
     const html = renderToStaticMarkup(createElement(ModelDetail, { model }));
     const text = visible(html);

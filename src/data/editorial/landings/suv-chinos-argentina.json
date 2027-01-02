@@ -2,13 +2,13 @@
   "slug": "suv-chinos-argentina",
   "path": "/suv-chinos-argentina",
   "anioVigente": 2027,
-  "actualizado": "2026-12-21",
+  "actualizado": "2027-01-02",
   "seo": {
     "title": "SUV chinos en Argentina 2027: modelos y precios | autoschinos.ar",
     "h1": "SUV chinos en Argentina",
     "description": "SUV chinos en Argentina: modelos compactos, medianos, de 7 plazas y todoterreno, nafteros, híbridos y eléctricos, con precio de lista y enlace a la ficha."
   },
-  "fechaVisible": "21/12/2026",
+  "fechaVisible": "02/01/2027",
   "intro": "En Argentina hay {n} SUV chinos con ficha publicada, de {nMarcas} marcas. La lista junta compactos, medianos, modelos de 7 plazas y todoterrenos, con nafteros, híbridos y eléctricos. El orden de la tabla va por el precio de la versión de entrada, y los que no tienen precio publicado quedan al final.",
   "bloques": [
     {
@@ -86,7 +86,7 @@
     },
     {
       "title": "MG Motor Argentina",
-      "url": "https://www.mgargentina.ar/model/NEW-MG-ZS"
+      "url": "https://www.mgargentina.ar/modelo/mg_zsice"
     },
     {
       "title": "Kaiyi Argentina",
@@ -206,7 +206,7 @@
     },
     {
       "title": "MG Motor Argentina — MG HS Hybrid",
-      "url": "https://www.mgargentina.ar/model/MG-HS-HEV"
+      "url": "https://www.mgargentina.ar/modelo/mg-hs"
     },
     {
       "title": "Kaiyi Argentina",
@@ -551,7 +551,7 @@
     "baic-bj40-2025": "El [BAIC BJ40](/marcas/baic/bj40) figura como SUV todoterreno con motorización nafta. El motor publicado es 2.0 turbo. La potencia declarada es 221 HP. La tracción publicada es Seleccionable 2WD/4WD. Mide 4.630 × 1.925 × 1.871 mm. La versión de entrada de la tabla es Pro.",
     "jetour-t2-2025": "El [Jetour T2](/marcas/jetour/t2) figura como SUV mediano con motorización nafta. El motor publicado es 2.0 TGDI, 1.998 cm³, 254 CV a 5.500 rpm y 390 Nm entre 1.750 y 4.000 rpm. La caja es DCT de 7 marchas. La tracción publicada es En las cuatro ruedas. Las plazas publicadas son 5. Mide 4.785 x 2.006 x 1.880 mm. La versión de entrada de la tabla es T2.",
     "byd-ti7-2026": "El [BYD Ti7](/marcas/byd/ti7) figura como SUV grande con motorización híbrido enchufable (dm-p). La potencia declarada es 354 CV y 630 Nm. La tracción publicada es Integral AWD. Mide 5.016 × 1.995 × 1.865 mm. La versión de entrada de la tabla es DM-p.",
-    "jetour-t2-hibrido-2026": "El [Jetour T2 Híbrido](/marcas/jetour/t2-hibrido) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es DHT de 3 marchas. La tracción publicada es Delantera. Las plazas publicadas son 5 plazas y 255/55 R20. Mide 4.785 x 2.006 x 1.875 mm, ejes de 2.800 mm y despeje de 205 mm. La versión de entrada de la tabla es T2 Híbrido.",
+    "jetour-t2-hibrido-2026": "El [Jetour T2 Híbrido](/marcas/jetour/t2-hibrido) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es DHT de 3 marchas. La tracción publicada es Delantera. Las plazas publicadas son 5 plazas y 255/55 R20. Mide 4.785 x 2.006 x 1.875 mm, ejes de 2.800 mm y despeje de 205 mm. La versión de entrada de la tabla es T2 Híbrido 2WD.",
     "baic-bj60-2025": "El [BAIC BJ60](/marcas/baic/bj60) figura como SUV grande off-road con motorización nafta (mild hybrid 48 v). El motor publicado es 2.0 turbo mild hybrid 48 V. La potencia declarada es 263 HP. La caja es Automática de 8 marchas. La tracción publicada es 2WD/4WD seleccionable. Las plazas publicadas son 7. Mide 5.040 × 1.955 × 1.925 mm. La versión de entrada de la tabla es 2.0L.",
     "byd-atto-2-dm-i-2026": "El [BYD Atto 2 DM-i](/marcas/byd/atto-2-dm-i) figura como SUV compacto con motorización híbrido enchufable (dm-i). La tracción publicada es Delantera. Mide 4.330 × 1.830 × 1.670 mm.",
     "deepal-s05-2026": "El [Deepal S05](/marcas/changan/deepal-s05) figura como SUV mediano con motorización híbrido enchufable (phev). La caja es Automática de una relación. La tracción publicada es 2WD delantera. Las plazas publicadas son 5. Mide 4.620 × 1.900 × 1.600 mm. La versión de entrada de la tabla es S05.",

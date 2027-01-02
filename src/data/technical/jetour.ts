@@ -9,15 +9,15 @@ const precios = fuente(
   'Legales de precios Jetour',
   'https://jetour.com.ar/legales-modelos/',
   'primaria',
-  'Vigente hasta el 31/12/2026',
+  'Vigente hasta el 31/01/2027',
   'Precio sugerido de Lifcar S.A. Incluye IVA. No rige en Tierra del Fuego.',
   dic
 );
 
 const vigencia =
-  'Lista sugerida publicada en jetour.com.ar, válida hasta el 31/12/2026 inclusive.';
+  'Lista sugerida publicada en jetour.com.ar, válida hasta el 31/01/2027 inclusive.';
 const exclusiones =
-  'Vigente hasta el 31/12/2026 inclusive. Incluye IVA. No incluye flete, formularios ni patentamiento. No rige en Tierra del Fuego.';
+  'Vigente hasta el 31/01/2027 inclusive. Incluye IVA. No incluye flete, formularios ni patentamiento. No rige en Tierra del Fuego.';
 
 function lista(version: string, monto: number, extra?: string): PriceQuote {
   return precio({
@@ -28,7 +28,7 @@ function lista(version: string, monto: number, extra?: string): PriceQuote {
     exclusiones: extra ? `${exclusiones} ${extra}` : exclusiones,
     fuenteId: 'jetour-precios',
     estado: 'observado-sin-vencimiento',
-    validoHasta: '2026-12-31',
+    validoHasta: '2027-01-31',
   });
 }
 
@@ -36,7 +36,7 @@ function pdf(id: string, titulo: string, url: string, edicion: string, nota?: st
   return fuente(id, titulo, url, 'primaria', edicion, nota, dic);
 }
 
-const anio = anioDe('ficha del importador y lista vigente hasta el 31/12/2026');
+const anio = anioDe('ficha del importador y lista vigente hasta el 31/01/2027');
 
 const garantiaPendiente =
   'La página de legales indica 5 años o 150.000 km para el tren de potencia y 3 años o 60.000 km para el resto. Las fichas de modelo imprimen otra cifra de tren motriz, sin plazo en años. No se publica una sola garantía.';
@@ -46,7 +46,7 @@ export const jetourSheets: ModelSheet[] = [
     id: 'jetour-x50-2025',
     cobertura: 'integrada',
     correspondencia:
-      'Ficha X50 de octubre 2025: 1.5 turbo de 156 CV y 230 Nm, DCT de 6 marchas y tracción delantera. Tanque 45 L. La lista lo publica a USD 26.900 hasta el 31/12/2026.',
+      'Ficha X50 de octubre 2025: 1.5 turbo de 156 CV y 230 Nm, DCT de 6 marchas y tracción delantera. Tanque 45 L. La lista lo publica a USD 26.900 hasta el 31/01/2027.',
     fuentes: [
       pdf(
         'jetour-x50-pdf',
@@ -104,7 +104,7 @@ export const jetourSheets: ModelSheet[] = [
     id: 'jetour-x70-fl-2026',
     cobertura: 'integrada',
     correspondencia:
-      'Ficha X70 FL: 1.5 turbo de 156 CV y 230 Nm, 6DCT y tracción delantera. Siete plazas, tanque 57 L y pantalla de 10,2 pulgadas. Lista: USD 31.900 hasta el 31/12/2026.',
+      'Ficha X70 FL: 1.5 turbo de 156 CV y 230 Nm, 6DCT y tracción delantera. Siete plazas, tanque 57 L y pantalla de 10,2 pulgadas. Lista: USD 31.900 hasta el 31/01/2027.',
     fuentes: [
       pdf(
         'jetour-x70fl-pdf',
@@ -454,7 +454,7 @@ export const jetourSheets: ModelSheet[] = [
     id: 'jetour-t2-hibrido-2026',
     cobertura: 'integrada',
     correspondencia:
-      'Dos fichas. La de mayo 2026 es delantera: naftero de 156 CV, dos motores eléctricos de 165 kW y DHT de 3 marchas. La de diciembre 2026 es T2 i-DM 4WD: naftero de 143 CV, sistema eléctrico de 462 CV y 600 CV combinados, batería de 43,24 kWh y DHT de 1 marcha. Un bloque gráfico de esa segunda ficha repite medidas y el rótulo S06: no se usa. La lista tiene un solo T2 Híbrido a USD 66.500 y no dice cuál de las dos es.',
+      'Dos fichas. La de mayo 2026 es delantera: naftero de 156 CV, dos motores eléctricos de 165 kW y DHT de 3 marchas. La de diciembre 2026 es T2 i-DM 4WD: naftero de 143 CV, sistema eléctrico de 462 CV y 600 CV combinados, batería de 43,24 kWh y DHT de 1 marcha. Un bloque gráfico de esa segunda ficha repite medidas y el rótulo S06: no se usa. La lista publica T2 Híbrido 2WD a USD 66.900 y T2 Híbrido 4WD a USD 69.900.',
     fuentes: [
       pdf(
         'jetour-t2h-pdf',
@@ -502,11 +502,11 @@ export const jetourSheets: ModelSheet[] = [
     ],
     pendientes: [
       garantiaPendiente,
-      'La lista no separa el precio de la versión delantera y el de la 4WD.',
       'La ficha delantera anota 26,7 en la batería sin imprimir la unidad.',
     ],
     precios: [
-      lista('T2 Híbrido', 66500),
+      lista('T2 Híbrido 2WD', 66900),
+      lista('T2 Híbrido 4WD', 69900),
     ],
     public: basePublic({
       descripcion:
@@ -515,7 +515,7 @@ export const jetourSheets: ModelSheet[] = [
       transmision: 'DHT',
       categoria: 'SUV mediano',
       precio: '',
-      precioOrden: { moneda: 'USD', monto: 66500 },
+      precioOrden: { moneda: 'USD', monto: 66900 },
       especificaciones: {
         motor: '1.5 turbo y motores eléctricos',
         potencia: '156 CV o 600 CV combinados',

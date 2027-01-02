@@ -150,8 +150,8 @@ const kycWeb = src(
   'kyc-v7-web',
   'KYC Argentina — Furgón V7',
   'https://kyc.com.ar/furgon-v7/',
-  '26/12/2026',
-  'Precio sugerido ARS 37.900.000. 116 CV, 4.800 × 1.680 × 1.990 mm, carga de 1.005 kg y 5,9 m³.'
+  '02/01/2027',
+  'Precio sugerido ARS 41.400.000. 116 CV, 4.800 × 1.680 × 1.990 mm, carga de 1.005 kg y 5,9 m³.'
 );
 const kycPdf = src(
   'kyc-v7-pdf',
@@ -863,9 +863,9 @@ export const mediaBajaDiciembreSheets: ModelSheet[] = [
       {
         version: 'Furgón V7',
         moneda: 'ARS',
-        lista: 37900000,
+        lista: 41400000,
         fechaLista: 'no explicitada',
-        vigencia: 'Precio sugerido publicado por KYC.',
+        vigencia: 'Precio sugerido publicado por KYC, consultado el 02/01/2027.',
         exclusiones: 'Precio sugerido.',
         fuenteId: 'kyc-v7-web',
         estado: 'observado-sin-vencimiento',
@@ -876,8 +876,8 @@ export const mediaBajaDiciembreSheets: ModelSheet[] = [
       combustible: 'Nafta',
       transmision: '',
       categoria: 'Van carguera / Furgón',
-      precio: 'ARS 37.900.000',
-      precioOrden: { moneda: 'ARS', monto: 37900000 },
+      precio: 'ARS 41.400.000',
+      precioOrden: { moneda: 'ARS', monto: 41400000 },
       especificaciones: {
         motor: '1.597 cm³',
         potencia: '116 CV',

@@ -596,9 +596,6 @@ const MONTHS = [
 ];
 
 export function landingDateLine(copy: LandingCopy): string {
-  if (copy.path !== '/suv-chinos-argentina' && copy.path !== '/pick-ups-chinas-argentina') {
-    return `Precios actualizados al ${copy.fechaVisible}`;
-  }
   const [year, month, day] = copy.actualizado.split('-');
   const monthName = MONTHS[Number(month) - 1] ?? '';
   return `Precios de ${monthName} de ${year} · Actualizado el ${day}/${month}/${year}`;

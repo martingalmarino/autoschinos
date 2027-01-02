@@ -45,7 +45,7 @@ describe('lastmod futuro del sitemap', () => {
       assert.equal(contentCommitIso(files), iso, path);
       assert.equal(contentLastmod.routes[path as keyof typeof contentLastmod.routes], iso, path);
       assert.equal(staticPageStamp(path).at.toISOString(), new Date(iso).toISOString(), path);
-      assert.equal(landingActualizado(path as '/suv-chinos-argentina' | '/pick-ups-chinas-argentina'), '2026-12-21');
+      assert.equal(landingActualizado(path as '/suv-chinos-argentina' | '/pick-ups-chinas-argentina'), '2027-01-02');
       assert.notEqual(iso, `${landingActualizado(path as '/suv-chinos-argentina' | '/pick-ups-chinas-argentina')}T12:00:00-03:00`);
 
       const item = items.find((entry) => entry.url === `${SITE}${path}`);

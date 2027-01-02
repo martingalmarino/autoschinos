@@ -50,9 +50,9 @@ const zsPdf = fuente(
 const zsWeb = fuente(
   'mg-zs-web',
   'MG Motor Argentina',
-  'https://www.mgargentina.ar/model/NEW-MG-ZS',
+  'https://www.mgargentina.ar/modelo/mg_zsice',
   'primaria',
-  '18/12/2026',
+  '02/01/2027',
   'La página publica el precio desde, en dólares.',
   CONSULTA_FECHA_DIC
 );
@@ -212,10 +212,10 @@ export const mgSheets = [
     precios: [
       precio({
         version: 'MG ZS',
-        lista: 24900,
+        lista: 23900,
         fechaLista: 'no explicitada',
-        vigencia: 'Consultado el 18 de diciembre de 2026. Precio desde, en dólares.',
-        exclusiones: 'Consultado el 18 de diciembre de 2026. Precio desde, en dólares.',
+        vigencia: 'Consultado el 2 de enero de 2027. Precio desde, en dólares.',
+        exclusiones: 'Consultado el 2 de enero de 2027. Precio desde, en dólares.',
         fuenteId: 'mg-zs-web',
         estado: 'observado-sin-vencimiento',
       }),
@@ -227,7 +227,7 @@ export const mgSheets = [
       transmision: 'CVT',
       categoria: 'SUV compacto',
       precio: '',
-      precioOrden: { moneda: 'USD', monto: 24900 },
+      precioOrden: { moneda: 'USD', monto: 23900 },
       especificaciones: {
         motor: 'Comfort 1.498 cm³ de 114 HP o Luxury turbo de 168 HP',
         potencia: '114 HP Comfort y 168 HP Luxury',

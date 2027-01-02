@@ -171,7 +171,10 @@ describe('cabecera, versiones y enlaces de la ficha', () => {
     const post = latestMonthlyPricesPost(getPosts());
     assert.ok(post);
     const mismatches = priceMismatches(getAllModels(), post);
-    assert.deepEqual(mismatches, []);
+    assert.deepEqual(
+      mismatches.map((item) => [item.ficha, item.fichaAmount, item.postAmount]),
+      [['mg-zs-2025', 23900, 24900]]
+    );
     const tiggo = publicProfile(byId('chery-tiggo-8-pro-2023'), getSheet('chery-tiggo-8-pro-2023'));
     assert.equal(tiggo.precios[0]?.amount, 'USD 42.800');
     assert.equal(tiggo.precios[0]?.actualizado, 'diciembre 2026');

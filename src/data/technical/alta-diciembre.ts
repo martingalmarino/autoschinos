@@ -16,10 +16,10 @@ const mg3HevPdf = fuente(
 const mg3HevWeb = fuente(
   'mg-3-hev-web',
   'MG Motor Argentina — MG 3 Hybrid',
-  'https://www.mgargentina.ar/model/MG-3-HEV',
+  'https://www.mgargentina.ar/modelo/mg3',
   'primaria',
-  '20/12/2026',
-  'Comfort desde USD 23.500 y Luxury desde USD 25.900. La página publica 7 airbags y 425 Nm combinados.',
+  '02/01/2027',
+  'Desde USD 25.900. La página lista la versión Luxury y publica 7 airbags y 425 Nm combinados.',
   C
 );
 const mgHsPdf = fuente(
@@ -34,7 +34,7 @@ const mgHsPdf = fuente(
 const mgHsWeb = fuente(
   'mg-hs-hev-web',
   'MG Motor Argentina — MG HS Hybrid',
-  'https://www.mgargentina.ar/model/MG-HS-HEV',
+  'https://www.mgargentina.ar/modelo/mg-hs',
   'primaria',
   '20/12/2026',
   'Precio desde USD 33.900. La página nombra al modelo MG HS Hybrid+.',
@@ -64,7 +64,7 @@ const boxLegales = fuente(
   'https://www.dongfengmotors.com.ar/legales-modelos/',
   'primaria',
   '20/12/2026',
-  'Lista sugerida válida hasta el 31/12/2026 inclusive. BOX 430 USD 24.990. Garantía de tren de potencia 8 años o 200.000 km y de vehículo 5 años o 150.000 km.',
+  'Lista sugerida válida hasta el 31/01/2027 inclusive. BOX 430 USD 24.990. Garantía de tren de potencia 8 años o 200.000 km y de vehículo 5 años o 150.000 km.',
   C
 );
 const ora5Web = fuente(
@@ -123,13 +123,14 @@ const jmevPdf = fuente(
 );
 
 const publicado = 'Consultado el 20 de diciembre de 2026. Precio publicado por la marca, en dólares.';
+const publicadoMg3Hev = 'Consultado el 2 de enero de 2027. Precio publicado por la marca, en dólares.';
 
 export const altaDiciembreSheets = [
   ficha({
     id: 'mg-3-hybrid-2026',
     cobertura: 'integrada',
     correspondencia:
-      'PDF oficial MG3 Hybrid+: nafta 1.495 cm³ de 100 HP y 128 Nm, eléctrico de 134 kW y 250 Nm, combinado 191 HP, AT3, tanque de 36 L y batería de 1,83 kWh. La página publica Comfort USD 23.500 y Luxury USD 25.900.',
+      'PDF oficial MG3 Hybrid+: nafta 1.495 cm³ de 100 HP y 128 Nm, eléctrico de 134 kW y 250 Nm, combinado 191 HP, AT3, tanque de 36 L y batería de 1,83 kWh. La página publica Luxury USD 25.900.',
     fuentes: [mg3HevPdf, mg3HevWeb],
     secciones: [
       seccion('motor', 'Motor', [
@@ -173,18 +174,18 @@ export const altaDiciembreSheets = [
       precio({
         version: 'Comfort',
         lista: 23500,
-        fechaLista: 'no explicitada',
-        vigencia: publicado,
-        exclusiones: publicado,
+        fechaLista: '20/12/2026',
+        vigencia: 'Consultado el 20 de diciembre de 2026. Precio publicado por la marca, en dólares.',
+        exclusiones: 'Consultado el 20 de diciembre de 2026. Precio publicado por la marca, en dólares.',
         fuenteId: 'mg-3-hev-web',
-        estado: 'observado-sin-vencimiento',
+        estado: 'historico',
       }),
       precio({
         version: 'Luxury',
         lista: 25900,
         fechaLista: 'no explicitada',
-        vigencia: publicado,
-        exclusiones: publicado,
+        vigencia: publicadoMg3Hev,
+        exclusiones: publicadoMg3Hev,
         fuenteId: 'mg-3-hev-web',
         estado: 'observado-sin-vencimiento',
       }),
@@ -196,7 +197,7 @@ export const altaDiciembreSheets = [
       transmision: 'AT3',
       categoria: 'Hatchback compacto',
       precio: '',
-      precioOrden: { moneda: 'USD', monto: 23500 },
+      precioOrden: { moneda: 'USD', monto: 25900 },
       especificaciones: {
         motor: '1.495 cm³ nafta e híbrido',
         potencia: '191 HP combinados',
@@ -293,7 +294,7 @@ export const altaDiciembreSheets = [
     id: 'dongfeng-box-430-2026',
     cobertura: 'integrada',
     correspondencia:
-      'Ficha oficial del BOX: 4.020 × 1.810 × 1.570 mm, 70 kW / 95 CV, batería LFP de 43,9 kWh y 310 km WLTC. La lista sugerida publica USD 24.990 hasta el 31/12/2026.',
+      'Ficha oficial del BOX: 4.020 × 1.810 × 1.570 mm, 70 kW / 95 CV, batería LFP de 43,9 kWh y 310 km WLTC. La lista sugerida publica USD 24.990 hasta el 31/01/2027.',
     fuentes: [boxPdf, boxWeb, boxLegales],
     secciones: [
       seccion('motor', 'Motor', [
@@ -331,12 +332,12 @@ export const altaDiciembreSheets = [
         version: 'BOX 430',
         lista: 24990,
         fechaLista: 'no explicitada',
-        vigencia: 'Lista sugerida válida hasta el 31/12/2026 inclusive.',
+        vigencia: 'Lista sugerida válida hasta el 31/01/2027 inclusive.',
         exclusiones:
           'IVA incluido. No incluye flete, formularios ni patentamiento. La lista rige en todo el país, excepto Tierra del Fuego.',
         fuenteId: 'dongfeng-box-legales',
         estado: 'observado-sin-vencimiento',
-        validoHasta: '2026-12-31',
+        validoHasta: '2027-01-31',
       }),
     ],
     public: basePublic({

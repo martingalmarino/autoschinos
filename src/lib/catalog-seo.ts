@@ -12,11 +12,11 @@ import { absoluteUrl, ogImage } from '@/lib/site';
 
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;
 
-const CATALOG_TITLE = 'Catálogo Autos Chinos Argentina: Precios y Fichas 2026';
+const CATALOG_TITLE = 'Catálogo Autos Chinos Argentina: Precios y Fichas 2027';
 const CATALOG_DESCRIPTION =
   'Catálogo de autos chinos en Argentina: fichas técnicas de SUV, sedanes, pick-ups, eléctricos e híbridos, con filtros por marca y segmento.';
 const CATALOG_OG_TITLE =
-  'Catálogo Autos Chinos Argentina: Precios y Fichas 2026 | autoschinos.ar';
+  'Catálogo Autos Chinos Argentina: Precios y Fichas 2027 | autoschinos.ar';
 
 const FILTER_KEYS = [
   'marca',

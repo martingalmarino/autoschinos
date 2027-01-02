@@ -591,7 +591,30 @@ export function requiresJanuaryPostFields(post: Pick<BlogPost, 'date' | 'publish
   return post.date >= NEW_POST_RULES_FROM;
 }
 
-function assertSeoTitle(seoTitle: string, file: string): void {
+function isMonthlyPricesPost(post: Pick<BlogPost, 'category' | 'series'>): boolean {
+  return post.category === 'Precios' && post.series === MONTHLY_PRICES_SERIES;
+}
+
+/** seoTitle fijo de un relevamiento mensual: «Precios de autos chinos en Argentina, {mes} {año}». */
+export function monthlyPricesSeoTitle(date: string): string {
+  const [year, month] = date.split('-').map(Number);
+  const monthName = new Intl.DateTimeFormat('es-AR', {
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, 1)));
+  return `Precios de autos chinos en Argentina, ${monthName} ${year}`;
+}
+
+function assertSeoTitle(post: BlogPost, file: string): void {
+  const seoTitle = post.seoTitle;
+  if (!seoTitle) return;
+  if (isMonthlyPricesPost(post)) {
+    const expected = monthlyPricesSeoTitle(post.date);
+    if (seoTitle !== expected) {
+      throw new Error(`${file}: seoTitle de un post mensual de precios tiene que ser «${expected}»`);
+    }
+    return;
+  }
   const length = charLength(seoTitle);
   if (length < SEO_TITLE_MIN || length > SEO_TITLE_MAX) {
     throw new Error(
@@ -610,7 +633,7 @@ function assertNewPostRules(post: BlogPost, file: string): void {
       throw new Error(`${file}: title (H1) tiene que tener como máximo ${H1_TITLE_MAX} caracteres`);
     }
     if (!post.seoTitle) throw new Error(`${file}: falta seoTitle`);
-    assertSeoTitle(post.seoTitle, file);
+    assertSeoTitle(post, file);
     if (!post.tags || post.tags.length < MIN_TAGS) {
       throw new Error(`${file}: tags tiene que tener al menos ${MIN_TAGS} ítems`);
     }
@@ -632,7 +655,7 @@ function assertNewPostRules(post: BlogPost, file: string): void {
   if (needsTags && (!post.tags || post.tags.length < MIN_TAGS)) {
     throw new Error(`${file}: tags tiene que tener al menos ${MIN_TAGS} ítems`);
   }
-  if (post.seoTitle) assertSeoTitle(post.seoTitle, file);
+  if (post.seoTitle) assertSeoTitle(post, file);
 }
 
 export function parsePost(raw: unknown, file: string): BlogPost {

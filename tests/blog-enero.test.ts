@@ -11,6 +11,7 @@ import { ProposalIndexBody } from '../src/components/blog-proposal/ProposalIndex
 import {
   MAX_BODY_IMAGE_BYTES,
   MIN_BODY_IMAGE_WIDTH,
+  MONTHLY_PRICES_SERIES,
   bodyImagesOf,
   charLength,
   getAllPosts,
@@ -18,6 +19,7 @@ import {
   getPostForPreview,
   getPosts,
   getPreviewOnlyPosts,
+  monthlyPricesSeoTitle,
   parsePost,
   postSeoTitle,
   publishedImagePath,
@@ -188,6 +190,81 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
     );
   });
 
+  it('en los posts mensuales de precios valida el seoTitle con la forma fija, no el largo ni el prefijo', () => {
+    const monthlySeoTitle = 'Precios de autos chinos en Argentina, enero 2027';
+    assert.equal(monthlyPricesSeoTitle('2027-01-02'), monthlySeoTitle);
+    assert.equal(charLength(monthlySeoTitle), 48);
+
+    const monthly = {
+      ...base,
+      slug: 'precios-autos-chinos-argentina-enero-2027',
+      title: 'Precios de autos chinos en Argentina: enero 2027',
+      seoTitle: monthlySeoTitle,
+      date: '2027-01-02',
+      category: 'Precios',
+      series: MONTHLY_PRICES_SERIES,
+      image: {
+        ...base.image,
+        src: '/blog/precios-autos-chinos-argentina-enero-2027/portada.webp',
+      },
+      sections: [
+        {
+          heading: 'Apartado',
+          paragraphs: ['Párrafo de prueba.'],
+          blocks: [
+            {
+              ...bodyImage,
+              src: '/blog/precios-autos-chinos-argentina-enero-2027/cuerpo-1.webp',
+            },
+          ],
+        },
+      ],
+    };
+
+    const parsed = parsePost(monthly, 'precios-autos-chinos-argentina-enero-2027.json');
+    assert.equal(parsed.seoTitle, monthlySeoTitle);
+
+    assert.throws(
+      () =>
+        parsePost(
+          {
+            ...monthly,
+            seoTitle: 'BYD, Chery y MG: precios de autos chinos en Argentina, enero 2027',
+          },
+          'precios-autos-chinos-argentina-enero-2027.json'
+        ),
+      /post mensual de precios/
+    );
+    assert.throws(
+      () =>
+        parsePost(
+          { ...monthly, seoTitle: 'Precios de autos chinos en Argentina, febrero 2027' },
+          'precios-autos-chinos-argentina-enero-2027.json'
+        ),
+      /post mensual de precios/
+    );
+    assert.throws(
+      () => parsePost({ ...monthly, seoTitle: monthly.title }, 'precios-autos-chinos-argentina-enero-2027.json'),
+      /post mensual de precios/
+    );
+
+    assert.throws(() => parsePost({ ...base, seoTitle: monthlySeoTitle }, 'nota-enero.json'), /60 y 65/);
+    assert.throws(
+      () => parsePost({ ...base, category: 'Precios', seoTitle: monthlySeoTitle }, 'nota-enero.json'),
+      /60 y 65/
+    );
+    assert.throws(
+      () => parsePost({ ...base, series: MONTHLY_PRICES_SERIES, seoTitle: monthlySeoTitle }, 'nota-enero.json'),
+      /60 y 65/
+    );
+
+    const published = getAllPosts().find((post) => post.slug === 'precios-autos-chinos-argentina-enero-2027');
+    assert.ok(published);
+    assert.equal(published.category, 'Precios');
+    assert.equal(published.series, MONTHLY_PRICES_SERIES);
+    assert.equal(published.seoTitle, monthlyPricesSeoTitle(published.date));
+  });
+
   it('desde 2027 exige seoTitle, tags e imágenes, y deja opcionales los posts anteriores', () => {
     const seoTitle = 'BYD Dolphin Mini: autonomía, carga y precios en Argentina 2027';
     const image = {
@@ -278,6 +355,11 @@ describe('formato de enero: seoTitle, tags e imágenes', () => {
         (post.publishAt == null && post.date >= '2027-01-01');
       if (january) {
         assert.ok(post.seoTitle, post.slug);
+        if (post.category === 'Precios' && post.series === MONTHLY_PRICES_SERIES) {
+          assert.equal(post.seoTitle, monthlyPricesSeoTitle(post.date), post.slug);
+        } else {
+          assert.ok(charLength(post.seoTitle) >= 60 && charLength(post.seoTitle) <= 65, post.slug);
+        }
         assert.ok((post.tags?.length ?? 0) >= 3, post.slug);
         assert.ok(bodyImagesOf(post).length >= 1 && bodyImagesOf(post).length <= 3, post.slug);
         continue;

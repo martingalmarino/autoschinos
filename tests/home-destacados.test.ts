@@ -21,25 +21,25 @@ import { getAllModels, modelPath, publishedModels } from '../src/lib/models';
 const FILE = new URL('../src/data/editorial/home-destacados.json', import.meta.url);
 const SLIDER = [
   'chery-tiggo-7-pro-2026',
+  'byd-song-pro-dmi-2025',
   'byd-dolphin-mini-2025',
   'byd-atto-2-dm-i-2026',
-  'byd-song-pro-dmi-2025',
   'baic-bj30-2025',
   'byd-yuan-pro-2025',
 ];
 const DESTACADOS = [
-  'chery-tiggo-4-pro-2025',
-  'byd-seal-5-dm-i-2026',
+  'leapmotor-b10-2026',
+  'dfsk-e5-plus-2026',
+  'haval-jolion-hev-2026',
+  'jetour-t1-hibrido-2026',
+  'dfsk-ec31-2026',
+  'jac-s2-2025',
+  'chery-tiggo-4-hybrid-2026',
+  'dfsk-glory-600-2026',
   'dongfeng-van-312-2025',
-  'haval-h6-hev-2025',
-  'byd-seal-u-dm-i-2026',
-  'dongfeng-captain-w412-2025',
-  'baic-eu5-2025',
-  'byd-shark-2026',
-  'baic-bj60-2025',
-  'ora-3-2025',
-  'changan-cs55-plus-2026',
-  'jac-t8-2024',
+  'leapmotor-c10-2026',
+  'dfsk-glory-580-2026',
+  'baic-x35-2025',
 ];
 const EXCLUIDOS = [
   'haval-jolion-2025',
@@ -199,7 +199,7 @@ describe('criterio mensual de la home', () => {
     assert.match(picks.regla, /sin imagen recortada no entra/);
     assert.deepEqual(
       picks.reservaSlider?.map((item) => item.slug),
-      ['chery-tiggo-4-pro-2025', 'haval-h6-hev-2025'],
+      ['baic-eu5-2025', 'jmev-easy-3-2026'],
     );
     assert.equal(picks.reservaSlider?.some((item) => item.slug === 'mg-zs-2025'), false);
     assert.equal(picks.reservaSlider?.[1].imagenSlider, undefined);
@@ -299,7 +299,7 @@ describe('criterio mensual de la home', () => {
     const jaecoo = { ...base[0], id: 'jaecoo-j7-2026', brand: 'Jaecoo', nombre: 'J7' };
     const models = [...base, deepal, jaecoo];
     const titulares = SLIDER.slice(3);
-    const reservas = ['chery-tiggo-4-pro-2025'];
+    const reservas = ['baic-eu5-2025'];
     const otro = 'chery-tiggo-2-pro-2025';
     const zs = 'mg-zs-2025';
     const excluidos = [

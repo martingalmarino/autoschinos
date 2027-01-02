@@ -22,7 +22,7 @@ import {
   marcasSections,
 } from '../src/data/editorial/marcas';
 import { modelEditorial } from '../src/data/editorial/models';
-import { getPosts } from '../src/lib/blog';
+import { getAllPosts, getPosts } from '../src/lib/blog';
 import { linkifyParagraph } from '../src/lib/blog-links';
 import { brandPath, modelPath } from '../src/lib/catalog';
 import { contentStrings } from '../src/lib/content-blocks';
@@ -54,7 +54,7 @@ function knownPaths(): Set<string> {
   ]);
   for (const model of getAllModels()) paths.add(modelPath(model));
   for (const brand of getBrandNames()) paths.add(brandPath(brand));
-  for (const post of getPosts()) paths.add(`/blog/${post.slug}`);
+  for (const post of getAllPosts()) paths.add(`/blog/${post.slug}`);
   return paths;
 }
 
@@ -157,7 +157,7 @@ describe('textos de fichas, marcas y home', () => {
     assert.match(introText, /\[ORA\]\(\/marcas\/ora\)/);
     assert.match(
       introText,
-      /\[precios de autos chinos de diciembre de 2026\]\(\/blog\/precios-autos-chinos-argentina-diciembre-2026\)/
+      /\[precios de autos chinos de enero de 2027\]\(\/blog\/precios-autos-chinos-argentina-enero-2027\)/
     );
     assert.doesNotMatch(introText, /45\.360|1\.245|\/marcas\/kaiyi|\/marcas\/jaecoo|\/marcas\/deepal|\/guias\//);
     assert.doesNotMatch(introText, /19 marcas|20 marcas|78 modelos|82 modelos/);

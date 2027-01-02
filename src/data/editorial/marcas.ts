@@ -47,7 +47,7 @@ const GRUPOS: { brand: string; grupo: string }[] = [
 
 export function marcasIntroParagraphs(): string[] {
   return [
-    'Las marcas chinas representan uno de cada diez 0 km que se patentan en Argentina: entre enero y octubre de 2026 fueron el 10,1 % del mercado de autos y utilitarios livianos, según datos de ACARA recogidos por [AutodataAR](https://www.autodataar.com/nota/autos-chinos-en-argentina). La oferta incluye SUV, sedanes, pick-ups, utilitarios y camiones, con versiones nafteras, diésel, híbridas y 100 % eléctricas de marcas como [BYD](/marcas/byd), [BAIC](/marcas/baic), [Geely](/marcas/geely) y [ORA](/marcas/ora). Los [precios de autos chinos de diciembre de 2026](/blog/precios-autos-chinos-argentina-diciembre-2026) permiten comparar versiones antes de comprar.',
+    'Las marcas chinas representan uno de cada diez 0 km que se patentan en Argentina: entre enero y octubre de 2026 fueron el 10,1 % del mercado de autos y utilitarios livianos, según datos de ACARA recogidos por [AutodataAR](https://www.autodataar.com/nota/autos-chinos-en-argentina). La oferta incluye SUV, sedanes, pick-ups, utilitarios y camiones, con versiones nafteras, diésel, híbridas y 100 % eléctricas de marcas como [BYD](/marcas/byd), [BAIC](/marcas/baic), [Geely](/marcas/geely) y [ORA](/marcas/ora). Los [precios de autos chinos de enero de 2027](/blog/precios-autos-chinos-argentina-enero-2027) permiten comparar versiones antes de comprar.',
   ];
 }
 

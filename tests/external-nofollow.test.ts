@@ -250,7 +250,7 @@ describe('nofollow en enlaces externos', () => {
     assert.deepEqual(
       introInternal.map((link) => link.href).sort(),
       [
-        '/blog/precios-autos-chinos-argentina-diciembre-2026',
+        '/blog/precios-autos-chinos-argentina-enero-2027',
         '/marcas/baic',
         '/marcas/byd',
         '/marcas/geely',

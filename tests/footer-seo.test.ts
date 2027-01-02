@@ -62,7 +62,7 @@ async function withClock<T>(value: string, run: () => T | Promise<T>): Promise<T
 
 describe('footer SEO', () => {
   it('enlaza solo URLs internas del sitemap, sin duplicados ni prohibidos', async () => {
-    await withClock('2026-12-21T12:00:00-03:00', () => {
+    await withClock('2027-01-02T09:00:00-03:00', () => {
       const html = renderToStaticMarkup(createElement(Footer));
       const links = footerAnchors(html);
       const internal = links.filter((link) => isInternalHref(link.href));
